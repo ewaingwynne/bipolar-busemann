@@ -40,7 +40,9 @@ SEALED_THIS_TURN: 0
   needed beyond the change list: S3-P9 (Lemma 3.10 general s in Lemma 4.9), S3-P7 (|ρ|<1 in Lemma 3.11), S3-P3/P4 (R̂
   domination coupling, L̂ → ∞). Spike-B Parts I–IV: 15 ACCEPT, 4 ACCEPT-WITH-FIX, 0 REJECT. Lemma 3.11 consumed only by
   the literal Lemma 3.12 route → off the critical path (M10). New `tools/ref/quadrant.py`.
-- 2026-11-26: S4 source audit §4 + BG25 §5 (brief `briefs/S4-source-audit.md`) — running.
+- 2026-11-26: S4 DONE (`review/source-audit/S4.md`): T3 P10 Q4 F0; E-cand-1, E-cand-4 confirmed; BG25 Lemma 5.12 not
+  verbatim (paper's (4.7) changes necessary); reflection transport needs IS-1..IS-5 (graph nodes); B-law replaces [Ber93].
+  **Source audit complete (S1–S4): 0 false statements; T10 P46 Q16.**
 - 2026-11-26: carrier audit AU-carriers DONE (`review/audits/AU-carriers.md`): D1, D9, Q1, Q3, Q4, Q7 ACCEPT; D8 REJECT
   (B1: LocalMap `none` propagation forces junk); blockers B2 (xWest via Nat.nth junk), B3 (leftmost-outgoing rule fails at
   boundary vertices, whole-plane double limit undesigned), B4 (faceType wrong with missing edges), B5 (M^L class existence,

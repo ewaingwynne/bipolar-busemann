@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Map-side and walk-side checks for Section 3 of the paper (quadrant map), audit S3.
+"""Map-side and walk-side checks for Sections 3 and 4 of the paper (quadrant map), audits S3 and S4.
 
 Imports the KMSW reference model `kmsw.py` (Stage) and the step laws of `walksim.py`; edits neither.
 Run:  python3 -I tools/ref/quadrant.py <check> [args]      (checks: lemma38, bead, renewal, firstbead_mc, selftest [--full])
@@ -15,6 +15,12 @@ bead     : first-bead criterion.  For every walk with L >= 0 of length m (= T-1)
 renewal  : exact DP.  f_T := sum over criterion-satisfying walks of length T-1 of nu(w) nu(1,-1)  (Lemma 3.14, (3.11)+(3.14) summed over beads
            with #E = T), u_n := P[A_n, L>=0 on [0,n]] (= P^[A_n cap B_n], design Step 1).  Checks the renewal equation u_n = sum_k f_k u_{n-k}
            (Lemma 4.9 / Prop 3.3) and sum_T f_T <= 1.
+lemma43  : (S4) Lemma 4.3 on windows: x_{-k} first used at the ladder time T_k; x_k first used when R first hits -k, lambda_{tau_k} = LR[k].
+lhat     : (S4) exact: the Markov chain (position, floor) of Lemma 4.13 has path law nu_L(path) U(l_n) = law of L^ under P^ (law statement of Prop 4.1).
+duality  : (S4) termwise reversal identity inside (4.14).
+lemma413 : (S4) Lemma 4.13 on windows: (4.7), Properties 1-4, (4.8)-(4.10), and M^_{0,infty} = KMSW(Z^) with Z^ of (4.9), compared as rotation systems.
+indep    : (S4) Monte Carlo independence of local statistics of M^ and M^' (first statement of Prop 4.1).
+bead_iv  : (S4) Thm 1.7(iv): single-face beads d(a,b), X(1) = b-1-max/min(a,b).
 firstbead_mc : Monte Carlo of the h-transformed chain: P^[first cut time = T] = E^[1{A_T, no earlier candidate}/U(L^_T)] vs f_T.
 """
 import os
@@ -231,20 +237,496 @@ def firstbead_mc(lawname='F', Tmax=6, M=200000, seed=5):
     return worst
 
 
+# ---------------------------------------------------------------------------------------------
+# Audit S4: Section 4 on finite windows  (lemma43, lhat, duality, lemma413, indep, bead_iv)
+# ---------------------------------------------------------------------------------------------
+def random_walk_steps(rng, law, n):
+    return [law.sample(rng) for _ in range(n)]
+
+
+class Window:
+    """Stage of M_{0,N} (with rotation system) for a step list, plus the helpers of audit S4.
+
+    A vertex is *final* if it is not on the upper-left or upper-right boundary: only vertices on UL (as tails of
+    new edges) or UR can gain incident edges later, so every edge at a final vertex is already present.
+    Missing UR edges are real edges of M_{0,infty} (every UR edge is activated later) and are used as edges in
+    reachability and in rotation; missing LL edges are edges of M_{-infty,infty} only (used in rotation).
+    """
+
+    def __init__(self, steps):
+        self.steps = steps
+        self.N = len(steps)
+        self.L, self.R = kmsw.walk_coords(steps)
+        self.st = kmsw.run_walk(steps, track=True)
+        st = self.st
+        self.E = st.E
+        D = 2 * len(st.E)
+        inv = [0] * D
+        for d, p in enumerate(st.phi):
+            inv[p] = d
+        self.sigma = [inv[d] ^ 1 for d in range(D)]
+        self.base = [st.E[d >> 1][0] if d % 2 == 0 else st.E[d >> 1][1] for d in range(D)]
+        self.rot = {}
+        seen = [False] * D
+        for d in range(D):
+            if not seen[d]:
+                cyc, x = [], d
+                while not seen[x]:
+                    seen[x] = True
+                    cyc.append(x)
+                    x = self.sigma[x]
+                self.rot[self.base[d]] = cyc          # ccw order of darts based at the vertex
+        self.UR = set(st.UR)
+        self.LLs = set(st.LL)
+        self.nonfinal = set()
+        for e in list(st.UL) + list(st.UR):
+            self.nonfinal.add(self.E[e][0])
+            self.nonfinal.add(self.E[e][1])
+        self.x0 = self.E[st.lam[0]][0]
+
+    def is_real_out(self, d):          # an out-dart of an edge of M_{0,infty}
+        return d % 2 == 0 and (d >> 1) not in self.LLs
+
+    def present(self, e):              # edge of M_{0,infty} visible in the window (non-missing or UR)
+        return e not in self.LLs and (not self.E[e][2] or e in self.UR)
+
+    def reach(self):
+        out = {}
+        for e, r in enumerate(self.E):
+            if self.present(e):
+                out.setdefault(r[0], []).append(r[1])
+        seen, stack = {self.x0}, [self.x0]
+        while stack:
+            v = stack.pop()
+            for w in out.get(v, ()):
+                if w not in seen:
+                    seen.add(w)
+                    stack.append(w)
+        return seen
+
+    def leftmost_out(self, v):
+        cyc = self.rot[v]
+        cands = [d for i, d in enumerate(cyc) if self.is_real_out(d) and cyc[(i + 1) % len(cyc)] % 2 == 1]
+        return cands
+
+    def beta0(self):
+        """Certified prefix of the leftmost directed path from x0: (vertices, edges, truncated?)."""
+        vs, es = [self.x0], []
+        v = self.x0
+        while True:
+            if v in self.nonfinal:
+                return vs, es, True
+            c = self.leftmost_out(v)
+            if len(c) != 1:
+                return vs, es, True
+            e = c[0] >> 1
+            es.append(e)
+            v = self.E[e][1]
+            vs.append(v)
+
+
+def stopping_times(L, R, N):
+    """N_k^R, N_k^L of (4.7) inside [0,N]: lists NR (k=1..), NL (k=1..) (NR[0]=0)."""
+    NR, NL = [0], []
+    while True:
+        a = NR[-1]
+        nl = next((n for n in range(a + 1, N + 1) if L[n] <= L[a] - 1), None)
+        if nl is None:
+            break
+        NL.append(nl)
+        thr = R[nl - 1] - 1
+        nr = next((n for n in range(nl + 1, N + 1) if R[n] == thr), None)
+        if nr is None:
+            break
+        NR.append(nr)
+    return NR, NL
+
+
+def lemma43_check(num=300, N=120, law='C', seed=11):
+    """Lemma 4.3 on windows: x_{-k} = k-th vertex west of x_0 on LL with an outgoing edge, first time it is a tail = T_k;
+    x_k = tail of LR[k], first time it is a tail = eta_k = inf{n: R(n) = -k}, and lambda_{tau_k} = LR[k] (= beta_0^R(k))."""
+    import walksim
+    lw = walksim.Law(law)
+    rng = random.Random(seed)
+    stats = defaultdict(int)
+    for _ in range(num):
+        steps = random_walk_steps(rng, lw, N)
+        W = Window(steps)
+        st, E = W.st, W.E
+        first_tail = {}
+        for j, e in enumerate(st.lam):
+            first_tail.setdefault(E[e][0], j)
+        # west side
+        LLv = [E[e][0] for e in st.LL] + [W.x0]            # west to east, last = x0
+        has_out = {E[e][0] for e in range(len(E)) if not E[e][2]}
+        west = [v for v in reversed(LLv[:-1]) if v in has_out]
+        T, h, cur = [], 0, 0
+        for n in range(1, N + 1):
+            if W.L[n] < cur:
+                cur = W.L[n]
+                T.append(n)
+        stats['west vertices'] += len(west)
+        ok = len(west) == len(T) and all(first_tail.get(v) == t for v, t in zip(west, T))
+        stats['west ok' if ok else 'WEST MISMATCH'] += 1
+        # east side
+        for k in range(1, len(st.LR)):
+            e = st.LR[k]
+            x = E[e][0]
+            eta = next((n for n in range(N + 1) if W.R[n] == -k), None)
+            good = eta is not None and first_tail.get(x) == eta and st.lam[eta] == e
+            stats['east ok' if good else 'EAST MISMATCH'] += 1
+    return dict(stats)
+
+
+def lhat_check(lawname='C', n=7):
+    """Exact check of the law statement of Prop 4.1 on the first coordinate: the Markov chain (v, b) of Lemma 4.13
+    (i.i.d. nu_L steps; a step landing below the floor b is replaced by +1 and the floor becomes the new position)
+    has, on every nonnegative path, probability nu_L(path) U(l_n) (U(0)=1), i.e. the h-transform law P^."""
+    import walksim
+    lw = walksim.Law(lawname)
+    pa = dict(lw.pa)
+    Ux = walksim.Uarr(lw, 12 * n + 20)
+    cur = {((0,), 0): 1.0}                  # (path, floor) -> prob
+    for _ in range(n):
+        nxt = defaultdict(float)
+        for (path, b), p in cur.items():
+            v = path[-1]
+            for a, q in pa.items():
+                w = v + a
+                if w < b:                   # drop below the floor: replaced by +1, new floor = new position
+                    key = (path + (v + 1,), v + 1)
+                else:
+                    key = (path + (w,), b)
+                nxt[key] += p * q
+        cur = nxt
+    agg = defaultdict(float)
+    for (path, b), p in cur.items():
+        agg[path] += p
+    dev, tot = 0.0, 0.0
+    for path, p in agg.items():
+        pr = 1.0
+        for i in range(1, len(path)):
+            pr *= pa.get(path[i] - path[i - 1], 0.0)
+        pred = pr * Ux[path[-1]]
+        dev = max(dev, abs(p - pred))
+        tot += pred
+    # paths with a negative value or unreachable step have chain mass 0 and h-transform mass nu(path)*U: check support
+    return dev, tot, len(agg)
+
+
+def duality_check(lawname='C', x=3, J=9):
+    """Termwise reversal in (4.14):  P[L(j) < L(n) for 0<=n<j, L(j) >= -x] = P[L(n) < 0 for 1<=n<=j, L(j) >= -x]."""
+    import walksim
+    lw = walksim.Law(lawname)
+    pa = dict(lw.pa)
+    dev = 0.0
+    A = {(0, 0, False): 1.0}         # (L, running min, strict new minimum at the current time)
+    B = {0: 1.0}                     # L, restricted to L<0 after time 0
+    for j in range(1, J + 1):
+        A2, B2 = defaultdict(float), defaultdict(float)
+        for (l, m, _), p in A.items():
+            for a, q in pa.items():
+                A2[(l + a, min(m, l + a), l + a < m)] += p * q
+        for l, p in B.items():
+            for a, q in pa.items():
+                if l + a < 0:
+                    B2[l + a] += p * q
+        A, B = A2, B2
+        lhs = sum(p for (l, m, f), p in A.items() if f and l >= -x)
+        rhs = sum(p for l, p in B.items() if l >= -x)
+        dev = max(dev, abs(lhs - rhs))
+    return dev
+
+
+def _vertex_rot_restricted(W, v, keep):
+    """ccw cyclic sequence of (edge id, forward?) at vertex v, restricted to edges in `keep`."""
+    return [(d >> 1, d % 2 == 0) for d in W.rot[v] if (d >> 1) in keep]
+
+
+def _cyc_equal(a, b):
+    if len(a) != len(b):
+        return False
+    if not a:
+        return True
+    n = len(a)
+    return any(all(a[(i + s) % n] == b[i] for i in range(n)) for s in range(n)) if b else False
+
+
+def lemma413_check(num=100, N=140, law='C', seed=21):
+    """Lemma 4.13 on windows of length N (certified where the vertices involved are final, see Window).
+    Checks, for every complete excursion pair k with N_k^L <= N:
+      (a) lambda_j, N_k^R <= j <= N_k^L - 1, has a tail reachable from x_0 (i.e. lies in M^_{0,infty}, by Lemma 4.2);
+          lambda_j, N_k^L <= j <= N_{k+1}^R - 1, has an unreachable tail (lies in M^'_{0,infty} minus beta_0);
+      (b) the step at N_{k+1}^R is (1,-1) and lambda^-_{N_{k+1}^R} = lambda^+_{N_k^L - 1};
+      (c) Property 2: the upper-left boundary of M_{N_k^R, N_k^L - 1} is part of beta_0 and has L(N_k^L-1)-L(N_k^R)+1 edges;
+          and lambda^+_{N_k^L-1} lies on beta_0;
+      (d) the map built (finite KMSW) from the concatenation (4.9) is, on its non-missing edges and with the
+          identification  i-th edge <-> lambda_{j_i},  the sub-map of M_{0,N} spanned by those edges (same vertices,
+          same ccw cyclic order at every vertex).
+    Mismatches are counted only when the data are certified; 'uncertain' counts the rest."""
+    import walksim
+    lw = walksim.Law(law)
+    rng = random.Random(seed)
+    s = defaultdict(int)
+    for _ in range(num):
+        steps = random_walk_steps(rng, lw, N)
+        W = Window(steps)
+        st, E, L, R = W.st, W.E, W.L, W.R
+        NR, NL = stopping_times(L, R, N)
+        reach = W.reach()
+        bv, be, trunc = W.beta0()
+        bset, bvset = set(be), set(bv)
+        tail = lambda j: E[st.lam[j]][0]
+        head = lambda j: E[st.lam[j]][1]
+        s['windows'] += 1
+        s['excursion pairs'] += len(NL)
+        in_hat = {}                                   # j -> True (in M^), False (in M^'), None uncertain
+        for j in range(N + 1):
+            t = tail(j)
+            if t in reach:
+                in_hat[j] = True
+            else:
+                in_hat[j] = False if t not in W.nonfinal else None
+        # (a), (b), (c)
+        hat_times = []
+        for k in range(1, len(NL) + 1):
+            nr, nl = NR[k - 1], NL[k - 1]
+            for j in range(nr, nl):
+                hat_times.append(j)
+                v = in_hat[j]
+                s['(a) hat ok' if v else ('(a) uncertain' if v is None else '(a) MISMATCH')] += 1
+            if k < len(NR):
+                nrn = NR[k]
+                for j in range(nl, nrn):
+                    v = in_hat[j]
+                    s["(a) prime ok" if v is False else ('(a) uncertain' if v is None else '(a) MISMATCH')] += 1
+                if steps[nrn - 1] != (1, -1):
+                    s['(b) MISMATCH step'] += 1
+                else:
+                    s['(b) step ok'] += 1
+                if tail(nrn) != head(nl - 1):
+                    s['(b) MISMATCH vertex'] += 1
+                else:
+                    s['(b) vertex ok'] += 1
+                    # lies on beta_0 ?
+                    if tail(nrn) in bvset:
+                        s['(c) vertex on beta0'] += 1
+                    elif trunc:
+                        s['(c) uncertain'] += 1
+                    else:
+                        s['(c) MISMATCH vertex off beta0'] += 1
+            # Property 2
+            sub = kmsw.run_walk(steps[nr:nl - 1], track=False, t0=nr)
+            ul = [sub.E[e][4] for e in sub.UL]
+            if len(ul) != L[nl - 1] - L[nr] + 1:
+                s['(c) MISMATCH length'] += 1
+            else:
+                s['(c) length ok'] += 1
+            okp, unc = True, False
+            for jj in ul:
+                e = st.lam[jj]
+                if e in bset:
+                    continue
+                tv = E[e][0]
+                if tv in bvset and tv != bv[-1]:
+                    okp = False
+                else:
+                    unc = True
+            s['(c) UL in beta0' if okp and not unc else ('(c) UL uncertain' if okp else '(c) MISMATCH UL not in beta0')] += 1
+        # (d) concatenated walk and the sub-map
+        if NL:
+            K = len(NL)
+            zh, idx = list(steps[0:NL[0] - 1]), list(range(0, NL[0]))
+            for k in range(2, K + 1):
+                zh += steps[NR[k - 1] - 1:NL[k - 1] - 1]
+                idx += list(range(NR[k - 1], NL[k - 1]))
+            # the excursion k >= 2 consists of the steps N_k^R .. N_k^L - 1 (Z(.+N_k^R-1)-Z(N_k^R-1) on [0, N_k^L-N_k^R])
+            hs = kmsw.run_walk(zh, track=True)
+            if len(hs.lam) != len(idx):
+                s['(d) MISMATCH length'] += 1
+                continue
+            if any(in_hat[j] is None for j in idx):
+                s['(d) uncertain'] += 1
+                continue
+            keep = {st.lam[j] for j in idx}
+            hW = Window.__new__(Window)
+            hW.st, hW.E = hs, hs.E
+            D = 2 * len(hs.E)
+            inv = [0] * D
+            for d, p in enumerate(hs.phi):
+                inv[p] = d
+            sg = [inv[d] ^ 1 for d in range(D)]
+            hbase = [hs.E[d >> 1][0] if d % 2 == 0 else hs.E[d >> 1][1] for d in range(D)]
+            hrot, seen = {}, [False] * D
+            for d in range(D):
+                if not seen[d]:
+                    cyc, x = [], d
+                    while not seen[x]:
+                        seen[x] = True
+                        cyc.append(x)
+                        x = sg[x]
+                    hrot[hbase[d]] = cyc
+            vmap, ok = {}, True
+            for i, j in enumerate(idx):
+                eh, eg = hs.lam[i], st.lam[j]
+                for a, b in ((hs.E[eh][0], E[eg][0]), (hs.E[eh][1], E[eg][1])):
+                    if vmap.setdefault(a, b) != b:
+                        ok = False
+            ok = ok and len(set(vmap.values())) == len(vmap)
+            emap = {hs.lam[i]: st.lam[j] for i, j in enumerate(idx)}
+            if ok:
+                for v, w in vmap.items():
+                    ca = [(emap[d >> 1], d % 2 == 0) for d in hrot[v] if (d >> 1) in emap]
+                    cb = _vertex_rot_restricted(W, w, keep)
+                    if not _cyc_equal(ca, cb):
+                        ok = False
+                        break
+            s['(d) M^ = KMSW(Z^) ok' if ok else '(d) MISMATCH submap'] += 1
+            s['(d) edges compared'] += len(idx)
+    return dict(s)
+
+
+def indep_check(num=3000, N=110, law='C', seed=5):
+    """Monte Carlo test of the independence in Prop 4.1 (n = 0): A = number of outgoing edges of x_0 (a function of M^),
+    B = number of incoming edges at y_1 lying to the left of beta_0(1) (a function of M^').  Also A2 = outgoing edges of x_1
+    (in M^).  Chi-square statistics against the product of the marginals (certified samples only)."""
+    import walksim
+    lw = walksim.Law(law)
+    rng = random.Random(seed)
+    tabs = {'A,B': defaultdict(int), 'A2,B': defaultdict(int)}
+    used = 0
+    for _ in range(num):
+        steps = random_walk_steps(rng, lw, N)
+        W = Window(steps)
+        bv, be, trunc = W.beta0()
+        if len(be) < 1 or W.x0 in W.nonfinal:
+            continue
+        y1 = bv[1]
+        x1 = W.E[W.st.lam[0]][1]
+        if y1 in W.nonfinal or x1 in W.nonfinal:
+            continue
+        A = len([d for d in W.rot[W.x0] if W.is_real_out(d)])
+        A2 = len([d for d in W.rot[x1] if W.is_real_out(d)])
+        cyc = W.rot[y1]
+        rev = (be[0] << 1) | 1                      # dart at y_1 pointing back along beta_0(1)
+        i = cyc.index(rev)
+        B = 0
+        j = (i - 1) % len(cyc)                      # clockwise = left side of the incoming edge
+        while cyc[j] % 2 == 1 and j != i and (cyc[j] >> 1) not in W.LLs:
+            B += 1
+            j = (j - 1) % len(cyc)
+        used += 1
+        cap = lambda v: min(v, 3)
+        tabs['A,B'][(cap(A), cap(B))] += 1
+        tabs['A2,B'][(cap(A2), cap(B))] += 1
+    out = {'used': used}
+    for name, t in tabs.items():
+        rows = sorted({a for a, b in t})
+        cols = sorted({b for a, b in t})
+        n = sum(t.values())
+        rs = {a: sum(t[(a, b)] for b in cols) for a in rows}
+        cs = {b: sum(t[(a, b)] for a in rows) for b in cols}
+        chi, dof = 0.0, 0
+        for a in rows:
+            for b in cols:
+                ex = rs[a] * cs[b] / n
+                if ex >= 5:
+                    chi += (t[(a, b)] - ex) ** 2 / ex
+                    dof += 1
+        dof = max(dof - (len(rows) + len(cols) - 1), 1)
+        out[name] = (round(chi, 2), dof, {k: v for k, v in sorted(t.items())})
+    return out
+
+
+def bead_iv_check(amax=5):
+    """Thm 1.7(iv): the single-face bead d(a,b) (left boundary a, right boundary b), KMSW walk (1,-1)^(b-1), (-(b-1), a-1),
+    (1,-1)^(a-1).  Check it is a bead with #E = a+b, one face of type (a,b), and that
+    LDP(x1,s)-LDP(x0,s) = b-1-max(a,b),  SDP(x1,s)-SDP(x0,s) = b-1-min(a,b)  (s = sink); the signs asserted in the proof."""
+    res = defaultdict(int)
+    for a in range(1, amax + 1):
+        for b in range(1, amax + 1):
+            steps = [kmsw.STEP_E] * (b - 1) + [(-(b - 1), a - 1)] + [kmsw.STEP_E] * (a - 1)
+            L, R = kmsw.walk_coords(steps)
+            stage = kmsw.run_walk(steps, track=True)
+            E = stage.E
+            ok = crit_walk(L, R, len(steps)) and bead_map(stage) and len(E) == a + b
+            ok = ok and len(stage.faces) == 1 and stage.faces[0][1:3] == (b - 1, a - 1)
+            ok = ok and len(stage.UL) == a and len(stage.LR) == b
+            x0, x1 = E[stage.lam[0]][0], E[stage.lam[0]][1]
+            sink = E[stage.UL[-1]][1]
+            succ = defaultdict(list)
+            for e in E:
+                succ[e[0]].append(e[1])
+            order = []
+            seen = set()
+
+            def topo(v):
+                if v in seen:
+                    return
+                seen.add(v)
+                for w in succ[v]:
+                    topo(w)
+                order.append(v)
+            topo(x0)
+
+            def dist(src, f):
+                best = {sink: 0}
+                for v in order:                          # reverse topological: successors first
+                    if v == sink:
+                        continue
+                    c = [best[w] + 1 for w in succ[v] if w in best]
+                    if c:
+                        best[v] = f(c)
+                return best.get(src)
+            ldp = dist(x1, max) - dist(x0, max)
+            sdp = dist(x1, min) - dist(x0, min)
+            ok = ok and ldp == b - 1 - max(a, b) and sdp == b - 1 - min(a, b)
+            res['ok' if ok else 'FAIL (%d,%d)' % (a, b)] += 1
+            if a > b:
+                res['LDP: a>b gives X(1)<-1'] += ldp < -1
+            if b > a:
+                res['SDP: b>a gives X(1)>-1'] += sdp > -1
+            if a == b == 1:
+                res['a=b=1 gives X(1)=-1'] += ldp == -1 and sdp == -1
+    return dict(res)
+
+
 def selftest(argv=()):
-    full = '--full' in argv
+    full = '--full' in argv or '--s4' in argv
+    s4only = '--s4' in argv                  # only the Section 4 checks, at full size (the S3 checks of --full are slow)
     ok = True
-    st = lemma38_check(1500 if not full else 20000, 12, 2)
-    print('lemma38:', st)
-    ok &= st.get('MISMATCH', 0) == 0 and st.get('SECOND STATEMENT FAILS', 0) == 0 and st.get('cut vertices', 0) > 100
-    st = bead_check(1, 6 if not full else 8)
-    print('bead:', st)
-    ok &= st.get('MISMATCH', 0) == 0 and st['faces=#non-edge steps'] == st['beads (walks of length m)']
-    for nm in ('A', 'F', 'C') if not full else ('A', 'B', 'C', 'E', 'F'):
-        dev, tot = renewal_check(nm, 16 if not full else 26)
-        ok &= dev < 1e-12 and tot <= 1.0 + 1e-12
-    w = firstbead_mc('F', 5, 30000 if not full else 400000)
-    ok &= w < 5.0
+    if not s4only:
+        st = lemma38_check(1500 if not full else 20000, 12, 2)
+        print('lemma38:', st)
+        ok &= st.get('MISMATCH', 0) == 0 and st.get('SECOND STATEMENT FAILS', 0) == 0 and st.get('cut vertices', 0) > 100
+        st = bead_check(1, 6 if not full else 8)
+        print('bead:', st)
+        ok &= st.get('MISMATCH', 0) == 0 and st['faces=#non-edge steps'] == st['beads (walks of length m)']
+        for nm in ('A', 'F', 'C') if not full else ('A', 'B', 'C', 'E', 'F'):
+            dev, tot = renewal_check(nm, 16 if not full else 26)
+            ok &= dev < 1e-12 and tot <= 1.0 + 1e-12
+        w = firstbead_mc('F', 5, 30000 if not full else 400000)
+        ok &= w < 5.0
+    for nm in ('A', 'C', 'E', 'F') if full else ('C',):
+        d, tot, npaths = lhat_check(nm, 8 if full else 6)
+        print(f'lhat {nm}: max path deviation {d:.2e} over {npaths} paths (sum of nu_L(p)U(l_n) = {tot:.6f})')
+        ok &= d < 1e-12
+        dd = duality_check(nm, 3, 10 if full else 8)
+        print(f'duality {nm}: {dd:.2e}')
+        ok &= dd < 1e-12
+        st = lemma43_check(600 if full else 60, 100 if full else 80, nm)
+        print(f'lemma43 {nm}:', st)
+        ok &= not any('MISMATCH' in k for k in st) and st.get('west ok', 0) > 0
+        st = lemma413_check(500 if full else 15, 150 if full else 110, nm)
+        print(f'lemma413 {nm}:', st)
+        ok &= not any('MISMATCH' in k for k in st) and st.get('(d) M^ = KMSW(Z^) ok', 0) > 0
+    st = bead_iv_check(7 if full else 4)
+    print('bead_iv:', st)
+    ok &= not any(k.startswith('FAIL') for k in st)
+    if full:
+        st = indep_check(8000, 300, 'E', 3)
+        print('indep E:', {k: (v[:2] if isinstance(v, tuple) else v) for k, v in st.items()})
+        ok &= all(v[0] < 30 for k, v in st.items() if isinstance(v, tuple))      # chi-square, <= 6 dof
     print('quadrant selftest', 'PASSED' if ok else 'FAILED')
     return 0 if ok else 1
 
@@ -259,6 +741,18 @@ if __name__ == '__main__':
         print(bead_check(*(int(x) for x in sys.argv[2:])))
     elif cmd == 'renewal':
         renewal_check(*(sys.argv[2:3] or ['A']), *(int(x) for x in sys.argv[3:]))
+    elif cmd == 'lemma43':
+        print(lemma43_check(*(int(x) if x.isdigit() else x for x in sys.argv[2:])))
+    elif cmd == 'lhat':
+        print(lhat_check(*(int(x) if x.isdigit() else x for x in sys.argv[2:])))
+    elif cmd == 'duality':
+        print(duality_check(*(int(x) if x.isdigit() else x for x in sys.argv[2:])))
+    elif cmd == 'lemma413':
+        print(lemma413_check(*(int(x) if x.isdigit() else x for x in sys.argv[2:])))
+    elif cmd == 'indep':
+        print(indep_check(*(int(x) if x.isdigit() else x for x in sys.argv[2:])))
+    elif cmd == 'bead_iv':
+        print(bead_iv_check(*(int(x) for x in sys.argv[2:])))
     elif cmd == 'firstbead_mc':
         firstbead_mc(*(sys.argv[2:3] or ['F']), *(int(x) for x in sys.argv[3:]))
     else:

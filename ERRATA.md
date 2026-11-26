@@ -32,12 +32,12 @@ ball classes; DLQG1 as a Lake dependency with narrow imports; small generic file
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 
-- **E-cand-1** paper.txt:L2317: "[BG25, Lemma 3.8]" is v1 numbering; in the pinned v2 it is
+- **E-cand-1 (CONFIRMED S4)** paper.txt:L2317: "[BG25, Lemma 3.8]" is v1 numbering; in the pinned v2 it is
   [BG25, Lemma 3.10] (the paper elsewhere uses v2 numbering, e.g. Remark 2.12, "[BG25, Definition 3.8]").
 - **E-cand-2 (CONFIRMED S2-T1)** paper.txt:L1076: `c1 exp(−c2 n_k^{−α})` should read `c1 exp(−c2 n_k^{α})` (cf. Prop 2.11).
 - **E-cand-3 (CONFIRMED S2-T2)** paper.txt:L987: "{λ0} ∪ β0R (resp. β0L) the right (resp. left) boundary of Mn,∞" should
   read {λn} ∪ βnR (resp. βnL).
-- **E-cand-4** paper.txt:L2626 (Lemma 4.10): "for each k ∈ Z" should read k ∈ Z≥0.
+- **E-cand-4 (CONFIRMED S4)** paper.txt:L2626 (Lemma 4.10): "for each k ∈ Z" should read k ∈ Z≥0.
 - **S1 findings** (`review/source-audit/S1.md`, 2026-11-26; T1 P12 Q5 F0; selftest of `tools/ref/kmsw.py`
   passes: Lemmas 2.7–2.8 on 25.6M walks, Thm 2.5 = Baxter numbers for n ≤ 8, Cor 2.6 exact, mirror closes):
   - S1-T1 (2.5) L762: `c^{#(-1,1)}` should be `c^{#(1,-1)}`; (2.6) unaffected.
@@ -79,4 +79,21 @@ ball classes; DLQG1 as a Lake dependency with narrow imports; small generic file
     [GHS20, Lemma 3.13] locality true for unbounded steps (+1 sentence); Rosenthal → Marcinkiewicz–Zygmund + Doob,
     [DZ10] → Hoeffding on a truncated alphabet, LLT → pigeonhole + deterministic path: re-routes keeping statements.
   - S2-Q1 "no sink and no source" of M_{−∞,∞} (L929) is never proved (true a.s. from (2.10)); graph node.
+- **S4 findings** (`review/source-audit/S4.md`, 2026-11-26; T3 P10 Q4 F0; `tools/ref/quadrant.py` §4 checks pass:
+  Lemma 4.3 and Lemma 4.13 incl. M̂ = KMSW(Ẑ) on 149,385 edge identifications, the (position, floor) chain law
+  ν_L(p)U(l_n), the duality step of (4.14), Thm 1.7(iv) signs):
+  - S4-T: Prop 1.8(ii) "stationary" (cf. S1-P7: equivalent given (i)).
+  - S4-P3 Lemma 4.13 Property 2: "leftmost path between its endpoints, thus part of β₀" does not follow as written;
+    true because each edge is the leftmost outgoing edge at its tail (face F_k immediately to its left).
+  - S4-P5 Argument 4.9: ϕ(M̂_{τ1,∞}) = M̂̄_{τ̄1,∞} only as unrooted maps (ϕ(λ_{τ1}) is the first LEFT-boundary edge).
+  - S4-P6 Argument 4.9 never says which objects are transported nor that it restricts to k ≥ 0 (slices k ≥ 1).
+  - S4-P1/P2 Lemma 4.2 needs an edge-level form; Lemma 4.3 needs the skipped-chain-vertex sentence.
+  - BG25 Lemma 5.12 is NOT verbatim: (4.7) differs from BG25 (5.11) (≤ vs =, R(N_k^L−1)−1 vs R(N_k^L)−1); both
+    changes are necessary (negative controls fail).
+  - Reflection transport: Lemma 2.14 stays a law equality on LocalMap (IS-1); the proofs need the intermediate
+    statements IS-2 (measurable split of a rooted whole-plane class into M_{−∞,0}, M_{0,∞}, product law),
+    IS-3/IS-3′ (M̂′_{τ1,∞}, (M̂_{τ1,∞}, λ_{τ1}) as measurable functions of the mirrored split; shift covariance),
+    IS-4 (†_* P̂_Ω = P̂_{Ω*} with † = mirror + re-rooting at the first left-boundary edge), IS-5 (transfer of a.s.
+    quadrant properties, right ↔ left boundary, q ↔ q̄). Graph nodes, not anchors.
+  - Design Part IV (B-comb/B-law) is a valid replacement for [Ber93].
 
