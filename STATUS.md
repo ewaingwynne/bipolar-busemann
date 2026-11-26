@@ -95,7 +95,10 @@ SEALED_THIS_TURN: 0
   ladder process i.i.d. (`iIndepFun_ladderStep`), Green function 1/ν₁, `ladderLaw_eq` P[H₁=j] = p(Iic(−j))/ν₁, E H₁ = σ²/(2ν₁),
   `renewalU` = Σ_k P[H_k ≤ x] with (a)–(e) incl. `tendsto_renewalU_div_atTop` (Lemma 3.9) and harmonicity
   `sum_stepLaw_mul_renewalU`. Verified (build, grep, axioms).
-- 2026-11-26: off-frontier infrastructure HT1 (generic h-transform law, prefix densities, uniqueness, Lemma 3.10; brief
-  `briefs/HT1-htransform.md`) — running.
+- 2026-11-26: off-frontier infrastructure HT1 DONE: `Walk/CondWalk/{Kernel,Trajectory,Unique,Density,Lemma310,Regeneration,
+  Facts,Drift,Example}` (1647 lines), generic in a countable step type: `Phat` via `Kernel.trajMeasure`, prefix densities
+  (3.4) `Phat_cyl`, `existsUnique_wordDens`, Lemma 3.10 `Phat_forever_ge`, regeneration `Phat_inter_Fnn` (S3-P9), K1, K2,
+  K3 signs + drift bounds, K3′ domination `qHat_rstep_ge_le`, K5 occupation identities. Deferred: K4 (variance lower bound),
+  submartingale beyond cylinders. Verified (build, grep, axioms).
 - Queued: fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
