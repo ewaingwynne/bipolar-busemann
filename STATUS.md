@@ -41,7 +41,11 @@ SEALED_THIS_TURN: 0
   domination coupling, L̂ → ∞). Spike-B Parts I–IV: 15 ACCEPT, 4 ACCEPT-WITH-FIX, 0 REJECT. Lemma 3.11 consumed only by
   the literal Lemma 3.12 route → off the critical path (M10). New `tools/ref/quadrant.py`.
 - 2026-11-26: S4 source audit §4 + BG25 §5 (brief `briefs/S4-source-audit.md`) — running.
-- 2026-11-26: carrier audit AU-carriers (fresh Sonnet, brief `briefs/AU-carriers.md`, incl. module-system probes) — running.
+- 2026-11-26: carrier audit AU-carriers DONE (`review/audits/AU-carriers.md`): D1, D9, Q1, Q3, Q4, Q7 ACCEPT; D8 REJECT
+  (B1: LocalMap `none` propagation forces junk); blockers B2 (xWest via Nat.nth junk), B3 (leftmost-outgoing rule fails at
+  boundary vertices, whole-plane double limit undesigned), B4 (faceType wrong with missing edges), B5 (M^L class existence,
+  universal class type), B6 (KState defaults need invariant). Module-system probes elaborate; KState reproduces kmsw.py on
+  the Fig. 3 walk (V−E+F = 2). → carriers.md Rev 2 by the spike-A worker (running).
 - Queued: spike C (App. A local limit, Lemma 2.14 and its transport to submaps, Prop 4.1),
   spike A′ (Thm 2.5 peeling), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.
