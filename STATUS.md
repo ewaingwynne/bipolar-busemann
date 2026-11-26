@@ -110,8 +110,10 @@ SEALED_THIS_TURN: 0
   non-vacuity with i.i.d. signs. Verified.
 - 2026-11-26: definitions audit AU-M1-defs DONE (`review/audits/AU-M1-defs.md`): 265 definitions, 259 ACCEPT, 6 ACCEPT-WITH-FIX
   (faceType/faceCount/weightRep restricted to maps without missing edges; ulTimes/urTimes signatures; hatMap′ convention →
-  AUTO-13), 0 REJECT; before-sealing invariants I1–I13 (I8: partial extractors a.s. some). Fix pass F0d (both audits + the
-  measurable-version clause) by the F0c worker — running.
+  AUTO-13), 0 REJECT; before-sealing invariants I1–I13 (I8: partial extractors a.s. some). Fix pass F0d DONE (candidate sha256
+  ca0e162d…8a8f, 2480 lines, 265 definitions + 35 anchors, exactly 35 sorry warnings; oracle depth 4 and infinite-layer
+  checks re-run, 0 mismatches). **Statement packet `review/approvals/M1-M2.md` (+ Appendix A anchors verbatim, Appendix B
+  definition index) sent to the author 2026-11-26 — awaiting approval.**
 - 2026-11-26: TB-assembly (generic Lemma 3.12 by the direct route; brief `briefs/TB-lemma312.md`) — running.
 - Queued: (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
