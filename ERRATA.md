@@ -38,3 +38,15 @@ ball classes; DLQG1 as a Lake dependency with narrow imports; small generic file
 - **E-cand-3** paper.txt:L987: "{λ0} ∪ β0R (resp. β0L) the right (resp. left) boundary of Mn,∞" should
   read {λn} ∪ βnR (resp. βnL).
 - **E-cand-4** paper.txt:L2626 (Lemma 4.10): "for each k ∈ Z" should read k ∈ Z≥0.
+- **S1 findings** (`review/source-audit/S1.md`, 2026-11-26; T1 P12 Q5 F0; selftest of `tools/ref/kmsw.py`
+  passes: Lemmas 2.7–2.8 on 25.6M walks, Thm 2.5 = Baxter numbers for n ≤ 8, Cor 2.6 exact, mirror closes):
+  - S1-T1 (2.5) L762: `c^{#(-1,1)}` should be `c^{#(1,-1)}`; (2.6) unaffected.
+  - S1-P4 Def 2.3: placement and reference orientation of new missing edges implicit; forced reading in S1 §P4
+    (to become AUTO after two fresh ACCEPT reviews of the carrier).
+  - S1-P5 Defs 1.2/1.5: LDP may be +∞ in infinite maps; the Busemann predicate requires finite values.
+  - S1-Q1 Fig. 3: "m11 from m10" is case (1)(a), not (1)(b) (only m0→m1 is (1)(b)) — figure/caption FYI for the
+    author, no effect on any statement.
+  - S1-Q2 β_0^V, β_{−1}^V: "leftmost directed path in M_{0,∞}" read as leftmost over non-missing outgoing edges.
+  - S1-Q3 the general (cone-free) KMSW bijection remark L697 is not used; out of scope unless a later slice needs it.
+  - S1-Q4 Thm 2.5 is proved in the paper's convention, following KMSW19 Thm 1's inverse argument (dictionary in S1 §Q4).
+

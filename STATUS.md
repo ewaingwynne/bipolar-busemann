@@ -19,9 +19,10 @@ SEALED_THIS_TURN: 0
   and renamed; CLAUDE.md + `briefs/_hard_rules.md`.
 
 ## M1 (running)
-- 2026-11-26: S1 source audit §§1–2.1 + KMSW19 §2 with reference model `tools/ref/kmsw.py` (brief
-  `briefs/S1-source-audit.md`, Sonnet) — running.
+- 2026-11-26: S1 source audit §§1–2.1 + KMSW19 §2 DONE (`review/source-audit/S1.md`): T1 P12 Q5 F0; reference model
+  `tools/ref/kmsw.py` selftest passes (Baxter counts n ≤ 8, Lemmas 2.7/2.8, Cor 2.6, mirror, reversal = time reversal).
 - 2026-11-26: spike B fluctuation theory / tube bound / Lemma 3.11 route (brief
   `briefs/SB-fluctuation-design.md`, Sonnet) — running.
-- Queued: spike A carriers (after S1), S2 (§2.2–2.3 + App. A), S3 (§3 + App. B + BG25 §4), S4 (§4 + BG25 §5),
+- 2026-11-26: spike A carriers (brief `briefs/SA-carriers.md`, Sonnet) — running.
+- Queued: S2 (§2.2–2.3 + App. A), S3 (§3 + App. B + BG25 §4), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.
