@@ -73,5 +73,8 @@ SEALED_THIS_TURN: 0
   pigeonhole + Hoeffding + exact-sumset connector lemma (no LLT, no Rosenthal); comparison event G_K (root ball off the outer
   cycle of the window map); 22 packets ≈ 36k lines (A 4.7k, B 7.2k, C 2.1k, T 18.3k, D 3.4k). "No sink and no source" is part
   of Prop 2.11's printed conclusion → frozen with it. Top risk: LL-T5 planar geometry of infinite maps (paper L2780–2810).
+- 2026-11-26: off-frontier infrastructure FL1 (generic fluctuation theory part 1: Wald, reversal, persistence bound,
+  recurrence; brief `briefs/FL1-fluct-part1.md`; reason: consumed by Lemmas 3.9–3.12, Prop 3.3, Lemma 3.14, Prop 4.1-law;
+  independent of frozen declarations) — running.
 - Queued: F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
