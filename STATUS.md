@@ -55,13 +55,18 @@ SEALED_THIS_TURN: 0
 - 2026-11-26: AU-carriers-2 DONE (`review/audits/AU-carriers-2.md`): B2, B4 ACCEPT; B1, B3, B5, B6 ACCEPT-WITH-FIX (F1–F9:
   ball lemma + total ofRooted, localOfRel_unique, guard leftOutHalf a ≤ j, rightPart?, wf_step, no lawOfPartial in
   anchors → cylinder-characterized laws). Carriers accepted modulo F1–F9. AUTO-1..AUTO-12 recorded (ERRATA).
-- 2026-11-26: F0a surface definitions part 1 (finite objects; brief `briefs/F0a-surface-finite.md`) — running.
+- 2026-11-26: F0a DONE: candidate `.lake/probes/surface/Carriers.lean` (untracked; snapshot `Carriers.part1.lean` sha256
+  52daabbe…5e5d), 97 declarations (steps, weights, ν, walk laws, finite maps + DIso + classes Mnlr/MLR/MAll/MapWM, weights
+  and laws lawMn/lawMLR, KMSW KState machine + KIso/KReps, cone walks/events, τ_r/E(r), finite paths/geodesics/sides,
+  leftPart?/rightPart?, IsBead); no sorry; axioms standard; oracle = kmsw.py on all 1,111,111 walks ≤ 6 steps (0 mismatches).
+  Open for the statement audit: side/geodesic layer type-checked only; wf_step unproved.
+- 2026-11-26: F0b surface definitions part 2 (infinite maps, LocalMap, IsQuadrantLaw, §§3–4 objects; brief
+  `briefs/F0b-surface-infinite.md`) — running.
 - 2026-11-26: spike A′ DONE (`review/plans/thm25-design.md`, `tools/ref/kmsw_inverse.py` selftest passes): surjectivity by
   strong induction over one-sided marked maps Q1 with a 3-case local `peel`; planarity via Euler lower bound + DLQG1
   `eulerChar_le_two_of_isConnected`; face-shape lemma FS; packets K0–K8 ≈ 9k lines. Oracle: inverse∘forward = id on all
   cone walks n ≤ 8, inverse of the brute-force enumeration n ≤ 5, intrinsic Q-class counts N ≤ 7, negative controls.
   DLQG1 `PlanarMap.CombinatorialMapEulerBound` (3 modules, 1483 lines) added to the allowed import set.
 - 2026-11-26: spike C local limit / Lemma 2.14 / reflection transport design (brief `briefs/SC-local-limit-design.md`) — running.
-- Queued: F0b (infinite maps, LocalMap, conditioned walk via the (3.4) prefix-density predicate + ∃! anchor, §4 objects),
-  F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
+- Queued: F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
