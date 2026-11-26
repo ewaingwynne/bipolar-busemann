@@ -61,6 +61,7 @@ SEALED_THIS_TURN: 0
   `eulerChar_le_two_of_isConnected`; face-shape lemma FS; packets K0–K8 ≈ 9k lines. Oracle: inverse∘forward = id on all
   cone walks n ≤ 8, inverse of the brute-force enumeration n ≤ 5, intrinsic Q-class counts N ≤ 7, negative controls.
   DLQG1 `PlanarMap.CombinatorialMapEulerBound` (3 modules, 1483 lines) added to the allowed import set.
+- 2026-11-26: spike C local limit / Lemma 2.14 / reflection transport design (brief `briefs/SC-local-limit-design.md`) — running.
 - Queued: F0b (infinite maps, LocalMap, conditioned walk via the (3.4) prefix-density predicate + ∃! anchor, §4 objects),
   F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
-  proof-route spikes C (Prop 2.11, Lemma 2.14, IS-1..IS-5, Prop 4.1) after the packet is out.
+  spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
