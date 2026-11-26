@@ -1,0 +1,51 @@
+We discuss some additional open problems besides the ones already mentioned in Section~\ref{sec-related}. 
+As discussed in Section~\ref{sec-lqg}, uniform bipolar-oriented triangulations can be viewed as discrete analogs of a hypothetical directed version of the $\sqrt{4/3}$-LQG metric. 
+
+\begin{prob} \label{prob-limit}
+Construct two directed metrics on $\BB C$ which describe the scaling limits of longest and shortest directed path distances in the UIBOT. Obtain a natural coupling of these directed metrics with a $\sqrt{4/3}$-LQG cone together with a pair of coupled SLE$_{12}$ curves. 
+\end{prob}
+
+A potential approach to constructing a full scaling limit for directed distances on the UIBOT is to understand the joint scaling limit of the Busemann functions at different times. 
+For $n\in\BB Z$, let $\mcl X_n$ be the $\XDP$ Busemann function on the boundary of the map $M_{n,\infty} $ obtained by applying the KMSW procedure (Definition~\ref{def-kmsw}) to $(\mcl Z(\cdot+n) - \mcl Z(n))|_{[0,\infty)}$. We have $M_{n,\infty}\eqD M_{0,\infty}$, so $\mcl X_n \eqD \mcl X_0$. Hence, Theorem~\ref{thm-busemann-conv} implies that each $\mcl X_n$ converges in law to a stable Lévy process of index $2/3$ (in the LDP case) or $4/3$ (in the SDP case).  
+
+\begin{prob} \label{prob-busemann-joint}
+Describe the scaling limit of the joint law of the collection of Busemann functions $\{\mcl X_n\}_{n\in\BB Z}$ as a collection of coupled stable Lévy processes. Even a non-trivial joint scaling limit of two of these Busemann functions would be interesting. 
+\end{prob}  
+
+
+It is possible to show that a variety of different random planar maps in the $\gamma$-LQG universality have the same exponent for undirected graph distances. This can be done using a strong coupling of their encoding walks with Brownian motion~\cite{kmt,zaitsev-kmt}; see~\cite{ghs-map-dist,dg-lqg-dim}. Moreover, this exponent is known to be the reciprocal of the dimension of the $\gamma$-LQG metric space~\cite[Corollary 1.7]{gp-kpz}. It would be interesting to prove analogous results for directed distances (the argument of~\cite{ghs-map-dist} does not carry over in an obvious way). 
+
+\begin{prob} \label{prob-universal}
+Prove that the exponents for LDP and SDP distances obtained in this paper are equal to analogous exponents for other models of bipolar-oriented planar maps in the $\sqrt{4/3}$-LQG universality class (e.g., quadrangulations or maps with unconstrained face degree). Also relate the exponents in this paper to exponents for continuum models. E.g., the longest increasing subsequence for a size-$n$ permutation sampled from the skew Brownian permuton of parameters $(\rho,q) = (-1/2,1/2)$~\cite{borga-skew-permuton} should grow like $n^{3/4}$.
+\end{prob}
+ 
+There is a substantial literature concerning bounds for Hausdorff dimensions of special sets associated with LQG or with the directed landscape, see, e.g., the surveys~\cite{ddg-metric-survey, gm-dl-survey}. One can ask analogous questions for uniform bipolar-oriented triangulations. 
+
+
+\begin{prob} \label{prob-sets}
+Compute the scaling exponents for the sizes of various special sets associated with longest and shortest directed paths on uniform bipolar-oriented triangulations, e.g. the following. 
+\begin{itemize}
+\item The intersection of an $\XDP$ geodesic with a rightmost (or leftmost) directed path.  
+\item The set of \textbf{$k$-star points} for $k\geq 2$, defined as vertices which are the starting points of $k$ macroscopically distinct $\XDP$ geodesics.  
+\item For two specified vertices $x$ and $y$, the set of vertices $z$ for which the $\XDP$s from $x$ to $z$ and from $y$ to $z$ are equal. 
+\end{itemize}
+\end{prob}
+
+Theorem~\ref{thm-busemann-conv} gives an exact scaling limit result for directed distances in the UIBOT, but in the finite-volume setting we only have up-to-constants bounds (Theorems~\ref{thm-boltzmann-ldp}, \ref{thm-cell-ldp}, and~\ref{thm-cell-sdp}). 
+
+
+\begin{prob} \label{prob-finite-lim}
+Prove a scaling limit result for some natural observable related to directed distances in finite uniform bipolar-oriented triangulations. 
+\end{prob}
+
+
+
+The most important combinatorial tool for analyzing distance on uniform planar maps (or triangulations, quadrangulations, etc.) is the Schaeffer bijection~\cite{cv-bijection,schaeffer-bijection}. This bijection encodes planar maps via labeled trees, where the labels exactly correspond to graph distances to a special root vertex. 
+It is the key tool in the proof that uniform random planar maps converge in the scaling limit to the Brownian map~\cite{legall-uniqueness,miermont-brownian-map}. 
+ 
+
+\begin{prob} \label{prob-schaffer}
+Is there an analog of the Schaeffer bijection for uniform bipolar-oriented triangulations (or bipolar-oriented maps with other face degree distributions), where the labels correspond to the lengths of longest (or shortest) directed paths? 
+\end{prob}
+
+ 

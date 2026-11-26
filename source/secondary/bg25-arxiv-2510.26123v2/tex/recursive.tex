@@ -1,0 +1,924 @@
+
+
+
+In this section, we prove Theorem~\ref{thm-busemann-tail} about the tail asymptotics of the increments of the Busemann function $\mcl X$  when $\XDP \in\{ \op{LDP},\op{SDP}\}$. We will prove Items~\ref{item-busemann-tail-LDP}~and~\ref{item-busemann-tail-SDP} of Theorem~\ref{thm-busemann-tail} separately in Sections~\ref{sec-recursive-LDP}~and~\ref{sec-recursive-SDP}, respectively.
+
+Recall from Lemma~\ref{lem-uibot-bdy} that for $n\in\BB Z$, the infinite rooted bipolar-oriented triangulation with missing edges $(M_{n,\infty},\lambda_n)$ is the submap of the UIBOT obtained by applying the KMSW procedure to $\mcl Z|_{[n,\infty)}$, where  $\mcl Z : \BB Z\to\BB Z^2$ is a bi-infinite random walk whose increments are i.i.d.\ uniform samples from $\{(1,-1), (-1,0) , (0,1)\}$, normalized so that $\mcl Z(0) = (0,0)$. 
+
+By the stationarity of $\mcl Z$, we have that 
+\begin{equation}\label{eq:stationarity-rel}
+    M_{1,\infty} \eqD M_{0,\infty}.
+\end{equation}
+Therefore, the Busemann function $\mcl X^1$ associated with $M_{1,\infty}$ has the same law as $\mcl X$.  Also, recall the notation 
+\eqb\label{eq:den-dist-f-g}
+f(x) := \BB P\left[ \mcl X(0) - \mcl X(-1) = x \right] \quad \text{and} \quad g(y):= \BB P\left[ \mcl X(1) - \mcl X(0) = y \right] .
+\eqe
+Since the Busemann function $\mcl X$ introduced in Theorem~\ref{thm-busemann} is normalized so that $\mcl X(0)=0$, we equivalently have that $f(x) = \BB P\left[ - \mcl X(-1) = x \right]$ and $g(y) = \BB P\left[ \mcl X(1)  = y \right] $.
+Our main goal will be to determine the tail behavior of $f$ and $g$ for $\XDP \in\{ \op{LDP},\op{SDP}\}$. 
+
+Using the fact that $\mcl X^1 \eqD \mcl X$ and the properties in Theorem~\ref{thm-busemann-property} proved in the previous section, we will obtain a recursive equation for $f$ and $g$ (see Proposition~\ref{prop:LDP-recursive-equation} for the $\op{LDP}$ case and Proposition~\ref{prop:SDP-recursive-equation} for the $\op{SDP}$ case), which will later be converted into a functional equation for the characteristic functions $F$ and $G$ of $f$ and $g$, respectively. 
+We then reach our goal by first studying the asymptotics of the characteristic functions $F$ and $G$ (see Proposition~\ref{prop:asympt-exp2} for the $\op{LDP}$ case and Proposition~\ref{prop:asympt-exp} for the $\op{SDP}$ case) and then transferring the estimates to $f$ and $g$ using the following Tauberian type result, whose proof can be found in Appendix~\ref{sect:proofTau}.
+
+\begin{prop}\label{prop:Tauberian}
+Let $X$ be a non-negative integer-valued random variable. Define the characteristic function $\varphi(t) = \BB E[e^{itX}]$. Consider the following two sets of assumptions:
+\begin{enumerate}
+    \item\label{ass:1} For some $c \in \BB C \setminus i \BB R$ and $\nu \in (0,1)$,  
+\eqb \label{eqn-tauberian2}
+\varphi(t) = 1 + (c \BB 1_{(t > 0)} + \ol c \BB 1_{(t < 0)} ) |t|^\nu  + o(t^\nu)  ,\quad \text{as $t \to 0$}.
+\eqe
+    \item\label{ass:2} For some $c_1 > 0$, $c_2 \in \BB C \setminus  \BB R$, and $\nu \in (0,1)$,  
+\eqb \label{eqn-tauberian'2}
+\varphi(t) = 1 + i c_1 t +     (c_2 \BB 1_{(t > 0)} + \ol c_2 \BB 1_{(t < 0)} ) |t|^{1+\nu}       + o(t^{1+\nu})  ,\quad \text{as $t \to 0$}. 
+\eqe
+\end{enumerate}
+Then:
+\begin{enumerate}
+    \item\label{ass1-tau} In the case of Assumption~\ref{ass:1}, $\re(c)<0$ and $\im(c)>0$, and setting $a=-\frac{\re(c)}{\Gamma(1-\nu)}\sec\Big(\tfrac{\pi\nu}{2}\Big)>0$,
+    \eqb \label{eqn-prob-asymp2}
+\BB P[X > R] = a R^{-\nu}  +  o(R^{-\nu}) ,\quad \text{as $R\to\infty$}. 
+\eqe 
+    \item\label{ass2-tau} In the case of Assumption~\ref{ass:2}, $\im(c_2)<0$ and setting $a=-\frac{\nu\im(c_2)}{\Gamma(1-\nu)}\sec\left(\tfrac{\pi\nu}{2}\right)>0$,
+    \eqb \label{eqn-prob-asymp'2}
+\BB P[X > R] = a R^{-\nu-1}  +  o(R^{-\nu-1}) ,\quad \text{as $R\to\infty$}. 
+\eqe
+\end{enumerate}
+\end{prop}
+
+\subsection{The LDP case}\label{sec-recursive-LDP}
+
+We start by looking at the case when $\XDP = \op{LDP}$. Thanks to Items~\ref{item-busemann-pos}~and~\ref{item-busemann-sym} of Theorem~\ref{thm-busemann-property}, we know that $f$ is a symmetric distribution on $\BB Z$, and $g$ is a distribution on $\BB Z_{\leq -1}$. 
+We introduce the three characteristic functions
+ \begin{equation}\label{eq:FGdefs-new}
+ 	F(t):=\sum_{x\in\mathbb Z} f(x)\,e^{itx},\qquad
+ 	F^{-}(t):=\sum_{x \in\BB Z_{\leq -1}} f(x)\,e^{itx},\qquad
+ 	G(s):=\sum_{y\in \BB Z_{\leq -1}} g(y)\,e^{isy}.
+ \end{equation}
+ By the symmetry of $f$, we have $F(t)\in\mathbb R$. Moreover, since every characteristic function $\varphi(t)$ satisfies $\varphi(-t)=\overline{\varphi(t)}$, in what follows, we only focus on the case $t\geq 0$.
+
+
+ \begin{prop}[Asymptotics of the characteristic functions, LDP case]\label{prop:asympt-exp2}
+ 	Setting 
+ 	\[\kappa:=3+f(0)>0,\] 
+    it holds that as $t\downarrow 0$,
+ 		\begin{align*}
+ 			&F(t)= 1-\left(\frac{\kappa}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3}),\\
+ 			&F^-(t)=\frac{1}{2}(1-f(0))+\frac{-1 - i\sqrt{3}}{2} \left(\frac{\kappa}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3}),\\
+ 			&G(t)=1+\frac{-1 - i\sqrt{3}}{2}\left(\frac{\kappa}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3}).
+ 		\end{align*}
+ \end{prop}
+
+
+Before proving Proposition~\ref{prop:asympt-exp2}, we note that it immediately implies Item~\ref{item-busemann-tail-LDP} of Theorem~\ref{thm-busemann-tail}.
+
+
+\begin{proof}[Proof of Item~\ref{item-busemann-tail-LDP} of Theorem~\ref{thm-busemann-tail} (assuming Proposition~\ref{prop:asympt-exp2})]
+We combine Proposition~\ref{prop:asympt-exp2} with the Tauberian result in Proposition~\ref{prop:Tauberian}. The asymptotic expansion of $F(t)$ in Proposition~\ref{prop:asympt-exp2} ensures that $f(0)\neq 1$. Recalling the notation in \eqref{eq:den-dist-f-g}, in the case of $f$, we apply Proposition~\ref{prop:Tauberian} to the random variable $X$ with $\BB P[X=x] = \frac{2}{1-f(0)} f(x)$ for all $x\geq1$, so that $X$ is non-negative (recall that $f(x) = f(-x)$). Since the characteristic function of $X$ for $t>0$ is 
+\begin{align*}
+    \varphi_X(t)&=\frac{2}{1-f(0)}(F(t)-F^{-}(t)-f(0))\\
+    &=1+
+    \frac{-1+i\sqrt{3}}{1-f(0)}\left(\frac{3+f(0)}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3}),
+\end{align*}
+we obtain that
+\begin{align*}
+    \BB P [X>R]&=\frac{1}{1-f(0)}\left(\frac{3+f(0)}{2}\right)^{1/3}\frac{1}{\Gamma(1-2/3)}\sec\Big(\tfrac{\pi}{3}\Big) R^{-2/3}+o(R^{-2/3})\\
+    &=\frac{\sqrt{3}\,\Gamma(2/3)}{\pi(1-f(0))}\left(\frac{3+f(0)}{2}\right)^{1/3}R^{-2/3}+o(R^{-2/3})
+\end{align*}
+Hence, recalling that $f(x) = \BB P\left[ \mcl X(0) - \mcl X(-1) = x \right]$ for all $x\in \BB Z$,
+\begin{equation}\label{eq:conc-asympt-1}
+    \BB P \left[|\mcl X(0)-\mcl X(-1)|>R\right]=\frac{\sqrt{3}\,\Gamma(2/3)}{\pi}\left(\frac{3+f(0)}{2}\right)^{1/3}R^{-2/3}+o(R^{-2/3}).
+\end{equation}
+
+
+
+
+In the case of $g$, we apply Proposition~\ref{prop:Tauberian} to the random variable $Y$ with $\BB P[Y=y] = g(-y)$ for all $y\geq1$, so that $Y$ is non-negative.
+Since the characteristic function of $Y$ for $t>0$ is 
+\begin{equation*}
+    \varphi_Y(t)=G(-t)=\overline{G(t)}=1+\frac{-1 + i\sqrt{3}}{2}\left(\frac{3+f(0)}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3})
+\end{equation*}
+we obtain that
+\begin{align*}
+    \BB P [Y>R]&=\frac{1 }{2}\left(\frac{3+f(0)}{2}\right)^{1/3}\frac{1}{\Gamma(1-2/3)}\sec\Big(\tfrac{\pi}{3}\Big) R^{-2/3}+o(R^{-2/3})\\
+    &=\frac{\sqrt{3}\,\Gamma(2/3)}{2\pi}\left(\frac{3+f(0)}{2}\right)^{1/3} R^{-2/3}+o(R^{-2/3})
+\end{align*}
+Hence, recalling that $g(y) = \BB P\left[ \mcl X(1) - \mcl X(0) = y \right]$ for all $y\in \BB Z_{\leq -1}$,
+\begin{equation}\label{eq:conc-asympt-2}
+    \BB P \left[\mcl X(1)-\mcl X(0)<-R\right]=\frac{\sqrt{3}\,\Gamma(2/3)}{2\pi}\left(\frac{3+f(0)}{2}\right)^{1/3}R^{-2/3}+o(R^{-2/3}).
+\end{equation}
+Setting $c_1=\frac{\sqrt{3}\,\Gamma(2/3)}{2\pi}\left(\frac{3+f(0)}{2}\right)^{1/3}$ in \eqref{eq:conc-asympt-1}~and~\eqref{eq:conc-asympt-2} gives the expressions in the statement of the theorem.
+\end{proof}
+
+\begin{remark}
+    Note that we do not know the exact value of $c_1=\frac{\sqrt{3}\,\Gamma(2/3)}{2\pi}\left(\frac{3+f(0)}{2}\right)^{1/3}$ because we do not know the value of $f(0)$.
+\end{remark}
+
+
+
+
+
+
+
+
+To prove Proposition~\ref{prop:asympt-exp2}, we first express $\mcl X$ in terms of the Busemann function $\mcl X^1$ of $M_{1,\infty}$.
+
+
+
+
+
+
+\begin{lem}[Express $\mcl X$ in terms of $\mcl X^1$ in the LDP case]\label{lem:LDP-relating-X1-X}
+Let $\XDP = \op{LDP}$. Define the KMSW encoding walk $\mcl Z  :\BB Z\to\BB Z^2$, the infinite directed triangulations $M_{0,\infty} \eqD M_{1,\infty}$, and their associated Busemann functions $\mcl X$ and $\mcl X^1$ as at the beginning of Section~\ref{sec-recursive}.
+    % For $n\in\{0,1\}$, let $(M_{n,\infty},\lambda_n)$  be the infinite bipolar oriented triangulation obtained by applying the KMSW procedure (Definition~\ref{def-kmsw}) to $\mcl Z|_{[n,\infty)}$, where  $\mcl Z : \BB Z\to\BB Z^2$ is a bi-infinite random walk whose increments are i.i.d.\ uniform samples from $\{(1,-1), (-1,0) , (0,1)\}$, normalized so that $\mcl Z(0) = (0,0)$; in particular $(M_{0,\infty},\lambda_0)$ and $(M_{1,\infty},\lambda_1)$ are coupled together.  Let $\mcl X = \mcl X^0$ and $\mcl X^1$  be the Busemann functions for $(M_{0,\infty},\lambda_0)$ and $(M_{1,\infty},\lambda_1)$, respectively; as in Theorem~\ref{thm-busemann}.Then, the following three assertions hold:
+    \begin{itemize}
+        \item If $\mcl Z(1)-\mcl Z(0)=(1,-1)$, then 
+            \eqb \label{eqn-ldp-relating1}
+            \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=\left(\mcl X^1(-2) - \max\{\mcl X^1(-1),1\}\,,\,  - \max\{\mcl X^1(-1),1\}\right). 
+            \eqe
+        \item If $\mcl Z(1)-\mcl Z(0)=(-1,0)$, then 
+           \eqb \label{eqn-ldp-relating2}
+           \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=\left( - \mcl X^1(1)-1\,,\,-1\right).
+           \eqe
+        \item If $\mcl Z(1)-\mcl Z(0)=(0,1)$, then 
+           \eqb  \label{eqn-ldp-relating3}
+           \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=\left(\mcl X^1(-1) \,,\, \mcl X^1(2) \right).
+           \eqe
+    \end{itemize}
+\end{lem}
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=1\textwidth]{figures/fig-boundary-ev-LDP-SDP.pdf}  
+\caption{\label{fig-boundary-ev-LDP-SDP}  
+A schema for the proof of Lemmas~\ref{lem:LDP-relating-X1-X}~and~\ref{lem:SDP-relating-X1-X}. The left-hand side is for the LDP case, while the right-hand side is for the SDP case. The three rows correspond to the three different steps $\{(1,-1), (-1,0) , (0,1)\}$ the walk $\mcl Z$ can take between time 0 and 1. The violet edges correspond to the root edges of the maps, the red vertex is the vertex $x^0_0$ (resp.\ $x^1_0$ for the map $M_{1,\infty}$), with the vertices $(x^0_i)_{i\geq 1}$ (resp.\ $(x^1_i)_{i\geq 1}$) on the right and the vertices $(x^0_i)_{i\leq 1}$ (resp.\ $(x^1_i)_{i\leq 1}$) on the left. On the maps $M_{1,\infty}$, we show some of the values of the Busemann function $\mcl X^1$ below each vertex. On the maps $M_{0,\infty}$, we show some of the values of the shifted Busemann function $\wt{\mcl X}$ of~\eqref{eqn-ldp-busemann-renormalize} in terms of $\mcl X^1$. We have $\mcl X(\cdot) = \wt{\mcl X}(\cdot) -\wt{\mcl X}(0)$.}
+%in terms of  the Busemann function $\mcl X^1$, but \emph{before} renormalizing the values so that $\mcl X(0)=0$. 
+\end{center}
+\end{figure}
+
+\begin{proof}
+%Recall the description of the KMSW procedure from Definition~\ref{def-kmsw}. We will express $\mcl X$ in terms of $\mcl X^1$. We distinguish three cases according to the three possible values of  $\mcl Z(1)-\mcl Z(0)$. See the left column in \cref{fig-boundary-ev-LDP-SDP} for an illustration.
+Recall that $ M_{0,\infty} $ and $ M_{1,\infty} $ are constructed via the KMSW procedure from $\mcl Z|_{[0,\infty)}$ and $\mcl Z|_{[1,\infty)}$, respectively. 
+We label the boundary vertices of  $M_{0,\infty}$ from left to right by $\{x^0_k\}_{k\in\BB Z}$ so that $\lambda_0 = (x_0^0,x_1^0)$ and the boundary vertices of  $M_{1,\infty}$ from left to right by  $\{x^1_k\}_{k\in\BB Z}$ so that $\lambda_1 = (x_0^1,x_1^1)$. 
+By Theorem~\ref{thm-busemann} (applied to, e.g., a sequence of vertices along the right boundary of $M_{1,\infty}$), there exists $w \in \mcl V(M_{1,\infty})$ such that 
+\eqb \label{eqn-LDP-relating-w}
+\op{LDP}_{M_{j,\infty}}(x^{ j }_{k'} , w) - \op{LDP}_{M_{j,\infty}}(x^{ j }_k , w) = \mcl X^j(k') - \mcl X^j(k) , \quad \forall j \in \{0,1\}, \quad\forall k,k' \in [-2,2]\cap\BB Z .
+\eqe 
+We will analyze how the Busemann function changes when we perform one backward step of the KMSW procedure (Definition~\ref{def-kmsw}) to get $M_{0,\infty}$ from $M_{1,\infty}$. 
+Since $\mcl X^1$ is normalized so that $\mcl X^1(0) = 0$, to facilitate the comparison, it is convenient to introduce
+\eqb  \label{eqn-ldp-busemann-renormalize}
+\wt{\mcl X}(k) := \mcl X(k) + \op{LDP}_{M_{0,\infty}}(x^0_0 , w) - \op{LDP}_{M_{1,\infty}}(x^1_0 , w)
+=  \op{LDP}_{M_{0,\infty}}(x^0_k , w) - \op{LDP}_{M_{1,\infty}}(x^1_0 , w) .
+\eqe 
+Then $\mcl X(\cdot) = \wt{\mcl X}(\cdot) - \wt{\mcl X}(0)$. We will express $\wt{\mcl X}(-1)$, $\wt{\mcl X}(0)$, and $\wt{\mcl X}(1)$ in terms of $\mcl X^1$, then subtract $\wt{\mcl X}(0)$ from  $\wt{\mcl X}(-1)$ and $\wt{\mcl X}(1)$ to get an expression for $\mcl X(-1)$ and $\mcl X(1)$ in terms of $\mcl X^1$. 
+
+\smallskip
+ 
+If $\mcl Z(1)-\mcl Z(0)=(1,-1)$, then the edges on the boundary of $M_{0,\infty}$ are the same as the edges on the boundary of $M_{1,\infty}$, with the only difference being that the root edge $\lambda_0$ of $M_{0,\infty}$ is the missing edge to the left of the root edge $\lambda_1$ of $M_{1,\infty}$; see the top-left diagram in \cref{fig-boundary-ev-LDP-SDP}. 
+In this case, an LDP geodesic in $M_{0,\infty}$ from the vertex $x^0_{-1} = x^1_{-2}$ to $w$ must be an LDP geodesic in $M_{1,\infty}$ from the vertex $x^1_{-2}$ to $w$ because the vertex $x^0_{0}$ has only outgoing edges in $M_{0,\infty}$ thanks to the last claim in Lemma~\ref{lem-uibot-bdy}. Hence, in the notation~\eqref{eqn-ldp-busemann-renormalize}, 
+\[
+\wt{\mcl X}(-1) =   \mcl X^1(-2)  .
+\]
+An LDP geodesic in $M_{0,\infty}$ from $x_0^0 = x_{-1}^1$ to $w$ must be the longest between an LDP geodesic in $M_{1,\infty}$ from $x^1_{-1}$ to $w$ and an LDP geodesic in $M_{1,\infty}$ from $x^1_{0}$ to $w$ with the additional edge $\lambda_0$ prepended. Recalling that $\mcl X^1(0) = 0$, this gives
+\[
+\wt{\mcl X}(0) = \max\left\{ \mcl X^1(-1) ,   1 \right\} . 
+\]
+An LDP geodesic in $M_{0,\infty}$ started from $x_1^0 = x_0^1$ cannot use the edge $\lambda_0$ (which is incoming \jb{to $x_1^0$}), so $\wt{\mcl X}(1) = \mcl X^1(0) = 0$. 
+Writing $\mcl X(-1) = \wt{\mcl X}(-1) - \wt{\mcl X}(0)$ and $\mcl X(1) = \wt{\mcl X}(1) - \wt{\mcl X}(0)$ and plugging in the above relations gives~\eqref{eqn-ldp-relating1}.
+
+
+
+
+\smallskip
+
+If $\mcl Z(1)-\mcl Z(0)=(-1,0)$, then the edges on the boundary of $M_{0,\infty}$ are the same as the edges on the boundary of $M_{1,\infty}$, with the only difference being that the root edge $\lambda_1$ of $M_{1,\infty}$ is replaced in the boundary of $M_{0,\infty}$ by a path of length two with the following properties. The first edge in the path is a missing edge whose initial vertex coincides with the initial vertex of $\lambda_1$. The second edge in the path is the new root edge $\lambda_0$ whose terminal vertex coincides with the terminal vertex of $\lambda_1$; see the middle-left diagram in \cref{fig-boundary-ev-LDP-SDP}. From this, we obtain
+\eqbn
+\wt{\mcl X}(-1) = \mcl X^1(0) = 0 ,\quad \wt{\mcl X}(0) = \mcl X^1(1) + 1 , \quad \wt{\mcl X}(1) = \mcl X^1(1) 
+\eqen  
+where in the case of $\wt{\mcl X}(0)$ we used that an LDP geodesic in $M_{0,\infty}$ from $x_0^0$ to $w$ must be an LDP geodesic in $M_{1,\infty}$ from $x^1_{1}$ to $w$, with the additional edge $\lambda_0$ prepended. Subtracting gives~\eqref{eqn-ldp-relating2}. 
+
+\smallskip
+  
+If $\mcl Z(1)-\mcl Z(0)=(0,1)$, then the edges on the boundary of $M_{0,\infty}$ are the same as the edges on the boundary of $M_{1,\infty}$, with the only difference being that the root edge $\lambda_1$ of $M_{1,\infty}$ and the edge $e$ immediately to the right of it are replaced in the boundary of $M_{0,\infty}$ by the new root edge $\lambda_0$ whose initial vertex coincides with the initial vertex of $\lambda_1$ and whose terminal vertex coincides with the terminal vertex of $e$; see the bottom-left diagram in \cref{fig-boundary-ev-LDP-SDP}. 
+This leads to
+\eqbn
+\wt{\mcl X}(-1) = \mcl X^1(-1) ,\quad \wt{\mcl X}(0) = \mcl X^1(0) = 0,\quad \wt{\mcl X}(1) = \mcl X^1(2), 
+\eqen
+where here we used that there is a directed path of length two in $M_{1,\infty}$ between the two vertices of $\lambda_0$, so no LDP geodesic in $M_{0,\infty}$ can traverse $\lambda_0$. Subtracting gives~\eqref{eqn-ldp-relating3}. 
+\end{proof}
+ 
+Lemma~\ref{lem:LDP-relating-X1-X} immediately implies the following recursive equation for the distributions $f$ and $g$.
+ 
+ \begin{prop}[LDP recursive equation]\label{prop:LDP-recursive-equation}
+ 	For all $x\in\mathbb Z$ and $y\in\mathbb Z_{\le -1}$,
+    \begin{equation}\label{eq:master-eq2}
+        3f(x)g(y) =f(x)f(y)+f(x)\sum_{j=1}^{-y-1}g(y+j)g(-j)+\BB{1}_{\{y=-1\}}\left(\sum_{j\geq0}  f(j+x+1) f(-j)+ g(-x-1)\right).
+    \end{equation}
+ \end{prop}
+\begin{proof} 
+    Fix $x\in\mathbb Z$ and $y\in\mathbb Z_{\le -1}$. Using the fact that $\mcl X^1 \eqD \mcl X$ (which follows from the fact that $M_{0,\infty} \eqD M_{1,\infty}$), we can write
+    \begin{align*}
+        \BB P &\left[ \Big(\mcl X^1(-1)\,,\,\mcl X^1(1)\Big)=(x,y)\right]=\BB P \left[ \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=(x,y)\right].
+    \end{align*}
+    Thanks to Lemma~\ref{lem:LDP-relating-X1-X} \jb{and using that the map $M_{1,\infty}$ is independent from $\mcl Z(1) - \mcl Z(0)$ by definition of the KMSW procedure (Definition~\ref{def-kmsw}),} we have that 
+    \begin{align}\label{eq:splitting-proba}
+        \BB P \left[\Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=(x,y)\right]&=\frac{1}{3}\BB P \left[ \left(\mcl X^1(-2) - \max\{\mcl X^1(-1),1\}\,,\, - \max\{\mcl X^1(-1),1\}\right)
+    =(x,y)\right]\notag\\
+    &\,+
+    \frac{1}{3}\BB P \left[ \left( - \mcl X^1(1)-1\,,\,-1\right)
+    =(x,y)\right]\notag\\
+    &\,+
+    \frac{1}{3}\BB P \left[ \left(\mcl X^1(-1) \,,\, \mcl X^1(2) \right)
+    =(x,y)\right].
+    \end{align}
+    By stationarity (recall \eqref{eq:stationarity-rel} and \eqref{eq:den-dist-f-g}) and the fact that $\mcl X(0) = \mcl X^1(0) = 0$,
+    \eqbn
+    f(x) = \BB P\left[   - \mcl X(-1) = x \right] = \BB P\left[  - \mcl X^1(-1) = x \right]
+    \quad \text{and} \quad 
+    g(y)= \BB P\left[ \mcl X(1)  = y \right]  = \BB P\left[ \mcl X^1(1)  = y \right]  .
+    \eqen 
+    Furthermore, the increments $\{\mcl X^1(k) - \mcl X^1(k-1)\}_{k\in\BB Z}$ are independent, the increments $\{\mcl X^1(k) - \mcl X^1(k-1)\}_{k \geq 1}$ all have the same distribution, and the increments $\{\mcl X^1(k) - \mcl X^1(k-1)\}_{k \leq 0}$ all have the same distribution (Properties~\ref{item-busemann-ind}~and~\ref{item-busemann-stationary} in Theorem~\ref{thm-busemann-property}). Applying these facts in~\eqref{eq:splitting-proba} gives
+    \begin{align*}
+        3f(-x)g(y) &=f(-x)f(y)+\BB{1}_{\{y=-1\}}\sum_{j\leq0}  f(j-x-1) f(-j)\\
+        &\,\,\,\,\,+ \BB{1}_{\{y=-1\}}\,\,g(-x-1)\\
+        &\,\,\,\,\,+f(-x)\sum_{j=1}^{-y-1}g(y+j)g(-j),
+    \end{align*}
+    where the first probability on the right-hand side of \eqref{eq:splitting-proba} involving the maximum was computed by distinguishing the cases when $\mcl X^1(-1)\leq 0$ and $\mcl X^1(-1)\geq 1$. Using the fact that $f(x) = f(-x)$, we obtain the expression stated in the proposition. 
+\end{proof}
+
+
+
+
+
+ 
+ We now proceed with the proof of Proposition~\ref{prop:asympt-exp2} by first establishing some preliminary results. 
+
+ \begin{lem}\label{lem:Y-not-const}
+    Let $Y\sim f$. Then $Y$ is not a.s.\ constant and $\BB P(Y=0)=f(0)>0$.
+ \end{lem}
+
+ \begin{proof}
+We first prove that $Y$ is not a.s.\ constant. Since $f(x) = f(-x)$, it is enough to show that $f(0)=1$ is not a solution to \eqref{eq:master-eq2}.
+Assume for contradiction that $f(0)=1$. Then $f(k)=0$ for all $k\neq 0$.
+Fixing $x=0$ in \eqref{eq:master-eq2}, we obtain that for all $y\le -1$,
+\begin{equation}\label{eq:main-simpl}
+3 g(y)= f(y)+ \sum_{j=1}^{-y-1} g(y+j)g(-j)
++ \mathbf{1}_{\{y=-1\}}\!\left(\sum_{j\ge 0} f(j+1)f(-j) + g(-1)\right).
+\end{equation}
+First, take $y=-1$. Since $f(-1)=0$ and $f(j+1)=0$ for all $j\ge 0$, \eqref{eq:main-simpl} gives $3 \,g(-1)= g(-1)$, and so $g(-1)=0$.
+Now let $y\le -2$. The indicator term vanishes and $f(y)=0$ since $y\neq 0$, so \eqref{eq:main-simpl} becomes
+\begin{equation}\label{eq:rec}
+3 g(y)= \sum_{j=1}^{-y-1} g(y+j)g(-j).
+\end{equation}
+For $y=-2$, the right-hand side is $g(-1)g(-1)=0$, hence $g(-2)=0$.
+Inductively, one obtains that $g(y)=0$ for all $y\le -1$. A contradiction since $g$ is a probability distribution supported on $\BB Z_{\leq -1}$.
+
+We now prove that $f(0)>0$. Fixing $y=-1$ and summing \eqref{eq:master-eq2} over all $x\in\mathbb Z$, we get  using the symmetry of $f$,
+\begin{equation}\label{eq:g-bound}
+3g(-1)= f(-1) + \frac{1+f(0)}{2} + 1,
+\end{equation}
+and so $g(-1)\ge \frac12$.
+Now take $x=0$, $y=-1$ in \eqref{eq:master-eq2}:
+\[
+3 f(0)g(-1) = f(0)f(-1) + \sum_{j\ge0} f(j+1)f(j) + g(-1),
+\]
+again using the symmetry of $f$. If $f(0)=0$, this gives $g(-1)\le 0$, resulting in a contradiction.
+\end{proof}
+ 
+ 
+ To simplify computations, we introduce the auxiliary characteristic function:
+ \begin{equation}\label{eq:G-bar-above}
+     \overline{G}(s):=\sum_{y\in \BB Z_{\geq 1}} g(-y)\,e^{isy},
+ \end{equation}
+ that is, $\overline{G}(-s)=G(s)$, where $G(s)$ was introduced in \eqref{eq:FGdefs-new}.
+ Multiplying  \eqref{eq:master-eq2} by $e^{i(tx-sy)}$ and summing over $x\in\mathbb Z$ and $y\in\BB Z_{\le -1}$, we obtain the functional equation
+ \begin{equation}\label{eq:big-rel}
+ 	3\overline{G}(s)F(t)
+ 	=F(t)\left(F^{-}(-s)+\overline{G}(s)^2\right)+e^{is-it}\left(F(t)\Big(F^{-}(t)+f(0)\Big)+\overline{G}(t)\right).
+ \end{equation}  
+ Setting $s=0$ in \eqref{eq:big-rel} and using $F^{-}(0)=\frac{1}{2}(1-f(0))$ and $\overline{G}(0)=1$, gives
+ \begin{equation}\label{eq:s0}
+ 	3F(t)=F(t)\left(\tfrac{3-f(0)}{2}\right)+e^{-it}\left(F(t)\Big(F^{-}(t)+f(0)\Big)+\overline{G}(t)\right).
+ \end{equation}
+ Solving \eqref{eq:s0} for $\overline{G}(t)$ yields
+ \begin{equation}\label{eq:Ghat}
+ 	\overline{G}(t)=-\,F(t)\,\widehat F^{-}(t),\qquad
+ 	\widehat F^{-}(t):=F^{-}(t)+c(t),\qquad
+ 	c(t):=f(0)-\frac{\kappa}{2}\,e^{it},
+ \end{equation}
+ where we recall that  $\kappa=3+f(0)>0$.
+ Now set $t=0$ in \eqref{eq:big-rel} and substitute the expression for $\overline{G}(t)$ in \eqref{eq:Ghat}. After some algebra, we obtain the quadratic equation\footnote{Just performing the substitution, one gets a minus sign on the left-hand side of \eqref{eq:quadratic-new} that we removed for simplicity.} in the variable $\widehat F^{-}$: 
+ \begin{equation}\label{eq:quadratic-new}
+ 	F^2\big(\widehat F^{-}\big)^2 + (3F-1)\,\widehat F^{-} + F=0.
+ \end{equation}
+ 
+ \begin{lem}[$\widehat{F}^{-}(t)$ has  non-trivial imaginary part]\label{lem:nonreal2}
+ Let $\Delta(F):=(3F-1)^2-4F^3$ be the discriminant of \eqref{eq:quadratic-new}. Then there exists $\delta>0$ such that for all $t$ with $0<t<\delta$, 
+ \[\Delta(F(t))<0,\] 
+ hence the two roots of \eqref{eq:quadratic-new} are non-real complex conjugates. In particular, writing 
+ \begin{equation}\label{eq:fhatexpr2}
+     \widehat{F}^{-}(t)=\alpha(t)+i\beta(t)
+ \end{equation} 
+ with a continuous choice of branch, one has $\beta(t)\ne 0$ for $0<t<\delta$.
+ \end{lem}
+ \begin{proof}
+ We have $F(0)=1$, $F$ is continuous, and $\Delta(1)=\Delta'(1)=0$, $\Delta''(1)=-6<0$. Thus 
+ \begin{equation}\label{eq:delta-est2}
+ 	\Delta(1+\eps)\le - C\,\eps^2
+ \end{equation}
+  for sufficiently small $\eps \in \BB R\setminus \{0\}$ and some $C>0$. Let $Y\sim f$ and $d$ be the lattice span of $Y$, i.e.
+ \[
+ d := \gcd\{x-y : f(x)>0,\ f(y)>0\}.
+ \]
+Since $Y$ is not a.s.\ constant by Lemma~\ref{lem:Y-not-const}, we have $d<\infty$. Since $f(0)>0$ thanks to Lemma~\ref{lem:Y-not-const}, a simple argument for the characteristic function of integer-valued random variables gives
+ \begin{equation}\label{eq:iff-span}
+      F(t)=1 \quad \text{if and only if} \quad t \in \tfrac{2\pi}{d}\mathbb{Z}.
+ \end{equation}
+ 
+\begin{comment}
+Indeed, since $f(0)>0$, we can write $Y=dZ$ with $Z$ integer-valued. By the
+definition of $d$, the random variable $Z$ has lattice span $1$.
+Moreover, $F(t)=\mathbb E\big(e^{itY}\big)=\mathbb E\big(e^{itdZ}\big)$.
+
+Now, suppose $F(t_0)=1$. Because $|e^{it_0dZ}|=1$ a.s., the triangle inequality gives
+\[
+1=|F(t_0)|=\big|\mathbb E(e^{it_0dZ})\big|\le \mathbb E\big|e^{it_0dZ}\big|=1,
+\]
+so equality holds. Hence $e^{it_0dZ}$ is a.s.\ constant, and therefore
+\begin{equation}\label{eq:exp-equal-1}
+    e^{it_0d(y-y')}=1, \quad \text{for all $y,y'$ in the support of $Z$.}
+\end{equation}
+Let
+$\Delta:=\{y-y': y,y'\in\mathrm{supp}(Z)\}$. Then $\gcd(\Delta)=1$ since $Z$ has lattice span 1, so by Bézout
+there exist $\delta_1,\dots,\delta_k\in\Delta$ and $c_1,\dots,c_k\in\mathbb Z$ with
+$\sum_{j=1}^k c_j\delta_j=1$. This yields 
+\[e^{idt_0}=\prod_{j=1}^k\big(e^{i\,dt_0\delta_j}\big)^{c_j}\stackrel{\eqref{eq:exp-equal-1}}{=}1,\]
+hence $dt_0\in 2\pi\mathbb Z$, i.e.\ $t_0\in\tfrac{2\pi}{d}\mathbb Z$.
+
+On the other hand, if $t_0=\tfrac{2\pi m}{d}$ with $m\in\mathbb Z$, then
+$e^{it_0dZ}=e^{i\,2\pi mZ}=1$ a.s., so $F(t_0)=\mathbb E(e^{i\,dt_0Z})=1$. This concludes the proof of \eqref{eq:iff-span}.
+\end{comment}
+
+
+
+ 
+ So there exists $\delta_1 \in (0,2\pi/d)$ such that 
+ $F(t)\neq 1$ for all $0<t<\delta_1$. By continuity, there exists $\delta_2>0$ such that 
+ $|F(t)-1|<\eta$ whenever $t<\delta_2$, with $\eta>0$ small enough to ensure the estimate in \eqref{eq:delta-est2} applies.
+ Setting $\delta := \min\{\delta_1,\delta_2\}$, we get that for all $0<t<\delta$,
+ \[
+ F(t)\neq 1, \qquad \Delta(F(t)) \leq - C(F(t)-1)^2 < 0.
+ \]
+ Thus $\Delta(F(t))<0$ for $0<|t|<\delta$, so the two roots of \eqref{eq:quadratic-new} are non-real conjugates with nonzero imaginary part.
+ \end{proof}
+
+
+
+We are now ready to complete the proof of Proposition~\ref{prop:asympt-exp2}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:asympt-exp2}]
+ 	Recall that $F(t)\in\mathbb R$ and write 
+ \begin{equation*}
+     F(t)=f(0)+F^{-}(t)+\overline{F^{-}(t)}\stackrel{\eqref{eq:Ghat}}{=}f(0)+(\widehat{F}^{-}(t)-c(t))+\overline{(\widehat{F}^{-}(t)-c(t))}=f(0)-2\re(c(t))+2\re(\widehat{F}^{-}(t)) .
+ \end{equation*}
+ We set
+ \[K(t):=f(0)-2\re(c(t))\stackrel{\eqref{eq:Ghat}}{=}-f(0)+\kappa\,\cos t,\]
+ so that $K(t)$ encodes the part of $F(t)$ that is independent of $\widehat{F}^{-}(t)$ (which we recall is our indeterminate in \eqref{eq:quadratic-new}) and
+ \begin{equation}\label{eq:real-part-fhat}
+     \re(\widehat{F}^{-}(t))=\frac{F(t)-K(t)}{2}.
+ \end{equation}
+ Hence, thanks to Lemma~\ref{lem:nonreal2},
+ \begin{equation*}
+     \widehat{F}^{-}(t)\stackrel{\eqref{eq:fhatexpr2}}{=}\alpha(t)+i\beta(t)\stackrel{\eqref{eq:real-part-fhat}}{=}\frac{F(t)-K(t)}{2}+i\beta(t),
+ \end{equation*} 
+ with $\beta(t)\ne 0$ for $0<t<\delta$.
+
+ Now, taking the imaginary part in \eqref{eq:quadratic-new}, we obtain the equation
+ \begin{equation*}
+     \beta(F^3-K\,F^2+3F-1)=0,
+ \end{equation*}
+ and since $\beta(t)\ne 0$ for $0<t<\delta$, we get that for $0<t<\delta$,
+ \begin{equation}\label{eq:third-ord2}
+     F^3-K\,F^2+3F-1=0.
+ \end{equation}
+ The Taylor expansion of $K(t)$ around $t=0$ is 
+ \begin{equation*}
+     K(t)=3-\frac{\kappa}{2}\,t^2+O(t^4).
+ \end{equation*}
+  Writing $F(t)=1+\eps(t)$ with $\eps(t)\to 0$ as $t\downarrow 0$, we get from \eqref{eq:third-ord2} that
+ \begin{equation}\label{eq:balance-eq}
+     0=\varepsilon^3+\frac{\kappa}{2}\,t^2(\varepsilon^2+2\varepsilon+1)+O\!\big(t^4\big).
+ \end{equation}
+Now, since $\kappa> 0$ (and so $\kappa\neq 0$),  we claim that as $t\downarrow 0$,  
+\begin{equation}\label{eq:cleim-exp}
+    \eps(t)= -\left(\frac{\kappa}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3}).
+\end{equation}
+Indeed, set $\varepsilon(t)=t^{2/3}s(t)$. Dividing \eqref{eq:balance-eq} by $t^2$ gives as $t\downarrow 0$,
+\begin{equation}\label{eq:s}
+0=s^3+\tfrac{\kappa}{2}\bigl(1+2s t^{2/3}+s^2 t^{4/3}\bigr)+O(t^2)=s^3+\tfrac{\kappa}{2}+o(1),
+\end{equation}
+where in the last equality we used that $\varepsilon(t)=t^{2/3}s(t)\to 0$ as $t\downarrow 0$. Since $\varepsilon(t)$ (and so also $s(t)$) is real, we get $s(t)=-\left(\frac{\kappa}{2}\right)^{1/3}+o(1)$  and so \eqref{eq:cleim-exp} holds.
+This completes the proof for the expansion of $F(t)$.
+ 
+ \medskip
+
+ We now determine the expansions of $F^-(t)$ and $\overline{G}(t)$. Solving the quadratic equation \eqref{eq:quadratic-new}, the two possible continuous choices of branch for $\widehat{F}^-(t)$ are
+ \begin{equation*}
+ 	\widehat{F}_{\pm}^-(t)=\frac{1-3F\pm\sqrt{\Delta(F)}}{2F^2},\qquad{\text{with $\Delta(F)=(3F-1)^2-4F^3$,}}
+ \end{equation*}
+ and recalling \eqref{eq:Ghat}, we obtain that the two possible continuous choices of branch for $F^-(t)$ are
+  \begin{equation}\label{expr-for-F-2}
+ 	F_{\pm}^-(t)=\frac{1-3F\pm\sqrt{\Delta(F)}}{2F^2}-c(t),\qquad{\text{with $\Delta(F)=(3F-1)^2-4F^3.$}}
+ \end{equation}
+ Moreover, from \eqref{eq:Ghat}, we have that the two possible continuous choices of branch for $\overline{G}(t)$ are
+ \begin{equation}\label{eq:Gtexpr2}
+ 	\overline{G}_{\pm}(t) = -F(t)\,\widehat F^-_{\pm}(t).
+ \end{equation}
+ Therefore, since $F(t)= 1-\left(\frac{\kappa}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3})$ as $t\downarrow 0$, we get from \eqref{eq:Ghat} and \eqref{expr-for-F-2} that
+ 	\begin{equation*}
+ 		F_{\pm}^-(t)=\left(\frac{1-f(0)}{2}\right)+ \frac{1}{2}(-1 \pm i\sqrt{3})\left(\frac{\kappa}{2}\right)^{1/3}t^{2/3}+o(t^{2/3}),
+ 	\end{equation*}
+ 	and from \eqref{eq:Gtexpr2},
+ 	\begin{equation*}
+ 		\overline{G}_{\pm}(t)=1+\frac{1}{2}(-1 \mp i\sqrt{3})\left(\frac{\kappa}{2}\right)^{1/3}t^{2/3}+o(t^{2/3}).
+ 	\end{equation*}
+    Noting that $\overline{G}(t)$, introduced in \eqref{eq:G-bar-above}, is the characteristic function of a non-negative integer-valued random variable, and using Proposition~\ref{prop:Tauberian}, we have that the only admissible expression is
+    \begin{equation*}
+ 		\overline{G}(t)=1+\frac{1}{2}(-1 + i\sqrt{3})\left(\frac{\kappa}{2}\right)^{1/3}t^{2/3}+o(t^{2/3}),
+ 	\end{equation*}
+    and so
+    \begin{equation*}
+ 		F^-(t)=\left(\frac{1-f(0)}{2}\right)+ \frac{1}{2}(-1 - i\sqrt{3})\left(\frac{\kappa}{2}\right)^{1/3}t^{2/3}+o(t^{2/3}).
+ 	\end{equation*}
+ This completes the proof for the expansion of $F^{-}(t)$ and $\overline{G}(t)$  as $t\downarrow0$. To recover the expansion of $G(t)$, it is enough to note that $G(t)=\overline{G}(-t)$ and the latter is just the complex conjugate of $\overline{G}(t)$.
+ \end{proof}
+
+
+\subsection{The SDP case}
+\label{sec-recursive-SDP}
+
+We now move to the case when $\XDP = \op{SDP}$. 
+The proof is very similar to the LDP case. 
+We use the same notation as in Section~\ref{sec-recursive-LDP}, but now everything is defined with $\op{SDP}$ instead of $\op{LDP}$.
+
+Thanks to Properties~\ref{item-busemann-pos}~and~\ref{item-busemann-sym} of Theorem~\ref{thm-busemann-property} we know that $f$ is a symmetric distribution on $\BB Z$ and $g$ is a distribution on $\BB Z_{\geq -1}$. 
+We introduce the three characteristic functions 
+ \begin{equation}\label{eq:FGdefs}
+ 	F(t):=\sum_{x\in\mathbb Z} f(x)\,e^{itx},\qquad
+ 	F^{-}(t):=\sum_{x \in\BB Z_{ \leq -1}} f(x)\,e^{itx},\qquad
+ 	G(s):=\sum_{y\in \BB Z_{\geq -1}} g(y)\,e^{isy}.
+ \end{equation}
+ By the symmetry of $f$, we note that $F(t)\in\mathbb R$. Moreover, since every characteristic function $\varphi(t)$ satisfies $\varphi(-t)=\overline{\varphi(t)}$, in what follows, we only focus on the case $t\geq 0$.
+
+ 
+   \begin{prop}[Asymptotics of the characteristic functions, SDP case]\label{prop:asympt-exp}
+ 	Setting 
+ 	\[\kappa:=3-6\,g(-1)^2-f(0),\] 
+    it holds that  $\kappa=0$, and, as $t\downarrow 0$,
+ 		\begin{align*}
+ 			&F(t)= 1-g(-1)^{2/3}\,t^{4/3}+o(t^{4/3}),\\
+ 			&F^-(t)=\frac{1}{2}(1-f(0))-2i \, g(-1)^2\, t+\frac{-1 + i\sqrt{3}}{2}  g(-1)^{2/3}\,t^{4/3}+o(t^{4/3}),\\
+ 			&G(t)=1+\frac{- 1- i\sqrt{3}}{2}  g(-1)^{2/3}\,t^{4/3}+o(t^{4/3}).
+ 		\end{align*}
+        Moreover, $g(-1)> 0$.
+ \end{prop}
+
+
+ Before proving Proposition~\ref{prop:asympt-exp}, we note that it immediately implies Item~\ref{item-busemann-tail-SDP} of Theorem~\ref{thm-busemann-tail}.
+
+
+
+\begin{proof}[Proof of Item~\ref{item-busemann-tail-SDP} of Theorem~\ref{thm-busemann-tail} (assuming Proposition~\ref{prop:asympt-exp})]
+We first combine Proposition~\ref{prop:asympt-exp} with Proposition~\ref{prop:Tauberian} to prove the claimed tail behaviors. The asymptotic expansions of $F(t)$ and $G(t)$ in Proposition~\ref{prop:asympt-exp} ensures that $f(0)\neq 1$ and $g(-1)\neq 1$. Moreover, $g(-1)\neq 0$ as stated in Proposition~\ref{prop:asympt-exp}.
+Recalling the notation introduced in \eqref{eq:den-dist-f-g}, in the case of $f$, we apply Proposition~\ref{prop:Tauberian} to the random variable $X$ with $\BB P[X=x] = \frac{2}{1-f(0)} f(x)$ for all $x\geq1$, so that $X$ is non-negative (recall that $f(x) = f(-x)$). Since the characteristic function of $X$ for $t>0$ is
+\begin{align*}
+    \varphi_X(t)&=\frac{2}{1-f(0)}\Big(F(t)-F^{-}(t)-f(0)\Big)\\
+    &=1+\frac{4i\,g(-1)^2}{1-f(0)}\,t+\frac{(-1-i\sqrt{3})\,g(-1)^{2/3}}{1-f(0)}\,t^{4/3}+o(t^{4/3}),
+\end{align*}
+we obtain that
+\begin{align*}
+    \BB P[X>R]
+    &=\frac{\sqrt{3}\,g(-1)^{2/3}}{1-f(0)}
+    \jb{\frac{1}{3\,\Gamma(1-1/3)}\sec\left(\tfrac{\pi}{6}\right)}
+    R^{-4/3}+o(R^{-4/3})\\
+    &=\frac{\jb{\sqrt{3}}\,\Gamma(1/3)\,g(-1)^{2/3}}{3\pi(1-f(0))}\,R^{-4/3}+o(R^{-4/3}).
+\end{align*}
+Hence, recalling that $f(x)=\BB P\left[\mcl X(0)-\mcl X(-1)=x\right]$ for all $x\in\BB Z$,
+\begin{equation}\label{eq:conc-asympt-3}
+    \BB P\left[|\mcl X(0)-\mcl X(-1)|>R\right]
+    =\frac{\sqrt 3\,\Gamma(1/3)\,g(-1)^{2/3}}{3\pi}\,R^{-4/3}+o(R^{-4/3}).
+\end{equation}
+
+In the case of $g$, we apply Proposition~\ref{prop:Tauberian} to the random variable $Y$ with $\BB P[Y=y]=\frac{1}{1-g(-1)}g(y)$ for all $y\geq0$, so that $Y$ is non-negative.
+Since the characteristic function of $Y$ for $t>0$ is
+\begin{equation*}
+    \varphi_Y(t)=\frac{1}{1-g(-1)}\left(G(t)-g(-1)e^{-it}\right)
+    =1+\frac{i\,g(-1)}{1-g(-1)}\,t
+    +\frac{g(-1)^{2/3}(-1-i\sqrt{3})}{2(1-g(-1))}\,t^{4/3}
+    +o(t^{4/3}),
+\end{equation*}
+where we used that $e^{-it}=1-it+O(t^2)$, we obtain that
+\begin{align*}
+    \BB P[Y>R]
+    &=\frac{\sqrt{3}\,g(-1)^{2/3}}{2(1-g(-1))}
+    \jb{\frac{1}{3\Gamma(1-1/3)}\sec\left(\tfrac{\pi}{6}\right)}
+    R^{-4/3}+o(R^{-4/3})\\
+    &=\frac{\jb{\sqrt{3}}\,\Gamma(1/3)\,g(-1)^{2/3}}{6\pi(1-g(-1))}R^{-4/3}+o(R^{-4/3})
+\end{align*}
+Hence, recalling that $g(y)=\BB P\left[\mcl X(1)-\mcl X(0)=y\right]$ for all $y\in\BB Z_{\geq-1}$,
+\begin{equation}\label{eq:conc-asympt-4}
+    \BB P\left[\mcl X(1)-\mcl X(0)>R\right]
+    =\frac{\jb{\sqrt{3}}\,\Gamma(1/3)\,g(-1)^{2/3}}{6\pi}R^{-4/3}+o(R^{-4/3}).
+\end{equation}
+Setting $c_2=\frac{\jb{\sqrt{3}}\,\Gamma(1/3)\,g(-1)^{2/3}}{6\pi}$ in \eqref{eq:conc-asympt-3}~and~\eqref{eq:conc-asympt-4} gives the expressions in the statement of the theorem.
+
+The tail expansions~\eqref{eq:conc-asympt-3} and~\eqref{eq:conc-asympt-4}, together with the stationarity property~\ref{item-busemann-stationary} of Theorem~\ref{thm-busemann-property}, imply that $\BB E[|\mcl X(k)-\mcl X(k-1)|]<\infty$ for every $k\in\BB Z$. From the expansions of $F(t)$ and $G(t)$ in Proposition~\ref{prop:asympt-exp}, we get $F'(0)=G'(0)=0$, which implies that $\BB E[\mcl X(k)-\mcl X(k-1)]=0$ for every $k\in\BB Z$.
+\end{proof}
+
+\begin{remark}
+    Also in this case, we do not know the exact value of $c_2=\frac{\jb{\sqrt{3}}\,\Gamma(1/3)\,g(-1)^{2/3}}{6\pi}$ because we do not know the value of $g(-1)$.
+\end{remark}
+
+
+
+
+As in Section~\ref{sec-recursive-LDP}, the first step in the proof of Proposition~\ref{prop:asympt-exp} is to express $\mcl X$ in terms of $\mcl X^1$.
+
+
+
+\begin{lem}[Express $\mcl X$ in terms of $\mcl X^1$ in the SDP case]\label{lem:SDP-relating-X1-X}
+Let $\XDP = \op{SDP}$. Define the KMSW encoding walk $\mcl Z  :\BB Z\to\BB Z^2$ and the infinite directed triangulations $M_{0,\infty} \eqD M_{1,\infty}$ and their associated Busemann functions $\mcl X$ and $\mcl X^1$ as at the beginning of Section~\ref{sec-recursive}.
+    \begin{itemize}
+        \item If $\mcl Z(1)-\mcl Z(0)=(1,-1)$, then 
+            \eqb \label{eqn-sdp-relating1}
+            \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=\left(\mcl X^1(-2) - \min\{\mcl X^1(-1),1\}\,,\,  - \min\{\mcl X^1(-1),1\}\right).
+            \eqe
+        \item If $\mcl Z(1)-\mcl Z(0)=(-1,0)$, then 
+            \eqb \label{eqn-sdp-relating2}
+            \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=\left( - \mcl X^1(1)-1\,,\,-1\right).
+            \eqe
+        \item If $\mcl Z(1)-\mcl Z(0)=(0,1)$, then 
+            \eqb \label{eqn-sdp-relating3}
+            \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=\left(\mcl X^1(-1)-\min\{0,\mcl X^1(2)+1\} \,,\, \mcl X^1(2)-\min\{0,\mcl X^1(2)+1\} \right).
+            \eqe
+    \end{itemize}
+\end{lem}
+
+\begin{proof}
+Recall that $ M_{0,\infty} $ and $ M_{1,\infty} $ are constructed via the KPZ procedure from $\mcl Z|_{[0,\infty)}$ and $\mcl Z|_{[1,\infty)}$, respectively.
+We label the boundary vertices of  $M_{0,\infty}$ from left to right by  $\{x^0_k\}_{k\in\BB Z}$ so that $\lambda_0 = (x_0^0,x_1^0)$ and the boundary vertices of  $M_{1,\infty}$ from left to right by  $\{x^1_k\}_{k\in\BB Z}$ so that $\lambda_1 = (x_0^1,x_1^1)$.
+    By Theorem~\ref{thm-busemann} (applied to, e.g., a sequence of vertices along the right boundary of $M_{1,\infty}$), there exists $w \in \mcl V(M_{1,\infty})$ such that 
+    \eqb \label{eqn-SDP-relating-w}
+        \op{SDP}_{M_{j,\infty}}(x^{j}_{k'} , w) - \op{SDP}_{M_{j,\infty}}(x^{j}_k , w) = \mcl X^j(k') - \mcl X^j(k) , \quad \forall j \in \{0,1\}, \quad\forall k,k' \in [-2,2]\cap\BB Z .
+    \eqe 
+    We analyze how the Busemann function changes when we perform one backward step of the KMSW procedure (Definition~\ref{def-kmsw}), to get $M_{0,\infty}$ from $M_{1,\infty}$. Exactly as in the LDP case~\eqref{eqn-ldp-busemann-renormalize}, we introduce
+\eqb  \label{eqn-sdp-busemann-renormalize}
+\wt{\mcl X}(k) := \mcl X(k) + \op{SDP}_{M_{0,\infty}}(x^0_0 , w) - \op{SDP}_{M_{1,\infty}}(x^1_0 , w)
+=  \op{SDP}_{M_{0,\infty}}(x^0_k , w) - \op{SDP}_{M_{1,\infty}}(x^1_0 , w) .
+\eqe 
+Then $\mcl X(\cdot) = \wt{\mcl X}(\cdot) - \wt{\mcl X}(0)$. We will express $\wt{\mcl X}(-1) ,\wt{\mcl X}(0)$, and $\wt{\mcl X}(1)$ in terms of $\mcl X^1$, then subtract $\wt{\mcl X}(0)$ from  $\wt{\mcl X}(-1)$ and $\wt{\mcl X}(1)$ to get an expression for $\mcl X(-1)$ and $\mcl X(1)$ in terms of $\mcl X^1$. 
+
+\smallskip
+ 
+If $\mcl Z(1)-\mcl Z(0)=(1,-1)$, then the edges on the boundary of $M_{0,\infty}$ are the same as the edges on the boundary of $M_{1,\infty}$, with the only difference being that the root edge $\lambda_0$ of $M_{0,\infty}$ is the missing edge to the left of the root edge $\lambda_1$ of $M_{1,\infty}$; see the top-right diagram in \cref{fig-boundary-ev-LDP-SDP}. 
+In this case, an SDP geodesic in $M_{0,\infty}$ from the vertex $x^0_{-1} = x_{-2}^1$ to $w$ must be an SDP geodesic in $M_{1,\infty}$ from the vertex $x^1_{-2}$ to $w$ because the vertex $x^0_{0}$  has only outgoing edges in $M_{0,\infty}$ thanks to the last claim in Lemma~\ref{lem-uibot-bdy}. Hence, in the notation~\eqref{eqn-sdp-busemann-renormalize},
+\eqbn
+\wt{\mcl X}(-1) = \mcl X^1(-2) .
+\eqen 
+An SDP geodesic in $M_{0,\infty}$ from $x_0^0 = x_{-1}^1$ to $w$ must be the shortest between an SDP geodesic in $M_{1,\infty}$ from $x^1_{-1}$ to $w$ and an SDP geodesic in $M_{1,\infty}$ from $x^1_{0}$ to $w$ with the additional edge $\lambda_0$ prepended. Recalling that $\mcl X^1(0) = 0$, this gives
+\eqbn
+\wt{\mcl X}(0) = \min\left\{\mcl X^1(-1) , 1 \right\} .
+\eqen
+Since the edge $\lambda_0$ is incoming to $x_1^0 = x_0^0$, we also have $\wt{\mcl X} (1) = \mcl X^1(0)  = 0$. 
+Subtracting now gives~\eqref{eqn-sdp-relating1}. 
+ 
+
+
+\smallskip
+   
+If $\mcl Z(1)-\mcl Z(0)=(-1,0)$, then the edges on the boundary of $M_{0,\infty}$ are the same as the edges on the boundary of $M_{1,\infty}$, with the only difference being that the root edge $\lambda_1$ of $M_{1,\infty}$ is replaced in the boundary of $M_{0,\infty}$ by a path of length two with the following properties. The first edge in the path is a missing edge whose initial vertex coincides with the initial vertex of $\lambda_1$. The second edge in the path is the new root edge $\lambda_0$ whose terminal vertex coincides with the terminal vertex of $\lambda_1$; see the middle-right diagram in \cref{fig-boundary-ev-LDP-SDP}. In this case,
+\eqbn
+\wt{\mcl X}(-1) = \mcl X^1(0) =0 ,\quad
+\wt{\mcl X}(0) = \mcl X^1(1) + 1,\quad
+\wt{\mcl X}(1)=  \mcl X^1(1),
+\eqen 
+  where for $\wt{\mcl X}(0)$ we used that an SDP geodesic in $M_{0,\infty}$ from $x_0^0$ to $w$ must be an SDP geodesic in $M_{1,\infty}$ from $x^1_{1}$ to $w$ with the additional edge $\lambda_0$ prepended. Subtracting gives~\eqref{eqn-sdp-relating2}. 
+
+    \smallskip
+  
+  If $\mcl Z(1)-\mcl Z(0)=(0,1)$, then the edges on the boundary of $M_{0,\infty}$ are the same as the edges on the boundary of $M_{1,\infty}$, with the only difference being that the root edge $\lambda_1$ of $M_{1,\infty}$ and the edge $e$ immediately to the right of it are replaced in the boundary of $M_{0,\infty}$ by the new root edge $\lambda_0$ whose initial vertex coincides with the initial vertex of $\lambda_1$ and whose terminal vertex coincides with the terminal vertex of $e$; see the bottom-right diagram in \cref{fig-boundary-ev-LDP-SDP}. In this case, an SDP geodesic in $M_{0,\infty}$ from the vertex $x^0_{-1} = x_{-1}^1$ to $w$ must be an SDP geodesic in $M_{1,\infty}$ from the vertex $x^1_{-1}$ to $w$ because the vertex $x^0_{0}$ has only outgoing edges in $M_{0,\infty}$ thanks to the last claim in Lemma~\ref{lem-uibot-bdy}. Hence,
+  \eqbn
+  \wt{\mcl X}(-1) = \mcl X^1(-1) .
+  \eqen 
+  An SDP geodesic in $M_{0,\infty}$ from $x_0^0 = x_0^1$ to $w$ must be the shortest between an SDP geodesic in $M_{1,\infty}$ from $x^1_{0}$ to $w$ and an SDP geodesic in $M_{1,\infty}$ from $x^1_{2}$ to $w$ with the additional edge $\lambda_0$ prepended. Recalling that $\mcl X^1(0) =0$, this gives
+ \eqbn
+  \wt{\mcl X}(0) = \min\left\{ 0 , \mcl X^1(2) +1\right\}.
+  \eqen
+  Since $\lambda_0$ is incoming to $x_1^0 = x_2^1$, we also have $\wt{\mcl X}(1) = \mcl X^1(2)$. Subtracting gives~\eqref{eqn-sdp-relating3}. 
+\end{proof}
+ 
+Lemma~\ref{lem:SDP-relating-X1-X} immediately implies the following recursive equation for the distributions $f$ and $g$.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ \begin{prop}[SDP recursive equation]\label{prop:SDP-recursive-equation} 
+ For all $x\in\mathbb Z$ and $y\in\mathbb Z_{\ge-1}$.
+ \begin{equation}\label{eq:master-eq}
+ \;3\,f(x) g(y) 
+ = f(x)\Bigg( f(y) + \sum_{j=-1}^{y+1} g(j)g\big(y-j\big) \Bigg)
+ + \BB{1}_{\{y=-1\}}\Bigg( \sum_{j\le-2} f(j) f\big(x-j-1\big) + g(-1)^2 f(x+1) + g(x-1) \Bigg).\;
+ \end{equation}
+ \end{prop}
+
+\begin{proof}
+    Fix $x\in\mathbb Z$ and $y\in\mathbb Z_{\ge -1}$. Using the fact that $\mcl X^1 \eqD \mcl X$ (which follows from the fact that $M_{0,\infty} \eqD M_{1,\infty}$), we can write
+    \begin{align*}
+        \BB P &\left[ \Big(\mcl X^1(-1)\,,\,\mcl X^1(1)\Big)=(x,y)\right]=\BB P \left[ \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=(x,y)\right].
+    \end{align*}
+    Thanks to Lemma~\ref{lem:SDP-relating-X1-X} \jb{and using that the map $M_{1,\infty}$ is independent from $\mcl Z(1) - \mcl Z(0)$ by definition of the KMSW procedure (Definition~\ref{def-kmsw}),} we have that 
+    \begin{align}\label{eq:splitting-proba-in-3}
+        \BB P \left[ \Big(\mcl X(-1)\,,\,\mcl X(1)\Big)=(x,y)\right]&=\frac{1}{3}\BB P \left[ \left(\mcl X^1(-2) - \min\{\mcl X^1(-1),1\}\,,\, - \min\{\mcl X^1(-1),1\}\right]
+        =(x,y)\right]\notag\\
+        &\,+
+        \frac{1}{3}\BB P \left[ \left( - \mcl X^1(1)-1\,,\,-1\right)
+        =(x,y)\right]\\
+        &\,+
+        \frac{1}{3}\BB P \left[ \left(\mcl X^1(-1)-\min\{0,\mcl X^1(2)+1\} \,,\, \mcl X^1(2)-\min\{0,\mcl X^1(2)+1\} \right)
+        =(x,y)\right].\notag
+    \end{align}
+    By stationarity (recall \eqref{eq:stationarity-rel} and \eqref{eq:den-dist-f-g}) and the fact that $\mcl X(0) = \mcl X^1(0) = 0$,
+    \eqbn
+    f(x) = \BB P\left[   - \mcl X(-1) = x \right] = \BB P\left[  - \mcl X^1(-1) = x \right]
+    \quad \text{and} \quad 
+    g(y)= \BB P\left[ \mcl X(1)  = y \right]  = \BB P\left[ \mcl X^1(1)  = y \right]  .
+    \eqen 
+    Furthermore, the increments $\{\mcl X^1(k) - \mcl X^1(k-1)\}_{k\in\BB Z}$ are independent, the increments $\{\mcl X^1(k) - \mcl X^1(k-1)\}_{k \geq 1}$ all have the same distribution, and the increments $\{\mcl X^1(k) - \mcl X^1(k-1)\}_{k \leq 0}$ all have the same distribution (thanks to Items~\ref{item-busemann-ind}~and~\ref{item-busemann-stationary} in Theorem~\ref{thm-busemann-property}). Applying these facts in \eqref{eq:splitting-proba-in-3} gives
+    \begin{align*}
+        3f(-x)g(y) &=f(-x)f(y)+\BB{1}_{\{y=-1\}}\sum_{j\leq-2}  f(-x-j-1) f(j)\\
+        &\,\,\,\,\,+ \BB{1}_{\{y=-1\}}g(-x-1)\\
+        &\,\,\,\,\,+f(-x)\sum_{j=-1}^{y+1} g(j)g\big(y-j\big)
+        +\BB{1}_{\{y=-1\}}g(-1)^2f(-x+1),
+    \end{align*}
+    where the first probability on the right-hand side of \eqref{eq:splitting-proba-in-3} involving the minimum was computed by distinguishing the cases when $\mcl X^1(-1)\leq 0$ and $\mcl X^1(-1)\geq 1$, and the second probability involving the minimum was computed by distinguishing the cases when $\mcl X^1(2)\geq -1$ and $\mcl X^1(2)= -2$ (since we must have that $\mcl X^1(2)\geq -2$ because $g$ is supported on $\BB Z_{\geq -1}$). Changing $-x$ to $x$, we obtain the expression in the statement of the lemma.
+\end{proof}
+
+ 
+ We now proceed with the proof of Proposition~\ref{prop:asympt-exp} by first establishing some preliminary results.
+
+\begin{lem}\label{lem:Y-not-const2}
+    Let $Y\sim f$. Then $Y$ is not a.s.\ constant and $\BB P(Y=0)=f(0)>0$. Moreover, $g(-1)> 0$.
+ \end{lem}
+
+ \begin{proof}
+We first prove that $Y$ is not a.s.\ constant. Since $f(x) = f(-x)$, it is enough to prove that $f(0)<1$. Assume for contradiction that $f(0)=1$.
+Setting $x=0$ in \eqref{eq:master-eq} gives, for all $y\ge -1$,
+\begin{equation}\label{eq:fwjbwif}
+3g(y)
+= f(y)+\sum_{j=-1}^{y+1} g(j)g(y-j)
++\BB 1_{\{y=-1\}}\,g(-1).
+\end{equation}
+Take $y=-1$ in \eqref{eq:fwjbwif}. Noting $f(-1)=0$ (since $f(0) =1$) and that the sum reduces to
+$2g(-1)g(0)$, we obtain
+\[
+3g(-1)=2g(-1)g(0)+g(-1)
+\quad\Longrightarrow\quad
+g(-1)=g(-1)g(0).
+\]
+Hence either $g(-1)=0$ or $g(0)=1$.
+If $g(0)=1$, taking $y=0$ in \eqref{eq:fwjbwif} yields $3=1+1$, a contradiction;
+thus $g(-1)=0$. Taking $y=0$ in \eqref{eq:fwjbwif}:
+\[
+3g(0)=1+g(0)^2\quad\Longrightarrow\quad g(0) = \frac12(3-\sqrt 5)   \le \tfrac12.
+\]
+Next take $y=1$ in \eqref{eq:fwjbwif}. The only nonzero terms in the sum are
+$j=0,1$, so $3g(1)=2g(0)g(1)$, which forces $g(1)=0$ because $g(0)\leq \tfrac{1}{2}$.
+An induction using \eqref{eq:fwjbwif} shows that for every $y\ge2$ the sum again
+reduces to $2g(0)g(y)$ and hence $g(y)=0$. Therefore
+$g(k)=0$ for all $k\ge1$, and since also $g(-1)=0$ we have
+$\sum_{k}g(k)=g(0)\le\tfrac12\neq 1$; a contradiction.
+
+\smallskip
+
+We now prove that $f(0)>0$ and $g(-1)> 0$.
+Fixing $y=-1$ in \eqref{eq:master-eq} and summing over $x\in\mathbb Z$, we obtain
+\begin{equation}\label{eq:wekfbwebfqo}
+3g(-1)= f(-1)+2g(-1)g(0)+\sum_{j\le-2} f(j)+g(-1)^2+1.
+\end{equation}
+By symmetry of $f$, we have that $f(-1)+\sum_{j\le-2} f(j)=\frac{1-f(0)}{2}$,
+so from \eqref{eq:wekfbwebfqo},
+\begin{equation}\label{eq:B-lb}
+3g(-1)=\frac{3-f(0)}{2}+2g(-1)g(0)+g(-1)^2
+\ \ge\ \frac{3-f(0)}{2}.
+\end{equation}
+In particular, $g(-1)>0$. Now, evaluate \eqref{eq:master-eq} at $(x,y)=(0,-1)$:
+\begin{equation*}
+3f(0)g(-1)
+= f(0)\big(f(-1)+2g(-1)g(0)\big)
+   +\sum_{j\le-2} f(j)f(-j-1)+g(-1)^2 f(1)+g(-1)
+\ge g(-1).
+\end{equation*}
+If $f(0)=0$, the last equation gives a contradiction because $g(-1)>0$.
+\end{proof}
+ 
+ Now, multiplying  \eqref{eq:master-eq} by $e^{i(tx+sy)}$ and summing over $x\in\mathbb Z$ and $y\in\BB Z_{\ge-1}$, we get the equation
+ \begin{align}\label{eq:big-rel2}
+     3F(t)G(s) &= F(t)\left[ F(s) - F^{-}(s) + f(-1)e^{-is} + G^{2}(s) - g(-1)^{2}e^{-2is} \right]\notag\\
+     &\quad+ e^{-is}\Bigl[ e^{it} F^{-}(t)F(t) - f(-1)F(t) + g(-1)^{2} F(t) e^{-it} + G(t) e^{it} \Bigr].
+ \end{align}
+ Setting $t=0$ and using that $F(0)=1$,  $F^{-}(0)=(1-f(0))/2$ and $G(0)=1$, we get that
+ \begin{equation}\label{eq:first-sub}
+     3G(s) = \left[ F(s) - F^{-}(s) +   G^{2}(s) - g(-1)^{2}e^{-2is} \right]+ e^{-is}\Bigl[  (1-f(0))/2  + g(-1)^{2}   + 1  \Bigr].
+ \end{equation}
+ Similarly, setting $s=0$, we get that
+ \begin{equation*}
+     3F(t) = F(t)\left[ 2 - (1-f(0))/2   - g(-1)^{2} \right]+\Bigl[ e^{it} F^{-}(t)F(t)  + g(-1)^{2} F(t) e^{-it} + G(t) e^{it} \Bigr].
+ \end{equation*}
+ This latter equation allows us to write $G(t)$ in terms of $F(t)$ and $F^{-}(t)$. More precisely, we have that 
+ \begin{equation}\label{eq:expr-G}
+     G(t) = -F(t)\,\widehat F^-(t)
+ \end{equation}
+ where 
+ \begin{equation}\label{eq:fhatmin}
+     \widehat{F}^{-}(t):=F^{-}(t)+c(t)
+ \end{equation}
+ and 
+ \begin{equation}\label{eq:defn-ct}
+     c(t):=\frac{2g(-1)^2+e^{it}(-3-2g(-1)^2+f(0))}{2e^{2it}}.
+ \end{equation}
+ Substituting \eqref{eq:expr-G} in \eqref{eq:first-sub}, one obtains the quadratic equation\footnote{Just performing the substitution, one gets a minus sign on the left-hand side of \eqref{eq:quadratic} that we removed for simplicity.} in $\widehat{F}^{-}$:
+ \begin{equation}\label{eq:quadratic}
+     F^2 (\widehat{F}^{-})^2+(3F-1) \widehat{F}^{-}+F=0.
+ \end{equation}
+ Note that this is exactly the same equation that we obtained in~\eqref{eq:quadratic-new} in the LDP case (but $c(t)$ is defined differently).
+
+
+
+ 
+
+We are now ready to complete the proof of Proposition~\ref{prop:asympt-exp}.
+
+ \begin{proof}[Proof of Proposition~\ref{prop:asympt-exp}]
+ The fact that $g(-1)> 0$ follows from Lemma~\ref{lem:Y-not-const2}. We now determine the asymptotic expansions.
+ 	Recalling that $F(t)\in\mathbb R$ and writing
+ \begin{equation*}
+     F(t)=f(0)+F^{-}(t)+\overline{F^{-}(t)}\stackrel{\eqref{eq:fhatmin}}{=}f(0)+(\widehat{F}^{-}(t)-c(t))+\overline{(\widehat{F}^{-}(t)-c(t))}=f(0)-2\re(c(t))+2\re(\widehat{F}^{-}(t)),
+ \end{equation*}
+ we set 
+ \[K(t):=f(0)-2\re(c(t))\stackrel{\eqref{eq:defn-ct}}{=}f(0)+(3+2g(-1)^2-f(0))\cos(t)-2g(-1)^2\cos(2t),\]
+ so that $K(t)$ encodes the part of $F(t)$ that is independent of $\widehat{F}^{-}(t)$ (which we recall is our indeterminate in \eqref{eq:quadratic}) and 
+ \begin{equation}\label{eq:real-part-fhat2}
+     \re(\widehat{F}^{-}(t))=\frac{F(t)-K(t)}{2}.
+ \end{equation}
+ Hence, thanks to Lemma~\ref{lem:nonreal2} (which is valid also in this SDP case thanks to Lemma~\ref{lem:Y-not-const2}),
+ we can write
+ \begin{equation*}
+     \widehat{F}^{-}(t)=\alpha(t)+i\beta(t)\stackrel{\eqref{eq:real-part-fhat2}}{=}\frac{F(t)-K(t)}{2}+i\beta(t),
+ \end{equation*} 
+ and there exists $\delta>0$ such that $\beta(t)\ne 0$ for $0<t<\delta$.
+
+ Now, taking the imaginary part in \eqref{eq:quadratic}, we obtain the equation
+ \begin{equation*}
+     \beta(F^3-K\,F^2+3F-1)=0,
+ \end{equation*}
+ and since $\beta(t)\ne 0$ for $0<t<\delta$, we get that for $0<t<\delta$,
+ \begin{equation}\label{eq:third-ord}
+     F^3-K\,F^2+3F-1=0,
+ \end{equation}
+ The Taylor expansion of $K(t)$ around $t=0$ is 
+ \begin{equation*}
+     K(t)=3-\frac{\kappa}{2}\, t^2+\left(\frac{\kappa}{24}-g(-1)^2\right)\,t^4+O(t^6),
+ \end{equation*}
+ where we recall that  $\kappa=3-6g(-1)^2-f(0)$. Writing $F(t)=1+\eps(t)$ with $\eps(t)\to 0$ as $t\downarrow 0$, we get from \eqref{eq:third-ord} that
+ \begin{equation*}
+     0=\eps^3+\frac{\kappa}{2}\,t^2 (\eps^2+2\eps+1)-\left(\frac{\kappa}{24}-g(-1)^2\right)\,t^4 (\eps^2+2\eps+1)+O(\eps^4+t^6+t^4\eps).
+ \end{equation*}
+Now, to ensure that the right-hand side of the latter equation tends to zero as $t$ decreases to zero:
+ \begin{itemize}
+     \item If $\kappa=0$, we must have that $\eps^3 (1 + o(1)) = -g(-1)^2 t^4 ( 1+o(1))$ as $t\downarrow 0$, and so $\eps(t)= -g(-1)^{2/3}\,t^{4/3}+o(t^{4/3})$ as $t\downarrow 0$.
+     \item If $\kappa\neq 0$, we must have that $\eps^3 (1+o(1))=-\frac{\kappa}{2}\,t^2 (1+o(1))$ as $t\downarrow 0$. Since $F$ is real, $F(0)=1$, and $|F(t)|\leq 1$ for all $t\in \BB R$, it must be that $\kappa>0$ and so $\eps(t)= -(\frac{\kappa}{2})^{1/3}\,t^{2/3}+o(t^{2/3})$ as $t\downarrow 0$.
+ \end{itemize}
+ The above two items complete the proof for the expansion of $F(t)$.
+ 
+ \medskip
+
+ We now determine the expansions of $F^-(t)$ and $G(t)$. Solving the quadratic equation \eqref{eq:quadratic}, the two possible continuous choices of branch for $\widehat{F}^-(t)$ are
+ \begin{equation*}
+ 	\widehat{F}_{\pm}^-(t)=\frac{1-3F\pm\sqrt{\Delta(F)}}{2F^2},\qquad{\text{with $\Delta(F)=(3F-1)^2-4F^3$,}}
+ \end{equation*}
+ and recalling \eqref{eq:fhatmin}, we obtain that the two possible continuous choices of branch for $F^-(t)$ are
+  \begin{equation}\label{expr-for-F-}
+ 	F_{\pm}^-(t)=\frac{1-3F\pm\sqrt{\Delta(F)}}{2F^2}-c(t),\qquad{\text{with $\Delta(F)=(3F-1)^2-4F^3.$}}
+ \end{equation}
+ Moreover, from \eqref{eq:expr-G}, we have that the two possible continuous choices of branch for $G(t)$ are
+ \begin{equation}\label{eq:Gtexpr}
+ 	G_{\pm}(t) = -F(t)\,\widehat F^-_{\pm}(t).
+ \end{equation}
+ Therefore,
+ \begin{itemize}
+ 	\item If $\kappa=0$, since $F(t)= 1-g(-1)^{2/3}\,t^{4/3}+o(|t|^{4/3})$ as $t\downarrow 0$, we get from \eqref{eq:defn-ct} and \eqref{expr-for-F-} that
+ 	\begin{equation*}
+ 		F_{\pm}^-(t)=\left(\frac{1-f(0)}{2}\right)-2 i g(-1)^2 t+\frac{1}{2} (-1 \pm i\sqrt{3}) g(-1)^{2/3}t^{4/3}+o(t^{4/3}),
+ 	\end{equation*}
+ 	and from \eqref{eq:Gtexpr},
+ 	\begin{equation*}
+ 		G_{\pm}(t)=1+\frac{1}{2}\left(-g(-1)^{2/3} \mp i\sqrt{3} g(-1)^{2/3}\right)t^{4/3}+o(t^{4/3}).
+ 	\end{equation*}
+ 	\item If $\kappa>0$, since $F(t)= 1-\left(\frac{\kappa}{2}\right)^{1/3}\,t^{2/3}+o(t^{2/3})$ as $t\downarrow0$, we get from \eqref{eq:defn-ct} and \eqref{expr-for-F-} that
+ 	\begin{equation}\label{eq:wrong-F-asympt}
+ 		F_{\pm}^-(t)=\left(\frac{1-f(0)}{2}\right)+\frac{1}{2} (-1 \pm i\sqrt{3})\left(\frac{\kappa}{2}\right)^{1/3}t^{2/3}+o(t^{2/3})
+ 	\end{equation}
+ 	and from \eqref{eq:Gtexpr},
+ 	\begin{equation*}
+ 		G_{\pm}(t)=1+\frac{1}{2}(-1 \mp i\sqrt{3})\left(\frac{\kappa}{2}\right)^{1/3}t^{2/3}+o(t^{2/3}).
+ 	\end{equation*} 
+ \end{itemize}
+ Noting that the conjugate of $F^{-}(t)$ is the characteristic function of a non-negative integer-valued random variable, and using Proposition~\ref{prop:Tauberian}, we have that the only admissible expressions when $\kappa=0$ are the ones in the proposition statement. 
+
+ \bigskip
+ 
+ Hence, it remains to prove that the case $\kappa>0$ is not possible. This does not appear to follow from the recursive equation of Proposition~\ref{prop:SDP-recursive-equation}, and it is the only part of the proof that is not directly parallel to the LDP case. If $\kappa>0$, then the asymptotics in \eqref{eq:wrong-F-asympt} combined with Proposition~\ref{prop:Tauberian} give that as $x\to\infty$,
+ \begin{equation}\label{eq:incorrect-tail}
+     \BB P\left[ |\mcl X(0) - \mcl X(-1)| \geq x \right] = c \, x^{-2/3} + o(x^{-2/3}),
+ \end{equation}
+ for some $c>0$.
+ 
+ 
+ Recall from Theorem~\ref{thm-busemann} that $\{x_k\}_{k\in\BB Z} $ is the sequence of boundary vertices of $M_{0,\infty}$, ordered from left to right so that $\lambda_0 = (x_0,x_1)$. 
+The idea of the proof is to show that $\mcl X(-k)$ is bounded above by $O(k)$ with high probability, which will violate the heavy-tailed central limit theorem if $\kappa > 0$. We will do this using the triangle inequality and the fact that the rightmost directed path started from $x_{-k}$ typically takes $O(k)$ units of time to coalesce into the rightmost directed path started from $x_1$ (i.e., the right boundary of $M_{0,\infty}$). See Figure~\ref{fig-sdp-identify} for an illustration. 
+
+
+
+
+
+ 
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/fig-sdp-identify.pdf}  
+\caption{\label{fig-sdp-identify}  
+Illustration for the proof that $\kappa>0$ is not admissible. 
+}
+\end{center}
+\end{figure}
+
+
+
+
+
+For $k\in \BB N$, let $\tau_{-k}$ be the smallest $n\in\BB N$ which $x_{-k}$ is the initial vertex of $\lambda_n$, as in~\eqref{eqn-bdy-vertex-hit}. By~\eqref{eqn-bdy-vertex-kmsw}, $\tau_{-k}$ can equivalently be defined as the smallest $n\in\BB N$ for which $\mcl L(n) = -k$. By the convergence of the re-scaled encoding walk $k^{-1} \mcl Z( \lfloor k^2 \cdot \rfloor )$ to a (correlated) two-dimensional Brownian motion, for each $\delta \in (0,1)$, there exists $A  > 1$ such that for every $k\in\BB N$, it holds with probability at least $1-\delta$ that 
+\eqb  \label{eqn-sdp-identify-max}
+ \max_{n \in [0,\tau_{-k}]\cap\BB Z} |\mcl R(n)| \leq A  k .
+\eqe 
+
+Let $\eta_k$ be the path on the boundary of $M_{\tau_{-k},\infty}$ from $x_{-k}$ to the point where the right boundaries of $M_{\tau_{-k},\infty}$ and $M_{0,\infty}$ meet. Equivalently, $\eta_k$ consists of the edge $\lambda_{\tau_{-k}}$ followed by the upper-right boundary of the submap of $M_{0,\infty}$ obtained by applying the KMSW procedure to $\mcl Z|_{[0,\tau_{-k}]}$.  By Lemma~\ref{lem-uibot-bdy}, $\eta_k$ is a directed path in $M_{\tau_{-k},\infty}$ started from $x_k$.  By~\eqref{eqn-kmsw-bdy} of Lemma~\ref{lem-kmsw-bdy}, if~\eqref{eqn-sdp-identify-max} holds, then the length of $\eta_k$ is at most $2 A k +1$. Hence
+\eqb  \label{eqn-sdp-identify-bdy}
+\BB P\left[ |\eta_k| \leq 2 A k + 1\right] \geq 1 -\delta . 
+\eqe  
+
+By Theorem~\ref{thm-busemann}, there exists a vertex $w = w(k) \in \mcl V( M_{\tau_{-k} ,\infty} ) $ such that the SDP Busemann function satisfies
+\eqb  \label{eqn-sdp-identify-busemann} 
+  \op{SDP}_{M_{0,\infty}}(x_{-k}, w)   -  \op{SDP}_{M_{0,\infty}}(x_0 , w)   =  \mcl X(-k)  - \mcl X(0) =   \mcl X(-k)   .
+\eqe  
+Let $P$ be an SDP geodesic from $x_0$ to $w$ in $M_{0,\infty}$. Since $\eta_k$ is a path in $M_{0,\infty}$ from $x_{-k}$ to $x_r$ for some $r\geq 0$, topological considerations imply that $P$ must hit a vertex on $\eta_k$. Let $z$ be such a vertex. 
+Then
+\eqb  \label{eqn-sdp-identify-tri} 
+ \op{SDP}_{M_{0,\infty}}(x_0 , w) = \op{SDP}_{M_{0,\infty}}(x_0 , z) + \op{SDP}_{M_{0,\infty}}(z , w) .
+\eqe 
+On the other hand, concatenating the segment of $\eta_k$ from $x_{-k}$ to $z$ with the segment of $P$ from $z$ to $w$ gives a directed path from $x_{-k}$ to $w$. Hence
+\eqb  \label{eqn-sdp-identify-bound} 
+  \op{SDP}_{M_{0,\infty}}(x_{-k}, w)  \leq |\eta_k| +  \op{SDP}_{M_{0,\infty}}(z , w) .
+\eqe
+We therefore obtain that with probability at least $1-\delta$, 
+\begin{align*}
+   \mcl X(-k) 
+&=   \op{SDP}_{M_{0,\infty}}(x_{-k}, w)   -  \op{SDP}_{M_{0,\infty}}(x_0 , w) \quad &&\text{by~\eqref{eqn-sdp-identify-busemann}} \notag\\ 
+&\leq   |\eta_k|  -  \op{SDP}_{M_{0,\infty}}(x_0 , z)  &&\text{by~\eqref{eqn-sdp-identify-tri} and~\eqref{eqn-sdp-identify-bound}} \notag\\
+&\leq   |\eta_k|  \leq  2 A k + 1 &&\text{by~\eqref{eqn-sdp-identify-bdy}} . 
+\end{align*}
+Since $\delta \in (0,1)$ is arbitrary, any possible limit in law of the random variable $ k^{-3/2} \mcl X(-k) $ is a.s.\ non-positive. 
+Since $\mcl X(-k) \eqD -\mcl X(-k)$ by Item~\ref{item-busemann-sym} of Theorem~\ref{thm-busemann-property}, this implies that $k^{-3/2} \mcl X(-k)$ converges in probability to zero. By the heavy-tailed central limit theorem, this shows that the increments $\mcl X(-k+1) - \mcl X(-k) \eqD \mcl X(0) - \mcl X(-1)$ for $k\leq 0$ cannot have the tail asymptotic in \eqref{eq:incorrect-tail}. This shows that the case $\kappa>0$ is not admissible, concluding the entire proof.
+\end{proof}
+
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm-busemann-conv}]
+This is immediate from Theorems~\ref{thm-busemann-property}~and~\ref{thm-busemann-tail} and the heavy-tailed functional central limit theorem (see, e.g., \cite[Chapter VII]{js-limit-thm}). %see Propostion 10.1 in Curien peeling notes
+%\end{proof}
+ \end{proof}
+

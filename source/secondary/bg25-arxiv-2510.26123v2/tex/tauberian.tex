@@ -1,0 +1,438 @@
+
+
+We prove the Tauberian result in Proposition~\ref{prop:Tauberian}.
+\jb{We work throughout with non-negative integer-valued random variables, as in Proposition~\ref{prop:Tauberian}.}
+
+Throughout this section, let $X$ be a non-negative \jb{integer-valued} random variable. For $z \in \BB C$ with $|z| \leq 1$, define
+\eqb \label{eqn-gen-func-def}
+\phi(z) = \BB E[z^{X}]
+\jb{= \sum_{k=0}^{\infty} \BB P[X=k]z^k}
+\eqe
+so that the characteristic function of $X$ (as in the statement of Proposition~\ref{prop:Tauberian}) is $\varphi(t) = \phi(e^{it})$.
+\jb{The power series defining $\phi$ converges uniformly on the closed unit disk, so $\phi$ is continuous there and holomorphic on the open unit disk.}
+
+\subsection{Proofs for the tail exponent asymptotics}
+
+In this section, after proving the preliminary result of Lemma~\ref{lem-holo-asymp}, we prove in Lemmas~\ref{lem-tauberian}~and~\ref{lem-tauberian'} the two main claims of Proposition~\ref{prop:Tauberian}, i.e.\ the ones in \eqref{eqn-prob-asymp2} and \eqref{eqn-prob-asymp'2}, postponing the justification of the claim about the positivity of the imaginary part of the constant $c$ in \eqref{eqn-prob-asymp2} to Section~\ref{sect:neg-img}.
+
+We start with the following lemma. 
+ 
+\begin{lem} \label{lem-holo-asymp}
+Let $\BB D = \{z\in\BB C : |z| < 1\}$. Let $\psi : \ol{\BB D} \to \BB C$ be holomorphic on $\BB D$ and continuous on $\ol{\BB D}$.
+Assume that there exists $\nu \in (0,1)$ and $c \in \BB C \setminus i \BB R$ such that
+\eqb \label{eqn-holo-asymp-bdy1}
+\psi(e^{i t}) = 1 + (c \BB 1_{(t > 0)} + \ol c \BB 1_{(t < 0)} ) |t|^\nu  + o(t^\nu)  ,\quad \text{as $t \to 0$}. 
+\eqe 
+Then setting $b  = \re(c)\sec\Big(\tfrac{\pi\nu}{2}\Big)  \in \BB R\setminus \{0\}$,
+\eqb \label{eqn-holo-asymp-bdy2}
+\psi(1-r) = 1  + b r^\nu + o(r^\nu)  ,\quad \text{as $r \to 0$}. 
+\eqe 
+\end{lem}
+\begin{proof} 
+It is convenient to change coordinate to the upper half-plane so that we can use a scaling argument. 
+So, we define
+\eqb
+\wt \psi(z) := \psi\left(  \frac{i - z}{i + z}  \right) .
+\eqe
+The function $\wt \psi$ is bounded, holomorphic on the upper-half plane $\BB H := \{z \in \BB C : \im z > 0\}$, and continuous on $\ol{\BB H}$. The fractional linear transformation with which we pre-composed $\psi$ maps 0 to 1, maps the real line to the unit circle, and is smooth in a neighborhood of the origin. From this, we see that~\eqref{eqn-holo-asymp-bdy1} is equivalent to
+\eqb \label{eqn-tauberian-H}
+\wt \psi(x) = 1 + \chi(x)  |x|^\nu  + o(x^\nu)  ,\quad \text{as $\BB R\ni x \to 0$} ,\quad \text{where} \quad \chi(x) :=   (c 2^{\nu} \BB 1_{(x > 0)} + \ol c 2^{\nu}  \BB 1_{(x < 0)} ) 
+\eqe  
+since if $t \in (-\pi , \pi)$ and $e^{it}=\frac{i-x}{i+x}$ then $t=2\arctan(x)\sim2x$; 
+and~\eqref{eqn-holo-asymp-bdy2} is equivalent to
+\eqb \label{eqn-laplace-H}
+\wt \psi(i y) = 1  + b 2^{\nu}  y^\nu  + o(y^\nu)  ,\quad \text{as $\BB R_+ \ni y \to 0$}  
+\eqe
+since if $1-r=\frac{i-iy}{i+iy}$ then $r=\frac{2y}{1+y}\sim2y$. 
+%FullSimplify[E^(2 I ArcTan[x]) - (I - x)/(I + x), Assumptions -> {-1 < x < 1}]
+
+Since $\wt \psi$ is holomorphic, its real and imaginary parts are harmonic. We may therefore use the formula for the Poisson kernel on the half-plane to write
+\eqb \label{eqn-poisson-kernel} 
+\wt \psi(i y) = \frac{1}{\pi} \int_{-\infty}^\infty \frac{  y }{ x^2  + y^2   } \wt \psi(x) \,dx  .
+\eqe
+Let 
+\eqb  \label{eqn-weighted-kernel}
+h(y) := \frac{1}{\pi} \int_{-\infty}^\infty \frac{ \chi(x) |x|^\nu y }{ x^2  + y^2   }   \,dx  
+\eqe 
+with $\chi(x)$ as in~\eqref{eqn-tauberian-H}. 
+By making the change of variables \ewain{$x = y u$, $dx = y\,du$}, we see that $h(y) = y^\nu h(1)$.  
+We also note that $h(y)$ is real (the imaginary parts of $c':= 2^\nu c$ and $\ol c'$ cancel by symmetry) and non-zero (since $\re c'$ is non-zero).
+
+We are going to compare $\wt \psi(i y)$ to $1 + h(y)$.
+Given $\ep > 0$, we use~\eqref{eqn-tauberian-H} to choose
+$\delta >0$ small enough so that
+\eqb\label{eq:as-bnd-sim}
+|\wt \psi(x) - 1 - \chi(x) \jbb{|x|^\nu}|
+\jbb{\leq} \ep |x|^\nu,
+\quad \forall x \in [-\delta,\delta].
+\eqe
+By~\eqref{eqn-poisson-kernel}, writing $\|\wt \psi\|_\infty$
+for the (finite) $L^\infty$ norm of $\wt\psi$, we have
+\allb
+\label{eqn-poisson-decomp}
+\left| \wt \psi(i y)
+- \frac{1}{\pi}\int_{-\delta}^\delta
+\frac{(1 + \chi(x)|x|^\nu)y}{x^2 + y^2}\,dx \right|
+&=
+\left|
+\frac{1}{\pi}
+\int_{\BB R\setminus[-\delta,\delta]}
+\frac{y}{x^2+y^2}\wt\psi(x)\,dx
+-
+\frac{1}{\pi}\int_{-\delta}^\delta
+\frac{(1+\chi(x)|x|^\nu-\wt\psi(x))y}{x^2+y^2}\,dx
+\right| \notag\\
+&\leq
+\frac{\|\wt\psi\|_\infty}{\pi}
+\int_{\BB R\setminus[-\delta,\delta]}
+\frac{y}{x^2+y^2}\,dx
++
+\frac{\ep}{\pi}\int_{-\delta}^\delta
+\frac{|x|^\nu y}{x^2+y^2}\,dx,
+\alle
+where the last estimate follows from \eqref{eq:as-bnd-sim}.
+For a fixed value of $\delta>0$,
+\eqb \label{eqn-complement-int}
+\int_{\BB R\setminus[-\delta,\delta]}
+\frac{(1+|x|^\nu)y}{x^2+y^2}\,dx = O(y).
+\eqe
+By~\eqref{eqn-complement-int} and the fact that
+$\frac{1}{\pi}\int_{-\infty}^\infty
+\frac{y}{x^2+y^2}\,dx=1$,
+the integral inside the absolute value on the left side
+of~\eqref{eqn-poisson-decomp} satisfies
+\allb \label{eqn-inside-int}
+\frac{1}{\pi}\int_{-\delta}^\delta
+\frac{(1+\chi(x)|x|^\nu)y}{x^2+y^2}\,dx
+&=
+\frac{1}{\pi}\int_{-\infty}^\infty
+\frac{(1+\chi(x)|x|^\nu)y}{x^2+y^2}\,dx
+-
+\frac{1}{\pi}
+\int_{\BB R\setminus[-\delta,\delta]}
+\frac{(1+\chi(x)|x|^\nu)y}{x^2+y^2}\,dx
+\notag\\
+&=1+h(y)+O(y).
+\alle
+By~\eqref{eqn-complement-int}, the first term on the right
+side of~\eqref{eqn-poisson-decomp} is at most $O(y)$.
+\jbb{As for the second term on the right side, positivity
+of the kernel gives}
+\eqbn
+\jbb{
+\frac{\ep}{\pi}\int_{-\delta}^\delta
+\frac{|x|^\nu y}{x^2+y^2}\,dx
+\leq
+\frac{\ep}{\pi}\int_{\BB R}
+\frac{|x|^\nu y}{x^2+y^2}\,dx
+=
+\ep\sec\left(\frac{\pi\nu}{2}\right)y^\nu.
+}
+\eqen
+Plugging \eqref{eqn-inside-int} into the left-hand side
+of~\eqref{eqn-poisson-decomp} and using these estimates
+for the right-hand side of~\eqref{eqn-poisson-decomp} gives
+\eqb\label{eq:final-bnd}
+\left|\wt\psi(i y)-1-h(y)\right|
+\leq
+\jbb{\ep\sec\left(\frac{\pi\nu}{2}\right)y^\nu+C_\delta y,
+\qquad 0<y\leq1}.
+\eqe
+\jbb{Here $C_\delta\geq0$ is a finite constant depending
+on $\delta$ and the fixed data, but not on $y$.
+For fixed $\ep$ and the corresponding $\delta$,
+dividing by $y^\nu$ and letting $y\downarrow0$ makes
+the remainder $C_\delta y^{1-\nu}$ tend to zero.}
+Since $\ep$ is arbitrary and $h(y)=y^\nu h(1)$,
+this gives~\eqref{eqn-laplace-H} with
+$b2^\nu=h(1)
+\stackrel{\eqref{eqn-weighted-kernel}}{=}
+\frac{1}{\pi}\int_{-\infty}^{\infty}
+\frac{\chi(x)|x|^\nu}{1+x^2}\,dx$.
+Using the symmetry of $\chi(x)$, this becomes
+\[
+b
+=
+\frac{1}{\pi}\big(c+\overline{c}\big)
+\int_0^\infty\frac{x^\nu}{1+x^2}\,dx
+=
+\frac{2\re(c)}{\pi}
+\int_0^\infty\frac{x^\nu}{1+x^2}\,dx.
+\]
+The remaining integral is classical:
+\[
+\int_0^\infty\frac{x^\nu}{1+x^2}\,dx
+=
+\frac{\pi}{2}\csc\Big(\tfrac{\pi(\nu+1)}{2}\Big)
+=
+\frac{\pi}{2}\sec\Big(\tfrac{\pi\nu}{2}\Big),
+\qquad 0<\nu<1.
+\]
+Therefore
+\[
+b=\re(c)\sec\Big(\tfrac{\pi\nu}{2}\Big),
+\]
+which is real and nonzero since $c\notin i\mathbb{R}$ and
+$\cos(\tfrac{\pi\nu}{2})\neq0$ for $0<\nu<1$.
+\end{proof}
+
+
+We now prove the main claim in \eqref{eqn-prob-asymp2}.
+
+ 
+
+\begin{lem} \label{lem-tauberian} 
+Let $\phi$ be as in~\eqref{eqn-gen-func-def}. Assume that for some $c \in \BB C\setminus i \BB R$ and $\nu \in (0,1)$,  
+\eqb \label{eqn-tauberian}
+\phi(e^{i t}) = 1 + (c \BB 1_{(t > 0)} + \ol c \BB 1_{(t < 0)} ) |t|^\nu  + o(t^\nu)  ,\quad \text{as $t \to 0$}. 
+\eqe 
+Then $\re(c)<0$ and setting $a=-\frac{\re(c)}{\Gamma(1-\nu)}\sec\Big(\tfrac{\pi\nu}{2}\Big)>0$,
+\eqb \label{eqn-prob-asymp}
+\BB P[X > R] = a R^{-\nu}  +  o(R^{-\nu}) ,\quad \text{as $R\to\infty$}. 
+\eqe 
+\end{lem}
+\begin{proof}%[Proof of Lemma~\ref{lem-tauberian}]
+By a standard Tauberian theorem for the Laplace transform (see, e.g.,~\cite[Example (c), Page 447]{feller-book} or~\cite[Corollary 8.1.7]{reg-var-book}), for any constant $a > 0$, the asymptotics 
+\eqb \label{eqn-laplace-asymp}
+\phi(1-r) = 1 - \Gamma(1-\nu) a r^\nu  + o(r^\nu) ,\quad (0,1) \ni r \to 0  
+\eqe 
+implies~\eqref{eqn-prob-asymp}. So, we need to show that~\eqref{eqn-tauberian} implies~\eqref{eqn-laplace-asymp} with $a=-\frac{\re(c)}{\Gamma(1-\nu)}\sec\Big(\tfrac{\pi\nu}{2}\Big)>0$. This, in turn, follows from Lemma~\ref{lem-holo-asymp} applied to the holomorphic function $\phi$ (note that, since $0<\nu<1$, $a$ is positive only if $\re(c)<0$).  
+\end{proof}
+
+
+We now prove the main claim in \eqref{eqn-prob-asymp'2}.
+
+\begin{lem} \label{lem-tauberian'} 
+Let $\phi$ be as in~\eqref{eqn-gen-func-def}.
+Assume that for some $c_1 > 0$, $c_2 \in \BB C \setminus  \BB R$, and $\nu \in (0,1)$,  
+\eqb \label{eqn-tauberian'}
+\phi(e^{i t}) = 1 + i c_1 t +     (c_2 \BB 1_{(t > 0)} + \ol c_2 \BB 1_{(t < 0)} ) |t|^{1+\nu}       + o(t^{1+\nu})  ,\quad \text{as $t \to 0$}. 
+\eqe 
+Then $\im(c_2)<0$ and setting $a=-\frac{\nu}{\Gamma(1-\nu)}\sec\left(\tfrac{\pi\nu}{2}\right)\im(c_2)>0$, 
+\eqb \label{eqn-prob-asymp'}
+\BB P[X > R] = a R^{-\nu-1}  +  o(R^{-\nu-1}) ,\quad \text{as $R\to\infty$}. 
+\eqe 
+\end{lem} 
+\begin{proof}
+By a standard Tauberian theorem for the Laplace transform (see, e.g.,~\cite[Theorem 8.1.6]{reg-var-book} with $n=1$), for any $b \in\BB R \setminus \{0\}$, the asymptotics 
+\eqb \label{eqn-laplace-asymp'}
+\phi(1-r) = 1 -  c_1  r  + b  r^{1+\nu}  + o(r^{1+\nu} ) ,\quad (0,1) \ni r \to 0  
+\eqe 
+implies~\eqref{eqn-prob-asymp'} with $a=\frac{b\nu}{\Gamma(1-\nu)}$, which is necessarily positive, since $b\not=0$ and probabilities are non-negative. 
+So, we need to show that~\eqref{eqn-tauberian'} implies~\eqref{eqn-laplace-asymp'} with the constant $b=-\im(c_2)\sec\left(\tfrac{\pi\nu}{2}\right)$. Then the fact that $\im (c_2)<0$ immediately follows from the fact that $a>0$. 
+ 
+The asymptotics~\eqref{eqn-tauberian'} implies that $\frac{d}{dt} \phi(e^{i t})$ exists and equals $i c_1$. 
+By the main theorem of~\cite{pitman-cf-derivative}, this implies that $\lim_{T \to \infty} \BB E[X \BB 1_{\{|X| \leq T\}}] = c_1$. Since $X$ is non-negative, this implies that $\lim_{T \to \infty} \BB E[X \BB 1_{(X \leq T)}] = c_1 $. By the monotone convergence theorem, this implies that $\BB E[X] = c_1$. This, in turn, implies that the complex derivative
+\eqbn
+\phi'(z) = \lim_{\ol{\BB D} \ni z} \frac{\phi(z) -1}{z-1} 
+\eqen
+exists and equals $c_1$.
+%We have $\frac{d}{dz}  z^X   = X z^{X-1}$, which is bouned above in absolute value by $X$ for $z\in\ol{\BB D}$. By the mean value inequality, $|z^X-1| \leq   X |z-1| $ if $z \in \ol{\BB D}$. Since $\BB E[X] < \infty$, dominated convergence gives that $\BB E[ (z^X -1)/(z-1) ] $ converges to $\BB E[X]$. Alternatively, when $X$ is integer valued, $\left| \frac{z^n-1}{z-1} \right|   =   \left| \sum_{k=0}^{n-1} z^k   \right| \leq n$.
+
+Let
+\eqbn
+G(z) := \frac{\phi(z) -1}{c_1 ( z-1 )} .
+\eqen
+The previous paragraph implies that $G$ is continuous on $\ol{\BB D}$ and holomorphic on $\BB D$. 
+By~\eqref{eqn-tauberian'} and since $e^{i t } = 1 + i t + O(t^2)$ as $t\to 0$,
+\eqbn
+G(e^{i t}) = 1 +     (c_3 \BB 1_{(t > 0)} + \ol c_3 \BB 1_{(t < 0)} ) |t|^{ \nu}       + o(t^{ \nu})  ,\quad \text{as $t \to 0$}  
+\eqen
+where $c_3 = c_2 /(i c_1) \in \BB C\setminus i\BB R$. By Lemma~\ref{lem-holo-asymp} applied to $G$,  
+\eqbn
+G(1-r) = 1 +\left(\re(c_3)\sec\left(\tfrac{\pi\nu}{2}\right)\right) r^\nu  + o(r^\nu) ,\quad \text{as $r\to 0$} .
+\eqen
+Re-arranging this implies~\eqref{eqn-laplace-asymp'} with $b = - c_1\re(c_2 /(ic_1))\sec\left(\tfrac{\pi\nu}{2}\right)=-\im(c_2)\sec\left(\tfrac{\pi\nu}{2}\right)$, where we used that $c_1$ is real.
+\end{proof}
+
+ 
+\begin{proof}[Proof of Proposition~\ref{prop:Tauberian}]
+In the case of Assumption~\ref{ass:1}, the asymptotics~\eqref{eqn-prob-asymp2} and the fact that $\re(c) < 0$ follow from Lemma~\ref{lem-tauberian}. The fact that $\im(c) > 0$ is justified in Lemma~\ref{lem:bound-im-part} below.
+The case of Assumption~\ref{ass:2} follows directly from Lemma~\ref{lem-tauberian'}. 
+\end{proof}
+
+
+
+\subsection{Proof that the imaginary part is positive for small $t$ when $0<\nu<1$}\label{sect:neg-img}
+
+\jb{Let $f$ be the probability mass function of $X$. We} prove the claims about the positivity of the imaginary part of the constant $c$ appearing in \eqref{eqn-tauberian2}. Since 
+\[
+\im(\phi(e^{it}))=\sum_{k\geq 0}f(k)\im(e^{itk})=\sum_{k\geq 0}f(k)\sin(tk),
+\]
+and Assumption~\ref{ass:1} guarantees that for some $c \in \BB C \setminus i \BB R$ and $\nu \in (0,1)$,   
+\eqb 
+\varphi(t) = \phi(e^{i t}) = 1 + (c \BB 1_{(t > 0)} + \ol c \BB 1_{(t < 0)} ) |t|^\nu  + o(t^\nu)  ,\quad \text{as $t \to 0$},
+\eqe
+it is sufficient to establish the following result.
+
+\begin{lem}\label{lem:bound-im-part}
+Let $f:\mathbb{N}_0\to[0,\infty)$ and set $S(k):=\sum_{y\ge k} f(y)$.
+Assume that for some $c'>0$ and $0<\nu<1$,
+\begin{equation}\label{eq:tail}
+S(k)=c'\,k^{-\nu}+o(k^{-\nu}),\qquad \text{as }k\to\infty.
+\end{equation}
+Then there exists $t_0>0$ such that
+\[
+\sum_{k\ge 0} f(k)\,\sin(tk)>0\qquad\text{for all }t\in(0,t_0].
+\]
+\end{lem}
+
+We first prove two preliminary lemmas.
+
+\begin{lem}\label{lem:abel}
+For every $t>0$,
+\begin{equation}\label{eq:abel}
+\sum_{k\ge0} f(k)\sin(tk)
+= \sum_{k\ge0} S(k+1)\big(\sin((k+1)t)-\sin(kt)\big).
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:int-repr}
+\sum_{k\ge0} f(k)\sin(tk)
+= \int_{0}^{\infty} S\big(\lfloor u/t\rfloor+1\big)\cos u\,du .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For $N\ge1$, by telescoping,
+\[
+\sum_{k=0}^{N} f(k)\sin(tk)=\sum_{k=0}^{N-1} S(k+1)\big(\sin((k+1)t)-\sin(kt)\big)-S(N+1)\sin(Nt),
+\]
+because $f(k)=S(k)-S(k+1)$. Letting $N\to\infty$, since $S(N+1)=O(N^{-\nu})$ and $\nu>0$, we get that the boundary term vanishes and \eqref{eq:abel} follows. Using
+$\sin((k+1)t)-\sin(kt)=\int_{kt}^{(k+1)t}\cos u\,du$ yields \eqref{eq:int-repr}.
+\end{proof}
+
+
+
+
+
+
+
+
+\begin{lem}\label{lem:riemann}
+Let
+\[
+I_\nu(t):=\int_{0}^{\infty}\big(\lfloor u/t\rfloor+1\big)^{-\nu}\cos u\,du.
+\]
+If $0<\nu<1$, then as $t\downarrow0$,
+\begin{equation}\label{eq:Ialpha<1}
+I_\nu(t)=t^{\nu}\int_{0}^{\infty}u^{-\nu}\cos u\,du+O(t)
+= \Gamma(1-\nu)\sin\frac{\pi\nu}{2}\,t^{\nu}+o(t^{\nu}).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For each $\nu>0$,
+\[
+I_\nu(t)-t^{\nu}\int_{0}^{\infty}u^{-\nu}\cos u\,du
+=\int_{0}^{\infty}\Big[\big(\lfloor u/t\rfloor+1\big)^{-\nu}-(u/t)^{-\nu}\Big]\cos u\,du .
+\]
+Split the integral at $u=t$:
+\[
+\Big|I_\nu(t)-t^{\nu}\int_{0}^{\infty}u^{-\nu}\cos u\,du\Big|
+\le t^{\nu}\int_{0}^{t}u^{-\nu}\,du
++\int_{t}^{\infty}\Big|\big(\lfloor u/t\rfloor+1\big)^{-\nu}-(u/t)^{-\nu}\Big|\,du .
+\]
+The first term is
+\[
+t^{\nu}\int_{0}^{t}u^{-\nu}\,du=\frac{t}{1-\nu}.
+\]
+For the second term, set $x=u/t\ge1$. By the mean value theorem for $x\mapsto x^{-\nu}$, there is a constant $C=C(\nu)$ such that for $x\ge1$,
+\[
+\big|(\lfloor x\rfloor+1)^{-\nu}-x^{-\nu}\big|\le C\,x^{-\nu-1}.
+\]
+Hence
+\[
+\int_{t}^{\infty}\Big|\big(\lfloor u/t\rfloor+1\big)^{-\nu}-(u/t)^{-\nu}\Big|\,du
+\le C\int_{t}^{\infty}(u/t)^{-\nu-1}\,du
+= C t .
+\]
+Combining the two bounds gives
+\[
+I_\nu(t)=t^{\nu}\int_{0}^{\infty}u^{-\nu}\cos u\,du+O(t).
+\]
+Since $0<\nu<1$, we have $t=o(t^{\nu})$, so the remainder is $o(t^{\nu})$. Finally, using the classical identity (valid for $0<\nu<1$)
+\[
+\int_{0}^{\infty}u^{-\nu}\cos u\,du=\Gamma(1-\nu)\sin\frac{\pi\nu}{2},
+\]
+we obtain \eqref{eq:Ialpha<1}.
+\end{proof}
+
+
+
+
+
+
+
+
+\begin{proof}[Proof of Lemma~\ref{lem:bound-im-part}]
+Write $F(t):=\sum_{k\ge0} f(k)\sin(tk)$. By Lemma~\ref{lem:abel},
+\[
+F(t)=\int_{0}^{\infty} S\big(\lfloor u/t\rfloor+1\big)\cos u\,du .
+\]
+Decompose $S(n)=c'n^{-\nu}+r(n)$ with $r(n)=o(n^{-\nu})$, and set
+\[
+I_\nu(t):=\int_{0}^{\infty}\big(\lfloor u/t\rfloor+1\big)^{-\nu}\cos u\,du,
+\qquad
+R(t):=\int_{0}^{\infty} r\big(\lfloor u/t\rfloor+1\big)\cos u\,du .
+\]
+Then $F(t)=c'I_\nu(t)+R(t)$. By Lemma~\ref{lem:riemann},
+\[
+c'I_\nu(t)=c'\,\Gamma(1-\nu)\sin\Big(\frac{\pi\nu}{2}\Big)\,t^{\nu}+o(t^{\nu}).
+\]
+Since $\Gamma(1-\nu)\sin\Big(\frac{\pi\nu}{2}\Big) > 0$, it remains to show $R(t)=o(t^{\nu})$.
+Fix $\varepsilon>0$ and choose $K_0$ large enough so that $|r(n)|\le\varepsilon n^{-\nu}$ for all $n\ge K_0$.
+Write
+\[
+R(t)=\sum_{k\ge0} r(k+1)\int_{kt}^{(k+1)t}\cos u\,du
+=:\,R_{<K}(t)+R_{\ge K}(t),
+\]
+where $K:=\max\{K_0,\lceil 1/t\rceil\}$, and the sums defining $R_{<K}$ and $R_{\ge K}$ run over $k<K$ and $k\ge K$, respectively.
+
+Since $\Big|\int_{kt}^{(k+1)t}\cos u\,du\Big|\le t$, we have
+\[
+|R_{<K}(t)|\le t\sum_{k<K}|r(k+1)|.
+\]
+Given $\delta>0$, pick $N$ such that $|r(n)|\le\delta n^{-\nu}$ for $n\ge N$. Split the sum at $N$:
+\[
+t\sum_{k<K}|r(k+1)|\le t\sum_{k<N}|r(k+1)|+ \delta\,t\sum_{N\le k<K}(k+1)^{-\nu}
+=O( t+\delta\,t\,K^{1-\nu}).
+\]
+Since $K \asymp 1/t$,  this yields $|R_{<K}(t)|=O( t+\delta\,t^\nu)=o(t^{\nu})$ because $t=o(t^{\nu})$ when $0<\nu<1$, and $\delta>0$ is arbitrary.
+
+Now we look at $R_{\geq K}(t)$. Let $b_k(t):=\int_{kt}^{(k+1)t}\cos u\jb{\,du}=\sin((k+1)t)-\sin(kt)$. Then $|b_k(t)|\le 2|\sin(t/2)|\le t$.
+
+\jb{Assume $\varepsilon\in(0,1)$, set $J:=\lceil K/\varepsilon\rceil$, and split the sum defining $R_{\ge K}(t)$ at $J$.}
+For $k\ge K\ge K_0$, we have $|r(k+1)|\le \varepsilon (k+1)^{-\nu}$, hence
+\jb{
+\[
+\left|\sum_{k=K}^{J-1}r(k+1)b_k(t)\right|
+\le \varepsilon t\sum_{k=K}^{J-1}(k+1)^{-\nu}
+=O(\varepsilon tJ^{1-\nu})
+=O(\varepsilon^\nu tK^{1-\nu}).
+\]
+}
+
+\jb{For the remaining tail, recall that
+$r(k+1)=S(k+1)-c'(k+1)^{-\nu}$.
+Both $S(k+1)$ and $(k+1)^{-\nu}$ are nonnegative, nonincreasing, and tend to zero. Moreover,
+\[
+\left|\sum_{k=J}^{N}b_k(t)\right|
+=|\sin((N+1)t)-\sin(Jt)|\le 2.
+\]
+Summation by parts therefore gives
+\[
+\left|\sum_{k\ge J}r(k+1)b_k(t)\right|
+\le 2S(J+1)+2c'(J+1)^{-\nu}
+\le 2(2c'+\varepsilon)(J+1)^{-\nu}
+=O(\varepsilon^\nu K^{-\nu}),
+\]
+with implicit constants independent of $\varepsilon$.}
+
+Therefore $|R_{\ge K}(t)|=\jb{O\left(\varepsilon^\nu
+\bigl(tK^{1-\nu}+K^{-\nu}\bigr)\right)}$.
+With $K\asymp 1/t$ this gives
+$|R_{\ge K}(t)|=\jb{O(\varepsilon^\nu t^\nu)}$.
+
+Combining the two bounds and letting $\varepsilon\to0$ shows $R(t)=o(t^{\nu})$
+which completes the proof.
+\end{proof}

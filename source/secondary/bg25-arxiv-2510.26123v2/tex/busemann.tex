@@ -1,0 +1,978 @@
+
+
+\subsection{Setup and outline}
+\label{sec-busemann-setup}
+
+In this section, we will prove Theorems~\ref{thm-busemann} and~\ref{thm-busemann-property}. 
+We consider the following setup.
+Fix $\XDP \in \{\op{LDP} , \op{SDP}\}$. 
+Let $\mcl Z = (\mcl L , \mcl R) : \BB Z^2 \to \BB Z$ be the encoding walk for the UIBOT $(\uibot,\lambda_0)$ as in Proposition~\ref{prop-kmsw-uibot}. For $n\in\BB Z$, let
+\eqbn
+\lambda_n = (\lambda^-_n , \lambda^+_n)
+\eqen
+be the active edge of the KMSW procedure at time $n$, with the indexing chosen so that $\lambda_0  $ is the root edge. 
+
+For $n\in\BB Z$, let $M_{n,\infty}$  be the infinite acyclic-oriented triangulation with missing edges obtained by applying the KMSW procedure to $(\mcl Z(\cdot+n) - \mcl Z(n))|_{[n,\infty)}$.  By Remark~\ref{remark-kmsw-infinite}, $\uibot$ can be recovered from $(M_{n,\infty})_{n\in\BB Z}$ by taking their union.  Boundary edges to the west of $\lambda_n$ are not part of $M_{n,\infty}$, i.e.\ are missing edges.
+
+
+
+Let $\wh M_{n,\infty}$ be the submap of $M_{n,\infty}$ induced by the vertices of $M_{n,\infty}$ which are reachable by a directed path in $M_{n,\infty}$ started from the initial vertex $\lambda^-_n$. That is, $\wh M_{n,\infty}$ consists of this vertex set, all of the edges of $M_{n,\infty}$ whose vertices are both in this vertex set, and all of the faces of $M_{n,\infty}$ whose three boundary vertices are all in this vertex set.
+
+The left and right boundaries of $\wh M_{n,\infty}$ are the leftmost and rightmost directed paths in $M_{n,\infty}$ from $\lambda^-_n$ to $\infty$ (note that these two paths are \emph{not} disjoint in general). In particular, $\wh M_{n,\infty}$ has no missing edges. 
+The rightmost directed path in $M_{n,\infty}$ from $\lambda^-_n$ to $\infty$ is just the set of non-missing boundary edges of $M_{n,\infty}$, i.e.\ all the boundary edges to the east of $\lambda_n$, including $\lambda_n$ itself.
+%lying to the right of $\lambda^-_n$. 
+We denote the leftmost directed path from $\lambda^-_n$ to $\infty$ in $M_{n,\infty}$ by 
+\eqb  \label{eqn-north-flow-line}
+\beta_n : \BB N \to \mcl E(M_{n,\infty}) ,  
+\eqe 
+noting that such a path exists thanks to the final claim in Lemma~\ref{lem-uibot-bdy}.
+By definition, all of the edges of $\beta_n$ are included in $\wh M_{n,\infty}$. 
+
+Let $\wh M_{n,\infty}'$ be the submap of $M_{n,\infty}$ obtained by removing from $M_{n,\infty}$ all of the vertices, edges, and faces of $\wh M_{n,\infty}$ (including the ones on $\beta_n$). Then $\wh M_{n,\infty}'$ is a directed triangulation with missing edges (every boundary edge of $\wh M_{n,\infty}'$ is a missing edge). See Figure~\ref{fig-flow-line-def} for an illustration of the above definitions.
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.8\textwidth]{figures/fig-flow-line-def.pdf}  
+\caption{\label{fig-flow-line-def}  
+Illustration of the definitions of the maps $\wh M_{n,\infty}$, $\wh M_{n,\infty}'$ obtained from $M_{n,\infty}$ and $\beta_n$, in the case when $n =0$. The edges on $\beta_0$ belong to $\wh M_{0,\infty}$ but not to $\wh M_{0,\infty}'$. 
+}
+\end{center}
+\end{figure}
+
+The following proposition makes the connection between the results of Section~\ref{sec-uiqbot} and the UIBOT. 
+ 
+\begin{prop} \label{prop-future-map-law}
+For each $n\in\BB Z$, the maps $\wh M_{n,\infty}$ and $\wh M_{n,\infty}'$ are independent. Furthermore, the map $\wh M_{n,\infty}$ has the same law as the UIQBOT $\wh M$ of Definition~\ref{def-uiqbot}.  
+\end{prop}
+ 
+We will prove Proposition~\ref{prop-future-map-law} in Section~\ref{sec-future-map-law} using the KMSW bijection. 
+ 
+As in Theorem~\ref{thm-busemann}, we let $\{x_k\}_{k\in\BB Z}$ be the boundary vertices of $M_{0,\infty}$, enumerated in directed order in such a way that $x_0 = \lambda_0^-$ and $x_1 = \lambda_0^+$ are the initial and terminal vertices of $\lambda_0$, respectively. 
+For $k\in\BB Z$, let 
+\eqb \label{eqn-bdy-vertex-hit}
+\tau_k := \min\left\{ n\in\BB N_0 : \text{$x_k$ is the initial vertex of $\lambda_n$} \right\} .
+\eqe
+Recalling Definition~\ref{defn:bound-edges}, it is easy to see from the Assertions~\ref{item-lower-left} and~\ref{item-lower-right} of Lemma~\ref{lem-kmsw-bdy} (note that in Assertions~\ref{item-lower-left} we are counting in the reversed order compared to how boundary vertices are enumerated in $M_{0,\infty}$; this is why we have $ \mcl L(n) = k $ instead of $  \mcl L(n) = -k$ in the last case of \eqref{eqn-bdy-vertex-kmsw}) that
+\eqb \label{eqn-bdy-vertex-kmsw}
+\tau_k = \begin{cases}
+0 ,\quad &k = 0 \\
+\min\left\{ n\in\BB N : \mcl R(n) = -k   \right\} ,\quad & k\geq 1 \\
+\min\left\{ n\in\BB N : \mcl L(n) = k   \right\} ,\quad & k\leq -1  .
+\end{cases}
+\eqe
+In particular, $\tau_k$ is increasing for $k\geq 0$ and decreasing for $k\leq 0$.
+ 
+In Section~\ref{sec-busemann-exist}, we will prove Theorem~\ref{thm-busemann} using the existence of cut vertices in the UIQBOT (Proposition~\ref{prop-cut-vertex}). More precisely, we will force long directed paths started from boundary vertices of $M_{0,\infty}$ to pass through the cut vertices of one of the maps $\wh M_{\tau_k,\infty}$ (which has the law of the UIQBOT by Proposition~\ref{prop-future-map-law} and the strong Markov property of $\mcl Z$). 
+   
+In Section~\ref{sec-busemann-ind}, we will use the left and right independence property of   Proposition~\ref{prop-thin-ind} (applied to the UIQBOTs $\wh M_{\tau_k}$), together with the strong Markov property of $\mcl Z$, to prove the independent and stationary increments properties in Theorem~\ref{thm-busemann-property} (Properties~\ref{item-busemann-ind} and~\ref{item-busemann-stationary}). Property~\ref{item-busemann-pos} follows from elementary monotonicity considerations. 
+
+What remains is then to prove Property~\ref{item-busemann-sym}. To do this, in Section~\ref{sec-busemann-sym} we introduce a new infinite acyclically-oriented triangulation with boundary, which we call the uniform infinite boundary-channeled half-plane bipolar-oriented triangulation (UIBHBOT; Definition~\ref{def-uihbot}). The UIBHBOT describes the local limit of uniformly sampled finite boundary-channeled triangulations (Definition~\ref{def-reverse-map}) around a uniform boundary edge (Proposition~\ref{prop-disk-bs-conv}). Moreover, the UIBHBOT admits submaps  which have the same law as $M_{0,\infty}$ (Lemma~\ref{lem-uihbot-future}). Using the symmetry in Lemma~\ref{lem-bdy-reverse}, one can show that the law of the UIBHBOT is invariant under applying an orientation-reversing homeomorphism from $\BB C\to\BB C$ (Proposition~\ref{prop-uihbot-sym}). Combining these last two facts leads to Property~\ref{item-busemann-sym}. 
+
+
+\subsection{Existence of the Busemann function}
+\label{sec-busemann-exist}
+ 
+
+
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/fig-directed-contain.pdf}  
+\caption{\label{fig-directed-contain}  
+Illustration of the proof of Lemma~\ref{lem-directed-contain} in the case when $k\geq 1$ (left) and $k\leq -1$ (right). 
+}
+\end{center}
+\end{figure}
+ 
+\begin{lem} \label{lem-directed-contain}
+Define $\tau_k$ as in~\eqref{eqn-bdy-vertex-hit}. 
+For each $k\in\BB Z$, the map $M_{\tau_k,\infty}$ has the same law as the map $M_{0,\infty}$ and the map $\wh M_{\tau_k,\infty}$ has the same law as the UIQBOT (Definition~\ref{def-uiqbot}). Furthermore, every directed path in $M_{0,\infty}$ started from $x_k$ is contained in the map $\wh M_{\tau_k,\infty}$ defined just above~\eqref{eqn-north-flow-line}. 
+\end{lem}
+
+\begin{proof}
+See Figure~\ref{fig-directed-contain} for an illustration of the proof.
+By~\eqref{eqn-bdy-vertex-kmsw}, each $\tau_k$ is a stopping time for $\mcl Z$. 
+By the strong Markov property, the map $M_{\tau_k,\infty}$ (which is determined by $(\mcl Z(\cdot+\tau_k) - \mcl Z(\tau_k))|_{[0,\infty)}$) has the same law as $M_{0,\infty}$. By this and Proposition~\ref{prop-future-map-law}, $\wh M_{\tau_k,\infty}$ has the law of the UIQBOT. 
+
+It remains to prove the statement about directed paths. This statement holds by definition for $k=0$, so we only need to prove it for $k\not=0$.  
+We first argue that for $k\in\BB Z \setminus \{0\}$, every directed path in $M_{0,\infty}$ started from $x_k$ is contained in $M_{\tau_k,\infty}$. Let $P$ be such a directed path. 
+
+\smallskip
+
+First, consider the case when $k \geq 1$.
+Let $\beta_{\tau_k}^L$ be the path formed by the missing edges on the boundary of $M_{\tau_k,\infty}$ lying to the west of $\lambda_{\tau_k}^- = x_k$. 
+By Lemma~\ref{lem-uibot-bdy}, $\beta_{\tau_k}^L$ is the leftmost directed path in $M_{-\infty,\infty}$ ending at $x_k$ and every vertex on $\beta_{\tau_k}^L$ has no incoming edges in $M_{\tau_k,\infty}$. Since $\beta_{\tau_k}^L$ is the leftmost directed path ending at $x_k$, all of the edges of $M_{0,\infty}\setminus M_{\tau_k,\infty}$ incident to $x_k$ must be oriented toward $x_k$. Therefore, the first step of $P$ must be from $x_k$ to a vertex of $M_{\tau_k,\infty}$, and $P$ cannot visit any vertex on $\beta_{\tau_k}^L$ after its first step. The path $\beta_{\tau_k}^L$ disconnects $M_{0,\infty}\setminus M_{\tau_k,\infty}$ from $\infty$ in $M_{0,\infty}$. Hence $P$ cannot enter $M_{0,\infty}\setminus M_{\tau_k,\infty}$, so $P$ must be contained in $M_{\tau_k,\infty}$. 
+
+
+\smallskip
+
+Next, consider the case when $k \leq -1$. Let $\jbb{\beta_{\tau_k}^R}$ be the path formed by the edges in the  boundary of $M_{\tau_k,\infty}$ lying to the east of the terminal vertex $\lambda_{\tau_k}^+$ of $\lambda_{\tau_k}$ (see the dark blue path on the right-hand side of Figure~\ref{fig-directed-contain}). By Lemma~\ref{lem-uibot-bdy}, $\beta_{\tau_k}^R$ is the rightmost directed path in $M_{0,\infty}$ started from $\lambda^+_{\tau_k} $. It follows that $ P$ cannot cross $\beta_{\tau_k}^R$: indeed, otherwise concatenating part of $\beta_{\tau_k}^R$ with the portion of $ P$ lying to the right of $\beta_{\tau_k}^R$ would yield a directed path started from $\lambda^+_{\tau_k}$ which lies partially to the right of $\beta_{\tau_k}^R$. 
+  
+
+By \eqref{eqn-bdy-vertex-hit}, $\tau_k$ is the \emph{first}
+non-negative time at which $x_k$ is the initial vertex of
+$\lambda_n$.
+\jbb{Since every (non-missing) edge is first added as an active edge by the KMSW procedure,
+no (non-missing) edge added before time $\tau_k$ can have initial
+vertex $x_k$. Moreover, $x_k$ lies on the left boundary of
+$M_{0,\infty}$ and has no incoming (non-missing) edges
+by Lemma~\ref{lem-uibot-bdy}.}
+Consequently, there are no (non-missing) edges of
+\jbb{$M_{0,\tau_k-1}$} incident to $x_k$.
+
+In particular, the first edge of $P$ is
+\jbb{not a (non-missing) edge of $M_{0,\tau_k-1}$}.
+Since $P$ is a directed path and the orientation on
+$M_{0,\infty}$ is acyclic, $P$ can visit $x_k$ only once.
+\jbb{By the KMSW boundary identification and planarity,
+reaching a (non-missing) edge of $M_{0,\tau_k-1}$ after the
+first step would require either revisiting $x_k$ or
+crossing $\beta_{\tau_k}^R$.}
+We already saw that $P$ cannot cross $\beta_{\tau_k}^R$,
+so $P$ cannot visit \jbb{any (non-missing) edge} of
+$M_{0,\tau_k-1}$.
+\jbb{Every (non-missing) edge of $M_{0,\infty}$ which is not
+present in $M_{\tau_k,\infty}$ was added before time
+$\tau_k$, and hence is a (non-missing) edge of $M_{0,\tau_k-1}$.
+Thus $P$ is contained in $M_{\tau_k,\infty}$.}
+
+\smallskip
+ 
+
+Recall that $\wh M_{\tau_k,\infty}$ is the submap of $M_{\tau_k,\infty}$ induced by the set of vertices of $M_{\tau_k,\infty}$ reachable by a directed path in $M_{\tau_k,\infty}$ started from $x_k$. Since every such directed path  in $M_{0,\infty}$ started from $x_k$ is contained in $M_{\tau_k,\infty}$, any such directed path is in fact contained in $\wh M_{\tau_k,\infty}$. 
+\end{proof}
+
+
+
+The following lemma tells us that any finite collection of sufficiently long directed paths started from vertices on the boundary of $M_{0,\infty}$ must have a vertex in common. This will be the key tool for the proof of the existence of the Busemann function (Theorem~\ref{thm-busemann}). 
+
+
+\begin{lem} \label{lem-infty-cut}
+Let $\{x_k\}_{k\in\BB Z}$ be the sequence of boundary vertices as in Theorem~\ref{thm-busemann}.  
+For each $k , k'\in\BB Z$ with $k < k'$, there exists a sequence of distinct vertices $\{v_m\}_{m\in\BB N}$ of $M_{0,\infty}$ with the following property. Let $\el \in [k,k']\cap\BB Z$ and let $\{w_j\}_{j\in\BB N}$ be any sequence of distinct vertices of $M_{0,\infty}$ which can each be reached by a directed path in $M_{0,\infty}$ started from $x_\el$. Then for each $m\in\BB N$, it holds for each sufficiently large $j\in\BB N$ that every directed path in $M_{0,\infty}$ from $x_\el$ to $w_j$ visits $v_m$. 
+\end{lem}
+\begin{proof}
+The proof is based on the fact that the UIQBOT has infinitely many cut vertices (Proposition~\ref{prop-cut-vertex}).
+Let $\tau_k$ be as in~\eqref{eqn-bdy-vertex-hit}. 
+By Lemma~\ref{lem-directed-contain}, the map $\wh M_{\tau_k,\infty}$ has the same law as the UIQBOT. 
+ 
+ 
+Let $k , k' \in \BB Z$ with $k < k'$. 
+Since the KMSW procedure only explores finitely many edges between times $\tau_k$ and $\tau_{k'}$, the right boundaries of the maps $M_{\tau_\el ,\infty}$ for $\el \in [k,k']\cap\BB Z$ (equivalently, the right boundaries of the maps $\wh M_{\tau_\el,\infty}$ for $\el\in [k,k']\cap\BB Z$) coincide except for finitely many edges. 
+In particular, there is an infinite directed path $\beta_{\tau_k , \tau_{k'}}^R$ which is part of the right boundary of $\wh M_{\tau_\el,\infty}$ for each $\el \in [k,k']\cap\BB Z$. Almost surely, the right boundary of $\wh M_{\tau_k,\infty}$ has infinitely many cut vertices (Proposition~\ref{prop-cut-vertex}). So, a.s.\ there are infinitely many cut vertices of $\wh M_{\tau_k,\infty}$ which lie on $\beta_{\tau_k , \tau_{k'}}^R$. Let $\{v_m\}_{m\in\BB N}$ be the ordered sequence of these cut vertices. 
+ 
+For $\el \in [k,k']\cap\BB Z$, the leftmost directed path $\beta_{\tau_\el }$ of~\eqref{eqn-north-flow-line} (which is the left boundary of $\wh M_{\tau_{\el},\infty}$) cannot cross $\beta_{\tau_k}$ (which is the left boundary of $\wh M_{\tau_k,\infty}$). Hence every cut vertex of $\wh M_{\tau_k,\infty}$ which lies on $\beta_{\tau_k,\tau_{k'}}^R$ (i.e., each of the vertices $v_m$) is also a cut vertex of $\wh M_{\tau_\el,\infty}$.
+By Lemma~\ref{lem-directed-contain}, every directed path in $M_{0,\infty}$ started from $x_\el$ must be contained in $\wh M_{\tau_\el,\infty}$. For each $m\in\BB N$, there are only finitely many vertices of $\wh M_{\tau_\el,\infty}$ which are not disconnected from $x_\el$ when we remove the cut vertex $v_m$. It follows that there are only finitely many vertices of $M_{0,\infty}$ which are reachable by a directed path started from $x_\el$ in $M_{0,\infty}$ which does not visit $v_m$. If $\{w_j\}_{j\in\BB N}$ is as in the lemma statement, then if $j$ is sufficiently large, $w_j$ is not equal to any of these finitely many vertices, for any $\el \in [k,k']\cap\BB Z$. This implies the lemma statement. 
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm-busemann}]
+Let $\XDP \in \{\op{LDP} , \op{SDP}\}$ and $K\in\BB N$. By Lemma~\ref{lem-infty-cut}, there exists a vertex $z = z(K)$ of $  M_{0,\infty}$ with the following property. Let $k \in [-K,K]\cap\BB Z$ and let $\{w_j\}_{j\in\BB N}$ be a sequence of distinct vertices of $M_{0,\infty}$ which can each be reached from $x_k$ by a directed path in $M_{0,\infty}$.   
+Then, it holds for each sufficiently large $j\in\BB N$ that every directed path in $M_{0,\infty}$ from $x_k$ to $w_j$ visits $z$. Indeed, we can take $z$ to be one of the vertices $v_m$ in Lemma~\ref{lem-infty-cut} (with $-K$ and $K$ in place of $k$ and $k'$). 
+We define
+\eqb \label{eqn-busemann-vertex}
+\mcl X(k) := \XDP_{M_{0,\infty}} (x_k , z) - \XDP_{M_{0,\infty}} (x_0 , z) ,\quad \forall k \in [-K,K]\cap\BB Z .
+\eqe
+
+We claim that the function defined in~\eqref{eqn-busemann-vertex} satisfies the defining property~\eqref{eqn-busemann-lim} from the theorem statement for all $k,k' \in [-K,K]\cap\BB Z$.  
+Indeed, let $\{w_j\}_{j\in\BB Z}$ be a (new) sequence of distinct vertices which can be reached by a directed path in $M_{0,\infty}$ started from $x_k$ or started from $x_{k'}$  
+Then for each sufficiently large $j$, each $\XDP$ geodesic in $M_{0,\infty}$ from $x_k$ to $w_j$ visits $z$, which implies that
+\eqbn
+\XDP_{M_{0,\infty}} (x_k , w_j) = \XDP_{M_{0,\infty}} (x_k ,z) + \XDP_{M_{0,\infty}} (z , w_j)
+\eqen
+The analogous relation also holds with $k'$ in place of $k$. By subtracting these two relations, we obtain that for each sufficiently large $j$, 
+\eqbn
+\mcl X(k') -\mcl X(k) = \XDP_{M_{0,\infty}} (x_{k'} , w_j) - \XDP_{M_{0,\infty}} (x_k , w_j),
+\eqen
+which is~\eqref{eqn-busemann-lim}. 
+
+It is clear that there is a at most one function satisfying $\mcl X(0) = 0$ and~\eqref{eqn-busemann-lim} with $k,k'$ restricted to lie in $ [-K,K]\cap\BB Z$. Since we have constructed such a function on $[-K,K] \cap\BB Z$ for an arbitrary $K\in\BB N$, we have proven the theorem statement. 
+\end{proof}
+ 
+ 
+\subsection{Independent and  stationary increments}
+\label{sec-busemann-ind}
+
+In this section, we will prove Properties~\ref{item-busemann-ind} through~\ref{item-busemann-pos} of Theorem~\ref{thm-busemann-property}. We first observe that leftmost $\XDP$ geodesics to $\infty$ in $M_{0,\infty}$ (Definition~\ref{def-infinite-geo}) exist and satisfy a coalescence property. 
+
+
+
+\begin{lem} \label{lem-geo-infty}
+Let $\{x_k\}_{k\in\BB Z}$ be the ordered sequence of boundary vertices as in Theorem~\ref{thm-busemann}. 
+Almost surely, for each $k\in\BB Z$, there exists a (unique) leftmost $\XDP$ geodesic $P_{x_k}$ from $x_k$ to $\infty$ in $M_{0,\infty}$. These leftmost $\XDP$ geodesics coalesce, in the sense that for any $k,k'\in\BB Z$, there exists $\theta, \theta' \in \BB N$ such that $ P_{x_k}(t + \theta) = P_{x_{k'}}(t + \theta')$ for each $t \in \BB N$.  
+\end{lem}
+\begin{proof}%[Proof of Lemma~\ref{lem-geo-infty}]
+Define $\{\tau_k\}_{k\in\BB Z}$ as in~\eqref{eqn-bdy-vertex-hit}.
+Since $\wh M_{\tau_k,\infty} $ has the law of the UIQBOT (Lemma~\ref{lem-directed-contain}), Lemma~\ref{lem-geo-exist} implies that there is a unique leftmost $\XDP$ geodesic $P_{x_k}$ from $x_k$ to $\infty$ in $\wh M_{\tau_k,\infty}$. Since every directed path from $x_k$ to $\infty$ in $M_{0,\infty}$ is contained in $\wh M_{\tau_k}$ (Lemma~\ref{lem-directed-contain}), the path $P_{x_k}$ is in fact the unique leftmost $\XDP$ geodesic from $x_k$ to $\infty$ in $M_{0,\infty}$. 
+ 
+By Lemma~\ref{lem-infty-cut}, if we define the sequence of vertices $\{v_m\}_{m\in\BB N}$ for $x_k$ and $x_{k'}$ as in that lemma, then each of $P_{x_k}$ and $P_{x_{k'}}$ must visit $v_m$ for every $m\in\BB N$.  
+In particular, $P_{x_k}$ and $P_{x_{k'}}$ have at least one vertex in common. 
+By the uniqueness of leftmost $\XDP$ geodesics, $P_{x_k}$ and $P_{x_{k'}}$ coincide after the first time they meet. 
+This gives the coalescence property.   
+\end{proof}
+
+
+
+The following lemma is the main input in the proofs of the independent and stationary increments properties in Theorem~\ref{thm-busemann-property} (Properties~\ref{item-busemann-ind} and~\ref{item-busemann-stationary}).
+It is a consequence of Proposition~\ref{prop-thin-ind}. 
+
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.95\textwidth]{figures/fig-geo-infty-ind.pdf}  
+\caption{\label{fig-geo-infty-ind}  
+Illustration of the submaps used in the proof of Lemma~\ref{lem-geo-infty-ind} in the case when $k\geq 0$ (left) and the case when $k\leq 0$ (right). 
+}
+\end{center}
+\end{figure}
+
+
+\begin{lem} \label{lem-geo-infty-ind}
+For $k\in\BB Z$, let $\rng M_{x_k,\infty}^L$ (resp.\ $\rng M_{x_k,\infty}^R$) be the submap of $M_{0,\infty}$ lying to the left (resp.\ right) of the leftmost $\XDP$ geodesic $P_{x_k}$ of Lemma~\ref{lem-geo-infty}, including the vertices and edges lying on $P_{x_k}$.
+Then $\rng M_{x_k,\infty}^L$ and $\rng M_{x_k,\infty}^R$ are independent. Furthermore, if $k\geq 0$ then $\rng M_{x_k,\infty}^R \eqD \rng M_{x_0,\infty}^R$ and if $k\leq 0$ then $\rng M_{x_k,\infty}^L \eqD \rng M_{x_0,\infty}^L$. 
+\end{lem}
+\begin{proof}
+See Figure~\ref{fig-geo-infty-ind} for an illustration.
+
+Define $\tau_k$ as in~\eqref{eqn-bdy-vertex-hit}. Let $M_{0,\tau_k}$ be the submap of $M_{0,\infty}$ obtained by applying the KMSW procedure to $\mcl Z|_{[0,\tau_k]}$ (Definition~\ref{def-kmsw}). By~\eqref{eqn-bdy-vertex-kmsw}, each $\tau_k$ is a stopping time for $\mcl Z$. Since $M_{0,\tau_k}$ is determined by $\mcl Z|_{[0,\tau_k]}$ and $M_{\tau_k,\infty}$ is determined by $(\mcl Z(\cdot+\tau_k) - \mcl Z(\tau_k))|_{[0,\infty)}$, the maps $M_{0,\tau_k}$ and $M_{\tau_k,\infty}$ are independent.
+
+Define the maps $\wh M_{\tau_k,\infty}$ and $\wh M_{\tau_k,\infty}'$ as in the discussion just above Proposition~\ref{prop-future-map-law}. By Proposition~\ref{prop-future-map-law} and Lemma~\ref{lem-directed-contain}, the maps $\wh M_{\tau_k,\infty}$ and $\wh M_{\tau_k,\infty}'$ are independent and their joint law does not depend on $k$. Since the maps $\wh M_{\tau_k,\infty}$ and $\wh M_{\tau_k,\infty}'$ are a.s.\ determined by $M_{\tau_k,\infty}$, combining this with the previous paragraph shows that the triple $(M_{0,\tau_k} , \wh M_{\tau_k,\infty} , \wh M_{\tau_k,\infty}')$ is independent.
+
+By Lemma~\ref{lem-directed-contain}, $P_{x_k}$ is the leftmost $\XDP$ geodesic from $x_k$ to $\infty$ in $\wh M_{\tau_k,\infty}$. 
+By Lemma~\ref{lem-directed-contain}, the map $\wh M_{\tau_k,\infty}$ has the same law as the UIQBOT. 
+Hence, Proposition~\ref{prop-thin-ind} implies the following. Let $\wh M_{\tau_k,\infty}^L$ (resp.\ $\wh M_{\tau_k,\infty}^R$) be the submap of $\wh M_{\tau_k,\infty}$ consisting of the vertices, edges, and faces lying to the left (resp.\ right) of $P_{x_k}$, including the vertices and edges lying on $P_{x_k}$. Then $\wh M_{\tau_k,\infty}^L$ and $\wh M_{\tau_k,\infty}^R$ are independent. By combining this with the previous paragraph, we get that the 4-tuple $(M_{0,\tau_k} , \wh M_{\tau_k,\infty}^L , \wh M_{\tau_k,\infty}^R , \wh M_{\tau_k,\infty}')$ is independent. Moreover, the laws of $\wh M_{\tau_k,\infty}^L ,\wh M_{\tau_k,\infty}^R$, and $\wh M_{\tau_k,\infty}'$ do not depend on $k$. 
+
+When $k\geq 0$, the map $\rng M_{x_k,\infty}^R$ is equal to $\wh M_{\tau_k,\infty}^R$. The map $\rng M_{x_k,\infty}^L$ is obtained by removing the edge $(x_k , x_{k+1})$ from $M_{0,\tau_k}$  to get $M_{0,\tau_k-1}$, then identifying the maps $M_{0,\tau_k-1}$, $\wh M_{\tau_k,\infty}^L$, and $\wh M_{\tau_k,\infty}'$ together along their boundaries. In particular, the upper boundary of $M_{0,\tau_k-1}$ (Definition~\ref{def-kmsw}) is identified with a segment of the left boundary of $\wh M_{\tau_k,\infty}'$ starting from the vertex $x_k$, and the right boundary of $\wh M_{\tau_k,\infty}'$ is identified with the left boundary of $\wh M_{\tau_k,\infty}^L$. By the independence statement from the previous paragraph and the fact that the law of $\wh M_{\tau_k,\infty}^R$ does not depend on $k$, we get the lemma statement in the case when $k \geq 0$. 
+
+In the case when $k\leq 0$, the map $\rng M_{x_k,\infty}^L$ is obtained by identifying the right boundary of $\wh M_{\tau_k}'$ with the left boundary of $\wh M_{\tau_k,\infty}^L$. The map $\rng M_{x_k,\infty}^R$ is obtained by identifying the upper boundary of $M_{0,\tau_k}$ with a segment of the right boundary of $\wh M_{\tau_k,\infty}^R$ started at $x_k$. Thus the lemma statement similarly follows in this case.
+\end{proof}
+
+
+
+For $k\in\BB Z$, let $P_{x_k}$ be the leftmost $\XDP$ geodesic from $x_k$ to $\infty$ in $M_{0,\infty}$, as in Lemma~\ref{lem-geo-infty}.
+We will now use Lemma~\ref{lem-geo-infty-ind} to decompose $M_{0,\infty}$ into countably many independent ``geodesic slices'' lying between successive leftmost $\XDP$ geodesics $P_{x_{k-1}}$ and $P_{x_k}$. For $k \in \BB Z$, let $\theta_k^- , \theta_k \in \BB N_0$ be the smallest numbers such that
+\eqb \label{eqn-coalesce}
+P_{x_{k-1}}(t + \theta_k^-) = P_{x_k}(t + \theta_k) ,\quad \forall t \in \BB N .
+\eqe
+Such numbers exist by Lemma~\ref{lem-geo-infty}.  
+
+
+ 
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/fig-geo-slice.pdf}  
+\caption{\label{fig-geo-slice}  
+Illustration of the $\XDP$ geodesic slices $G_k$ defined in Lemma~\ref{lem-geo-slice} (regions between the orange paths). For $k\geq 0$, $G_k$ can consist of a single edge (which means that $\theta_k^- = 1$ and $\theta_k = 0$) as shown for $G_4$, but for $k \leq -1$ this is not possible since $M_{0,\infty}$ does not include the boundary edges to the left of $x_0$.
+}
+\end{center}
+\end{figure}
+
+\begin{lem} \label{lem-geo-slice}
+Let $G_k$ be the (directed) submap of $M_{0,\infty}$ consisting of the vertices, edges, and faces of $M_{0,\infty}$ which lie between $P_{x_{k-1}}([1,\theta_k^-])$ and $P_{x_k}([1,\theta_k])$, including the vertices and edges which lie on these $\XDP$ geodesic segments. We call $G_k$ an \textbf{$\XDP$ geodesic slice} (see Figure~\ref{fig-geo-slice}). The maps $\{G_k\}_{k\in\BB Z}$ are independent. Furthermore, the maps $\{G_k\}_{k \geq 1}$ all have the same law, and the maps $\{G_k\}_{k \leq 0}$ all have the same law. 
+\end{lem}
+\begin{proof}
+Define the maps $\rng M_{x_k,\infty}^L$ and $\rng M_{x_k,\infty}^R$ as in Lemma~\ref{lem-geo-infty-ind}. Since leftmost $\XDP$ geodesics cannot cross each other, for $k\in\BB Z$, the maps $\{G_j\}_{j \leq k }$ are a.s.\ determined by $\rng M_{x_{k },\infty}^L$ and the maps $\{G_j\}_{j \geq k+1}$ are a.s.\ determined by $\rng M_{x_k,\infty}^R$. By the independence part of Lemma~\ref{lem-geo-infty-ind}, the sequence of maps $\{G_j\}_{j\leq k }$ is independent from the sequence of maps $\{G_j\}_{ j\geq k+1}$. Since this holds for every $k\in\BB Z$, the sequence of maps $\{G_k\}_{k\in\BB Z}$ are independent from each other.
+%We know $\{G_j\}_{j\leq k-1}$ is independent from $\{G_j\}_{j \geq k}$ and $\{G_j\}_{j\leq k}$ is independent from $\{G_j\}_{j \leq k+1}$. If $A,B,C$ are events depending on $\{G_j\}_{j\leq k-1}$, $G_k$, and $\{G_j\}_{j \leq k+1}$, then $A\cap B$ is independent from $C$ and $A$ is independent from $B$, so $\BB P[A\cap B\cap C] = \BB P[A\cap B] \BB P[C] = \BB P[A]\BB P[B]\BB P[C]$. 
+To get the stationarity property, we observe that $G_k$ is determined by each of $\rng M_{x_k,\infty}^L$ and $\rng M_{x_{k-1},\infty}^R$ in a manner which does not depend on $k$. The stationarity property for $G_k$ therefore follows from the stationarity part of Lemma~\ref{lem-geo-infty-ind}. 
+\end{proof}
+
+The Busemann function can be expressed in terms of the geodesic slices $G_k$ as follows. 
+
+
+\begin{lem} \label{lem-busemann-cls}
+Let $\theta_k^-$ and $\theta_k$ be as in~\eqref{eqn-coalesce}. Then the Busemann function (Theorem~\ref{thm-busemann}) satisfies
+\eqb \label{eqn-busemann-cls} 
+\mcl X(k) - \mcl X(k-1) = \theta_k  - \theta_k^- .
+\eqe 
+\end{lem}
+\begin{proof}
+Let $w_0$ be the terminal vertex of $P_{x_k}(\theta_k)$, equivalently, the terminal vertex of $P_{x_{k-1}}(\theta_k^-)$. 
+Let $\{w_j\}_{j\in\BB N}$ be the ordered sequence of vertices visited by $P_{x_k} $ (equivalently, $P_{x_{k-1}} $) after $w_0$. 
+Since $P_{x_k}$ and $P_{x_{k-1}}$ are $\XDP$ geodesics, for each $j\in\BB N$, 
+\eqbn
+\XDP_{M_{0,\infty}}(x_k , w_j) = \XDP_{M_{0,\infty}}(x_k , w_0) + \XDP_{M_{0,\infty}}(w_0 , w_j)
+\eqen
+and the same is true with $x_{k-1}$ in place of $x_k$. Therefore, 
+\eqbn
+\XDP_{M_{0,\infty}}(x_k , w_j) - \XDP_{M_{0,\infty}}(x_{k-1} , w_j)
+= \XDP_{M_{0,\infty}}(x_k , w_0) - \XDP_{M_{0,\infty}}(x_{k-1} , w_0)
+= \theta_k - \theta_k^- .
+\eqen
+By the definition of $\mcl X$ from Theorem~\ref{thm-busemann}, this implies~\eqref{eqn-busemann-cls}.
+\end{proof} 
+
+
+ 
+\begin{proof}[Proof of Theorem~\ref{thm-busemann-property}, Properties~\ref{item-busemann-ind} through~\ref{item-busemann-pos}]
+By Lemma~\ref{lem-busemann-cls}, the increment $\mcl X(k) - \mcl X(k-1)$ is a function of the XDP geodesic slice map $G_k$ of Lemma~\ref{lem-geo-slice}. Therefore, the independent increments and stationary increments properties \ref{item-busemann-ind} and~\ref{item-busemann-stationary} follow from Lemma~\ref{lem-geo-slice}. 
+To get Property~\ref{item-busemann-pos}, let $k\geq 1$. Use Theorem~\ref{thm-busemann} to find $w\in M_{0,\infty}$ such that \eqb \label{eqn-busemann-pos-dist}
+\mcl X(k) - \mcl X(k-1)
+= \XDP_{M_{0,\infty}}(x_k , w) - \XDP_{M_{0,\infty}}(x_{k-1} , w) .
+\eqe
+Since the directed edge $(x_{k-1} , x_k)$ is part of $M_{0,\infty}$, Property~\ref{item-busemann-pos} is immediate from~\eqref{eqn-busemann-pos-dist}.  
+\end{proof}
+
+
+
+\subsection{Symmetry via the UIBHBOT}
+\label{sec-busemann-sym}
+
+To prove Theorem~\ref{thm-busemann-property}, it remains to prove Property~\ref{item-busemann-sym}. 
+For this purpose, we will introduce an auxiliary infinite directed planar map, which we now define. 
+Let $\mcl Z^\bc = (\mcl L^\bc ,\mcl R^\bc) : \BB Z\to\BB Z^2$ be a bi-infinite walk such that $\mcl Z^\bc(0)  =(0,0)$; $\mcl Z^\bc|_{[0,\infty)} \eqD \mcl Z|_{[0,\infty)}$; and 
+\[\text{$\mcl Z^\bc |_{(-\infty,0]}$ has the law of $\mcl Z|_{(-\infty,0]}$ conditioned so that $\mcl L(n) \geq 1$ for every $n \leq -1$}.\]
+To be concrete, one way to construct $\mcl Z^\bc|_{(-\infty,0]}$ is as follows. Let $\{\wt{\mcl Z}_k(\cdot)\}_{k\in \BB Z}$ be an i.i.d.\ collection of random walk paths such that $\wt{\mcl Z}_k$ has the same law as $\mcl Z|_{[0,\tau_{-1}]}$, where $\tau_{-1} = \min\{n\in\BB N : \mcl L(n) = -1\}$ (as in~\eqref{eqn-bdy-vertex-kmsw}). Let $\mcl Z^\bc : \BB Z\to\BB Z^2$ be obtained by concatenating the paths $\wt{\mcl Z}_k$ end-to-end in order, in such a way that $\mcl Z^\bc(0) = (0,0)$ and 0 is the time at which we start traversing the path $\wt{\mcl Z}_0$. Then for $k\in\BB Z$, the path $\wt{\mcl Z}_k$ is the segment of $\mcl Z^\bc$ between the first time that $\mcl L^\bc$ hits $-k$ and the first time that $\mcl L^\bc$ hits $-k-1$. 
+It follows from the strong Markov property that $\mcl Z^\bc|_{[0,\infty)} \eqD \mcl Z|_{[0,\infty)}$. It can be seen from Lemma~\ref{lem-quadrant-walk} below that $\mcl Z^\bc|_{(-\infty,0]}$ has the same law as the process obtained from $\mcl Z|_{(-\infty,0]}$ by conditioning $\mcl L|_{(-\infty,1]}$ to stay positive in the sense of~\cite{bd-conditioning} (but we will not need to use this latter fact).  
+%\footnote{To be more precise, one can define a walk $\wh{\mcl Z}^+ = (\wh{\mcl L}^+ , \wh{\mcl R}^+)$ with the law of $\mcl Z$ started from $(0,0)$ and conditioned so that $\mcl R(n)\geq 1$ for every $n\geq 1$ as follows. Let $\wh{\mcl Z}$ be a walk with the law of $\mcl Z$ started from $(0,0)$ conditioned so that $\wh{\mcl R}(n) \geq 0$ for every $n\geq 0$, as in~\eqref{eqn-cond-walk-rn} but with $\mcl R$ in place of $\mcl L$. Then let $\wh{\mcl Z}^+(0) = (0,0)$ and let $\wh{\mcl Z}^+(n) = \wh{\mcl Z}(n-1) + (0,1)$ for every $n\geq 1$. This definition makes sense since if $\wh{\mcl R}^+(n) \geq 1$ for each $n\geq 1$, then the first step of $\wh{\mcl Z}^+$ must be from $(0,0)$ to $(0,1)$. The walk $ \mcl Z^\bc |_{(-\infty,0]}$ has the same law as $(\wh{\mcl R}^+(-\cdot) , \wh{\mcl L}^+(-\cdot))$. }
+
+By Definition~\ref{def-kmsw} and Remark~\ref{remark-kmsw-infinite}, we can apply the KMSW procedure to $\mcl Z^\bc$ to produce an infinite bipolar-oriented triangulation $M^\bc$. As we will explain just below, $M^\bc$ has an infinite boundary, and all of its boundary edges are missing (i.e.\ it only has an infinite lower-left boundary); see Figure~\ref{fig-uihbot} for an illustration of $M^\bc$.
+
+We describe $M^\bc$ more precisely.
+For $k\in\BB Z$, let
+\eqb \label{eqn-uihbot-bdy-time}
+\tau_k^\bc := \min\left\{ n\in\BB Z  : \mcl L^\bc(n) =   k\right\}  .
+\eqe 
+By the definition of $\mcl Z^\bc$, $\{\tau_k^\bc\}_{k\in\BB Z}$ is a decreasing sequence of times and $\tau_0^\bc = 0$.
+By Assertion~\ref{item-lower-left} of Lemma~\ref{lem-kmsw-bdy}, for each $k\in\BB Z$, the time $\tau_k^\bc$ is the time when the triangle of $M^\bc$ whose boundary includes the $k$th  lower-left (missing) boundary edge of $M^\bc$ is added to $M^\bc$ by the KMSW procedure, with the lower-left boundary edges enumerated from west to east. Hence, the (missing) boundary edges are added from east to west by the KMSW procedure.  Since, a.s.,  
+\eqbn
+\liminf_{n\to\infty} \mcl L^\bc(n) = \liminf_{n\to\infty} \mcl R^\bc(n) = \liminf_{n\to - \infty} \mcl R^\bc(n) = -\infty,
+\eqen
+Lemma~\ref{lem-kmsw-bdy} and Remark~\ref{remark-kmsw-infinite} imply that a.s.\ all of the boundary edges of $M^\bc$ belong to the lower-left boundary. 
+
+Let $\{x^\bc_k\}_{k\in\BB Z}$ be the vertices along the (lower-left) boundary of $M^\bc$, enumerated so that $(x^\bc_{k},x^\bc_{k+1})$ is the edge corresponding to time $\tau_k^\bc$. Since, as explained above, the edges $\{(x^\bc_{k},x^\bc_{k+1})\}_{k\in\BB Z}$ are enumerated from west to east, the vertices $\{x_k^\bc\}_{k\in\BB Z}$ are also enumerated from west to east. 
+We write $e^\bc = (x^\bc_{0}, x^\bc_1)$ and call it the \textbf{root edge} of $M^\bc$. Note that here we are not respecting the usual convention that maps are rooted at $\lambda_0$, the reason being that $\lambda_0$ is not a boundary edge for $M^\bc$ (rather, its initial vertex is $x^\bc_0$ and its terminal vertex is not on the boundary). 
+Also note that $e^\bc$ is a missing edge of $M^\bc$.  
+ 
+\begin{defn} \label{def-uihbot}
+The \textbf{uniform infinite boundary-channeled half-plane bipolar-oriented triangulation} (UIBHBOT) is the edge-rooted triangulation with boundary $(M^\bc,e^\bc)$ defined just above.
+\end{defn}
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/fig-uihbot.pdf}  
+\caption{\label{fig-uihbot}  
+The UIBHBOT $M^\bc$ and the submap $M^\bc_{\tau_k^\bc , \infty} \eqD M_{0,\infty}$ for a typical value of $k\in\BB Z$. The KMSW procedure first explores the yellow region and then the grey region. The triangles containing a boundary edge are explored in east to west order. Also shown is the active edge for the KMSW procedure at time $\tau_k^\bc$ with the corresponding triangle having a (missing) boundary edge. Note that all the boundary edges of the UIBHBOT are missing. By, e.g., Proposition~\ref{prop-disk-bs-conv} below, each of the boundary vertices of the UIBHBOT has no incoming edges. 
+}
+\end{center}
+\end{figure}
+
+
+The reason for the name is that the UIHBHBOT arises as the Benjamini-Schramm local limit of certain uniform boundary-channeled bipolar-oriented triangulations, as defined in Definition~\ref{def-reverse-map}, around a uniformly chosen boundary edge (see Proposition~\ref{prop-disk-bs-conv} below). 
+For the purposes of proving Theorem~\ref{thm-busemann-property}, the main fact about the UIBHBOT which we need is the following non-trivial symmetry.
+
+
+
+
+
+
+
+
+
+
+\begin{prop} \label{prop-uihbot-sym} 
+Let $(M^\bc ,e^\bc)$ be the UIBHBOT.  
+Let $(\wt M^\bc , \wt e^\bc)$ be the directed, edge-rooted triangulation with missing boundary edges obtained from $(M^\bc,e^\bc)$ by applying an orientation-reversing homeomorphism $\BB C\to\BB C$. 
+Then $(\wt M^\bc , \wt e^\bc)$ has the same law as $(M^\bc ,e^\bc)$.  
+\end{prop}
+
+Recall that a planar map is viewed modulo \emph{orientation-preserving} homeomorphisms from $\BB C$ to $\BB C$.
+Applying an orientation-reversing homeomorphism to $(M^\bc , e^\bc)$ gives us a different planar map. 
+Proposition~\ref{prop-uihbot-sym} tells us that this new planar map has the same law as $(M^\bc,e^\bc)$. 
+
+In the setting of Proposition~\ref{prop-uihbot-sym}, each (non-missing) edge of $\wt M^\bc$ is equipped with the same orientation as the corresponding edge of $M^\bc$ (it is only the orientation of the plane which is reversed, not the orientation of the edges of the map). 
+
+Proposition~\ref{prop-uihbot-sym} is not obvious from the definition of the UIBHBOT in terms of the KMSW procedure. 
+Indeed, the KMSW encoding walk corresponding to $(\wt M^\bc , \wt e^\bc)$ is coupled with the original KMSW encoding walk $\mcl Z^\bc$ in a highly non-trivial way. 
+Reversing the orientation of $\BB C$ swaps west and east, so if $\{x^\bc_k\}_{k\in\BB Z}$ is the west to east ordered sequence of boundary vertices of $M^\bc$, as in the discussion just above~\eqref{def-uihbot}, then $\{x^\bc_{-k}\}_{k\in\BB Z}$ is the west to east ordered sequence of boundary vertices of $\wt M^\bc$. 
+
+We will prove Proposition~\ref{prop-uihbot-sym} in Section~\ref{sec-uihbot-sym} using a symmetry for finite boundary-channeled bipolar-oriented triangulations (Lemma~\ref{lem-bdy-reverse}) and a limiting argument. For the time being, we use Proposition~\ref{prop-uihbot-sym} to conclude the proof of Theorem~\ref{thm-busemann-property}. 
+
+\begin{lem} \label{lem-uihbot-future} 
+Let $(M^\bc , e^\bc)$ be the UIBHBOT (Definition~\ref{def-uihbot}). 
+For $k\in\BB Z$, let $\tau_k^\bc$ be as in~\eqref{eqn-uihbot-bdy-time} and let $\{x_k^\bc\}_{k\in\BB Z}$ be the sequence of boundary vertices as in the discussion just after~\eqref{eqn-uihbot-bdy-time}.
+Let $M^\bc_{\tau_k^\bc,\infty}$ be the submap of $M^\bc$ obtained by applying the KMSW procedure to $(\mcl Z^\bc(\cdot + \tau_k^\bc) - \mcl Z^\bc(\tau_k^\bc))|_{[0,\infty)}$. 
+Then $M_{\tau_k^\bc , \infty} \eqD M_{0,\infty}$. 
+Furthermore, for each $\el \leq k$, each directed path in $M^\bc$ from $x_{\el}^\bc$ to $\infty$ is contained in $M_{\tau_k^\bc,\infty}$. 
+\end{lem}
+\begin{proof}
+In the construction of $\mcl Z^\bc$ described at the beginning of Section~\ref{sec-busemann-sym}, the process $(\mcl Z^\bc(\cdot + \tau_k^\bc)- \mcl Z^\bc(\tau_k^\bc))|_{[0,\infty)} $ is obtained by concatenating the walk paths $\wt{\mcl Z}_j$ for $j \geq -k$. By the strong Markov property of $\mcl Z$, this implies that
+$(\mcl Z^\bc(\cdot + \tau_k^\bc)- \mcl Z^\bc(\tau_k^\bc))|_{[0,\infty)} \eqD \mcl Z|_{[0,\infty)}$.  Hence $M^\bc_{\tau_k^\bc , \infty} \eqD M_{0,\infty}$. 
+The statement that each directed path in $M^\bc$ from $x_\el^\bc$ to $\infty$ is contained in $M_{\tau_k^\bc,\infty}$ follows from a similar argument as in the $k\leq -1$ case of Lemma~\ref{lem-directed-contain}. 
+\end{proof}
+
+From Lemma~\ref{lem-uihbot-future}, we can obtain the analog of Theorem~\ref{thm-busemann} for the UIBHBOT. 
+ 
+
+\begin{prop} \label{prop-busemann-uihbot}
+Let $\{x_k^\bc\}_{k\in\BB Z}$ be the boundary vertices of the UIBHBOT as in the discussion just after~\eqref{eqn-uihbot-bdy-time}. There exists a unique function $\mcl X^\bc :  \BB Z \to \BB Z$, called the \textbf{Busemann function}, such that $\mcl X^\bc(0) = 0$ and the following is true. Let $k,k' \in \BB Z$ and let $\{w_j\}_{j\in\BB N}$ be a sequence of distinct vertices of $M^\bc$ such that for each $j\in\BB N$, each of $x_k^\bc$ and $x_{k'}^\bc$ can be joined to $w_j$ by a directed path in $M^\bc$. Then
+\eqb \label{eqn-busemann-lim-uihbot}
+\mcl X^\bc(k') -\mcl X^\bc(k) = \XDP_{M^\bc}(x_{k'} , w_j) - \XDP_{M^\bc}(x_{k } , w_j) ,\quad \text{for each sufficiently large $j\in\BB N$.}
+\eqe
+Furthermore, the increments $\mcl X^\bc(k) - \mcl X^\bc(k-1)$ are i.i.d., and if $\mcl X$ is the Busemann function for $M_{0,\infty}$ as in Theorem~\ref{thm-busemann}, then 
+\eqb \label{eqn-uihbot-busemann-law} 
+\mcl X^\bc(k) - \mcl X^\bc(k-1) \eqD   \mcl X(0) - \mcl X(-1) .
+\eqe  
+\end{prop} 
+\begin{proof}
+For $K \in\BB Z$, define the time $\tau_K^\bc$ and the map $M_{\tau_K^\bc,\infty}^\bc$ as in Lemma~\ref{lem-uihbot-future}. By Lemma~\ref{lem-uihbot-future}, $M^\bc_{\tau_K^\bc,\infty} \eqD M_{0,\infty}$ and for $ k \leq K$, each directed path in $M^\bc$ from $x_{ k}^\bc$ to $\infty$ is contained in $M^\bc_{\tau_K^\bc,\infty}$. 
+By applying Theorem~\ref{thm-busemann} to $M^\bc_{\tau_K^\bc,\infty}$, we find that there exists a unique $\mcl X^\bc : (-\infty,K]\cap\BB Z\to\BB Z$ satisfying~\eqref{eqn-busemann-lim-uihbot} for $k,k' \leq K$. 
+Furthermore, by applying Properties~\ref{item-busemann-ind} and~\ref{item-busemann-stationary} of Theorem~\ref{thm-busemann-property} (which we have already proven) to $M^\bc_{\tau_K^\bc , \infty}$, we find that the increments $\mcl X^\bc(k)-\mcl X^\bc(k-1)$ for $k \leq K$ are i.i.d.\ and have the same law as the increment $\mcl X(0) - \mcl X(-1)$. Since $K$ can be made arbitrarily large, this proves the proposition.  
+\end{proof}
+
+ 
+\begin{proof}[Proof of Theorem~\ref{thm-busemann-property}, Property~\ref{item-busemann-sym}]
+Let $(M^\bc,e^\bc)$ be the UIBHBOT and let $\mcl X^\bc$ be its Busemann function as in Proposition~\ref{prop-busemann-uihbot}. 
+By Proposition~\ref{prop-uihbot-sym}, the law of $(M^\bc,e^\bc)$ is invariant under applying an orientation-reversing homeomorphism from $\BB C$ to $\BB C$ (while keeping the directions of the edges fixed). Applying such an orientation-reversing homeomorphism has the effect of reversing the order of the boundary vertices of $M^\bc$, which by~\eqref{eqn-busemann-lim-uihbot} has the effect of replacing $\mcl X^\bc$ by its time reversal $\mcl X^\bc(-\cdot)$. Consequently, the increments of $\mcl X^\bc$ and its time reversal have the same law, i.e., $\mcl X^\bc(k) -\mcl X^\bc(k-1) \eqD \mcl X^\bc(k-1) - \mcl X^\bc(k)$. By~\eqref{eqn-uihbot-busemann-law}, this implies that $\mcl X (0) - \mcl X (-1) \eqD \mcl X (-1) - \mcl X (0)$. Since the negative-time increments of $\mcl X$ all have the same law (Property~\ref{item-busemann-stationary}), this implies Property~\ref{item-busemann-sym}. 
+\end{proof}
+
+
+
+
+
+\subsection{Proof of Proposition~\ref{prop-future-map-law}: Relation between the UIBOT and the UIQBOT}
+\label{sec-future-map-law}
+
+
+The idea of the proof of Proposition~\ref{prop-future-map-law} is to look at the excursions that the KMSW exploration $\lambda_n$ makes to the left and right of the leftmost directed path $\beta_0$ of~\eqref{eqn-north-flow-line}. In Lemma~\ref{lem-flow-line-times}, we give a description in terms of the KMSW encoding walk $\mcl Z$ of the times $n$ when $\lambda_n \in \wh M_{0,\infty}$ and times $n$ when $\lambda_n \in \wh M_{0,\infty}'$ (recall the definitions of $\wh M_{0,\infty}$ and $\wh M_{0,\infty}'$ from the beginning of Section~\ref{sec-busemann-setup}). We then concatenate the increments of $\mcl Z$ corresponding to times when $\lambda_n \in \wh M_{0,\infty}$ (resp.\ $\lambda_n \in \wh M_{0,\infty}'$) to obtain two KMSW encoding walks $\wh{\mcl Z}$ and $\wh{\mcl Z}'$ for $\wh M_{0,\infty}$ and $\wh M_{0,\infty}'$, respectively (Lemma~\ref{lem-quad-kmsw}). In Lemma~\ref{lem-quadrant-walk}, we describe the joint law of $(\wh{\mcl Z}, \wh{\mcl Z}')$, with the help of an elementary lemma about lazy random walks (Lemma~\ref{lem-lazy-walk-flip}). This description immediately yields Proposition~\ref{prop-future-map-law}. 
+
+We will often use in this section the following two aspects of the definitions of $\wh M_{0,\infty}$ and $\wh M'_{0,\infty}$: $(i)$ $\wh M_{0,\infty}$ is the submap of $M_{0,\infty}$ induced by the vertices of $M_{0,\infty}$ which are reachable by a directed path in $M_{0,\infty}$ started from the initial vertex $\lambda^-_0$; $(ii)$ the edges of the leftmost directed path $\beta_0$ of~\eqref{eqn-north-flow-line} are non-missing edges in $\wh M_{0,\infty}$ and missing edges in $\wh M'_{0,\infty}$.
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/fig-flow-line-times.pdf}  
+\caption{\label{fig-flow-line-times}  
+The times $N_k^R , N_k^L,$ and $N_{k+1}^R$ appearing in Lemma~\ref{lem-flow-line-times} and the active edges at these times. The KMSW procedure explores the light brown region, then the light blue region, then the light green region, and then the gray region.  
+}
+\end{center}
+\end{figure}
+
+
+
+\begin{lem} \label{lem-flow-line-times}
+Let $N_1^R = 0$. Inductively, for $k \in \BB N$, let $N_k^L$ be the smallest $n \geq N_k^R + 1$ for which $\lambda_n \notin \wh M_{0,\infty}$ (i.e., $\lambda_n \in \wh M_{0,\infty}'$) and let $N_{k+1}^R$ be the smallest $n \geq N_k^L + 1$ for which $\lambda_n \in \wh M_{0,\infty}$. Then
+\allb \label{eqn-flow-line-times} 
+N_k^L &= \min\left\{ n \geq N_k^R + 1 : \mcl L(n) = \mcl L(N_k^R) - 1 \right\} \notag\\
+N_{k+1}^R &= \min\left\{ n \geq N_k^L + 1 :  \mcl R(n) = \mcl R(N_k^L) - 1 \right\} .
+\alle
+In particular: 
+\begin{enumerate}[label=(\roman*),ref=(\roman*)]
+    \item\label{item:flow-line-times-1} At each of the times $N_k^{R}$ for $k\geq 2$, 
+    \begin{equation}\label{eq:ref-for-lat-disc2}
+        \mcl Z(N_k^R) - \mcl Z(N_k^R-1) = (1,-1),
+    \end{equation}
+     and the KMSW procedure for $M_{0,\infty}$ adds at time $N_k^R$ a new single non-missing edge (rather than a triangular face) to $M_{0,N_k^R-1}$. This edge is $\lambda_{N_k^R}$.
+    \item\label{item:flow-line-times-2} At each of the times $N_k^{L}$ for $k\geq 1$, 
+    \begin{equation}\label{eq:ref-for-lat-disc}
+        \mcl Z(N_k^L) - \mcl Z(N_k^L-1) = (-1,0),
+    \end{equation}
+     and the KMSW procedure for $M_{0,\infty}$ creates a triangular face $T$ contained in $\wh M_{0,\infty}'$ \jb{whose left boundary consists of  the (new active) edge $\lambda_{N_k^L}$ and whose right boundary consist of the edge $\lambda_{ N_k^R - 1}$ followed by the (previously active) edge $ \lambda_{N_k^L-1}$ along the path $\beta_0$.} \jb{For $k=1$, the edge $\lambda_{N_k^R-1}$ in this description is replaced by the missing boundary edge of $M_{0,\infty}$ immediately to the west of $\lambda_0$.}
+\end{enumerate}
+ 
+\end{lem}
+
+
+\begin{proof}
+The lemma is essentially a re-statement of~\cite[Lemma 2.1]{ghs-bipolar}, but~\cite{ghs-bipolar} has a slightly different setup as compared to this paper, so we will give a proof. Our proof is based on the forward KMSW bijection, in contrast to~\cite{ghs-bipolar} which uses the reverse KMSW bijection.  
+See Figure~\ref{fig-flow-line-times} for an illustration. 
+
+We proceed by induction on $k$. Assume that $ k\in \BB N$ and the claimed description of the time $N_k^R$ has been proven.  
+Let $x$ be the vertex on the boundary of $M_{N_k^R,\infty}$ lying immediately to the west of the initial vertex $\lambda^-_{N_k^R}$ of $\lambda_{N_k^R}$. We claim that $x \notin \wh M_{0,\infty}$. 
+For $k = 1$, in which case $N_1^R = 0$, the claim follows from the fact that $\beta_0$ cannot hit the boundary of $M_{0,\infty}$ strictly to the west of its initial vertex $\lambda^-_0$, which in turn follows from the fact that vertices on the left boundary of $M_{0,\infty}$ have no incoming edges in $M_{0,\infty}$ (Lemma~\ref{lem-uibot-bdy}).
+  
+If $k\geq 2$, then~\eqref{eqn-flow-line-times} with $k-1$ in place of $k$ implies \eqref{eq:ref-for-lat-disc2} since $\mcl Z$ has increments in $\{(1,-1), (-1,0) , (0,1)\}$.
+
+By the KMSW procedure, this means that at time $N_k^R$ we add a new non-missing edge (rather than a triangular face) to $M_{0,N_k^R-1}$. This edge is $\lambda_{N_k^R}$.
+By the definition of $N_k^R$, the edge $\lambda_{N_k^R}$ lies in $\wh M_{0,\infty}$. Furthermore, the edge on the boundary of $M_{N_k^R , \infty}$ immediately to the west of $\lambda_{N_k^R}$ is $\lambda_{N_k^R-1}$, which (by the definition of $N_k^R$) is not in $\wh M_{0,\infty}$. 
+Hence $\lambda_{N_k^R-1} = (x, \lambda^-_{N_k^R}) \notin \mcl E(\wh M_{0,\infty})$ and so $x \notin \mcl V(\wh M_{0,\infty})$. 
+ 
+By the definition of $N_k^L$, the time $N_k^L$ is at most the first time $n\geq N_k^R+1$ at which $x$ is a vertex of $\lambda_n$. From Assertion~\ref{item-lower-left} of Lemma~\ref{lem-kmsw-bdy} (applied to the walk $(\mcl Z(N_k^R+\cdot) - \mcl Z(N_k^R))|_{[0,\infty)}$ and the corresponding map $M_{N_k^R,\infty}$), this time is 
+\eqb \label{eqn-flow-line-candidate-L}
+ \min\left\{ n \geq N_k^R + 1 : \mcl L(n) = \mcl L(N_k^R) - 1 \right\} .
+\eqe 
+Conversely, assume that $n\geq N_k^R + 1$ and $n$ is strictly smaller than the time~\eqref{eqn-flow-line-candidate-L}.  
+ We make the following preliminary observation: Fix $m\geq 0$. Let $N>m$ be the first time such that $\mcl L(N) < \mcl L(m)$. Thanks to Assertion~\ref{item-lower-left} of Lemma~\ref{lem-kmsw-bdy} (applied to the walk $(\mcl Z(m+\cdot) - \mcl Z(m))|_{[0,N-1)}$ and the corresponding map $M_{m,N-1}$), the map $M_{m,N-1}$ does not have any edge on the lower-left boundary.
+Hence, the vertex $\lambda^-_{m}$  remains on the lower-left boundary of the map $M_{m',\infty}$ for all times $m'$ such that $m\leq m'<N$.
+
+Since we assume that $n$ is strictly smaller than the time~\eqref{eqn-flow-line-candidate-L}, we deduce from the latter observation that $\lambda^-_{N_k^R}$ lies on the lower-left boundary of $M_{n,\infty}$, i.e.\ to the boundary to the west of $\lambda_n$ (possibly $\lambda^-_{N_k^R}$ is the initial vertex of $\lambda_{n}$).
+Moreover, there is a directed path in $M_{0,\infty}$ from $\lambda^-_{N_k^R}$ to the initial vertex of $\lambda_n$, namely a segment of the boundary of $M_{n,\infty}$. Therefore, $\lambda_n \in \wh M_{N_k^R,\infty}$ because $\wh M_{N_k^R,\infty}$ is, by definition, the submap of $M_{N_k^R,\infty}$ induced by the vertices of $M_{N_k^R,\infty}$ which are reachable by a directed path in $M_{N_k^R,\infty}$ started from the initial vertex $\lambda^-_{N_k^R}$. Since $\wh M_{N_k^R,\infty}\subset \wh M_{0,\infty}$, we conclude that $n < N_k^L$. Hence $N_k^L$ is equal to the time~\eqref{eqn-flow-line-candidate-L}, as stated in \eqref{eqn-flow-line-times}, and we also proved Assertion~\ref{item:flow-line-times-1}.
+
+
+
+\medskip
+
+Now we consider $N_{k+1}^R$. Let $y$ be the vertex on the boundary of $M_{N_k^L,\infty}$ lying immediately to the east of the terminal vertex $\lambda^+_{N_k^L}$ of $\lambda_{N_k^L}$. By the description of $N_k^L$ proven just above, we have \eqref{eq:ref-for-lat-disc} since $\mcl Z$ has increments in $\{(1,-1), (-1,0) , (0,1)\}$.
+By the KMSW procedure, at time $N_k^L$, we add a triangle with two of its edges on the boundary of $M_{N_k^L-1 ,\infty}$, and $\lambda_{N_k^L}$ is the other edge of this triangle. In particular, $\lambda^+_{N_k^L}$ is equal to $\lambda^+_{N_k^L-1}$, which is in $ \wh M_{0,\infty}$. Since $\lambda_{N_k^L} \notin \wh M_{0,\infty}$, the vertex $\lambda^+_{N_k^L}$ must in fact lie on the left boundary $\beta_0$ of $\wh M_{0,\infty}$. Furthermore, we note the following fact for future reference: since $\beta_0$ cannot cross the left or right boundaries of $M_{N_k^L,\infty}$, the part of $\beta_0$ contained in $M_{N_k^L,\infty}$ consists only of edges of $\beta_0$ traversed after it hits $\lambda^+_{N_k^L}$. 
+
+The edge $(\lambda^+_{N_k^L} , y)$ is directed, and so, since $\lambda^+_{N_k^L} \in \wh M_{0,\infty}$, this edge also belongs to $\wh M_{0,\infty}$.
+By the definition of $N_{k+1}^R$, we thus have that $N_{k+1}^R$ is at most the first time $n\geq N_k^L + 1$ for which $\lambda_n = (\lambda^+_{N_k^L} , y)$. By Assertion~\ref{item-lower-right} of Lemma~\ref{lem-kmsw-bdy} (applied to the walk $(\mcl Z(N_k^L+\cdot) - \mcl Z(N_k^L))|_{[0,\infty)}$ and the corresponding map $M_{N_k^L,\infty}$), this time is 
+\eqb \label{eqn-flow-line-candidate-R}
+\min\left\{ n \geq N_k^L + 1 :  \mcl R(n) = \mcl R(N_k^L) - 1 \right\} . 
+\eqe
+
+Conversely, if $n\geq N_k^L + 1$ and $n$ is strictly smaller than the time~\eqref{eqn-flow-line-candidate-R}, 
+then $\lambda^+_{N_k^L}$ lies on the lower-left boundary of $M_{n ,\infty}$, i.e.\ to the boundary to the east of $\lambda_{ n }$ (possibly $\lambda^+_{N_k^L}$ is the terminal vertex of $\lambda_{n}$); this follows using the same idea we used below \eqref{eqn-flow-line-candidate-L}. 
+We also make the following observation for future reference: the segment of the boundary of $M_{n  ,\infty}$ from $\lambda^+_{n }$ to $\lambda^+_{N_k^L}$ is a directed path between these two vertices in $M_{0,\infty}$. Since the orientation on $\uibot$ is acyclic, there is no directed path in $\uibot$ from $\lambda^+_{N_k^L}$ to $\lambda^+_{n }$. Since $(\lambda^-_{n} , \lambda^+_{n})$ is directed, there is also no directed path in $\uibot$ from $\lambda^+_{N_k^L}$ to $\lambda^-_{n }$.
+
+
+We now show that $N_{k+1}^R> n$. Since $\lambda_{N_{k+1}^R-1} \notin \wh M_{0,\infty}$, $\lambda_{N_{k+1}^R} \in \wh M_{0,\infty}$, and $\lambda_{N_{k+1}^R-1}$ and $\lambda_{N_{k+1}^R}$ share a vertex, at least one of the vertices of $\lambda_{N_{k+1}^R}$ must lie on $\beta_0$ (we will see a posteriori that $\lambda_{N_{k+1}^R}^-$ has to be the shared vertex, but for the moment it may be $\lambda_{N_{k+1}^R}^-$ or $\lambda_{N_{k+1}^R}^+$). As we noted at the end of the paragraph after~\eqref{eq:ref-for-lat-disc}, $\lambda^+_{N_k^L}$ is the first vertex of $M_{N_k^L,\infty}$ hit by $\beta_0$. So, one of the vertices of $\lambda_{N_{k+1}^R}$ is hit by $\beta_0$ after $\lambda^+_{N_k^L}$. Since $\beta_0$ is a directed path, this gives a directed path from $\lambda^+_{N_k^L}$ to either $ \lambda^-_{N_{k+1}^R} $ or $ \lambda^+_{N_{k+1}^R} $, which combined with the result in the previous paragraph shows that $N_{k+1}^R> n$. Hence $N_{k+1}^R$ is equal to the time~\eqref{eqn-flow-line-candidate-R}, as stated in \eqref{eqn-flow-line-times}, and we also proved Assertion~\ref{item:flow-line-times-2}.
+\end{proof}
+
+ 
+
+
+
+We will now describe the KMSW encoding walks for the maps $\wh M_{0,\infty}$ and $\wh M_{0,\infty}'$ in terms of $\mcl Z$.
+For $m \in \BB N_0$, let $S_m , S_m' \in \BB N_0$ be the smallest integers such that
+\eqb \label{eqn-walk-quadrant-time}
+m = \#\left\{ \jb{1 \leq} n \leq S_m : \lambda_n \in \wh M_{0,\infty} \right\}
+  = \#\left\{ \jb{1 \leq} n \leq S_m' : \lambda_n \in \wh M_{0,\infty}' \right\}.
+\eqe
+Define $\wh{\mcl Z} = (\wh{\mcl L}, \wh{\mcl R}) : \BB N_0 \to \jb{\BB Z^2}$ by $\wh{\mcl Z}(0) = (0,0)$ and
+\eqb \label{eqn-walk-quadrant}
+\wh{\mcl Z}(m) - \wh{\mcl Z}(m-1) := \mcl Z(S_m) - \mcl Z(S_m - 1), \quad\forall m\in\BB N.
+\eqe
+In other words, $\wh{\mcl Z}(m)$ is obtained by summing the first $m$ increments of $\mcl Z$ corresponding to times \jb{$n\geq 1$} such that $\lambda_n \in \wh M_{0,\infty}$.
+
+Similarly, with $N_k^L$ as in Lemma~\ref{lem-flow-line-times}, we define $\wh{\mcl Z}' = (\wh{\mcl L}', \wh{\mcl R}') : \BB N_0 \to \BB Z$ so that $\wh{\mcl Z}'(0) = (0,0)$ and
+\eqb  \label{eqn-walk-quadrant'}
+\wh{\mcl Z}'(m) - \wh{\mcl Z}'(m-1) := 
+\begin{cases}
+\mcl Z(S'_m) - \mcl Z(S'_m - 1)  ,\quad  S'_m\notin \{N_k^L\}_{k \in \BB N} \\
+(0,1)  ,\qquad\qquad\qquad\quad\,\,\,\,  S'_m\in \{N_k^L\}_{k \in \BB N}  ,
+\end{cases}   
+\quad\forall m\in\BB N .
+\eqe 
+In other words, $\wh{\mcl Z}'(m)$ is obtained by summing the first $m$ increments of $\mcl Z$ corresponding to times $n$ such that $\lambda_n \in \wh M_{0,\infty}'$, except that for each of the times $N_k^L$, we replace the corresponding increment 
+$\mcl Z(N_k^L) - \mcl Z(N_k^L-1) = (-1,0)$ by $(0,1)$. The reason we do this is explained in the proof of the next lemma.
+
+
+\begin{lem} \label{lem-quad-kmsw}
+The maps $\wh M_{0,\infty}$ and $\wh M_{0,\infty}'$ are obtained by applying the KMSW procedure to the walks $\wh{\mcl Z}$ and $\wh{\mcl Z}'$, respectively\jb{, with the initial edge in the second construction subsequently declared to be missing}.
+\end{lem}
+\begin{proof}
+\jb{For the construction from $\wh{\mcl Z}'$, identify the initial edge with the missing boundary edge of $M_{0,\infty}$ immediately to the west of $\lambda_0$, temporarily oriented from $x_{-1}$ to $x_0$. The first increment $(0,1)$ creates the triangle explored at time $N_1^L$, whose new active edge is $\lambda_{N_1^L}$ and whose other missing edge lies on $\beta_0$. After carrying out the KMSW procedure, we declare the initial edge to be missing.}
+
+The fact that $\wh{\mcl Z}$ (resp.\ $\wh{\mcl Z}'$) is the correct KMSW walk for $\wh M_{0,\infty}$ (resp.\ $\wh M_{0,\infty}'$) is obvious when $S_m\notin \{N_k^R\}_{k \geq 2}$ (resp.\ $S'_m\notin \{N_k^L\}_{k \geq 1}$), i.e. when the KMSW exploration of $M_{0,\infty}$ is not crossing $\beta_0$.
+We now justify why the definitions in \eqref{eqn-walk-quadrant} and \eqref{eqn-walk-quadrant'} are the correct definitions also when $S_m\in \{N_k^R\}_{k \geq 2}$ and  $S'_m\in \{N_k^L\}_{k \geq 1}$. We first look at the case $S'_m\in \{N_k^L\}_{k \geq 1}$.
+
+By Assertion~\ref{item:flow-line-times-2} of Lemma~\ref{lem-flow-line-times}, at each of the times $N_k^L$ for \jb{$k\geq2$},, the KMSW procedure for $M_{0,\infty}$ creates a triangular face $T$ contained in $\wh M_{0,\infty}'$ whose boundary consists of the edge $\lambda_{N_k^R - 1}$, the (new active) edge $\lambda_{N_k^L}$, and the (previously active) edge $e = \lambda_{N_k^L-1}$ along the path $\beta_0$; see the triangle to the west of $\beta_0$ in the light-blue region in Figure~\ref{fig-flow-line-times}. Now, since the edges along $\beta_0$ are missing edges in $\wh M_{0,\infty}'$, the KMSW procedure for $\wh M_{0,\infty}'$ never activates the missing edge $e$. On the other hand,  the KMSW procedure for $\wh M_{0,\infty}'$ adds the  triangular face $T$ by adding it directly to the edge $\lambda_{N^R_k-1}$ and creating the new (non-missing) edge $\lambda_{N^L_k}$ and the new (missing) edge $e$. This corresponds to a $(0,1)$ step for the KMSW encoding walk of $\wh M_{0,\infty}'$ (instead of a $(-1,0)$ step for the KMSW encoding walk of $ M_{0,\infty}$).
+
+We finally explain why, for the walk $\wh{\mcl Z}$ in \eqref{eqn-walk-quadrant}, we do not have to make a modification similar to the one we had to make for $\wh{\mcl Z}'$ in \eqref{eqn-walk-quadrant'}.  
+By Assertion~\ref{item:flow-line-times-1} of Lemma~\ref{lem-flow-line-times}, at each of the times $N_k^R$ for $k\geq 2$, the KMSW procedure for $M_{0,\infty}$ adds at time $N_k^R$ a new single non-missing edge (rather than a triangular face) to $M_{0,N_k^R-1}$. This edge is $\lambda_{N_k^R}$; see the pink edge on the lower boundary of the light-blue region in Figure~\ref{fig-flow-line-times}. Now, noting that the KMSW procedure for $\wh M_{0,\infty}$ must add the edge $\lambda_{N_k^R}$ using the same procedure, i.e.\ adding a new single non-missing edge (rather than a triangular face), we get that the step (1,-1) taken by the $\mcl Z$ walk is the correct step also for the $\wh{\mcl Z}$ walk.
+This completes the proof of the lemma.
+\end{proof}
+
+
+
+ 
+ 
+The walks $\wh{\mcl Z}$ and $\wh{\mcl Z}'$ can equivalently be described in terms of the times $N_k^R , N_k^L$ for $k\geq 1$ defined in Lemma~\ref{lem-flow-line-times}. Indeed, by definition of $N_k^R $ and $ N_k^L$, the collections of times $n$ such that $\lambda_n\in\wh M_{0,\infty}$ and $\lambda_n\in\wh M'_{0,\infty}$ are respectively
+\eqb  \label{eqn-quad-pre}
+%\lambda^{-1}(\wh M_{0,\infty}) = 
+\bigcup_{k=1}^\infty [N_k^R , N_k^L-1]  \cap\BB Z    \quad \text{and} \quad
+%\lambda^{-1}( \wh M_{0,\infty}') =
+\bigcup_{k=1}^\infty [N_k^L , N_{k+1}^R-1] \cap\BB Z .
+\eqe   
+By~\eqref{eqn-walk-quadrant} and~\eqref{eqn-quad-pre}, $\wh{\mcl Z}$ can be obtained by concatenating the random walk paths 
+\begin{equation}\label{eqn-quad-pre2}
+    \mcl Z|_{[0,N_1^L-1]}\qquad\text{and}\qquad\left(\mcl Z(\cdot + N_k^R-1) - \mcl Z(N_k^R-1)\right)|_{[0,N_k^L - N_k^R]},\quad \text{for } k \geq 2.
+\end{equation}
+That is, to get $\wh{\mcl Z}(m)$ we sum the first $m$ increments of these paths in order. Similarly, by~\eqref{eqn-walk-quadrant'} and~\eqref{eqn-quad-pre},  $\wh{\mcl Z}'$ can be obtained by concatenating the random walk paths 
+\begin{equation}\label{eqn-quad-pre3}
+\left(\mcl Z(\cdot + N_k^L-1) - \mcl Z(N_k^L-1) + (1,1) \,\BB 1_{[1,\infty)}(\cdot)\right)|_{[0,N_{k+1}^R - N_k^L]}  \quad\text{for }k\geq 1 .
+\end{equation}
+Here, adding $(1,1) \,\BB 1_{[1,\infty)}(\cdot)$ is equivalent to replacing the first walk step $\mcl Z(N_k^L) - \mcl Z(N_k^L-1)\stackrel{\eqref{eq:ref-for-lat-disc}}{=}(-1,0)$ of each walk path by $(0,1)$; which accounts for the special rule at the times $N_k^L$ in~\eqref{eqn-walk-quadrant'}. 
+
+ 
+
+
+
+The following lemma is the key input in the proof of Proposition~\ref{prop-future-map-law}. 
+ 
+ 
+ 
+\begin{lem} \label{lem-quadrant-walk}
+The walks $\wh{\mcl Z}$ and $\wh{\mcl Z}'$ of~\eqref{eqn-walk-quadrant} and~\eqref{eqn-walk-quadrant'} are independent. The walk $\wh{\mcl Z}$ has the same law as the walk obtained by conditioning $\mcl Z$ so that its first coordinate stays non-negative (defined as in~\eqref{eqn-cond-walk-rn}). As for the walk $\wh{\mcl Z}'$, we have $\wh{\mcl Z}'(0) = (0,0)$, $\wh{\mcl Z}'(1) = \jb{(0,1)}$, and $(\wh{\mcl Z}'(\cdot + 1) - \wh{\mcl Z}'(1))|_{[0,\infty)}$ has the same law as the walk obtained by conditioning $\mcl Z$ so that its second coordinate stays non-negative (defined as in~\eqref{eqn-cond-walk-rn} with $\mcl R$ in place of $\mcl L$).
+\end{lem}
+
+For the proof of Lemma~\ref{lem-quadrant-walk}, we need the following random walk analog of Pitman's theorem for Brownian motion.
+
+
+
+
+
+
+\begin{lem} \label{lem-lazy-walk-flip}
+Let $\mcl L$ be a random walk \jbb{started from $0$} with i.i.d.\
+increments which are uniform on $\{-1,0,1\}$.
+For $n\in\jbb{\BB N_0}$, define
+\eqb
+\wh{\mcl L}(n) := \mcl L(n)
+- 2 \min_{j \in [0,n]\cap\BB Z} \mcl L(j).
+\eqe
+In words, to obtain $\wh{\mcl L}$, every time $\mcl L$ attains
+a \jbb{new} running minimum (at which time it has a $-1$ step),
+we flip the $-1$ step to a $+1$ step.
+Then $\wh{\mcl L}$ is a random walk started from 0 and
+conditioned to stay non-negative in the sense
+of~\cite{bd-conditioning} (see~\eqref{eqn-cond-walk-rn}).
+\end{lem}
+\begin{proof}
+\jbb{For $n\in\BB N_0$, let} $\mcl W_n$ be the set of
+$n$-step paths $\frk L : [0,n]\cap\BB Z \to \BB Z$ such that
+$\frk L(0)=0$ and $\frk L(j)-\frk L(j-1)\in\{-1,0,1\}$
+for each $j\in\{1,\dots,n\}$.
+Let $\wh{\mcl W}_n$ be the set of $\frk L\in\mcl W_n$ such
+that $\frk L(j)\geq0$ for each $j\in\{0,\dots,n\}$.
+We define a function $\Phi_n:\mcl W_n\to\wh{\mcl W}_n$ by
+\eqbn
+\Phi_n\frk L(j)
+:= \frk L(j)-2\min_{i\in[0,j]\cap\BB Z}\frk L(i).
+\eqen
+In words, to obtain $\Phi_n\frk L$, every time $\frk L$
+attains a \jbb{new} running minimum (at which time it has
+a $-1$ step), we flip the $-1$ step to a $+1$ step.
+
+For $\wh{\frk L}\in\wh{\mcl W}_n$ and
+$k\in\{0,\dots,\wh{\frk L}(n)\}$, we also define
+$\Psi_{n,k}\wh{\frk L}\in\mcl W_n$ by
+\eqbn
+\Psi_{n,k}\wh{\frk L}(j)
+:= \wh{\frk L}(j)
+-2\min\left\{k,\min_{i\in[j,n]\cap\BB Z}\wh{\frk L}(i)\right\}.
+\eqen
+In words, to obtain $\Psi_{n,k}\wh{\frk L}$, for
+$r\in\{0,\dots,k-1\}$, we look at the last time that
+$\wh{\frk L}$ hits $r$ before time $n$,
+\jbb{and flip the $+1$ step immediately after this time
+to a $-1$ step.}
+
+From the step-flipping descriptions of $\Phi_n$ and
+$\Psi_{n,k}$, for any $\wh{\frk L}\in\wh{\mcl W}_n$ and
+$k\in\{0,\dots,\wh{\frk L}(\jbb{n})\}$, we have
+$\Phi_n\Psi_{n,k}\wh{\frk L}=\wh{\frk L}$.
+Furthermore, if $\jbb{\frk L}\in\mcl W_n$ and
+$\jbb{k=-\min_{j\in[0,n]\cap\BB Z}\frk L(j)}$, then
+$\Psi_{n,k}\Phi_n\frk L=\frk L$.
+These two facts imply that if
+$\wh{\frk L}\in\wh{\mcl W}_n$, then
+\eqbn
+\Phi_n^{-1}\wh{\frk L}
+=
+\left\{\Psi_{n,k}\wh{\frk L}:
+k\in\{0,\dots,\wh{\frk L}(n)\}\right\}.
+\eqen
+\jbb{These preimages are distinct, since
+$(\Psi_{n,k}\wh{\frk L})(n)=\wh{\frk L}(n)-2k$.}
+Consequently,
+$\#\Phi_n^{-1}\wh{\frk L}=\wh{\frk L}(n)+1$.
+
+For each $n\in\jbb{\BB N_0}$, the walk
+$\mcl L|_{[0,n]}$ is a uniform sample from $\mcl W_n$.
+We have
+$\wh{\mcl L}|_{[0,n]}=\Phi_n(\mcl L|_{[0,n]})$,
+so the previous paragraph implies that
+$\wh{\mcl L}|_{[0,n]}$ is sampled from the uniform measure
+on $\wh{\mcl W}_n$ weighted by $\wh{\frk L}(n)+1$.
+By the definition~\eqref{eqn-cond-walk-rn}, this means that
+$\wh{\mcl L}$ is the walk obtained by conditioning
+$\mcl L$ to stay non-negative.
+\end{proof}
+ 
+
+\begin{proof}[Proof of Lemma~\ref{lem-quadrant-walk}]
+By Lemma~\ref{lem-flow-line-times} and the strong Markov property, the sequences of random walk paths
+\eqb \label{eqn-quad-increment}
+\left\{ \left(\mcl Z(\cdot + N_k^L) - \mcl Z(N_k^L)\right)|_{[0,N_{k+1}^R - N_k^L]} \right\}_{k\geq 1}
+\quad \text{and} \quad
+\left\{ \left(\mcl Z(\cdot + N_k^R) - \mcl Z(N_k^R)\right)|_{[0,N_k^L - N_k^R]} \right\}_{k\geq 1}
+\eqe
+are independent. By definition of $N_k^L$ and $N_k^R$ in Lemma~\ref{lem-flow-line-times}, the first (resp.\ second) sequence in~\eqref{eqn-quad-increment} has the law of a collection of i.i.d.\ samples from the law of $\mcl Z$ stopped at the first time that $\mcl R$ (resp.\ $\mcl L$) hits $-1$.
+Consequently, concatenating the elements of the first (resp.\ second) sequence in~\eqref{eqn-quad-increment} in order gives a walk $\rng{\mcl Z}' = (\rng{\mcl L}',\rng{\mcl R}')$ (resp.\ $\rng{\mcl Z} = (\rng{\mcl L},\rng{\mcl R})$) with the same law as $\mcl Z|_{[0,\infty)}$. Furthermore, the walks $\rng{\mcl Z}$ and $\rng{\mcl Z}'$ are independent.
+
+The $k$th path $\left(\mcl Z(\cdot + N_k^L) - \mcl Z(N_k^L)\right)|_{[0,N_{k+1}^R - N_k^L]}$ from the first sequence in~\eqref{eqn-quad-increment} coincides with the segment of $\rng{\mcl Z}'$ between the first time that $\jb{\rng{\mcl R}'}$ hits $-(k-1)$ and the first time that $\jb{\rng{\mcl R}'}$ hits $-k$.
+Similarly, the $k$th path $\left(\mcl Z(\cdot + N_k^R) - \mcl Z(N_k^R)\right)|_{[0,N_k^L - N_k^R]}$ from the second sequence in~\eqref{eqn-quad-increment} coincides with the segment of $\rng{\mcl Z}$ between the first time that $\rng{\mcl L}$ hits $-(k-1)$ and the first time that $\rng{\mcl L}$ hits $-k$.
+
+From \eqref{eq:ref-for-lat-disc2} and \eqref{eq:ref-for-lat-disc} in Lemma~\ref{lem-flow-line-times}, we have that the last step of the two paths
+\[
+\left(\mcl Z(\cdot + N_k^L) - \mcl Z(N_k^L)\right)|_{[0,N_{k+1}^R - N_k^L]}
+\qquad\text{and}\qquad
+\left(\mcl Z(\cdot + N_k^R) - \mcl Z(N_k^R)\right)|_{[0,N_k^L - N_k^R]}
+\]
+are respectively
+\[
+\mcl Z(N_{k+1}^R) - \mcl Z(N_{k+1}^R-1) = (1,-1)
+\qquad\text{and}\qquad
+\mcl Z(N_k^L) - \mcl Z(N_k^L-1) = (-1,0).
+\]
+Hence, recalling \eqref{eqn-quad-pre3}, $\wh{\mcl Z}'$ can be obtained from $\rng{\mcl Z}'$ in the following manner. We set $\wh{\mcl Z}'$ to be the walk starting at $(0,0)$, taking a first $\jb{(0,1)}$ step (this is because the first walk path in \eqref{eqn-quad-pre3} has an additional starting $\jb{(0,1)}$ step compared to the first walk path in the first sequence in \eqref{eqn-quad-increment}), and then exactly following the steps of the following modified version of $\rng{\mcl Z}'$. For each of the times at which $\rng{\mcl R}'$ attains a \jb{new} running minimum, replace the corresponding step $\mcl Z(N_{k+1}^R) - \mcl Z(N_{k+1}^R-1)=(1,-1)$, which is the last step of the $k$th path in the first sequence in~\eqref{eqn-quad-increment}, by the step $\mcl Z(N_{k+1}^L) - \mcl Z(N_{k+1}^L-1) + (1,1)=(0,1)$, which is the first step of the $k+1$th excursion in~\eqref{eqn-quad-pre3}.
+
+Similarly, recalling \eqref{eqn-quad-pre2}, we find that $\wh{\mcl Z}$ can be obtained from $\rng{\mcl Z}$ in the following manner. For each of the times at which $\rng{\mcl L}$ attains a \jb{new} running minimum, replace the corresponding step $\mcl Z(N_k^L) - \mcl Z(N_k^L-1)=(-1,0)$, which is the last step of the $k$th excursion in the second sequence in~\eqref{eqn-quad-increment}, by the step $\mcl Z(N_{k+1}^R) - \mcl Z(N_{k+1}^R-1)=(1,-1)$, which is the first step of the $k+1$th excursion in~\eqref{eqn-quad-pre2}. Note that in this case we do not need to do any special modification for the first step of the walk since the first step of the first walk path in \eqref{eqn-quad-pre2} is $\mcl Z(1)-\mcl Z(0)$ and the first step of the first walk path in the second sequence in \eqref{eqn-quad-increment} is $\mcl Z(N_1^R+1)-\mcl Z(N_1^R)=\mcl Z(1)-\mcl Z(0)$ since $N_1^R=0$ by Lemma~\ref{lem-flow-line-times}.
+
+Since $\rng{\mcl Z}$ and $\rng{\mcl Z}'$ are independent and $\wh{\mcl Z}$ and $\wh{\mcl Z}'$ are functions of $\rng{\mcl Z}$ and $\rng{\mcl Z}'$, respectively, $\wh{\mcl Z}$ and $\wh{\mcl Z}'$ are independent.
+
+The marginal law of $\rng{\mcl R}'$ is that of a random walk with i.i.d.\ increments each sampled uniformly from $\{-1,0,1\}$. Therefore, the \jb{construction above} together with Lemma~\ref{lem-lazy-walk-flip} implies that \jb{$(\wh{\mcl R}'(\cdot+1)-1)|_{[0,\infty)}$ has the same law as $\mcl R$ conditioned to stay non-negative, while $\wh{\mcl R}'(0)=0$ and $\wh{\mcl R}'(1)=1$.} Since the steps of $\wh{\mcl R}'$ determine the steps of $\wh{\mcl L}'$, this implies that $\wh{\mcl Z}'$ has the desired law.
+Similarly, we obtain that $\wh{\mcl Z}$ has the desired law.
+\end{proof}
+
+
+
+
+\begin{proof}[Proof of Proposition~\ref{prop-future-map-law}] 
+Thanks to Lemma~\ref{lem-quad-kmsw}, the maps $\wh M_{0,\infty}$ and $\wh M_{0,\infty}'$ can be built using the KMSW procedure on the walks $\wh{\mcl Z}$ and $\wh{\mcl Z}'$ of Lemma~\ref{lem-quadrant-walk}, respectively. Hence, Lemma~\ref{lem-quadrant-walk} implies that $\wh M_{0,\infty}$ and $\wh M_{0,\infty}'$ are independent.  Furthermore, by Definition~\ref{def-uiqbot} and the description of the law of $\wh{\mcl Z}$ from Lemma~\ref{lem-quadrant-walk}, we get that $\wh M_{0,\infty}$ has the law of the UIQBOT. 
+\end{proof}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\subsection{Proof of Proposition~\ref{prop-uihbot-sym}: Symmetry for the UIBHBOT}
+\label{sec-uihbot-sym}
+
+Recall the set of boundary-channeled bipolar-oriented triangulations $\mcl M_{\el,r}^\bc$ with $\el$ left boundary edges and $r$ right boundary edges from Definition~\ref{def-reverse-map}.
+For $n\in\jb{\BB N_0}$, let $\mcl M_{\el,r}^\bc(n)$ be the set of maps in $\mcl M_{\el,r}^\bc$ having $n$ non-boundary edges.
+To prove Proposition~\ref{prop-uihbot-sym}, we will first show that the UIBHBOT arises as the local limit of uniformly sampled elements of $\mcl M_{\el,1}^\bc(n)$. Proposition~\ref{prop-uihbot-sym} will then be an easy consequence of the left/right symmetry property of $\mcl M_{\el,r}^\bc$ (Lemma~\ref{lem-bdy-reverse}).
+
+The following proposition justifies the terminology in Definition~\ref{def-uihbot}.
+
+\begin{prop} \label{prop-disk-bs-conv}
+Let $\{\el_n\}_{n\in\BB N}$ be a sequence of positive integers. Assume there exists $A > 1$ such that $\el_n \in [A^{-1} n^{1/2}, A n^{1/2}]$ for each $n\in\BB N$. \jb{Assume also that $n-\el_n\in3\BB N_0$ for every $n\in\BB N$.}
+For $n\in\BB N$, let $M_n^\bc$ be the map obtained by starting with a uniform sample from $\mcl M_{\el_n+1,1}^\bc(n-1)$ (as defined just above), then declaring all of its left boundary edges, except for the left boundary edge whose terminal vertex is the sink vertex, to be missing.
+Conditional on $M_n^\bc$, let $e_n^\bc$ be a uniform sample from the $\el_n$ missing edges on the (lower-left) boundary of $M_n^\bc$.
+Then $(M_n^\bc,e_n^\bc)$ converges in law to the UIBHBOT of Definition~\ref{def-uihbot} with respect to the (directed) Benjamini-Schramm topology (Definition~\ref{def-uihbot}).
+\end{prop}
+
+We will prove Proposition~\ref{prop-disk-bs-conv} via a standard argument based on Cram\'er's large deviation theorem~\cite[Theorem 2.1.24]{dembo-ld}; see, e.g.,~\cite[Section 4.2]{shef-kpz} for a similar argument.
+
+Let $\mcl Z_n^\bc=(\mcl L_n^\bc,\mcl R_n^\bc)$ be the walk which encodes $M_n^\bc$ via the KMSW bijection as in Lemma~\ref{lem-kmsw-left}.
+By Lemma~\ref{lem-kmsw-left}, the walk $\mcl Z_n^\bc$ is a uniform sample from the set of walks with increments in the set $\{(1,-1),(-1,0),(0,1)\}$ which start at $(\el_n,0)$, stay in $[0,\infty)^2$ until time $n$, and end up at $(0,0)$ at time $n$. Let $K_n\in[1,\el_n]\cap\BB Z$ be chosen so that $e_n^\bc$ is the $K_n$th missing edge in order on the lower-left boundary of $M_n^\bc$ (starting from the missing edge next to the unique lower-right boundary edge). Since $e_n^\bc$ is chosen uniformly from the missing boundary edges of $M_n^\bc$, the integer $K_n$ is a uniform sample from $[1,\el_n]\cap\BB Z$, independent from $\mcl Z_n^\bc$. Let $T_n$ be the stopping time
+\eqb \label{eqn-disk-walk-time}
+T_n := \min\left\{j\in[1,n]\cap\BB Z:\mcl L_n^\bc(j)-\mcl L_n^\bc(0)=-K_n\right\}.
+\eqe
+By Assertion~\ref{item-lower-left} of Lemma~\ref{lem-kmsw-bdy}, $T_n$ is the same as the time at which the KMSW exploration associated with $\mcl Z_n^\bc$ explores the triangle of $M_n^\bc$ with $e_n^\bc$ on its boundary.
+
+The main technical step in the proof of Proposition~\ref{prop-disk-bs-conv} is to show that the probability of the event that we condition on to get the law of $\mcl Z_n^\bc$ decays slower than exponentially in $\el_n$. We will in fact prove a power-law lower bound.
+
+\begin{lem} \label{lem-cone-prob-lower}
+Recall from Section~\ref{sec-uiqbot} that $\BB P_{(\el,0)}$ denotes the law of a walk $\mcl Z$ with i.i.d.\ increments sampled uniformly from $\{(1,-1),(-1,0),(0,1)\}$, started from $(\el,0)$.
+For $n\in\BB N$, let
+\eqb \label{eqn-walk-cone-event}
+E_n := \left\{\mcl Z[0,n]\subset[0,\infty)^2,\:\mcl Z(n)=(0,0)\right\}.
+\eqe
+For each $A>1$, there exist $c>0$ such that
+\eqb \label{eqn-cone-prob-lower}
+\BB P_{(\el_n,0)}[E_n]\geq c n^{-3},
+\quad\forall n\in\BB N,
+\quad\forall\el_n\in[A^{-1}n^{1/2},An^{1/2}]\cap\BB Z
+\jb{\text{ such that }n-\el_n\in3\BB N_0}.
+\eqe
+\end{lem}
+
+\begin{proof}
+This is a fairly straightforward consequence of the results of~\cite{dw-cones,dw-limit}, but these results do not exactly apply in our setting so we will explain how to extract~\eqref{eqn-cone-prob-lower} from the results of~\cite{dw-cones,dw-limit}. Whenever we apply results from~\cite{dw-cones,dw-limit}, we need to apply an affine transformation which maps $\mcl Z$ to an uncorrelated random walk, see~\cite[Example 2]{dw-cones}. In our setting, the correlation of the coordinates of $\mcl Z$ is $-1/2$, so the parameter $p$ from~\cite{dw-cones,dw-limit} is $3$.
+
+\jb{It suffices to prove the lemma for all sufficiently large $n$, depending on $A$. Indeed, for every admissible pair $(n,\el_n)$, the event $E_n$ has positive probability: one may take $\el_n$ steps $(-1,0)$ followed by $(n-\el_n)/3$ copies of the three-step path $(0,1),(1,-1),(-1,0)$. Once the bound is proved for sufficiently large $n$, decreasing $c$ handles the finitely many remaining admissible pairs.}
+Let $n_1,n_2,n_3\in\BB N$ be chosen so that
+\eqb \label{eqn-n-split}
+n_1+n_2+n_3=n,\quad n_1,n_2,n_3\geq n/4,\quad n_2\in3\BB Z.
+\eqe
+The reason for requiring that $n_2\in3\BB Z$ is that $\mcl Z$ is periodic of period 3.
+
+We will lower-bound the probabilities of three events, depending on the restrictions of $\mcl Z$ to intervals of length $n_1,n_2,n_3$, whose intersection is contained in $E_n$.
+To this end, we define
+\alb
+\mcl Z^1(j)&:=\mcl Z(j),\quad j\in[0,n_1]\cap\BB Z\\
+\mcl Z^2(j)&:=\mcl Z(j+n_1)-\mcl Z(n_1),\quad j\in[0,n_2]\cap\BB Z\\
+\mcl Z^3(j)&:=\mcl Z(n-j)-\mcl Z(n),\quad j\in[0,n_3]\cap\BB Z.
+\ale
+Then $\mcl Z^1,\mcl Z^2$, and $\mcl Z^3$ are independent, and the laws of $\mcl Z^2$ and $\mcl Z^3$ do not depend on the starting point for $\mcl Z$.
+
+Define the events
+\alb
+E_n^1&:=\left\{\mcl Z^1(j)\in[0,\infty)^2,\:\forall j\in[0,n_1]\cap\BB Z\right\}
+\cap\left\{\mcl Z^1(n_1)\in[n^{1/2},2n^{1/2}]^2\right\}\notag\\
+E_n^2&:=\left\{\mcl Z^2(j)+\mcl Z^1(n_1)\in[0,\infty)^2,\:\forall j\in[0,n_2]\cap\BB Z\right\}
+\cap\left\{\mcl Z^2(n_2)=\mcl Z^3(n_3)-\mcl Z^1(n_1)\right\}\notag\\
+E_n^3&:=\left\{\mcl Z^3(j)\in[0,\infty)^2,\:\forall j\in[0,n_3]\cap\BB Z\right\}
+\cap\left\{\mcl Z^3(n_3)\in[3n^{1/2},4n^{1/2}]^2\right\}.
+\ale
+Then $E_n^1\cap E_n^2\cap E_n^3\subset E_n$.
+We also note that $E_n^1$ and $E_n^3$ are determined by $\mcl Z^1$ and $\mcl Z^3$, respectively, so these events are independent.
+
+We first consider the event $E_n^1$. By a standard estimate for one-dimensional random walk, there exists $c_1>0$ such that for all $\el,n\in\BB N$,
+\eqb \label{eqn-walk-cone1'}
+\BB P_{(0,0)}\left[F_n^1\right]\geq c_1n^{-1/2},
+\quad\text{where}\quad
+F_n^1:=\left\{\mcl R(j)\geq0,\:\forall j\in[0,n_1]\cap\BB Z\right\}.
+\eqe
+By~\cite[Theorem 1]{dw-limit}, applied with the cone equal to the upper half-plane, under $\BB P_{(0,0)}[\cdot\,|\,F_n^1]$, the re-scaled walk $n_1^{-1/2}\mcl Z(\lfloor n_1\cdot\rfloor)|_{[0,1]}$ converges as $n_1\to\infty$ to a correlated two-dimensional Brownian motion (with correlation $-1/2$) started at $(0,0)$ and conditioned to stay in the upper half-plane for one unit of time.
+For any $\el_n\in[A^{-1}n^{1/2},An^{1/2}]$ and each small enough $\ep>0$ (depending on $A$), such a conditioned Brownian motion has a positive chance (uniformly over the choice of $\el_n$) to stay in $[-n_1^{-1/2}\el_n+\ep,\infty)\times[0,\infty)$ until time 1 and end up in $(-n_1^{-1/2}\el_n,0)+[2(1+\ep),\sqrt{2}(2-\ep)]^2$ at time 1.
+By shifting by $(\el_n,0)$, noting that $n^{1/2}/2\leq n_1^{1/2}\leq n^{1/2}/\sqrt{2}$ by \eqref{eqn-n-split}, and applying the preceding sentence together with~\eqref{eqn-walk-cone1'}, we find that there exists $c_2>0$ such that for \jb{all sufficiently large} $n\in\BB N$ and $\el_n\in[A^{-1}n^{1/2},An^{1/2}]\cap\BB Z$,
+\eqb \label{eqn-walk-cone1}
+\BB P_{(\el_n,0)}\left[E_n^1\right]\geq c_2n^{-1/2}.
+\eqe
+
+Next we consider $E_n^3$.
+By~\cite[Theorem 1]{dw-cones}, applied to the time reversal of $\mcl Z$, there exists $c_3>0$ such that for any $n\in\BB N$,
+\eqb \label{eqn-reverse-cone}
+\BB P\left[\mcl Z^3(j)\in[0,\infty)^2,\:\forall j\in[0,n_3]\cap\BB Z\right]\geq c_3n^{-3/2}.
+\eqe
+By~\cite[Theorem 1]{dw-limit}, applied as in the argument just above~\eqref{eqn-walk-cone1}, this implies that we can find $c_4>0$ such that for \jb{all sufficiently large} $n\in\BB N$ and $\el_n\in[A^{-1}n^{1/2},An^{1/2}]\cap\BB Z$,
+\eqb \label{eqn-walk-cone2}
+\BB P_{(\el_n,0)}\left[E_n^3\right]\geq c_4n^{-3/2}.
+\eqe
+
+To deal with $E_n^2$, we first observe that on $E_n^1\cap E_n^3$,
+\eqbn
+\mcl Z^3(n_3)-\mcl Z^1(n_1)\in[n^{1/2},3n^{1/2}]^2.
+\eqen
+Recall that $\mcl Z^2$ is independent from $\jb{(\mcl Z^1,\mcl Z^3)}$.
+\jb{Let
+\[
+\Lambda:=\{(x,y)\in\BB Z^2:x-y\in3\BB Z\}.
+\]
+The increments of $\mcl Z^2(3\cdot)$ take values in $\Lambda$, and their support contains $(0,0)$, $(1,1)$, and $(-1,2)$, with the latter two vectors generating $\Lambda$. Hence this walk is strongly aperiodic when viewed as a walk on $\Lambda$. Moreover, since every forward increment changes the difference of the coordinates by $-1$ modulo $3$, the assumptions $n-\el_n\in3\BB N_0$ and $n_2\in3\BB Z$ imply that $\mcl Z^3(n_3)-\mcl Z^1(n_1)\in\Lambda$.}
+Since $n_2$ was chosen to be a multiple of 3, we can apply a standard local limit result for unconditioned random walk \jb{on $\Lambda$} (see, e.g.,~\cite[Section 7, P9]{spitzer-walks}) to get that there exists $c_5>0$ such that on $E_n^1\cap E_n^3$,
+\eqb \label{eqn-walk-cone-endpt}
+\BB P_{(\el_n,0)}\left[
+\mcl Z^2(n_2)=\mcl Z^3(n_3)-\mcl Z^1(n_1)
+\,\middle|\,\jb{\mcl Z^1,\mcl Z^3}
+\right]\geq c_5n^{-1}.
+\eqe
+We now use the convergence of random walk conditioned on its endpoints to two-dimensional Brownian bridge (see, e.g.,~\cite[Theorem 3]{liggett-bridge-vector}), together with the fact that for any $S>1$ and $z,w\in[1/S,S]^2$, a (correlated) Brownian bridge from $z$ to $w$ has a uniformly positive chance to stay in $[0,\infty)^2$. We infer from~\eqref{eqn-walk-cone-endpt} that there exists $c_6>0$ such that on $E_n^1\cap E_n^3$,
+\eqb \label{eqn-walk-cone3}
+\BB P_{(\el_n,0)}\left[E_n^2\,\middle|\,\jb{\mcl Z^1,\mcl Z^3}\right]\geq c_6n^{-1}.
+\eqe
+% Let $p_{n,x}$ be the probability for random walk bridge from $0$ to $x$ in $n$ steps to stay in $[-n^{1/2}/S,\infty)^2$. If $n^{-1/2}x_n\to z$, then $p_{n,x_n}$ converges to the corresponding probability for Brownian bridge. This probability is uniformly positive over $z\in[1/S,S]^2$. If $p_{n,x_n}\to0$ for some sequence of $x_n$, we can pass to a subsequence along which $n^{-1/2}x_n$ converges to some $z\in[1/S,S]^2$, which gives a contradiction.
+Combining~\eqref{eqn-walk-cone1}, \eqref{eqn-walk-cone2}, and~\eqref{eqn-walk-cone3} and recalling that $E_n^1$ and $E_n^3$ are independent concludes the proof.
+\end{proof}
+
+Recall the discussion above \eqref{eqn-disk-walk-time}.
+
+\begin{lem} \label{lem-disk-walk-conv}
+For $n\in\BB N$, let $E_n$ be as in~\eqref{eqn-walk-cone-event}.
+Let $\{\el_n\}_{n\in\BB N}$ be a sequence of positive integers. Assume there exists $A>1$ such that $\el_n\in[A^{-1}n^{1/2},An^{1/2}]$ for each $n\in\BB N$. \jb{Assume also that $n-\el_n\in3\BB N_0$ for every $n\in\BB N$.}
+Let $\mcl Z_n^\bc=(\mcl L_n^\bc,\mcl R_n^\bc)$ be a walk from $(\el_n,0)$ to $(0,0)$ in $[0,\infty)^2$ sampled from the $\BB P_{(\el_n,0)}$-conditional law of $\mcl Z$ given $E_n$.
+Also let $K_n$ be sampled uniformly from $[1,\el_n]\cap\BB Z$, independently from $\mcl Z_n^\bc$ and let $T_n$ be as in \eqref{eqn-disk-walk-time}.
+% \eqb \label{eqn-disk-walk-time}
+% T_n := \min\left\{j\in[1,n]\cap\BB Z:\mcl L_n(j)\jb{-\mcl L_n(0)}=-K_n\right\}.
+% \eqe
+\jb{In this lemma and its proof, walks are extended constantly outside their time domains whenever needed.}
+For each fixed $N\in\BB N$, the law of
+\eqb \label{eqn-disk-walk-shift}
+\Big(\mcl Z_n^\bc(\cdot+T_n)-\mcl Z_n^\bc(T_n)\Big)|_{[-N,N]}
+\eqe
+converges in the total variation sense as $n\to\infty$ to the law of $\mcl Z^\bc|_{[-N,N]}$, where $\mcl Z^\bc$ is the encoding walk for the UIBHBOT, as defined at the beginning of Section~\ref{sec-busemann-sym}.
+\end{lem}
+
+\begin{proof}
+Fix $m\in\BB N$. We will send $n\to\infty$ then send $m\to\infty$. We first study the unconditional law of $\mcl Z$ sampled from $\BB P_{(\el_n,0)}$.
+Let $\sigma_0=0$ and for $k\in\BB N$, let
+\eqb \label{eq:stop-cramer}
+\sigma_k:=\min\left\{j\in\BB N:\mcl L(j)-\mcl L(0)=-k\right\}.
+\eqe
+Note that $T_n$ in \eqref{eqn-disk-walk-time} is equal to $\sigma_{K_n}$ (with $\mcl L$ replaced by $\mcl L_n^\bc$).
+Furthermore, for $s\in\BB N$, the stopped walk paths
+\eqb \label{eqn-cramer-increment}
+Z_s:=\left(\mcl Z(\cdot+\sigma_{(s-1)m})-\mcl Z(\sigma_{(s-1)m})\right)|_{[0,(\sigma_{sm}-\sigma_{(s-1)m})\wedge m^{100}]}
+\eqe
+are i.i.d.\ paths. The reason why we stop after $m^{100}$ steps is to ensure that $Z_s$ takes values in a finite set (namely, the set of paths in $\BB Z^2$ started from $(0,0)$ with increments in $\{(1,-1),(0,1),(-1,0)\}$ which go for at most $m^{100}$ steps). We also note that the definition of the stopping times $\sigma_k$ in~\eqref{eq:stop-cramer} and the increments in~\eqref{eqn-cramer-increment} does not depend on the starting point for $\mcl Z$.
+
+By Cram\'er's larger deviation theorem~\cite[Theorem 2.1.24]{dembo-ld}, the empirical distribution for $Z_1,\dots,Z_{\lfloor\el_n/m\rfloor}$ is exponentially concentrated around the actual distribution of $Z_1$ as $n\to\infty$. That is, for any possible realization $\frk z$ of $Z_1$, let $p_{l_n}(\frk z)$ be the fraction of values of $s\in[1,\el_n/m]\cap\BB Z$ for which $Z_s=\frk z$. Then for each $\delta>0$, there exists $c=c(m,\delta)>0$ such that\footnote{The law of $Z_s$ in~\eqref{eqn-cramer-increment} does not depend on \jb{the starting point for $\mcl Z$}, so~\eqref{eqn-cramer} is equivalent to the analogous statement with $\BB P_{(r,0)}$ in place of $\BB P_{(\el_n,0)}$ for any $r\in\BB Z$.}
+\eqb \label{eqn-cramer}
+\BB P_{(\el_n,0)}\left[
+\sup_{\frk z}\left|p_{l_n}(\frk z)-\BB P_{(\el_n,0)}[Z_1=\frk z]\right|>\delta
+\right]
+=O(e^{-c\,\el_n}),\quad\text{as $n\to\infty$},
+\eqe
+where the supremum is over all possible realizations $\frk z$ of $Z_1$.
+
+By Lemma~\ref{lem-cone-prob-lower}, $\BB P_{(\el_n,0)}[E_n]$ \jb{is bounded below by a negative power of $n$}. In particular, since $\el_n$ is comparable to $n^{1/2}$, this probability decays slower than exponentially in $\el_n$. Hence~\jb{\eqref{eqn-cramer}} implies that
+\eqb \label{eqn-cramer-cond}
+\BB P_{(\el_n,0)}\left[
+\sup_{\frk z}\left|p_{l_n}(\frk z)-\BB P_{(\el_n,0)}[Z_1=\frk z]\right|>\delta
+\,\middle|\,E_n
+\right]
+=O(e^{-c'\el_n}),\quad\text{as $n\to\infty$},
+\eqe
+for a slightly smaller constant $c'=c'(\delta,m)>0$.
+
+Let $K_n$ be as in the lemma statement and \jb{set $S_n=\lceil K_n/m\rceil$ when $K_n\le m\lfloor\el_n/m\rfloor$, and otherwise take $S_n$ to be a graveyard point. On the former event, set $U_n=K_n-(S_n-1)m$. Conditional on this event, $U_n$ is uniform on $[1,m]\cap\BB Z$ and is independent of $S_n$ and the walk, also conditional on $E_n$. Events below involving $S_n$ as an integer are understood to require that it is not the graveyard point.}
+\jb{By~\eqref{eqn-cramer-cond}, the conditional law of $(Z_{S_n},U_n)$ given $E_n$ converges in total variation to the product of the unconditional law of $Z_1$ and the uniform law on $[1,m]\cap\BB Z$, where we assign the pair a fixed graveyard value when $S_n$ is the graveyard point. Indeed, the set of possible realizations of $Z_1$ is finite, and the probability of the graveyard event is at most $m/\el_n$.}
+
+It remains to transfer from a statement about the law of $Z_{S_n}$ to a statement about the law of~\eqref{eqn-disk-walk-shift}.
+To this end, let $\ep\in(0,1)$ and $N\in\BB N$.
+Since $\sigma_{sm}$ is the hitting time of $-sm$ for the lazy random walk $\mcl L-\mcl L(0)$, if we choose $m$ large enough (depending on $\ep$) then for every $s\in[1,\el_n/m]\cap\BB Z$, the unconditional $\BB P_{(\el_n,0)}$-probability that $\sigma_{sm}-\sigma_{(s-1)m}$ is larger than $m^{100}$ is at most $\ep/2$. By the previous paragraph, if $m$ is chosen to be large enough (depending on $\ep$) and $n$ is large enough (depending on $m$ and $\ep$), then
+\eqb \label{eqn-walk-conv-trunc}
+\BB P_{(\el_n,0)}\left[
+\sigma_{S_nm}-\sigma_{(S_n-1)m}\leq m^{100}
+\,\middle|\,E_n
+\right]\geq1-\ep.
+\eqe
+Furthermore, if $m$ is large enough (depending on $\ep$ and $N$) and $n$ is large enough (depending on $N$, $m$, and $\ep$), then the conditional probability given $E_n$ that $[K_n-N,K_n+N]\subset[(S_n-1)m,S_nm]$ is at least $1-\ep$.
+By this and~\eqref{eqn-walk-conv-trunc}, we can choose $m=m(\ep,N)\in\BB N$ large enough so that when $n$ is sufficiently large (recall that $T_n$ in \eqref{eqn-disk-walk-time} is equal to $\sigma_{K_n}$),
+\eqbn
+\BB P_{(\el_n,0)}\left[
+[T_n-N,T_n+N]\subset
+\left[\sigma_{(S_n-1)m},
+\sigma_{(S_n-1)m}+(\sigma_{S_nm}-\sigma_{(S_n-1)m})\wedge m^{100}\right]
+\,\middle|\,E_n
+\right]\geq1-2\ep.
+\eqen
+In other words, under the conditional law given $E_n$, it holds with probability at least $1-2\ep$ that the walk path~\eqref{eqn-disk-walk-shift} (defined with $\mcl Z$ in place of $\mcl Z_n^\bc$) is determined by $Z_{S_n}$ and $K_n-(S_n-1)m$.
+\jb{Combining this with the joint convergence above and recalling that $\mcl Z_n^\bc$ is sampled from the conditional law of $\mcl Z$ given $E_n$, we obtain the following. For sufficiently large $m$ and then sufficiently large $n$, the total variation distance between the law of~\eqref{eqn-disk-walk-shift} and the law of $(\mcl Z(\cdot+\sigma_M)-\mcl Z(\sigma_M))|_{[-N,N]}$ is $O(\ep)$, where $M$ is sampled uniformly from $[1,m]\cap\BB Z$, independently of $\mcl Z$. Here we use the same block-containment and truncation estimates for the unconditional comparison path. For each deterministic $M\ge N$, this centered window has exactly the law of $\mcl Z^\bc|_{[-N,N]}$: its past is covered by the last $N$ independent descending-ladder excursions, and its future is an independent walk, as in the construction at the beginning of Section~\ref{sec-busemann-sym}. Since $\BB P[M<N]\le N/m$, sending $n\to\infty$, then $m\to\infty$ and $\ep\to0$, concludes the proof.}
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop-disk-bs-conv}]
+This is an easy consequence of Lemma~\ref{lem-disk-walk-conv}, but we spell out the details for completeness.
+Recall the discussion above \eqref{eqn-disk-walk-time}.
+Let $(M^\bc,e^\bc)$ be the UIBHBOT and let $\mcl Z^\bc$ be its KMSW encoding walk, as in the discussion just above Definition~\ref{def-uihbot}.
+For $a,b\in\BB Z$ with $a<b$, let $M_{a,b}^\bc$ be the submap of $M^\bc$ obtained by applying the KMSW procedure to $(\mcl Z^\bc(\cdot+a)-\mcl Z^\bc(a))|_{\jb{[0,b-a]}}$.
+For $r\in\BB N$, define the \textbf{graph distance ball} $\mcl B_r(M^\bc)$ to be the submap of $M^\bc$ consisting of the vertices of $M^\bc$ which lie at graph distance at most $r$ from the initial vertex of $e^\bc$, along with the edges of $M^\bc$ whose vertices both satisfy this condition, and the faces of $M^\bc$ whose boundary vertices all satisfy this condition.
+For any $\ep>0$ and $r\in\BB N$, we can choose $N=N(r,\ep)\in\BB N$ sufficiently large so that
+\eqbn
+\BB P\left[\mcl B_r(M^\bc)\subset M_{-N,N}^\bc\right]\geq1-\ep.
+\eqen
+By the total variation convergence in Lemma~\ref{lem-disk-walk-conv}, this implies that for large enough $n\in\BB N$, it holds with probability at least $1-2\ep$ that the graph distance ball $\mcl B_r(M_n^\bc)$ of radius $r$ in $M_n^\bc$ centered at the initial vertex of $e_n^\bc$ is completely explored by the KMSW procedure for $M_n^\bc$ during the time interval $[T_n-N,T_n+N]\cap\BB Z$ (the latter is determined by the walk $\mcl Z_n^\bc|_{[T_n-N,T_n+N]}$). Note that Lemma~\ref{lem-disk-walk-conv} guarantees that we can choose the same $N$ for all values of $n$.
+By applying Lemma~\ref{lem-disk-walk-conv} again, this implies the desired Benjamini-Schramm convergence.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop-uihbot-sym}]
+Assume that we are in the setting of Proposition~\ref{prop-disk-bs-conv}.
+Let $(\wt M_n^\bc,\wt e_n^\bc)$ be the edge-rooted directed map obtained from $(M_n^\bc,e_n^\bc)$ by applying an orientation-reversing homeomorphism from $\BB C$ to $\BB C$.
+By the definition of $M_n^\bc$ (see Proposition~\ref{prop-disk-bs-conv}), the map $\wt M_n^\bc$ can be obtained by starting with a uniform sample from $\mcl M_{1,\el_n+1}^\bc(\jb{n-1})$ (as defined just above Proposition~\ref{prop-disk-bs-conv}), then declaring all of the right boundary edges to be missing except for the one whose terminal vertex is the sink vertex.
+Furthermore, $\wt e_n^\bc$ is a uniformly sampled missing boundary edge of $\wt M_n^\bc$.
+By Lemma~\ref{lem-bdy-reverse} (applied with $(\el,r)=(1,\el_n+1)$ and $k=\el_n$),
+\eqb \label{eqn-use-bdy-reverse}
+(M_n^\bc,e_n^\bc)\eqD(\wt M_n^\bc,\wt e_n^\bc).
+\eqe
+
+By Proposition~\ref{prop-disk-bs-conv}, $(M_n^\bc,e_n^\bc)\to(M^\bc,e^\bc)$ in law with respect to the Benjamini-Schramm topology. By applying an orientation-reversing homeomorphism, we get that also $(\wt M_n^\bc,\wt e_n^\bc)\to(\wt M^\bc,\wt e^\bc)$ in law with respect to the Benjamini-Schramm topology, where $(\wt M^\bc,\wt e^\bc)$ is as in the proposition statement.
+By~\eqref{eqn-use-bdy-reverse}, this shows that $(M^\bc,e^\bc)\eqD(\wt M^\bc,\wt e^\bc)$, as required.
+\end{proof}
+
+
+
+
+
+
+
+

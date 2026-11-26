@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage{enumerate}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{comment}
+\usepackage{oands}
+\usepackage{tikz}
+\usepackage{changepage}
+\usepackage{bbm}
+\usepackage{mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{enumitem} % controls labels/refs for lists
+%\usepackage{hyperref}
+%\usepackage{authblk}
+%\usepackage[pagewise,mathlines]{lineno}
+%\usepackage{appendix}
+%\usepackage{stmaryrd}
+%\usepackage{multicol}
+%\usepackage{microtype}
+\usepackage[colorinlistoftodos]{todonotes}
+%\usepackage{enumitem}
+%\usepackage{dsfont}
+
+\newcommand{\jb}[1]{{\color{black}{#1}}}
+\newcommand{\jbb}[1]{{\color{black}{#1}}}
+\newcommand{\jcom}[1]{{\color{black}{[J, #1]}}}
+\newcommand{\ewain}[1]{{\color{black}{#1}}} 
+\newcommand{\td}[1]{\textbf{\color{black}{[#1]}}}
+
+
+\usepackage[pdftitle={Directed distances in bipolar-oriented triangulations: exact exponents and scaling limits},
+  pdfauthor={Jacopo Borga and Ewain Gwynne},
+colorlinks=true,linkcolor=NavyBlue,urlcolor=RoyalBlue,citecolor=PineGreen,bookmarks=true,bookmarksopen=true,bookmarksopenlevel=2,unicode=true,linktocpage]{hyperref}
+
+
+\setcounter{tocdepth}{2}
+
+
+
+%%%  Definitions for theorem-like environments.
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{propq}[thm]{``Proposition''}
+\newtheorem{conj}[thm]{Conjecture}
+\newtheorem{notation}[thm]{Notation}
+\newtheorem{claim}[thm]{Claim}
+
+\def\@rst #1 #2other{#1}
+\newcommand\MR[1]{\relax\ifhmode\unskip\spacefactor3000 \space\fi
+  \MRhref{\expandafter\@rst #1 other}{#1}}
+\newcommand{\MRhref}[2]{\href{http://www.ams.org/mathscinet-getitem?mr=#1}{MR#2}}
+
+\newcommand{\arXiv}[1]{\href{http://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\arxiv}[1]{\href{http://arxiv.org/abs/#1}{#1}}
+
+
+
+\theoremstyle{definition}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{remark}[thm]{Remark}
+\newtheorem{ack}[thm]{Acknowledgements}
+\newtheorem{ques}[thm]{Question}
+\newtheorem{prob}[thm]{Problem}
+\newtheorem{example}[thm]{Example}
+
+
+%Equation numbers by section
+\numberwithin{equation}{section}
+
+%\newcommand{\e}[1]{\noindent{\textbf{(#1)}}}
+%\newcommand{\Hqed}{\textpmhg{F}}
+
+%\newcommand{\dsb}{\begin{adjustwidth}{2.5em}{0pt}
+%\begin{footnotesize}}
+%\newcommand{\dse}{\end{footnotesize}
+%\end{adjustwidth}}
+
+%\newcommand{\ssb}{\begin{adjustwidth}{2.5em}{0pt}}
+%\newcommand{\sse}{\end{adjustwidth}}
+
+%\newcommand{\aryb}{\begin{eqnarray*}}
+%\newcommand{\arye}{\end{eqnarray*}}
+\def\alb#1\ale{\begin{align*}#1\end{align*}}
+\def\allb#1\alle{\begin{align}#1\end{align}}
+\newcommand{\eqb}{\begin{equation}}
+\newcommand{\eqe}{\end{equation}}
+\newcommand{\eqbn}{\begin{equation*}}
+\newcommand{\eqen}{\end{equation*}}
+
+\newcommand{\BB}{\mathbbm}
+\newcommand{\ol}{\overline}
+\newcommand{\ul}{\underline}
+\newcommand{\op}{\operatorname}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\bd}{\mathbf}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\frk}{\mathfrak}
+\newcommand{\eqD}{\overset{d}{=}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\rta}{\rightarrow}
+\newcommand{\xrta}{\xrightarrow}
+\newcommand{\Rta}{\Rightarrow}
+\newcommand{\hookrta}{\hookrightarrow}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\mcl}{\mathcal}
+\newcommand{\pre}{{\operatorname{pre}}}
+\newcommand{\lrta}{\leftrightarrow}
+\newcommand{\bdy}{\partial}
+\newcommand{\rng}{\mathring}
+\newcommand{\srta}{\shortrightarrow}
+\newcommand{\el}{l}
+\newcommand{\esssup}{{\mathrm{ess\,sup}}}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\perm}{{\boldsymbol{\pi}}}
+
+\newcommand{\cc}{{\mathbf{c}}}
+%\newcommand{\ccL}{{\mathbf{c}_{\mathrm L}}}
+%\newcommand{\ccM}{{\mathbf{c}_{\mathrm M}}}
+
+%%ADD ADDITIONAL MACROS HERE
+%\DeclareMathOperator{\Perm}{Perm}
+%\DeclareMathOperator{\occ}{occ}
+%\newcommand{\pocc}{\widetilde{\occ}}
+%\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\uibot}{M_{-\infty,\infty}}
+
+
+ 
+%Remove spacing before \left and \right
+\let\originalleft\left
+\let\originalright\right
+\renewcommand{\left}{\mathopen{}\mathclose\bgroup\originalleft}
+\renewcommand{\right}{\aftergroup\egroup\originalright}
+
+
+
+
+%Remove spacing before \sim
+\let\originalsim\sim
+\renewcommand{\sim}{{\originalsim}} 
+
+
+%clever references
+\usepackage[capitalise,noabbrev]{cleveref}
+
+
+\title{Directed distances in bipolar-oriented triangulations:\\
+exact exponents and scaling limits}
+ \date{ }
+ \author{
+\begin{tabular}{c} Jacopo Borga\footnote{jborga@mit.edu} \\[-3pt]\small MIT \end{tabular} 
+\begin{tabular}{c} Ewain Gwynne\footnote{ewain@uchicago.edu} \\[-3pt]\small University of Chicago \end{tabular} 
+}
+ 
+  
+
+
+
+
+\begin{document}
+
+
+
+\newcommand{\XDP}{{\operatorname{XDP}}}
+\newcommand{\bc}{{\operatorname{b}}}
+
+\maketitle
+
+
+
+
+
+\begin{abstract}
+We study longest and shortest directed paths in the following natural model of directed random planar maps: the uniform infinite bipolar-oriented triangulation (UIBOT), which is the local limit of uniform bipolar-oriented triangulations around a typical edge.
+We construct the Busemann function which measures directed distance to $\infty$ along a natural interface in the UIBOT. We show that in the case of longest (resp.\ shortest) directed paths, this Busemann function converges in the scaling limit to a $2/3$-stable Lévy process (resp.\ a $4/3$-stable Lévy process). 
+
+We also prove up-to-constants bounds for directed distances in finite bipolar-oriented triangulations sampled from a Boltzmann distribution, and for size-$n$ cells in the UIBOT. These bounds imply that in a typical subset of the UIBOT with $n$ edges, longest directed path lengths are of order $n^{3/4}$ and shortest directed path lengths are of order $n^{3/8}$. These results give the scaling dimensions for discretizations of the (hypothetical) $\sqrt{4/3}$-directed Liouville quantum gravity metrics. 
+
+
+The main external input in our proof is the bijection of Kenyon-Miller-Sheffield-Wilson (2015). We do not use any continuum theory. 
+We expect that our techniques can also be applied to prove similar results for directed distances in other random planar map models and for longest increasing subsequences in pattern-avoiding permutations. 
+\end{abstract} 
+ 
+
+
+\tableofcontents
+
+
+\bigskip
+\noindent\textbf{Acknowledgments.} We thank Morris Ang, Olivier Bernardi, Manan Bhatia, William Da Silva, Sayan Das, and Scott Sheffield for helpful discussions. We also thank Yuanzheng Wang for comments on an early draft of this paper. J.B.\ was partially supported by NSF grant DMS-2441646.
+E.G.\ was partially supported by NSF grant DMS-2245832. 
+
+\bigskip
+\noindent\textbf{Lean formalization.} A Lean formalization of all 90 numbered definitions, theorems, propositions, and lemmas in this paper, including those in Appendix A, is available at \url{https://github.com/jacopoborga/DLQG1-bipolar-triangulations-Lean}. The repository includes the supporting results needed for their proofs and a detailed correspondence between the paper and the formal statements, documenting any differences in formulation.
+
+
+\section{Introduction}
+\label{sec-intro}
+
+
+\input{tex/intro.tex}
+
+
+
+
+\section{Related models and future outlook}
+\label{sec-related}
+
+
+\input{tex/related.tex}
+ 
+
+\section{KMSW bijection and conditional independence property}
+\label{sec-prelim}
+
+\input{tex/prelim.tex}
+
+
+
+
+
+\section{Cut vertices and geodesics in the UIQBOT}
+\label{sec-uiqbot}
+
+\input{tex/uiqbot.tex}
+
+
+
+\section{Existence and basic properties of the Busemann function}
+\label{sec-busemann}
+
+\input{tex/busemann.tex}
+
+
+\section{Recursive equations, tail asymptotics, and scaling exponents} 
+\label{sec-recursive}
+
+
+\input{tex/recursive.tex}
+
+
+
+
+\section{The case of finite triangulations}
+\label{sec-finite}
+
+\input{tex/finite.tex}
+
+
+
+
+
+\section{Open problems}
+\label{sec-open-problems}
+
+\input{tex/open-problems.tex}
+
+
+
+\appendix
+
+\section{Proof of the Tauberian result}\label{sect:proofTau}
+
+\input{tex/tauberian.tex}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\bibliography{cibib,cibib2}
+%\bibliographystyle{alpha}
+\bibliographystyle{hmralphaabbrv}
+
+
+\end{document}
+

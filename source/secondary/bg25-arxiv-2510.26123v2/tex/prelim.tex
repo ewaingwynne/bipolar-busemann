@@ -1,0 +1,459 @@
+
+Sections~\ref{sec-kmsw} and~\ref{sec-kmsw-random} contain a review of the Kenyon-Miller-Sheffield-Wilson~\cite{kmsw-bipolar} (KMSW) bijection and its versions for various particular directed triangulations. Section~\ref{sect-cond-indp} gives a conditional independence statement when we cut a Boltzmann bipolar-oriented triangulation by an $\XDP$ geodesic (Lemma~\ref{lem-lr-ind}). This statement is a key ingredient in the proof of the independent increments property in Theorem~\ref{thm-busemann-property}. Section~\ref{sec-kmsw-left} discusses a specialization of the KMSW bijection to so-called boundary-channeled bipolar-oriented triangulations, which will be needed for the proof of the symmetry property in Theorem~\ref{thm-busemann-property}.
+
+
+\subsection{The Kenyon-Miller-Sheffield-Wilson bijection} 
+\label{sec-kmsw}
+
+
+In this subsection, we only consider deterministic objects. Recall that we assume all planar maps in this paper are equipped with an acyclic orientation of their edges and are drawn in the plane with the edges oriented from south-west to north-east. 
+
+For a planar map $\frk m$, the \textbf{external face} is the unbounded complementary connected component of the union of the edges of $\frk m$. This is well-defined since we are viewing planar maps modulo orientation-preserving homeomorphisms $\BB C \to \BB C$ (instead of $\BB C\cup\{\infty\} \to \BB C\cup\{\infty\}$), recall Section~\ref{sec-overview}. 
+We write $\mcl V(\frk m)$, $\mcl E(\frk m)$, and $\mcl F(\frk m)$ for the sets of vertices, edges, and non-external faces of $\frk m$, respectively. 
+  
+\begin{defn}\label{defn:planar-map-with-missing-edges}
+    A \textbf{planar map with missing edges} is a planar map $\frk m$ with two types of edges: \textbf{missing} and \textbf{non-missing} edges (we often refer to non-missing edges simply as edges). The missing edges are always on the boundary of the external face of $\frk m$ and are \emph{not} considered to be part of $\mcl E(\frk m)$. 
+    %This means that $\mcl E(\frk m)$ does not include all of the edges on the boundaries of the faces in $\mcl F(\frk m)$.
+    A \textbf{directed planar map with missing edges}  is a planar map $\frk m$ with missing edges equipped with an orientation of the edges in $\mcl E(\frk m)$ that is acyclic. In particular, missing-edges are \emph{not} oriented.
+    See the left-hand side of Figure~\ref{fig-bipolar-boundaries} for an example.
+\end{defn}
+
+The planar maps $\frk m$ with missing edges considered in this paper will always have the boundary of their external face divided into four (possibly empty)  sets of consecutive all missing or all non-missing edges. When the four sets are all non-empty, they alternate between missing and non-missing types. See again the map on the left-hand side of Figure~\ref{fig-bipolar-boundaries} for an example.
+
+
+\begin{defn}\label{defn:bound-edges}
+    Given an oriented planar map $\frk m$ with missing edges, make the following definitions (see the map on the left-hand side of Figure~\ref{fig-bipolar-boundaries}). 
+\begin{itemize}
+    \item The \textbf{upper-left} (resp.\ \textbf{lower-right}) \textbf{boundary} of $\frk m$ is defined to be the set of edges $e\in\mcl E(\frk m)$ lying on the boundary of the external face of $\frk m$  which are oriented so that the external face of $\frk m$ is  immediately to the left (resp.\ right) of $e$. For all of the maps we consider, the upper-left and lower-right boundaries of $\frk m$ will be (possibly empty) simple directed paths.
+    \item The \textbf{upper-right} (resp.\ \textbf{lower-left}) \textbf{boundary} of $\frk m$ is defined to be the set of consecutive \emph{missing} edges $e\notin\mcl E(\frk m)$ between the terminal (resp.\ initial) vertex of the upper-left boundary and the terminal (resp.\ initial) vertex of the lower-right boundary.  
+\end{itemize}
+When the orientation of  $\frk m$ is bipolar and there are no missing edges, we simply call the upper-left boundary \textbf{left} boundary and the lower-right boundary \textbf{right} boundary.
+\end{defn}
+Our oriented planar maps (with possibly missing edges) will often have a single distinguished edge on the upper-left boundary of the map, called the \textbf{active edge} of the map. Note that, in particular, the active edge is in $\mcl E(\frk m)$.
+
+
+
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=1\textwidth]{figures/fig-bipolar-map-missing-edges.pdf}  
+\caption{\label{fig-bipolar-boundaries} 
+\textbf{Left:} An oriented planar triangulation with missing edges. The missing edges are the dotted (non-oriented) edges on the external face. The upper-left/lower-left/upper-right/lower-right boundaries of the triangulation on the left are shown in darkred/red/lightblue/blue. Note that the upper-right and lower-left boundaries are formed by missing edges. \textbf{Right:} The first bipolar-oriented triangulation $\frk m$ is the  map on the left picture where we fixed an orientation of the missing edges (turning them into non-missing edges) to obtain a bipolar orientation. The second map $\frk m^{\bc}$ is a boundary-channeled bipolar-oriented triangulation (Definition~\ref{def-reverse-map}). The trees $T_{UL}(\frk m)$ and $T_{LR}(\frk m)$ (resp. $T_{UL}(\frk m^{\bc})$ and $T_{LR}(\frk m^{\bc})$) introduced in the description of the inverse KMSW procedure (below Lemma~\ref{lem-kmsw-bdy}) are  shown in red and blue in both maps.  The corresponding Peano paths are shown in gold. Note that the right-most branch of $T_{UL}(\frk m)$ has two edges that correspond to the first two right-boundary edges of $\frk m$, while the right-most branch of $T_{UL}(\frk m^\bc)$ has four edges that correspond to the four (and so all) right-boundary edges of $\frk m^\bc$.
+}
+\end{center}
+\end{figure}
+
+
+\medskip
+  
+A key tool in the study of bipolar-oriented planar maps is the \textbf{Kenyon-Miller-Sheffield-Wilson (KMSW)} bijection~\cite{kmsw-bipolar}, which encodes a bipolar-oriented planar map by means of a walk on $\BB Z^2$. We will only need the case of oriented triangulations, in which case the encoding walk has increments in\footnote{The map obtained via the KMSW procedure in our setting is reflected so that the left and right boundaries are swapped as compared to the map in~\cite{kmsw-bipolar}. 
+This is to make it so that the first (resp.\ second) coordinate of the encoding walk corresponds to the left (resp.\ right) boundary length, as in the continuum setting of~\cite{wedges}. Moreover, in this paper, we decided to draw all the maps with the orientation going from west to east (instead of from south to north as in~\cite{kmsw-bipolar}) in order to have horizontal (instead of vertical) boundaries in the figures.
+} 
+$\left\{(1,-1), (-1,0) , (0,1)\right\}$.
+The following definition explains how to construct a map from a walk. 
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=1\textwidth]{figures/fig-kmsw.pdf}  
+\caption{\label{fig-kmsw}  
+\textbf{Left:} The directed triangulations with missing edges $\frk{m}_0,\dots, \frk{m}_{11}$ built from the KMSW procedure for a walk with 11 steps. For convenience, the lower boundary edges are drawn along a horizontal line. The steps of the walk are shown underneath the maps. The active edges $\lambda_{j}$ are shown in violet. All edges are oriented from west to east.
+\textbf{Right:} The final map $\frk{m} = \frk{m}_{11}$ with its four special boundary segments shown in different colors as in Figure~\ref{fig-bipolar-boundaries}. Note that edges along the upper-left and lower-right boundary belong to $\frk{m}$, but edges along the lower-left and lower-right boundary do not.} 
+\end{center}
+\end{figure}
+ 
+ 
+
+\begin{defn}[KMSW procedure] \label{def-kmsw}
+Let $\frk Z : [0,n]\cap\BB Z \to\BB Z^2$ be a two-dimensional walk with increments 
+\[\frk Z(j) -\frk Z(j-1) \in \Big\{(1,-1), (-1,0) , (0,1)\Big\}.\] 
+The \textbf{KMSW procedure} builds a triangulation $\frk m = \frk m_n$ (possibly with some missing edges), equipped with an acyclic orientation, from $\frk Z$ through the following inductive procedure. See Figure~\ref{fig-kmsw} for an illustration. 
+
+Let $(\frk m_0,\lambda_0)$ be the map consisting of a single directed active edge $\lambda_0$. The only non-empty boundaries of this map are the upper-left and lower-right boundaries (which coincide). We assume that this single edge is drawn in the plane so that it is oriented from west to east.
+%We define the \textbf{upper-left (resp.\ lower-right) boundary} of $\frk m_{j-1}$ to be the set of edges $e$ lying on the boundary of the external face of $\frk m_{j-1}$ which are oriented so that the external face of $\frk m_{j-1}$ is to the left (resp.\ right) of $e$. We define the \textbf{upper-right (resp.\ lower-left) boundary} of $\frk m_{j-1}$ to be the set of edges $e$ lying on the boundary of the external face of $\frk m_{j-1}$ which do not belong to $\frk m_{j-1}$, and are oriented so that the external face of $\frk m_{j-1}$ is immediately to the left (resp.\ right) of $e$. 
+
+Inductively, suppose $j\in [1,n]\cap\BB Z$ and a directed map $(\frk m_{j-1},\lambda_{j-1})$ with an active edge $\lambda_{j-1} \in \mcl E(\frk m_{j-1})$ (and possibly missing edges) have been defined and drawn in the plane so that all its edges are oriented from south-west to north-east. 
+We let $(\frk m_j,\lambda_{j})$ be the directed triangulation with an active edge (and possibly missing edges) obtained from $(\frk m_{j-1},\lambda_{j-1})$ as follows:
+\begin{itemize}
+\item If $\frk Z(j) - \frk Z(j-1) = (1,-1)$, we construct $(\frk m_j,\lambda_{j})$ in the following way:
+\begin{itemize}
+    \item If the upper-right boundary of $\frk m_{j-1}$ is not empty, we consider the missing edge of the upper-right boundary of $\frk m_{j-1}$ immediately to the east of $\lambda_{j-1}$ and construct $(\frk m_j,\lambda_{j})$ by adding this edge  to the set of edges of $\frk m_{j-1}$, orienting this edge from west to east and setting $\lambda_{j}$ equal to this new edge. See, for instance, how the triangulation $\frk m_3$ is obtained from the triangulation $\frk m_2$ in \cref{fig-kmsw}.
+    
+    \item Otherwise, we construct $(\frk m_j,\lambda_{j})$ by adding to the set of edges of $\frk m_{j-1}$ a new active edge $\lambda_{j}$ oriented from west to east, whose initial vertex coincides with the terminal vertex of $\lambda_{j-1}$. Note that $\lambda_{j}$ does not lie on the boundary of any triangle of $\frk m_{j}$. See, for instance, how the triangulation $\frk m_9$ is obtained from the triangulation $\frk m_8$ in \cref{fig-kmsw}.
+\end{itemize}
+
+
+\item If $\frk Z(j) - \frk Z(j-1)= (-1,0)$, we construct $(\frk m_j,\lambda_j)$ by adding to $\frk m_{j-1}$ a new triangular face $t_j$ with a new directed edge $\lambda_{j}$ on the boundary of $t_j$ with the following properties:  The edges $\lambda_{j-1}$ and $\lambda_{j}$ both lie on the boundary of $t_j$, and their terminal vertices coincide. Moreover,
+\begin{itemize}
+    \item if the upper-left boundary of $\frk m_{j-1}$, excluding $\lambda_{j-1}$, is not empty,  the third edge on the boundary of $t_j$ is the edge of the upper-left boundary of $\frk m_{j-1}$, which lies immediately to the west of $\lambda_{j-1}$. In particular, the initial vertex of this edge coincides with the initial vertex of $\lambda_{j}$. See, for instance, how the triangulation $\frk m_5$ is obtained from the triangulation $\frk m_4$ in \cref{fig-kmsw};
+    \item otherwise, the third edge on the boundary $t_j$ is a new \emph{missing} edge,  with one vertex equal to the initial vertex of $\lambda_{j-1}$. Moreover, the other vertex of this missing edge coincides with the initial vertex of $\lambda_{j}$. See, for instance, how the triangulation $\frk m_1$ is obtained from the map $\frk m_0$ in \cref{fig-kmsw};
+\end{itemize}
+
+\item If $\frk Z(j) - \frk Z(j-1) = (0,1)$, we construct $\frk m_j$ by adding to $\frk m_{j-1}$ a new triangle $t_j$ and a new directed edge $\lambda_{j}$ with the following properties. The edges $\lambda_{j-1}$ and $\lambda_{j}$ both lie on the boundary of $t_j$, and their initial vertices coincide. The third edge on the boundary of $\lambda_{j}$ is a new \emph{missing} edge, whose initial vertex coincides with the terminal vertex of $\lambda_{j}$.  See, for instance, how the triangulation $\frk m_2$ is obtained from the triangulation $\frk m_1$ in \cref{fig-kmsw};
+\end{itemize}
+We finally set $\frk m = \frk m_n$. %See, for instance, the triangulation $\frk m$ on the right-hand side of~\cref{fig-kmsw}.
+\end{defn}
+
+The map $\frk m$ produced by the KMSW procedure depends only on the increments of $\frk Z$, so it is unchanged if we replace $\frk Z$ by $\frk Z  + z$ for any $z\in\BB Z^2$.
+
+
+
+\begin{remark} \label{remark-kmsw-infinite} 
+Let $n\in\BB Z$. The KMSW procedure can still be defined if $\frk Z : \BB Z_{\geq n} \to \BB Z^2$  with increments 
+ in $\{(1,-1), (-1,0) , (0,1)\}$. In this case, we take $\frk{m}_{n,\infty}$ to be the increasing union of the triangulations $(\frk{m}_j)_{j\in\BB Z_{\geq n}}$ built during the KMSW procedure of Definition~\ref{def-kmsw}, where the maps are labeled so that $(\frk{m}_n,\lambda_n)$ denotes the initial map consisting of a single active oriented edge $\lambda_n$. Moreover, we set the edge in $\frk{m}_{n,\infty}$ corresponding to the initial active edge $\lambda_n$ to be the root edge of $\frk{m}_{n,\infty}$. The boundary of $\frk{m}_{n,\infty}$ is divided into four (possibly infinite or possibly empty) intervals of consecutive edges: the upper-left (resp.\ lower-left, lower-right, upper-right) boundary of $\frk m_{n,\infty}$ is the set of edges that belong to the upper-left (resp.\ lower-left, lower-right, upper-right) boundary of $\frk m_j$ for infinitely many $j$.
+
+The KMSW procedure can also be defined for bi-infinite walks $\frk Z : \BB Z \to \BB Z^2$ with increments 
+ in $\{(1,-1), (-1,0) , (0,1)\}$. In this case, we take  $\frk{m}_{-\infty,\infty}$ to be the union of the triangulations $(\frk{m}_{n,\infty})_{n\in\BB Z}$ -- note that these triangulations increase when $n$ decreases -- where the maps $\frk{m}_{n,\infty}$ are obtained from $\frk Z |_{[n,\infty)}$ using the KMSW procedure described in the previous paragraph. 
+ Moreover, we set the edge in $\frk{m}_{-\infty,\infty}$ corresponding to the active edge $\lambda_0$ to be the root edge of $\frk{m}_{-\infty,\infty}$. 
+ The boundary of $\frk{m}_{-\infty,\infty}$ is divided into four (possibly-infinite and possibly-empty) intervals of consecutive edges: the upper-left (resp.\ lower-left, lower-right, upper-right) boundary of $\frk m_{-\infty,\infty}$ is the set of edges that belong to the upper-left (resp.\ lower-left, lower-right, upper-right) boundary of $\frk{m}_{n,\infty}$ for infinitely many $n$.  Note that it is possible for all four boundary intervals of $\frk{m}_{-\infty,\infty}$ to be empty; in this case, $\frk{m}_{-\infty,\infty}$ has no boundary.
+ \end{remark} 
+
+
+
+
+The following is the special case of~\cite[Theorem 2]{kmsw-bipolar} when we restrict to triangulations.
+
+
+\begin{thm}[\cite{kmsw-bipolar}]\label{thm-kmsw}
+Let $\el ,r , n \in \BB N$. The KMSW procedure restricts to a bijection between the following two sets.
+\begin{itemize}
+\item Walks with increments in $\{(1,-1) , (-1,0) , (0,1)\}$ which start at $(0,0)$, end at $(\el -1 ,-r + 1)$, have $n-1$ total steps, and stay in $[0,\infty) \times [-r+1,\infty)$. 
+\item Bipolar-oriented triangulations with $n$ total edges,\footnote{We stress that these triangulations have no missing edges.} $\el $ left boundary edges, and $r $ right boundary edges (Definition~\ref{def-bipolar-bdy}). 
+\end{itemize}
+\end{thm}
+
+ 
+
+Note that the walk used in Figure~\ref{fig-kmsw} is not a valid walk for the theorem above, since the walk does not stay in the requested domain.
+In the setting of Definition~\ref{def-kmsw}, the lengths (and several other properties) of the four special boundary segments of $\mathfrak{m}$ can be recovered from the encoding walk as follows. 
+
+
+\begin{lem} \label{lem-kmsw-bdy}
+Let $\frk{Z}=(\frk{L},\frk{R}) : [0,n]\cap\BB Z \to \BB Z^2$ be a walk with increments in $\{(1,-1), (-1,0) , (0,1)\}$ and started at $\frk{Z}(0) = (0,0)$ and let $\frk{m}$ be its associated map via the KMSW procedure as in Definition~\ref{def-kmsw}. 
+Define the four boundary segments of $\frk{m}$ as done in Definition~\ref{defn:bound-edges}. 
+\begin{enumerate}[label=(\roman*),ref=(\roman*)]
+    \item \label{item-lower-left} The time $\min\left\{ m \in \BB N : \frk L (m) = -k \right\}$, is the time when the $k$th lower-left (missing) boundary edge of $\frk{m}$ (counting starting from the initial vertex of $\lambda_0$ and moving along the lower-left boundary)  is added to $\frk{m}$ by the KMSW procedure. Moreover, this is the first time that the west vertex of this new edge is the initial vertex of an active edge (and all the other times the same fact happens are the times $m$ such that $\frk L (m)= -k$ and $\frk L (j) \geq  -k$ for all $j\leq m$).
+ 
+    \item \label{item-lower-right} The time $\min\left\{ m \in \BB N : \frk R (m) = -k \right\}$,  is the time when the $k+1$th (counting respecting the orientation) lower-right boundary edge of $\frk{m}$ is added to $\frk{m}$ by the KMSW procedure. Moreover, this is the first time that the terminal vertex of this new edge is the terminal vertex of an active edge (and all the other times the same fact happens are the times $m$ such that $\frk R (m)= -k$ and $\frk R (j) \geq  -k$ for all $j\leq m$).
+    
+    \item \label{item-upper-left} \jbb{The $k$th smallest $m\in\{0,\dots, n\}$} such that ${\frk L} (j) \geq {\frk L} (m)+1$ for all $j\in [m+1,n]\cap\BB Z$ is the time when the $k$th (counting respecting the orientation)  upper-left boundary edge of $\frk{m}$ is added to $\frk{m}$ by the KMSW procedure. Moreover, for every time $m'\leq m$ such that ${\frk L} (m')={\frk L} (m)$ and ${\frk L} (j) \geq {\frk L} (m')$ for all $j\in [m', m]\cap\BB Z$, the corresponding active edge $\lambda_{m'}$ has the same initial vertex as the upper-left boundary edge $\lambda_{m}$. 
+    
+    \item \label{item-upper-right} \jbb{The $k$th smallest $m\in\{1,\dots, n\}$} such that ${\frk R} (j) \geq {\frk R} (m-1)+1$ for all $j\in [m,n]\cap\BB Z$ is the time when the $k$th upper-right (missing) boundary edge of $\frk{m}$ (counting starting from the terminal vertex of the lower-right boundary and moving along the upper-right boundary) is added to $\frk{m}$ by the KMSW procedure.  
+\end{enumerate}
+In particular, denoting the set of edges on the upper-left, upper-right, lower-left, and lower-right boundary segments by $\ol\bdy_L \frk{m}$, $\ol\bdy_R \frk{m}$, $\ul\bdy_L \frk{m}$, and $\ul\bdy_R \frk{m}$, respectively, we have that
+\allb \label{eqn-kmsw-bdy}
+\# \ol \bdy_L \frk{m} &= \frk{L}(n) - \min_{j\in [0,n]\cap\BB Z} \frk{L}(j)+ 1  ,\quad \qquad
+\# \ol \bdy_R \frk{m} = \frk{R}(n) - \min_{j\in [0,n]\cap\BB Z} \frk{R}(j) ,\notag\\ 
+\# \ul \bdy_L \frk{m} &=   - \min_{j\in [0,n]\cap\BB Z} \frk{L}(j) , \quad 
+\qquad\qquad\qquad\# \ul \bdy_R \frk{m} =   - \min_{j\in [0,n]\cap\BB Z} \frk{R}(j) + 1 .
+\alle 
+
+\end{lem}
+\begin{proof}
+We prove the statements for the lower-left and upper-left boundaries. The proof for the lower-right and upper-right boundaries are similar.
+
+For $j\in [0,n]\cap\BB Z$, let $\frk m_j$ be the time-$j$ map in the KMSW procedure, as in Definition~\ref{def-kmsw}. By considering each of the three possible values of $\frk Z(j) -\frk Z(j-1)$ in Definition~\ref{def-kmsw}, we see that for $j\geq 1$,
+\begin{align}
+    \frk L(j)  - \frk L(j-1)&= (\# \ol \bdy_L \frk{m}_j  - \# \ol \bdy_L \frk{m}_{j-1}) - (\# \ul \bdy_L \frk{m}_{j}  - \# \ul \bdy_L \frk{m}_{j-1})\notag\\
+    &= (\# \ol \bdy_L \frk{m}_j  - \# \ul \bdy_L \frk{m}_j) - (\# \ol \bdy_L \frk{m}_{j-1}  - \# \ul \bdy_L \frk{m}_{j-1}) ,
+\end{align}
+and $\frk L(0)=0= (\# \ol \bdy_L \frk{m}_0  - \# \ul \bdy_L \frk{m}_0)-1 $.
+(We also have the analogous relation with $\frk R$ in place of $\frk L$ and ``right'' in place of ``left'', but with starting value $\frk R(0)=0= (\# \ol \bdy_R \frk{m}_0  - \# \ul \bdy_R \frk{m}_0)+1$.) Summing these relations over $i\in [0,j]\cap\BB Z$ gives 
+\eqb \label{eqn-kmsw-bdy-diff}
+\frk L(j) = \# \ol \bdy_L \frk{m}_j  - \# \ul \bdy_L \frk{m}_j-1 \quad (\text{and} \quad 
+\frk R(j) = \# \ol \bdy_R \frk{m}_j  - \# \ul \bdy_R \frk{m}_j+1.)
+\eqe
+
+By construction, the lower-left boundary length $\ul\bdy_L \frk m_j$ is non-decreasing in $j$ (once a lower-left boundary edge is added, it can never be removed). 
+If $j\in [0,n]\cap\BB Z$ such that $\# \ul \bdy_L \frk{m}_j >  \# \ul \bdy_L \frk{m}_{j-1}$, then at time $j$ we must add a triangle to $\frk m_{j-1}$ which has a new missing edge that becomes part of the lower-left boundary of $\frk m_j$ and a new active edge whose initial vertex $v$ coincides with one vertex of the new missing edge (the one farthest from $\lambda_0$). By Definition~\ref{def-kmsw}, this happens if and only if $\frk Z(j) - \frk Z(j-1) = (-1,0)$ and the upper-left boundary of $\frk m_{j-1}$ consists of the single edge $\lambda_{j-1}$. By~\eqref{eqn-kmsw-bdy-diff}, this is the case if and only if $\frk L(j) = - \# \ul \bdy_L \frk{m}_j = \min_{i \in [0,j]\cap\BB Z} \frk L(i)$.  
+ 
+Hence, the time $\tau_{-k}$ at which $\frk L$ attains the running minimum $-k$ corresponds to the times at which the $k$th lower-left boundary edge is added to the map. 
+In particular, this gives the first part of Assertion~\ref{item-lower-left} and the formula for $\#\ul\bdy_L \frk m$ in~\eqref{eqn-kmsw-bdy}. The formula for $\# \ol\bdy_L \frk m$ in~\eqref{eqn-kmsw-bdy} follows from the formula for $\#\ul\bdy_L \frk m$ and~\eqref{eqn-kmsw-bdy-diff}. 
+ 
+We will now prove the rest of Assertion~\ref{item-lower-left}.
+The time $\tau_{-k}$ is obviously the first time that the vertex $v$ (which is the west vertex of the $k$th lower-left boundary edge) is the initial vertex of an active edge. 
+For all subsequent times $m\geq \tau_{-k}$ such that $\frk{L}(j)\geq -k$ for all $j\leq m$, we have that $\# \ul \bdy_L \frk{m}_m = - \min_{i \in [0,m]\cap\BB Z} \frk L(i)$ since $\ul\bdy_L \frk m_j$ is non-decreasing in $j$, and so by \eqref{eqn-kmsw-bdy-diff} and~\eqref{eqn-kmsw-bdy} for $\ul\bdy_L \frk m_m$, we have that 
+\begin{equation}\label{eq:vertex-bnd-times}
+    \# \ol \bdy_L \frk{m}_j -1=\frk{L}(m)+ \# \ul \bdy_L \frk{m}_m =\frk{L}(m)-\min_{j\in [0,m]\cap\BB Z} \frk{L}(j)=\frk{L}(m)-(-k)
+\end{equation} 
+is equal to the distance along the upper-left boundary between $v$ and the initial vertex of $\lambda_m$. Hence, the vertex $v$ is still part of the upper-left boundary of the corresponding map $\frk{m}_m$ and we have that when $\frk{L}(j)\geq -k$ for all $j\leq m$ and $\frk{L}(m) = -k$, the initial vertex of $\lambda_m$ must be the vertex $v$. These are the only times this happens. Indeed, at the first subsequent time $m\geq \tau_{-k}$ such that $\frk{L}(m)= -(k+1)$, using the same argument in the paragraph below \eqref{eqn-kmsw-bdy-diff}, we have that the vertex $v$ is no longer part of the upper-left boundary of the corresponding map $\frk{m}_m$.  
+This completes the proof of Assertion~\ref{item-lower-left}.
+
+We now consider Assertion~\ref{item-upper-left}. \jbb{By the construction in Definition~\ref{def-kmsw} and \eqref{eqn-kmsw-bdy} for the upper-left boundary of this map, for $m\in [0,n]\cap\BB Z$, the edge $\lambda_m$ is part of the upper-left boundary of $\frk m$ if and only if $ \frk L  (j) \geq  \frk L (m)+1$ for all $j\in [m+1,n]\cap\BB Z$.} This gives the first part of Assertion~\ref{item-upper-left}. The statement about the initial vertex of $\lambda_m$ follows from a similar argument as in the case of Assertion~\ref{item-lower-left}. 
+\end{proof}
+
+
+We now describe the inverse KMSW procedure, i.e., the procedure that, given a bipolar-oriented triangulation $\frk m$ with missing edges, returns the corresponding encoding walk  $\frk Z$ with increments in $\{(1,-1) , (-1,0) , (0,1)\}$. We stress that the inverse KMSW procedure will be defined only for bipolar-oriented maps, in particular, maps having only non-missing edges.
+In what follows, \textbf{disconnecting} an edge from a vertex means deleting the connection between the edge and the vertex, resulting in an edge that is missing one of its vertices. See the right-hand side of Figure~\ref{fig-bipolar-boundaries} for examples of this procedure.
+
+
+Assume that $\frk m$ has $n$ total edges. For each vertex $v$ of $\frk m$, we disconnect from $v$ every incoming edge to $v$ (including the missing ones) except for the leftmost incoming edge to $v$. This turns the map $\frk m$ into a plane tree $T_{UL}(\frk m)$ rooted at the source, which we call the \textbf{upper-left tree} of $\frk m$ (see the right-hand side of \cref{fig-bipolar-boundaries}). The tree $T_{UL}(\frk m)$ contains every edge of $\frk m$. We denote by $\lambda_1,\dots,\lambda_n$ the edges of $\frk m$ in the order that they are first visited by the counterclockwise contour exploration of $T_{UL}(\frk m)$.
+The tree $T_{LR}(\frk m)$, called the \textbf{lower-right tree}, can be obtained similarly from $\frk m$ by disconnecting every outgoing edge from each vertex but the rightmost, and is rooted at the sink. The following  facts hold (see~\cite[Section 2.1]{kmsw-bipolar}):
+The clockwise contour exploration of $T_{LR}(\frk m)$ also visits the edges of $\frk m$ in the order $ \lambda_{1},\ldots,\lambda_n$. Moreover, one can draw $T_{UL}(\frk m)$ and $T_{LR}(\frk m)$ in the plane, one next to the other, in such a way that the interface between the two trees traces a path, called the \textbf{Peano path},\footnote{The Peano path coincides with the counter-clockwise contour exploration of $T_{UL}(\frk m)$.} from the source to the sink visiting edges $\lambda_1,\ldots, \lambda_{n}$ in this order. Moreover, every branch of $T_{UL}(\frk m)$ (resp.\
+ $T_{LR}(\frk m)$) is a leftmost (resp.\ rightmost) directed path from the source (resp.\ to the sink). 
+
+\begin{defn}[Inverse KMSW procedure]\label{defn:KMSW-inv}
+Let $n\geq 1$ and $\frk m$ be a bipolar-oriented triangulation with $n$ total edges, with $\el$ edges on its left boundary and $r$ edges on its right boundary. We define the corresponding KMSW walk $\frk  Z = (\frk  L(j),\frk  R(j))_{0\leq j\leq n-1}$ as follows: for $0\leq j\leq n-1$, 
+\begin{itemize}
+    \item $\frk  L(j)$ is the height in the tree $T_{UL}(\frk  m)$ of the initial vertex of $\lambda_{j+1}$ (i.e.\ its distance in $T_{UL}(\frk  m)$ from the source);
+    \item $\frk  R(j)$ is the height in the tree $T_{LR}(\frk m)$ of the terminal vertex of $\lambda_{j+1}$ (i.e.\ its distance in $T_{LR}(\frk m)$ from the sink) minus $r-1$.
+\end{itemize}
+\end{defn}
+
+By~\cite[Theorem 2]{kmsw-bipolar}, the function $\frk m\to \frk Z$ of Definition~\ref{defn:KMSW-inv} is the inverse of the bijection from Theorem~\ref{thm-kmsw}. That is, if $\frk m$ and $\frk Z$ are as in Definition~\ref{defn:KMSW-inv}, then $\frk Z$ is a walk with increments in $\{(1,-1) , (-1,0) , (0,1)\}$ which starts at $(0,0)$, ends at $(\el -1 ,-r + 1)$, has $n-1$ total steps, and stay in $[0,\infty) \times [-r+1,\infty)$; and applying the KMSW procedure to $\frk Z$ gives $\frk m$.   
+
+
+
+
+
+\subsection{KMSW encodings of random bipolar-oriented triangulations} 
+\label{sec-kmsw-random}
+ 
+Recall from Section~\ref{sec-busemann-intro} that the uniform infinite bipolar-oriented triangulation (UIBOT) is the directed, edge-rooted infinite bipolar-oriented triangulation $(\uibot,\lambda_0)$ obtained as the Benjamini-Schramm~\cite{benjamini-schramm-topology} local limit in law of uniform bipolar-oriented triangulations with $n$ edges and a fixed number of left and right boundary edges, rooted at a uniformly chosen edge. 
+We recall the definition of this topology for directed planar maps.
+
+\begin{defn} \label{def-bs-topology}
+Let $(M,e)$ and $(\wt M , \wt e)$ be directed planar maps, each equipped with a (directed) root edge. 
+For $r \in \BB N $, define the graph-distance ball $\mcl B_r(M)$ to be the directed submap of $M$ consisting of the vertices of $M$ which lie at (undirected) graph distance at most $r$ from the initial vertex of $e$, together with the (directed) edges whose vertices both lie in this vertex set and the faces whose boundary vertices all lie in this vertex set. 
+Similarly define $\mcl B_r(\wt M)$. The \textbf{Benjamini-Schramm local distance} between $(M,e)$ and $(\wt M , \wt e)$ is 
+\eqbn
+D_{\op{loc}}((M,e) , (\wt M , \wt e)) = \inf\left\{ 2^{-r} : \mcl B_r(M) \cong \mcl B_r(\wt M)\right\} 
+\eqen
+where $\cong$ means that the two balls are isomorphic as directed planar maps.  
+\end{defn}
+
+
+The UIBOT can be described in terms of the KMSW procedure as follows (see~\cite[Proposition 3.16]{ghs-map-dist} for the case of bipolar-oriented maps with unconstrained face degrees -- the triangulation case can be treated identically). 
+
+\begin{prop}[\cite{ghs-map-dist}] \label{prop-kmsw-uibot}
+Let $\mcl Z : \BB Z\to\BB Z^2$ be a bi-infinite random walk whose increments are i.i.d.\ uniform samples from $\{(1,-1), (-1,0) , (0,1)\}$, normalized so that $\mcl Z(0) = (0,0)$. Applying the KMSW procedure to $\mcl Z$, as detailed in  Remark~\ref{remark-kmsw-infinite}, gives the UIBOT $\uibot$.
+\end{prop}
+
+\jb{Recall the definition of leftmost and rightmost directed paths from Section~\ref{sec-busemann-intro}. The following lemma  describes the boundary of the infinite submaps $(M_{n,\infty},\lambda_n)$ of the UIBOT.
+
+\begin{lem} \label{lem-uibot-bdy}
+Let $\mcl Z : \BB Z\to\BB Z^2$ be a bi-infinite random walk whose increments are i.i.d.\ uniform samples from $\{(1,-1), (-1,0) , (0,1)\}$, normalized so that $\mcl Z(0) = (0,0)$.
+For $n\in\BB Z$, let $(M_{n,\infty},\lambda_n)$ be the rooted submap of the UIBOT obtained by applying, as detailed in  Remark~\ref{remark-kmsw-infinite}, the KMSW procedure to $\mcl Z|_{[n,\infty)}$. 
+
+The boundary of $M_{n,\infty}$ is the union of the root edge $\lambda_n$, the rightmost directed path in $M_{-\infty,\infty}$ from the terminal vertex of $\lambda_n$ to $\infty$, and the leftmost directed path in $M_{-\infty,\infty}$ from $-\infty$ to the initial vertex of $\lambda_n$. The edge $\lambda_n$ and the edges on the rightmost directed path are part of $M_{n,\infty}$ and form the right boundary of $M_{n,\infty}$, whereas the edges of the leftmost directed path are not, i.e.\ are missing edges, and form the left boundary of $M_{n,\infty}$. 
+
+Furthermore, every vertex on the left boundary of $M_{n,\infty}$, including the initial vertex of $\lambda_n$, has at least one outgoing edge but no incoming edges (recall that missing edges are not oriented), while every other vertex of $M_{n,\infty}$ has at least one incoming and one outgoing edge. Finally, every pair of rightmost directed paths $P_x$ and $P_{x'}$ started from a pair of boundary vertices $x$ and $x'$ of $M_{n,\infty}$ coalesce into each other, i.e.\ there is some $s,s'>0$ such that $P_x(s+t)=P_{x'}(s'+t)$ for all $t\geq 0$.
+\end{lem}
+\begin{proof}
+This follows combining:  ($i$) the construction  in Remark~\ref{remark-kmsw-infinite}   of $M_{n,\infty}$ as the increasing union of the triangulations $(M_{0,j})_{j\in\BB Z_{\geq n}}$ built during the KMSW procedure; ($ii$) the construction of $\frk{m}_{-\infty,\infty}$ in the same remark; and ($iii$) the description of the inverse KMSW procedure in Definition~\ref{defn:KMSW-inv}, recalling that every branch of $T_{UL}(M_{0,j})$ (resp.\
+ $T_{LR}(M_{0,j})$) is a leftmost (resp.\ rightmost) directed path from the source (resp.\ to the sink).
+\end{proof}}
+
+
+
+
+
+
+We have the following description of the KMSW encoding walk for Boltzmann bipolar-oriented planar maps with a given right boundary length (Definition~\ref{def-boltzmann-right}).  
+
+
+\begin{lem} \label{lem-kmsw-boltzmann}
+Let $  r \in \BB N$. Let $\mcl Z = (\mcl L , \mcl R) : \BB N_0 \to\BB Z^2$ be a walk started from $(0,0)$ with i.i.d.\ increments sampled uniformly from $\{(1,-1), (-1,0) , (0,1)\}$. Let $\tau$ be the smallest $n\in\BB N$ for which $\mcl R(n) = -r$ and let
+\eqbn
+E := \left\{ \mcl L(n) \geq 0,\: \forall n \in [0,\tau]\cap\BB Z\right\} .
+\eqen 
+Let $M$ be the map obtained by applying the KMSW procedure to $\mcl Z|_{[0,\tau-1]}$.  
+The conditional law of $M$ given $E$ is that of a Boltzmann bipolar-oriented triangulation with right boundary length $r$ (Definition~\ref{def-boltzmann-right}).  
+\end{lem}
+\begin{proof}
+Let $\frk m$ be a bipolar-oriented triangulation with $\el$ left boundary edges, $r$ right boundary edges, and $n$ total edges. 
+Let $\frk Z$ be the corresponding encoding walk under the KMSW bijection as in Theorem~\ref{thm-kmsw}. Then $\frk Z$ is a walk that starts at $(0,0)$, ends at $(\el-1,-r+1)$, has $n-1$ total steps, and stays in $[0,\infty) \times [-r+1,\infty)$. 
+We have $M = \frk m$ if and only if $\mcl Z|_{[0,\tau-1]} = \frk Z$. This is the case if and only if $\mcl Z|_{[0,n-1]} = \frk Z$ and $\mcl Z(n) - \mcl Z(n-1) = (1,-1)$ (in which case $E$ occurs).
+Since the increments of $\mcl Z$ are i.i.d.,  
+\eqbn
+\BB P[M = \frk m] 
+= \BB P\left[ \mcl Z|_{[0,n-1]} = \frk Z ,\, \mcl Z(n) - \mcl Z(n-1) = (1,-1) \right] 
+= \left( \frac13 \right)^n . 
+\eqen
+Since $\{M = \frk m\} \subset E$, it follows that
+\eqbn
+\BB P[M = \frk m \,|\, E]  
+= \BB P[E]^{-1} \left( \frac13 \right)^n   
+\eqen
+as required. 
+\end{proof}
+
+As a consequence of Lemma~\ref{lem-kmsw-boltzmann}, we see that the first Boltzmann distribution defined in Definition~\ref{def-boltzmann-right} is well-defined, in the sense that it has finite total mass. We can also establish the analogous statement for the second distribution defined in Definition~\ref{def-boltzmann-right}. 
+
+
+\begin{lem} \label{lem-boltzmann-finite}
+Assume that we are in the setting of Lemma~\ref{lem-kmsw-boltzmann}. 
+Then 
+\eqb \label{eqn-boltzmann-finite}
+\BB E\left[ \mcl L(\tau) + 1  \,|\, E \right] < \infty .
+\eqe 
+In particular, the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ and a marked boundary edge (Definition~\ref{def-boltzmann-right}) is well-defined.
+\end{lem}
+
+
+\begin{proof}
+\jb{Let $\sigma := \min\{n\geq 0 : \mcl L(n) = -1\}$, so that $E = \{\sigma > \tau\}$. Let
+\[
+Y(n) := (\mcl L(n)+1) \BB 1_{\{\sigma>n\}}
+      = \mcl L(n\wedge \sigma)+1.
+\]
+Since $\mcl L$ is a martingale, $Y$ is a non-negative martingale w.r.t.\ the filtration generated by $\mcl Z|_{[0,n]}$.
+
+The time $\tau$ is an a.s.\ finite stopping time for this filtration. By Fatou's lemma and the optional stopping theorem,
+\alb
+\BB E\left[ (\mcl L(\tau) +1) \BB 1_E \right]
+= \BB E\left[ Y(\tau) \right]
+\leq \liminf_{n\to\infty} \BB E\left[ Y(\tau\wedge n) \right]
+= \BB E[Y(0)] = 1.
+\ale
+This gives~\eqref{eqn-boltzmann-finite}.} As explained just after Definition~\ref{def-boltzmann-right}, the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ and a marked left boundary vertex is obtained by weighting the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ by the left boundary length plus one. By Lemma~\ref{lem-kmsw-boltzmann}, this corresponds to weighting the conditional law of $\mcl Z|_{[0,\tau]}$ given $E$ by $\mcl L(\tau) + 1$. This is a valid weighting by~\eqref{eqn-boltzmann-finite}.
+\end{proof}
+
+
+\begin{comment}
+
+\begin{proof}
+Let $\sigma := \min\{n\geq 0 : \mcl L(n) = -1\}$, so that $E = \{\sigma > \tau\}$. Let $Y(n) := (\mcl L(n)+1) \BB 1_E$. One can check from the definition that $Y$ is a martingale w.r.t.\ the filtration generated by $\mcl Z|_{[0,n]}$ (see~\cite{bd-conditioning} for a much more general statement). 
+%If $\sigma \leq n$, then $Y(n) = 0$ and $Y(n+1) = 0$, so $\BB E[Y(n+1) \,|\, \mcl Z|_{[0,n]}] = 0 = Y(n)$ in this case. If $\sigma > n$ and $\mcl L(n) > 0$, $\sigma > n+1$. So, $Y(n) = \mcl L(n)+1$ and $Y(n+1) = \mcl L(n+1)+1$. Since $\BB E[\mcl L(n+1) - \mcl L(n)] = 0$, we get $\BB E[Y(n+1) \,|\, \mcl Z|_{[0,n]}] = Y(n)$ in this case as well. Finally, assume $\sigma > n$ and $\mcl L(n) = 0$. Then $Y(n) = 1$. If $\mcl L(n+1)  - \mcl L(n)  =-1$, then $Y(n+1) = 0$. If $\mcl L(n+1)  - \mcl L(n) = 0$, then $Y(n+1) = 1$. If $\mcl L(n+1) - \mcl L(n) = 1$, then $Y(n+1) = 2$. Hence $\BB E[Y(n+1) \,|\, \mcl Z|_{[0,n]}] = Y(n)$ in this case as well. 
+The time $\tau$ is an a.s.\ finite stopping time for this filtration, and $Y$ is always non-negative. By Fatou's lemma and the optional stopping theorem, 
+\alb
+\BB E\left[ (\mcl L(\tau) +1) \BB 1_E \right] 
+= \BB E\left[ Y(\tau) \right] 
+\leq \lim_{n\to\infty} \BB E\left[ Y(\tau\wedge n) \right] 
+= \BB E[Y(0)] = 1. 
+\ale
+This gives~\eqref{eqn-boltzmann-finite}. As explained just after Definition~\ref{def-boltzmann-right}, the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ and a marked left boundary vertex is obtained by weighting the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ by the left boundary length plus one. By Lemma~\ref{lem-kmsw-boltzmann}, this corresponds to weighting the conditional law of $\mcl Z|_{[0,\tau]}$ given $E$ by $\mcl L(\tau) + 1$. This is a valid weighting by~\eqref{eqn-boltzmann-finite}.
+\end{proof}
+
+\end{comment}
+
+
+
+\subsection{Conditional independence for Boltzmann bipolar-oriented triangulations}\label{sect-cond-indp}
+
+
+ 
+Recall the notation $\op{LDP}$ and $\op{SDP}$ from Definition~\ref{def-ldp}.
+
+\begin{defn} \label{def-geodesic}  
+Let $\XDP \in \{\op{LDP}, \op{SDP}\}$. 
+Let $\frk{m}$ be a finite planar map equipped with an acyclic orientation of its edges and let $x,y\in\mcl V(\frk{m})$. 
+We say that a directed path $\frk{p} : [1,|\frk{p}|]\cap\BB Z \to \mcl E(\frk{m})$ from $x$ to $y$ is an \textbf{$\XDP$ geodesic} if the length $|\frk{p}|$ of $\frk{p}$ is equal to $\XDP_\frk{m}(x,y)$ (Definition~\ref{def-ldp}). \jbb{If $\frk{m}$ is a finite bipolar-oriented map, we} say that $\frk{p}$ is the \textbf{leftmost $\XDP$ geodesic} from $x$ to $y$ if every $\XDP$ geodesic in $\frk{m}$ from $x$ to $y$ lies weakly to the right of $\frk{p}$ if we stand at $x$ and look toward $y$. That is, every $\XDP$ geodesic from $x$ to $y$ lies in the submap of $\frk{m}$ bounded by $\frk{p}$, the rightmost directed path started from $x$, and the rightmost directed path ending at $y$ (including the vertices and edges lying on the three paths).
+\end{defn}
+ 
+It is easy to see that if there is a directed path from $x$ to $y$, then there is a unique leftmost $\XDP$ geodesic from $x$ to $y$. 
+%Let $P$ be any LDP geodesic from $x$ to $y$. If $P$ is leftmost, we are done. Otherwise, let $P'$ be an LDP geodesic which does not lie weakly to the right of $P$. Let $z$ and $w$ be vertices hit by $P$ and $P'$ such that the segment of $P'$ from $z$ to $w$ lies strictly to the left of the segment of $P$ from $z$ to $w$. Then the segments of $P$ and $P'$ from $z$ to $w$ have the same length. For each such pair of points $z$ and $w$, we replace the segment of $P$ from $z$ to $w$ by the segment of $P'$ from $z$ to $w$. This gives a path $P''$ which lies weakly to the left of both $P$ and $P'$. If $P''$ is a leftmost LDP geodesic, we are done. Otherwise, we repeat the above procedure for $P''$. Since $M$ is finite, this process will terminate after finitely many iterations, yielding a leftmost LDP geodesic. 
+ 
+ 
+\begin{defn} \label{def-boltzmann-lr}
+For $\el , r \in \BB N$, let $\mcl M_{\el ,r}$ be the set of finite bipolar-oriented triangulations with boundary having $\el$ edges on their left boundary and $r$ edges on their right boundary. 
+We define the \textbf{Boltzmann distribution} on bipolar-oriented triangulations \textbf{with left boundary length $\el$ and right boundary length $r$} exactly as in Definition~\ref{def-boltzmann-right}, but with both the left and right boundary lengths fixed. That is, it is the law of a random bipolar-oriented triangulation $M(\el,r)$ such that for every bipolar-oriented triangulation $\frk{m}$ with $\el$ left boundary edges, $r$ right boundary edges, and $n$ total edges,  
+\eqb \label{eqn-boltzmann}
+\BB P\left[ M(\el,r) = \frk m \right] = \frac{3^{-n} }{C_{\el,r}},    
+\eqe
+where $C_{\el,r}$ is a normalizing constant. Equivalently, $M(\el,r)$ is a sample from the conditional law of a Boltzmann bipolar-oriented triangulation with $r$ right boundary edges (Definition~\ref{def-boltzmann-right}) given that its left boundary length is $\el$. 
+\end{defn}
+
+
+The following statement is the starting point of the proof that the Busemann function of Theorem~\ref{thm-busemann} has independent increments; see Figure~\ref{fig-fig-bipolar-map-cond-ind}.
+
+
+\begin{figure}[t]
+\begin{center}
+\includegraphics[width=0.35\textwidth]{figures/fig-bipolar-map-cond-ind.pdf}  
+\caption{\label{fig-fig-bipolar-map-cond-ind}  
+A Boltzmann bipolar-oriented triangulation $M(\el,r)$ with left boundary length $\el=3$ and right boundary length $r=4$. In orange, the leftmost $\op{LDP}$ geodesic $P$ from the source to the sink, as introduced in Definition~\ref{def-geodesic}. The map $M^L$ (resp.\ $M^R$) is the submap of $M(\el,r)$ consisting of the vertices, edges, and faces of $M(\el,r)$ in the lightblue (resp.\ lightgreen) region including the vertices and edges which lie on the orange leftmost $\XDP$ geodesic $P$. Note that the lightblue map $M^L$ does not contain any other geodesic from the source to the sink other than $P$, while the lightgreen map $M^R$ contains additional geodesics. By Lemma~\ref{lem-lr-ind}, the submaps $M^L$ and $M^R$ are conditionally independent given the length of $P$.}
+\end{center}
+\end{figure}
+ 
+\begin{lem} \label{lem-lr-ind}
+Fix $\XDP \in \{\op{LDP} , \op{SDP}\}$ and $\el,r\in\BB N$. Let $M(\el,r)$ be a Boltzmann bipolar-oriented triangulation with left boundary length $\el$ and right boundary length $r$. 
+Let $P$ be the leftmost $\XDP$ geodesic from the source of $M(\el,r)$ to the sink of $M(\el,r)$ (Definition~\ref{def-geodesic}). 
+Let $M^L$ (resp.\ $M^R$) be the submap of $M(\el,r)$ consisting of the vertices, edges, and faces of $M(\el,r)$ that lie to the left (resp.\ right) of $P$, including the vertices and edges that lie on $P$. 
+Then $M^L$ and $M^R$ are conditionally independent given $|P| = \XDP_{M(\el,r)}(\mathrm{source}, \mathrm{sink})$.
+\end{lem}
+\begin{proof}
+Fix $s \geq \max\{\el,r\}$ (if $\XDP = \op{LDP}$) or $s \leq \min\{\el,r\}$ (if $\XDP = \op{SDP}$). We will show that $M^L$ and $M^R$ are conditionally independent given $\{|P| = s\}$. 
+Let $\mcl M^L_{\el,s}$ be the set of bipolar-oriented triangulations with $\el$ edges on their left boundary and $s$ edges on their right boundary, with the further property that the right boundary is the unique $\XDP$ geodesic from the source to the sink.
+Let $\mcl M^R_{s,r}$ be the set of bipolar-oriented triangulations with $s$ edges on their left boundary and $r$ edges on their right boundary, with the further property that the left boundary is an $\XDP$ geodesic from the source to the sink (not necessarily unique). The asymmetry in the definitions is because we consider the leftmost $\XDP$ geodesic. Finally, let $\mcl M_{\el,r,s}$ be the set of all bipolar-oriented triangulations in $\mcl M_{\el,r}$ with the property that $\XDP(\mathrm{source} , \mathrm{sink})= s$. 
+ 
+Consider the map $\Phi$ from $M^L_{\el,s} \times M^R_{s,r}$ to $M_{\el,r }$ that takes $(\frk m^L , \frk m^R) \in M^L_{\el,s} \times M^R_{\el , s}$ to the map $\Phi(\frk m^L,\frk m^R) \in M_{\el,r}$ obtained by identifying the right boundary of $\frk m^L$ with the left boundary of $\frk m^R$. One can easily check that $\Phi$ is a bijection from $M^L_{\el,s} \times M^R_{  s, r}$ to $\mcl M_{\el,r,s}$. The inverse bijection is given by cutting an element of $\mcl M_{\el,r,s}$ along its leftmost $\XDP$ geodesic from the source to the sink. 
+%We first argue that $\Phi$ maps any $(\frk m^L , \frk m^R) \in M^L_{\el,s} \times M^R_{\el , s}$ to an element of $\mcl M_{\el,r,s}$. Indeed, write $\frk m = \Phi(\frk m^L , \frk m^R)$ and let $\frk p$ be the length-$s$ directed path from the source to the sink in $\frk m$ corresponding to the right boundary of $\frk m^L$ (equivalently, the left boundary of $\frk m^R$). Also let $\frk p'$ be any directed path from the source to the sink in $\frk m$. Then $\frk p'$ can be written as the concatenation of its excursions to the left and right of $\frk p$ (we count segments of $\frk p'$ which trace $\frk p$ as being part of excursions to the right of $\frk p$. By the definition of $\mcl M^L_{\el,s}$ (resp.\ $\mcl M^R_{s,r}$), for each excursion of $\frk p'$ to the left (resp.\ right) of $\frk p$, the length of the excursion is strictly smaller than (resp.\ at most) the length of the segment of $\frk p$ between the endpoints of the excursion. From this, we get that the length of $\frk p'$ is at most the length of $\frk p$, so $\frk m\in \mcl M_{\el,r,s}$. Similarly in the SDP case.  
+
+If $\frk m \in \mcl M_{\el,r,s}$ and $(\frk m^L , \frk m^R) = \Phi^{-1}(\frk m)$, then the edge set of $\frk m$ is the union of the edge sets of $\frk m^L$ and $\frk m^R$. This is a disjoint union, except that the $s$ edges along the leftmost LDP geodesic of $\frk m$ are counted twice, hence
+\eqb \label{eqn-edgescount}
+\# \mcl E(\frk m) %=s+(\# \mcl E(\frk m^L)-s)+(\# \mcl E(\frk m^R)-s)
+=\# \mcl E(\frk m^L)+\# \mcl E(\frk m^R)-s.  
+\eqe
+From this, we obtain  
+\alb
+\BB P\left[ M(\el,r)  = \frk m \,\Big|\, |P| = s \right] 
+ \stackrel{\eqref{eqn-boltzmann}}{=} \frac{3^{- \# \mcl E(\frk m) } }{C_{\el, r} \BB P[|P| = s]}    
+ \stackrel{\eqref{eqn-edgescount}}{=}   \frac{3^s }{C_{\el, r} \BB P[|P| = s]}   3^{- \# \mcl E(\frk m^L) } 3^{- \#\mcl E(\frk m^R)}.
+\ale
+This is the product of a constant times something depending only on $\frk m^L$ times something depending only on $\frk m^R$, which gives the desired conditional independence. 
+\end{proof}
+ 
+ 
+\begin{remark} \label{remark-ind-general}
+Exactly the same proof gives analogs of Lemma~\ref{lem-lr-ind} for bipolar-oriented planar maps with other face degree distributions. This includes the biased face degree distributions considered in~\cite[Remark 5]{kmsw-bipolar} (which are expected to be in the universality class of $\gamma$-LQG for $\gamma \in (0,\sqrt 2)$ with $\gamma$ depending on the particular model).
+\end{remark}
+
+
+
+
+
+
+
+
+
+
+\subsection{KMSW bijection for boundary-channeled bipolar-oriented triangulations}
+\label{sec-kmsw-left}
+
+
+Recall from Definition~\ref{def-boltzmann-lr} that for $\el , r \in\BB N$, we denote by $\mcl M_{\el,r}$ the set of bipolar-oriented triangulations with $\el$ left boundary edges and $r$ right boundary edges. In this section, we discuss a special subset of $\mcl M_{\el,r}$ that will be used in Section~\ref{sec-uihbot-sym} for the purpose of proving the symmetry property from Theorem~\ref{thm-busemann-property}. The reader can skip this section on a first read. 
+
+\begin{defn} \label{def-reverse-map}
+Let $\mcl M_{\el,r}^\bc$ be the set of bipolar-oriented triangulations $\frk m \in \mcl M_{\el,r}$ \jb{with simple boundary (also allowing the single-edge map)} with the following property: each vertex on the boundary of $\frk m$, except for the sink vertex, has no incoming edges other than boundary edges. Equivalently, every boundary vertex, other than the source and the sink, has exactly one incoming edge. We call the maps in $\mcl M_{\el,r}^\bc$ \textbf{boundary-channeled} bipolar-oriented triangulations with left boundary length $\el$ and right boundary length $r$.
+\end{defn}
+
+The reason for our interest in $\mcl M_{\el,r}^\bc$ is the following symmetry, which will be used in Section~\ref{sec-uihbot-sym} to prove Property~\ref{item-busemann-sym} of Theorem~\ref{thm-busemann-property}.
+
+\begin{lem} \label{lem-bdy-reverse}
+Let $\mcl M_{\el,r}^\bc$ be as above. For $\frk m \in \mcl M_{\el,r}^\bc$, let $\frk x_0,\dots,\frk x_r$ be the vertices on the right boundary of $\frk m$, enumerated in order so that $\frk x_0$ is the source and $\frk x_r$ is the sink. For $k\in \{1,\dots,r-1\}$, let $\Phi_k(\frk m)$ be the directed planar map obtained from $\frk m$ by reversing the orientation of the edges $(\frk x_0,\frk x_1),\dots,(\frk x_{k-1},\frk x_k)$. Then $\Phi_k$ is a bijection from $\mcl M_{\el,r}^\bc$ to $\mcl M_{\el+k,r-k}^\bc$.
+\end{lem}
+
+\begin{proof}
+We claim that $\Phi_k(\frk m)$ is a bipolar-oriented map with source $\frk x_k$ and sink $\frk x_r$. Since $\Phi_k$ does not change the orientation of any non-boundary edge, \jb{preserves the simple boundary, and changes the left and right boundary lengths to $\el+k$ and $r-k$, respectively,} this implies that $\Phi_k$ maps $\mcl M_{\el,r}^\bc$ to $\mcl M_{\el+k,r-k}^\bc$. It is clear that $\Phi_k$ has an inverse map \jb{obtained by reversing the first $k$ left-boundary edges of the image map}, so this will prove the lemma.
+
+It remains to prove the claim. Since $\Phi_k$ does not alter the orientations of any edges incident to the sink $\frk x_r$, there are no outgoing edges from $\frk x_r$ on $\Phi_k(\frk m)$.
+Since $\frk x_k$ does not have any non-boundary incoming edges on $\frk m$ (by the definition of $\mcl M_{\el,r}^\bc$), it follows that $\frk x_k$ has no incoming edges at all on $\Phi_k(\frk m)$.
+Every boundary vertex of $\Phi_k(\frk m)$ other than $\frk x_k$ and $\frk x_r$ has at least one incoming edge and at least one outgoing edge, namely the two boundary edges incident to it. Since $\Phi_k$ does not change the orientations of the non-boundary edges, every non-boundary vertex of \jb{$\Phi_k(\frk m)$} still has at least one incoming and at least one outgoing edge.
+
+It remains to show that the orientation on $\Phi_k(\frk m)$ is acyclic. Suppose by way of contradiction that there are edges $e_1,\dots,e_m$ which form a directed cycle on $\Phi_k(\frk m)$. Since the orientation on $\frk m$ is acyclic, at least one of the edges $e_1,\dots,e_m$ must be one of the boundary edges whose orientation we changed. The boundary of $\Phi_k(\frk m)$ is \jb{simple and is} not a directed cycle, so at least one of $e_1,\dots,e_m$ must be a non-boundary edge. Moreover, none of these edges can be incident to the sink $\frk x_r$ since it only has incoming edges incident to it. Hence, by re-labeling, we can assume without loss of generality that $e_1$ is a non-boundary edge and $e_2$ is a boundary edge. But then $e_1$ is \jb{a} non-boundary edge whose terminal vertex is a boundary vertex different from $\frk x_r$. This contradicts the fact that $\frk m \in \mcl M_{\el,r}^\bc$.
+\end{proof}
+
+We now explain how elements of $\mcl M_{\el,1}^\bc$ can be obtained by applying the KMSW procedure to certain specific walks. 
+
+
+\begin{lem} \label{lem-kmsw-left}
+Let $\el,n\in\BB N$. The KMSW procedure restricts to a bijection between the following two sets:
+\begin{itemize}
+\item Walks $\frk Z^{\bc}_{\el}$ with increments in $\{(1,-1),(-1,0),(0,1)\}$ and $n$ total steps, which start at $(\el-1,0)$ and end at $(0,0)$, and stay in $[0,\infty)\times[0,\infty)$.
+\item Maps $\frk m'$ \jbb{obtained from a map $\frk m\in\mcl M_{\el,1}^\bc$ other than the single-edge map,} having $n-1$ non-boundary edges, i.e.\ \jbb{$N=n+\el$} total edges, \jbb{by declaring} all of its left boundary edges except for the left boundary edge whose terminal vertex is the sink vertex \jbb{to be} missing.
+\end{itemize}
+\jbb{Separately, the zero-step walk at $(0,0)$ corresponds to the single-edge map, whose left and right boundary lengths are both $1$.}
+\end{lem}
+
+\begin{proof}
+Let $\widetilde{\frk{m}}$ be any bipolar-oriented triangulation. By the definition of the tree $T_{UL}(\widetilde{\frk{m}})$ (above Definition~\ref{defn:KMSW-inv}), we have that the rightmost branch of $T_{UL}(\widetilde{\frk{m}})$ coincides with the right boundary of $\widetilde{\frk{m}}$ if and only if every right boundary vertex of $\widetilde{\frk{m}}$, other than the source and the sink, has exactly one incoming edge (necessarily a boundary edge); see the right-hand side of Figure~\ref{fig-bipolar-boundaries}.
+
+In particular, by Definition~\ref{defn:KMSW-inv} and Theorem~\ref{thm-kmsw}, given $\overline{\frk m}\in\mcl M_{1,r}^\bc$ with $N$ total edges, the corresponding KMSW encoding walk $\overline{\frk Z}$ is a walk with increments in $\{(1,-1),(-1,0),(0,1)\}$ and $N-1$ total steps, starting at $(0,0)$ and ending at $(0,-(r-1))$, staying in $[0,\infty)\times[-(r-1),\infty)$; with the additional constraint that \jbb{the first $r-1$ steps are $(1,-1)$-steps}. Removing the first $r-1$ steps from $\overline{\frk Z}$ and shifting the walk so that it ends at $(0,0)$, we obtain a walk $\overline{\frk Z}^{\bc}_{r}$ with increments in $\{(1,-1),(-1,0),(0,1)\}$ and $N-r$ total steps, starting at $(r-1,0)$ and ending at $(0,0)$, staying in $[0,\infty)\times[0,\infty)$.
+Moreover, the triangulation $\overline{\frk m}$ with all its right boundary edges declared to be missing except for the edge having the sink vertex as the terminal vertex, coincides with the triangulation obtained from $\overline{\frk Z}^{\bc}_{r}$ by applying the KMSW procedure.
+
+\jbb{When $\el=1$, we use the convention $\Phi_0=\mathrm{id}$.}
+Now, given $\frk m\in\mcl M_{\el,1}^\bc$ \jbb{as in the second item, with $N=n+\el$ total edges,} we can apply the bijection \jbb{$\Phi_{\el-1}^{-1}$} from Lemma~\ref{lem-bdy-reverse}, to obtain a triangulation \jbb{$\Phi_{\el-1}^{-1}(\frk m)\in\mcl M_{1,\el}^\bc$}. Using the bijection in the last paragraph, we obtain an encoding walk $\frk Z^{\bc}_{\el}$ with increments in $\{(1,-1),(-1,0),(0,1)\}$ and $N-\el=n$ total steps, starting at $(\el-1,0)$ and ending at $(0,0)$, staying in $[0,\infty)\times[0,\infty)$. Moreover, the triangulation \jbb{$\Phi_{\el-1}^{-1}(\frk m)$} with all its right boundary edges declared to be missing except for the edge having the sink vertex as the terminal vertex, coincides with the triangulation $\frk m'$ obtained from $\frk Z^{\bc}_{\el}$ by applying the KMSW procedure. This gives the lemma statement.
+\jbb{The exceptional zero-step correspondence follows directly from the initialization of the KMSW procedure with a single edge.}
+\end{proof}
+
+

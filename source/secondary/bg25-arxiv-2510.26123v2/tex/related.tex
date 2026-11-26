@@ -1,0 +1,249 @@
+In Sections~\ref{sec-other} and~\ref{sec-special-bipolar}, we discuss other models to which the techniques of this paper might be applicable. In Section~\ref{sec-lqg}, we discuss conjectures related to directed versions of the LQG metric, which, in the special case when $\gamma=\sqrt{4/3}$ and $\wt\theta=\pi/2$, should describe the scaling limit of the directed distances considered in this paper. In Section~\ref{sect:fpp-lpp}, we discuss some parallels between the results of this paper and the study of directed first- and last-passage percolation and the directed landscape. Nothing in this section is needed to understand the proofs of our main results. 
+
+\subsection{Other discrete models}
+\label{sec-other}
+
+It is likely possible to extend our techniques to obtain similar results for a variety of other discrete models. One natural class of models to consider is \textbf{bipolar-oriented planar maps with more general face degree distributions} (not just triangulations), e.g., bipolar-oriented quadrangulations and bipolar-oriented maps with unconstrained face degrees. Such models can also be encoded via the KMSW bijection, and we expect that results similar to those in this paper (with the same exponents) hold in this more general setting. 
+
+A key technical difficulty in extending our results to this more general setting is as follows. If $M$ is not a triangulation, the map $M_{0,\infty}$ considered in Section~\ref{sec-busemann-intro} can have vertices on its left boundary that are not incident to any non-missing edge of $M_{0,\infty}$. This makes it unclear how to properly define the Busemann function. 
+One possible way around this is to modify the KMSW bijection and the definition of $M_{0,\infty}$. 
+Alternatively, one could try to compare directed distances in general bipolar-oriented maps to directed distances in bipolar-oriented triangulations. A possible strategy is to use a strong coupling of the KMSW encoding walks, as was used for undirected graph distances in~\cite{ghs-map-dist} (see also Problem~\ref{prob-universal}). 
+
+A \textbf{Baxter permutation} of size $n\in\BB N$ is a permutation $\sigma \in \mcl S_n$ for which there do not exist indices $1 \leq i < j < k \leq n$ such that $\sigma(j+1) < \sigma(i) < \sigma(k) < \sigma(j)$ or $\sigma(j ) < \sigma(k) < \sigma(i) < \sigma(j+1)$. Bipolar-oriented planar maps with general face degree distribution, with $n$ total edges, are in bijection with Baxter permutations of size $n$~\cite{bbf-baxter}. Under this bijection, the longest increasing subsequence of the permutation corresponds to the longest directed path in the bipolar-oriented map. This leads to the following conjecture, which seems to be within reach given the results of this paper.
+
+\begin{conj} \label{conj-baxter}
+Let $\sigma_n$ be a uniform Baxter permutation of size $n$. Then the longest increasing subsequence in $\sigma_n$ grows like $n^{3/4}$ as $n\to\infty$.
+\end{conj}
+ 
+It may also be possible to extend our results to \textbf{biased bipolar-oriented planar maps} whose face degree distributions are biased based on the number of edges on the left and right boundaries of the faces. As explained in~\cite[Remark 5]{kmsw-bipolar}, such maps can be in the universality class of $\gamma$-LQG for any $\gamma \in (0,\sqrt 2)$. In particular, we expect that such maps have different exponents for directed distances compared to uniform bipolar-oriented triangulations. See Section~\ref{sec-special-bipolar} just below for a special class of biased bipolar-oriented planar maps that seem especially amenable to our techniques. 
+
+More generally, our techniques can also potentially be applied to directed distances in other random planar map models. 
+Indeed, the independence property for the maps to the left and right of an $\XDP$ geodesic seems to require that the orientation on our planar map is, in some sense, compatible with how the map is sampled (see, e.g., Lemma~\ref{lem-lr-ind}). Once we have this, the only other crucial tool in our proofs is the mating-of-trees bijection. 
+For example, our techniques can likely be generalized to random planar maps decorated by \textbf{Schnyder woods}~\cite{lsw-schnyder-wood}, or more generally, grand-Schnyder woods~\cite{bernardi2025grand}. 
+Another class of problems to which our techniques might apply is determining the minimal length of a path hit in order by some natural path on a random planar map. Some interesting examples include the contour exploration of a \textbf{uniform spanning tree}~\cite{mullin-maps,bernardi-maps,shef-burger,biane-mot} or a \textbf{percolation interface} (here, the peeling process would take the place of the mating-of-trees bijection~\cite{angel-peeling}). One could also attempt to extend our methods to determine the longest increasing subsequence exponent for other models of pattern-avoiding permutations which are related to random planar maps and LQG, such as \textbf{semi-Baxter and strong-Baxter permutations}~\cite{borga-strong-baxter}. 
+
+The authors are currently working on two papers in the above direction. One such paper (which is also joint with Yuanzheng Wang) studies shortest directed paths in spanning-tree decorated maps. Another paper (which is also joint with Leonardo Bonanno) studies longest and shortest directed paths in triangulations decorated by Schnyder woods.
+
+
+
+
+\subsection{Bipolar-oriented maps where faces have at most two right boundary edges}
+\label{sec-special-bipolar}
+
+Many of our proofs work for a more general class of models of bipolar-oriented maps than just triangulations. Indeed, consider a model of bipolar-oriented maps with a face degree distribution such that each of the faces is allowed to have at most two right boundary edges, and the number of left boundary edges has finite moments of all positive orders. 
+The infinite-volume version of such a map (analogous to the UIBOT) is the rooted map $(\uibot,\lambda_0)$ which can be constructed by applying the KMSW procedure (Definition~\ref{def-kmsw}) to a bi-infinite walk $\mcl Z = (\mcl L , \mcl R) : \BB Z\to\BB Z^2$ with i.i.d.\ increments, whose increment distribution $\nu(x,y) = \BB P[\mcl Z(j) - \mcl Z(j-1)=(x,y)]$ satisfies the following conditions.
+\begin{itemize}
+\item The distribution $\nu$ is supported on $\{(1,-1)\} \cup \{(0, j)\}_{j\geq 1} \cup \{(-1, j)\}_{j\geq 0}$. 
+\item The expectation of a sample from $\nu$ is $(0,0)$.
+\item The second coordinate of a sample from $\nu$ has finite moments of all positive orders. 
+\end{itemize}
+Equivalently, $(\uibot,\lambda_0)$ is the local limit (around a uniform edge) of finite bipolar-oriented maps sampled from a probability measure where each face with $i\in \{1,2\}$ right boundary edges and $j \geq 1$ left boundary edges is assigned weight $\nu(1-i,j-1)$. 
+
+If we define $\uibot$ as above and $M_{0,\infty}$ analogously to Definition~\ref{defn-future-map}, then every face of $M_{0,\infty}$ has at most one boundary edge which is not in $M_{0,\infty}$. So, every vertex on the boundary of $M_{0,\infty}$ is the initial vertex of an infinite directed path in $M_{0,\infty}$. Moreover, $\mcl L$ has the law of a lazy random walk. Of particular interest is the case where 
+\eqb \label{eqn-schnyder}
+\nu(1,-1) = \frac12 ,\quad \nu(-1,j) = 2^{-j-2} , \quad \forall j \geq 0, 
+\eqe
+which is closely related to uniformly sampled triangulations decorated by a Schnyder wood (see, for instance, \cite[Proposition 7.1]{ffno-baxter-family} or~\cite[Section 3.3.4]{ghs-map-dist}). Such triangulations are in the universality class of $\gamma$-LQG for $\gamma=1$~\cite{lsw-schnyder-wood}. In general, by varying $\nu$, one can get models of bipolar-oriented planar maps of the above type which belong to the $\gamma$-LQG universality class for any $\gamma \in (0,\sqrt{2})$. The value of $\gamma$ is determined by the correlation $\rho$ of the two coordinates of a sample from $\nu$ via the formula $\rho = -\cos(\pi\gamma^2/4)$, see~\cite[Theorem 1.9]{wedges}. 
+
+Our proofs of Theorem~\ref{thm-busemann} and Properties~\ref{item-busemann-ind} through~\ref{item-busemann-pos} of Theorem~\ref{thm-busemann-property} carry over essentially\footnote{The description of the KMSW encoding walk $\wh{\mcl Z}'$ for $\wh M_{0,\infty}'$ in Lemma~\ref{lem-quadrant-walk} is not as nice for a general choice of $\nu$, but we still get the same description for the law of $\wh{\mcl Z}$ and the fact that $\wh{\mcl Z}$ and $\wh{\mcl Z}'$ are independent, which is all that is needed for our proofs.} verbatim to the above setting. The moment hypothesis is needed to apply the results of~\cite{dw-limit} (see Lemma~\ref{lem-cond-walk-bm}). Moreover, if one assumes appropriate analogs of Theorems~\ref{thm-busemann-property} and~\ref{thm-busemann-tail}, the proofs of our results in the finite-volume setting (Theorems~\ref{thm-boltzmann-ldp}--\ref{thm-cell-sdp}) also carry over without change. 
+
+However, Property~\ref{item-busemann-sym} of Theorem~\ref{thm-busemann-property} is not true in the above more general setting. This makes it more difficult to derive tail asymptotics as in Theorem~\ref{thm-busemann-tail} from the recursive equation which comes from one step of the KMSW procedure. 
+In general, we expect that the scaling limit of the Busemann function $\mcl X|_{(-\infty,0]}$ could be an asymmetric stable Lévy process. 
+
+We plan to investigate bipolar-oriented planar maps of the above type further in future work.
+
+ 
+
+
+
+
+\subsection{Directed LQG metrics}
+\label{sec-lqg}
+
+Directed distances in bipolar-oriented random planar maps are believed to be discrete analogs of directed versions of the LQG metric, in the same way that undirected distances in random planar maps are discrete analogs of the undirected LQG metric (as constructed in~\cite{dddf-lfpp,gm-uniqueness}). In this subsection, we explain what we mean by this, assuming that the reader has some basic familiarity with the theory of LQG and SLE. A reader who is not familiar with these topics can skip this subsection.
+See Figure~\ref{fig-directed-lqg-graph} for a visual summary of this section.
+
+
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.49\textwidth]{figures/fig-directed-sle.pdf}  
+\includegraphics[width=0.49\textwidth]{figures/fig-directed-lqg-graph.pdf}  
+\caption{\label{fig-directed-lqg-graph} 
+\textbf{Left:} The blue regions are the sets of points reachable by directed paths started from the origin for the hypothetical directed LQG metric in the cases when $\wt\theta \in (0,\pi)$, $\wt\theta =\pi$, $\wt\theta \in (\pi,2\pi)$, and $\wt\theta =2\pi$. The colored curves are flow lines (in the sense of Imaginary Geometry~\cite{ig4}) of a whole plane-GFF, with angles $-\pi/2$ and $\wt\theta-\pi/2$. In particular, they are each SLE$_{\gamma^2}(\gamma^2-2)$ curves.
+\textbf{Right:} Graph of the possible parameter values for the directed LQG metrics. The parameter value $\wt\theta = 2\pi$ (dashed horizontal line) corresponds to the undirected LQG metric. When $\wt\theta \in (0,\pi)$ (green region), both shortest-path and longest-path directed LQG metrics should exist. When $\wt\theta \in [\pi,2\pi]$ (yellow region), only the shortest-path directed LQG metric should exist. We do not know whether there is any notion of directed LQG metrics when $\wt\theta > 2\pi$.
+The red curve corresponds to parameter values where we expect additional solvability. The point $(\sqrt{4/3},\pi/2)$ corresponds to the scaling limit of directed distances in bipolar-oriented planar maps (i.e., the setting considered in this paper). The point $(\sqrt{8/3},2\pi)$ corresponds to the scaling limit of undirected distances on uniform planar maps (i.e., Brownian surfaces). The points $(\sqrt 2 , \pi)$ and $(1,\pi/3)$ correspond to other models which we expect can be analyzed using the techniques of this paper (spanning tree decorated maps and Schnyder-wood decorated maps, respectively); see Section~\ref{sec-other}. The segment $\{2\}\times (0,\pi)$ corresponds to the $\gamma\to 2$ case, which is closely related to Brownian separable permutons as studied in~\cite{abbds-separable-lis} (see Remark~\ref{remark-critical-metric}).}  
+\end{center}
+\end{figure}
+
+
+Let $\gamma \in (0,2)$, $\kappa = 16/\gamma^2 > 4$, and $\wt\theta \in [0,2\pi]$. Our parameter $\wt\theta$ corresponds to $\theta+\pi/2$ in the setting\footnote{In \cite{borga-skew-permuton}, angles are measured in clockwise order, where the zero angle corresponds to the west direction. However, in the LQG/SLE literature (and also in this paper), angles are measured in counter-clockwise order, where the zero angle corresponds to the north direction. Hence, $\wt\theta$ here corresponds to $\pi-\theta$ in the setting of \cite{borga-skew-permuton}.} of~\cite{bhsy-baxter-permuton,bg-permuton-msrble}.  
+
+Let $\Phi$ be the random generalized function on $\BB C$ corresponding to the $\gamma$-quantum cone~\cite[Definition 4.10]{wedges}. Then $\Phi$ is a minor modification of the whole-plane Gaussian free field (GFF). When $\gamma = \sqrt{4/3}$, the LQG surface described (heuristically) by the Riemannian metric tensor $e^{\gamma \Phi} \, (dx^2 + dy^2)$ on $\BB C$ is the continuum analog of the UIBOT (see, e.g.,~\cite[Section 4]{kmsw-bipolar}). 
+
+Independently of $\Phi$, let $\eta$ and $\wt\eta$ be a pair of whole-plane space-filling SLE$_\kappa$ curves from $\infty$ to $\infty$ in $\BB C$. We assume that $\eta$ and $\wt\eta$ are coupled together so that they are space-filling counterflow lines of a common whole-plane GFF $\Psi$ in the sense of Imaginary Geometry~\cite{ig4}, with angles $0$ and $\wt\theta - \pi$, respectively. In the case when $\gamma = \sqrt{4/3}$ ($\kappa = 12$), the curve $\eta$ is the continuum analog of the gold Peano path on the right-hand side of Figure~\ref{fig-bipolar-boundaries} (see the discussion just above Definition~\ref{defn:KMSW-inv} for a precise definition). 
+In the case when $\gamma=\sqrt{4/3}$ and $\wt\theta=\pi/2$, the curve $\wt\eta$ is the continuum analog of the ``dual'' Peano path of the same UIBOT, defined by considering the upper-right and lower-left trees instead of the upper-left and lower-right trees~\cite{ghs-bipolar}. Directed paths in the UIBOT are visited in order by both the primal and dual Peano paths. 
+
+When $\wt\theta \in (0,\pi]$, we say that points $z,w \in \BB C$ are \textbf{ordered}, denoted $z\preceq w$, if they are hit in order by both $\eta$ and $\wt \eta$, i.e., there exists times $t_1 < t_2$ and $\wt t_1 < \wt t_2$ such that $\eta(t_1) =  \wt\eta(\wt t_1)  = z$ and $\eta(t_2) = \wt\eta(\wt t_2) = w$. When $\wt\theta \in (\pi,2\pi]$, we instead say that $z\preceq w$ if $z$ and $w$ are hit in order by either $\eta_1$ or $\eta_2$, i.e., either there exists times $t_1 < t_2$ such that $\eta(t_1) =  z$ and $\eta(t_2)   = w$ or the same is true with $\wt\eta$ in place of $\eta$. This makes it so that the set of points $w\in \BB C$ with $0\preceq w$ is bounded by two flow lines of $\Psi$ of angles $-\pi/2$ and $\wt\theta - \pi/2$, respectively. 
+We note that $\preceq$ is not a partial order on $\BB C$ since there can exist pairs of distinct points $z,w\in \BB C$ such that $z\preceq w$ and $w\preceq z$.\footnote{When $\wt\theta\in (0,\pi]$, such pairs of points have zero Lebesgue measure since Lebesgue-a.e.\ point of $\BB C$ is hit only once by each of $\eta$ and $\wt\eta$. But, the set of such pairs does not have zero Lebesgue measure when $\theta \in (\pi,2\pi]$. } 
+See the left-hand side of Figure~\ref{fig-directed-lqg-graph} for an illustration. 
+
+We say that a path $P : [a,b] \to\BB C$ is \textbf{directed} if $P(s) \preceq P(t)$ for each $s,t\in [a,b]$ with $s < t$.
+
+In the case when $\gamma=\sqrt{4/3}$  and $\wt\theta = \pi/2$, the relation $\preceq$ is the continuum analog of the partial ordering of the vertices of a bipolar-oriented planar map induced by the edge orientations. For general $\gamma \in (0,2)$ and $\wt\theta \in (0,\pi)$,  the relation $\preceq$ is closely related to the so-called \textbf{skew Brownian permutons}~\cite{borga-skew-permuton}. %(see ~\cite{bdg-skew-lis} for further explanation). 
+When $\wt \theta=\pi$, it follows from the definition of space-filling SLE$_\kappa$~\cite[Theorem 1.16]{ig4} that $\eta=\wt\eta$, so a path is directed if and only if it is hit in order by $\eta$. 
+When $\wt \theta = 2\pi$, the curves $\eta$ and $\wt\eta$ are time reversals of each other, so we get the trivial ordering where $z\preceq w$ for every $z,w\in\BB C$. That is, the case when $\wt\theta=2\pi$ corresponds to undirected distances.
+
+%We say that a path $P : [0,1] \to\BB C$ is \textbf{directed} if it is hit in order by both $\eta$ and $\wt\eta$, in the sense that for each $s_1 , s_2 \in [0,1]$ with $s_1 < s_2$, there exist times $t_1 < t_2$ and $\wt t_1 < \wt t_2$ such that $\eta(t_1) = \wt\eta(\wt t_1) = P(s_1)$ and $\eta(t_2) = \wt\eta(\wt t_2) = P(s_2)$. 
+ 
+
+\begin{conj}\label{conj-directed}
+For each $\gamma \in (0,2)$ and $\wt\theta \in (0,\pi)$, there exist two distinct random functions $\frk L_\Phi^{\op{LDP}}$ and $\frk L_\Phi^{\op{SDP}}$, called the \textbf{longest-path and shortest-path directed LQG metrics}, where for each $z,w\in \BB C$, the distance $\frk L_\Phi^{\op{LDP}}(z,w)$ (resp.\ $\frk L_\Phi^{\op{SDP}}(z,w)$) is a limit of regularized versions of the longest (resp.\ shortest) LQG length of a directed path from $z$ to $w$. 
+In the case when $\gamma=\sqrt{4/3}$ and $\wt \theta=\pi/2$, these directed LQG metrics describe the scaling limits of longest and shortest directed paths, respectively, in uniform bipolar-oriented triangulations.
+The shortest-path directed LQG metric $\frk L_\Phi^{\op{SDP}}$ also exists for $\gamma \in (0,2)$ and $\wt\theta \in [\pi , 2\pi]$ (and it coincides with the undirected $\gamma$-LQG metric when $\wt\theta=2\pi$).
+\end{conj}
+
+The reason why there is not an interesting longest-path directed LQG metric for $\wt\theta\in [\pi,2\pi]$ is that in this case, the space-filling SLE$_\kappa$ curves $\eta$ and $\wt\eta$ are themselves directed paths.
+%In Conjecture~\ref{conj-directed}, we are deliberately vague about exactly what sort of object the directed LQG metrics are. An initial guess is that they should be similar types of objects as the directed landscape from~\cite{dov-dl}. 
+ 
+Although the directed LQG metrics $\frk L_\Phi^{\op{LDP}}$ and $\frk L_\Phi^{\op{SDP}}$ have not been constructed, our results give information about how these directed metrics should behave when $\gamma = \sqrt{4/3}$ and $\wt\theta = \pi/2$. 
+By Theorems~\ref{thm-cell-ldp} and~\ref{thm-cell-sdp}, for $\gamma=\sqrt{4/3}$ and $\wt\theta = \pi/2$, the scaling exponents for $\frk L_\Phi^{\op{LDP}}$ and $\frk L_\Phi^{\op{SDP}}$ should be $3/4$ and $3/8$, respectively, in the sense that scaling LQG areas by $C$ corresponds to scaling $\frk L_\Phi^{\op{LDP}}$-distances by $C^{3/4}$ and $\frk L_\Phi^{\op{SDP}}$-distances by $C^{3/8}$. 
+These scaling exponents are the directed analogs of $1/d_{\sqrt{4/3}}$, where $d_{\sqrt{4/3}}$ is the Hausdorff dimension of the undirected $\sqrt{4/3}$-LQG metric space. 
+We do not have predictions for the scaling exponents for directed LQG distances for other values of $\gamma$ and $\theta$, but we obtain some bounds in the forthcoming work~\cite{bdg-skew-lis} (joint with Sayan Das). 
+ 
+Assume that the whole-plane space-filling SLE$_\kappa$ curve $\eta$ is parametrized so that the $\gamma$-LQG area of $\eta[a,b]$ is $b-a$ for each $-\infty  <a < b < \infty$. 
+Theorem~\ref{thm-busemann-conv} suggests that for $\gamma=\sqrt{4/3}$ and $\wt \theta=\pi/2$, for each $t \in \BB R$, the Busemann function for $\frk L_\Phi^{\op{LDP}}$ (resp.\ $\frk L_\Phi^{\op{SDP}}$) along the boundary of $\eta(-\infty,t]$ should be a $2/3$- (resp.\ $4/3$-) stable Lévy process. It is an interesting open question to determine the joint law of such processes for different values of $t$; see Problem~\ref{prob-busemann-joint}. 
+
+Directed LQG metric should have additional ``solvability'' properties in the special case when
+\eqb  \label{eqn-special-theta}
+\wt\theta = \wt\theta_*(\gamma) := \frac{\pi \gamma^2}{4-\gamma^2} .
+\eqe  
+Note that by~\cite[Theorems 1.2 and 1.5]{wedges}, \eqref{eqn-special-theta} is equivalent to the condition that the LQG surface obtained by restricting $\Phi$ to $\{w\in\BB C \,:\, 0\preceq w\}$ is an LQG wedge of weight $\gamma^2/2$ (log singularity $2/\gamma+\gamma/2$). In the forthcoming work~\cite{bdg-skew-lis}, we will prove several special symmetry and solvability properties for the ordering $\preceq$ when $\wt\theta=\wt\theta_*(\gamma)$, working exclusively in the continuum. 
+ 
+At least in the case when $\gamma \in (0,\sqrt 2]$, i.e.\ $\wt\theta_*(\gamma) \in (0,\pi]$, we expect that when $\wt\theta = \wt\theta_*(\gamma)$, the Busemann functions for $\frk L_\Phi^{\op{LDP}}$ and $\frk L_\Phi^{\op{SDP}}$ along the interface $\bdy \eta(-\infty,t]$ should be a stable L\'evy process (with index and skewness parameters depending on $\gamma$ and the choice of LDP or SDP).  See Remark~\ref{remark-special-theta} just below for a heuristic justification of this. We do not have any reason to believe that the laws of the Busemann functions for the directed LQG metrics have a nice description when $\wt\theta\not=\wt\theta_*(\gamma)$.
+ 
+%The reason is that, as we will show in the forthcoming work~\cite{bdg-skew-lis}, the ordering $\preceq$ has several special symmetries and solvability properties for this value of $\wt\theta$ (which are useful for bounding exponents related to directed distances).  One example is as follows. When $\wt\theta= \wt\theta_*(\gamma)$, the LQG surface obtained by restricting $\Phi$ to $\{w\in\BB C : 0 \preceq w\}$ has the law of an LQG wedge of weight $\gamma^2/2$ (this is the critical weight for an LQG wedge to have cut points~\cite[Section 4.4]{wedges}). The left/right boundary length process for the curve obtained by concatenating the excursions made by $\eta$ into this region has a much simpler description when $\wt\theta = \wt\theta_*(\gamma)$ than when $\wt\theta\not=\wt\theta_*(\gamma)$. %~\cite[Proposition 3.3]{bdg-skew-lis}. 
+
+We have $\wt\theta_*(\sqrt{4/3}) = \pi/2$, which corresponds to the conjectural scaling limit of directed distances in bipolar-oriented triangulations. Moreover, $\wt\theta_*(\sqrt{8/3}) = 2\pi$, which corresponds to the fact that undirected distances in uniform planar maps are solvable. Additional special cases include $\wt\theta_*(\sqrt 2) = \pi$ (corresponding to paths hit in order by the contour exploration on a spanning-tree decorated map) and $\wt\theta_*(1) = \pi/3$ (corresponding to directed distances in planar maps decorated by Schnyder woods). We plan to investigate these latter two cases in future work, see Section~\ref{sec-other}. When $\gamma > \sqrt{8/3}$, we have $\wt\theta_*(\gamma)  > 2\pi$. We do not know whether it is possible to make sense of a directed variant of the LQG metric with $\wt\theta > 2\pi$. 
+%FullSimplify[(3 gamma^2 - 4) Pi / (2 (4 - gamma^2)) + Pi/2, Assumptions -> {0 < gamma < 2}]; Plot[(gamma^2  Pi )/(4 - gamma^2), {gamma, 0, 2}]
+
+
+
+\begin{remark} \label{remark-special-theta}
+Here is a heuristic justification of why $\wt\theta=\wt\theta_*(\gamma)$ is special, at least in the case when $\gamma \in (0,\sqrt{2})$. The argument uses results from Sections~\ref{sec-uiqbot} and~\ref{sec-busemann}, so the reader may want to return to this remark after reading those sections.
+Consider an infinite bipolar-oriented map $\uibot^\nu$ with a biased face degree distribution, encoded by a bi-infinite walk with increment distribution $\nu$ as in Section~\ref{sec-special-bipolar}.  
+By varying $\nu$, we can get walks whose coordinates have any correlation in $(-1,0)$, and hence maps in the universality class of $\gamma$-LQG for any $\gamma\in (0,\sqrt 2)$. 
+
+As explained in Section~\ref{sec-special-bipolar}, the proofs of the independent and stationary increments properties for the Busemann function in Theorem~\ref{thm-busemann-property} carry over essentially verbatim to $\uibot^\nu$. 
+Hence, if $\XDP$ distances on $\uibot^\nu$ converge to a directed LQG metric $\frk L_\Phi^{\XDP}$, it should hold for each $t \in \BB R$ that the Busemann function of $\frk L_\Phi^{\XDP}$ on $\bdy \eta((-\infty,t])$ is a stable L\'evy process. 
+We will argue that the scaling limit of $\XDP$ distances on $\uibot^\nu$ should in fact correspond to $\wt\theta = \wt\theta_*(\gamma)$. In fact, we suspect that one gets $\wt\theta=\wt\theta_*(\gamma)$ for the scaling limit of directed distances in bipolar-oriented planar maps encoded by the KMSW bijection for \emph{any} face degree distribution with a sufficiently light tail, but we will not justify this here.
+
+Let $\wh{\mcl Z}^\nu : \BB N_0 \to \BB Z$ be a bi-infinite walk with increment distribution $\nu$ started from $(0,0)$ and conditioned so that its first coordinate stays non-negative.
+Let $\wh M^\nu$ be the infinite planar map obtained from $\wh{\mcl Z}^\nu$ via the KMSW procedure (i.e., the analog of the UIQBOT of Section~\ref{sec-uiqbot}). 
+It follows from~\cite[Theorems 1.3 and 3.5]{ag-disk} that an LQG wedge of weight $\gamma^2/2$ can be encoded by a 2d Brownian motion of correlation $-\cos(\pi\gamma^2/4)$ conditioned to stay in the right half-plane. Hence, $\wh M^\nu$ is a discrete analog of an LQG wedge of weight $\gamma^2/2$. 
+
+Define $M_{0,\infty}^\nu$ as in Definition~\ref{defn-future-map} but with $\uibot^\nu$ in place of $\uibot$. By the analog of Proposition~\ref{prop-future-map-law} for $\uibot^\nu$, the submap of $M_{0,\infty}^\nu$ induced by the set of vertices reachable by a directed path in $M_{0,\infty}^\nu$ started from the initial vertex of the root edge has the same law as $\wh M^\nu$. By the previous paragraph, for the scaling limit of $\XDP$ distances on $\uibot^\nu$, the set of points reachable by a directed path from the origin should be an LQG wedge of weight $\gamma^2/2$. As explained just after~\eqref{eqn-special-theta}, this is equivalent to $\wt\theta=\wt\theta_*(\gamma)$.  
+\end{remark}
+
+ 
+
+\begin{remark} \label{remark-critical-metric}
+If we fix $\theta \in (0,\pi)$ and send $\gamma\to 2$, we expect that the longest-path directed LQG metrics $\frk L_\Phi^{\op{LDP}}$ should converge, in some sense, to a random directed metric $\wh{\frk L}^{\op{LDP}}$ depending on $\theta$. The longest directed paths for $\wh{\frk L}^{\op{LDP}}$ should be closely related to longest increasing subsequences (LIS) in  Brownian separable permutons~\cite{bassino-separable-permuton}.\footnote{The Brownian separable permutons depend on a parameter $q \in (0,1)$ which should be related to $\wt\theta$ by the formula $q  = ( \pi -  \wt\theta)/\pi$.
+%$q/(1-q) = ( \pi -  \wt\theta)/\wt\theta$
+This relation is obtained by sending $\gamma\to 2$ in~\cite[Theorem 1.1]{asy-p-theta} and recalling that $\theta=\wt\theta -\pi/2$.} Substantial progress on constructing $\wh{\frk L}^{\op{LDP}}$ has been made in the recent paper~\cite{abbds-separable-lis}, which computes (as a function of $p=1-q$) the growth exponent for the length of the LIS in permutations sampled from the skew Brownian permuton and shows that the length of the LIS, re-scaled appropriately, converges in law to a non-constant random variable. As explained in Remark~\ref{remark-separable}, the techniques of~\cite{abbds-separable-lis} are completely different from those of the present paper.
+  
+The limiting metric $\wh{\frk L}^{\op{LDP}}$ should have a coupling with $\gamma=2$-LQG decorated by CLE$_4$ due to the critical mating-of-trees theorem of~\cite{ahps-critical-mating}. Consequently, it can be interpreted as a directed version of the 2-LQG metric. However, in contrast to the directed metrics in Conjecture~\ref{conj-directed}, the directed metric $\wh{\mcl L}^{\op{LDP}}$ should not be defined on $\BB C$, but rather on a tree-like space obtained by identifying each CLE$_4$ loop to a point. See~\cite[Section 1.3]{abbds-separable-lis} for further discussion.
+
+We are less certain about the behavior of the shortest-path directed LQG metrics $\frk L_\Phi^{\op{SDP}}$ as $\gamma\to 2$. 
+We expect that, at least for $\wt\theta \in (0,\pi)$, the scaling exponent converges to $1/2$ as $\gamma \to 2 $ with $\wt\theta$ fixed, but we are not sure whether there is an interesting limiting directed metric.
+\end{remark}
+
+%For these directed metrics, the two space-filling SLE$_\kappa$ curves $\eta$ and $\wt\eta$ will be replaced by two different explorations of the same CLE$_4$, defined using different Bernoulli random variables associated with the CLE$_4$ loops; see~\cite[Section 3]{ahps-critical-mating} for the definition of such CLE$_4$ explorations. 
+
+
+
+
+
+
+
+\subsection{Parallels with directed first- and last-passage percolation}
+\label{sect:fpp-lpp}
+ 
+
+We explain why directed distances on uniform bipolar-oriented planar maps are analogous to directed first- or last-passage percolation on $\BB Z^2$; see also Figure~\ref{fig-bipolar-map-LPP}. We will then discuss some parallels between directed LQG metrics and the directed landscape. 
+
+In two-dimensional directed first- or last-passage percolation, each vertex $(x,y) \in \BB Z^2$ is assigned an i.i.d.\ non-negative random weight $\omega_{x,y}$. Fix now a reference point $(\ol x,\ol y)$. A directed path from $(x,y)$ to $(\ol x,\ol y)$ is a sequence of lattice points that starts at $(x,y)$, ends at $(\ol x,\ol y)$, and moves only in unit steps either to the right or upward. The passage time $T(\pi)$ of a directed path $\pi$ is the sum of the random weights of the lattice points it visits. For a point $(x,y)$, the last- (resp.\ first-) passage time is defined as
+    \begin{equation}\label{eq:LPPFPP-defn}
+       \op{LPT}(x,y)=\max_{\pi:(x,y)\to (\ol x,\ol y)} T(\pi)\qquad\text{and}\qquad \op{FPT}(x,y)=\min_{\pi:( x,y)\to(\ol x,\ol y)} T(\pi).
+    \end{equation}
+The quantities $\op{LDP}$ and $\op{SDP}$ from Definition~\ref{def-ldp} are the planar map analogs of $\op{LPT}$ and $\op{FPT}$. In the case of bipolar-oriented triangulations, we do not need extra randomness, such as the weights \(\omega_{x,y}\) used in the lattice setting, since directed distances are already random due to the map and orientation being random. On the other hand, we expect that adding i.i.d.\ weights to the vertices (with sufficiently light tails) would not change the limiting behavior of directed distances; see for instance~\cite{curien-legall-fpp} for a similar property for undirected planar map distances.
+   
+
+The case when the vertex weights $\omega_{x,y}$ have an exponential distribution --- henceforth \textbf{exponential LPP/FPP} --- is more solvable than other cases.\footnote{\ewain{The cases of geometric and Poisson distributed vertex weights are also solvable, but we focus on the exponential case for concreteness.}}. Exponential LPP has been studied more extensively than directed exponential FPP, so we henceforth focus on this case.
+The existence of the Busemann function for exponential LPP (i.e., the analog of our Theorem~\ref{thm-busemann}) was established in~\cite{fp-second-class} \ewain{following earlier work~\cite{newman-fpp-surface} which proves a conditional existence result for a more general weight distribution.}
+In LPP, each semi-infinite geodesic is associated with a direction $\xi\in\BB R$, so there is a one-parameter family of Busemann functions, one for each $\xi $. This is in contrast to the case of the UIBOT, where there is only one ``direction'' for semi-infinite geodesics (see, e.g., Lemma~\ref{lem-infty-cut}), hence only one Busemann function. 
+
+The $1/3$ shape fluctuation exponent for exponential LPP was first obtained in~\cite{johansson-shape-fluc} using the RSK correspondence. This is roughly analogous to the $3/4$ scaling exponents for LDP distances in the setting of the present paper. 
+The Busemann function for exponential LPP has i.i.d.\ increments, analogously to the case of the UIBOT (Theorem~\ref{thm-busemann-property}). This was shown in~\cite{sepp-corner-growth} using the so-called Burke property from~\cite{bcs-burke-property}. %\cite[Theorems 4.2 and 4.3]{sepp-corner-growth}. 
+It was shown in~\cite{busani-busemann-lpp} that the scaling limit of the Busemann function on a horizontal line is the so-called \textbf{stationary horizon}, a family of coupled Brownian motions indexed by the direction $\xi$. 
+This is analogous to our Theorem~\ref{thm-busemann-conv}, but in our setting the scaling limit is a stable Lévy process instead of a family of Brownian motions. 
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.95\textwidth]{figures/fig-bipolar-map-LPP}
+\caption{\label{fig-bipolar-map-LPP} 
+\textbf{Left:} Last passage percolation on $\BB Z^2$. A portion of $\BB Z^2$, rotated counterclockwise by 45 degrees, is shown. A reference point $(\ol x, \ol y)$ is shown in blue. The grey labels associated with each vertex $(x,y)$ are the weights $\omega_{x,y}$, while the purple labels are the last-passage times $\op{LPT}(x,y)$ introduced in \eqref{eq:LPPFPP-defn}. The labels on the bottom of the picture are the $\op{LPT}(x,y)$ times of the corresponding green vertices renormalized so that the $\op{LPT}$ time for the squared violet vertex is zero. The orange paths are $\op{LPT}$-geodesics, i.e.\ directed paths that realize the $\op{LPT}$ times. 
+\textbf{Middle:} A bipolar-oriented triangulation with its vertices labeled by their $\op{LDP}$ distance to the sink vertex, as introduced in Definition~\ref{def-ldp}. The orange paths are  $\op{LDP}$ geodesics from each vertex to the sink. \textbf{Right:} A portion of the infinite rooted submap $(M_{0,\infty},\lambda_0)$ of the UIBOT introduced in Definition~\ref{defn-future-map}. The boundary vertices are labeled in purple by the values of the Busemann function $\mcl X$ for $\op{LDP}$ introduced in Theorem~\ref{thm-busemann}. These labels are the analogue of the bottom labels in the picture on the left when one sends the blue reference point $(\ol x, \ol y)$ to infinity (recall that the limiting labels depend on the direction $\xi$ in which we send $(\ol x, \ol y)$ to infinity compared to the squared violet vertex).  The orange paths are  $\op{LDP}$ geodesics from the boundary vertices to the sink ``at infinity'' in the sense of Definition \ref{def-infinite-geo}. The two models in the middle and right picture are a natural version of last-passage percolation on planar maps, one in finite and one in infinite volume.}
+\end{center}
+\end{figure}
+
+The full limit of exponential LPP when we re-center and re-scale appropriately (analogous to our Conjecture~\ref{conj-directed}) was obtained in~\cite{dv-dl-lis}. 
+The limiting object is the \textbf{directed landscape}, a random directed metric $\frk L : \BB R^2 \times \BB R^2 \to \BB R \cup \{-\infty\}$ constructed in~\cite{dov-dl}. It is closely connected to the KPZ equation~\cite{kpz-fluctuation}. Intuitively speaking, for $x,y\in\BB R$ and $t < s$, $\frk L(x,t ; y,s)$ describes the length of the longest directed path from $(x,t)$ to $(y,s)$ in a certain random geometry, where here a path is considered to be directed if its second coordinate is increasing (we set $\frk L(x,t ; y , s) = -\infty$ if $s < t$). See, e.g.,~\cite{ganguly-dl-survey,gm-dl-survey} for expository articles on the directed landscape. 
+
+Directed first-passage percolation is believed to converge (under appropriate re-centering and re-scaling) to $-\frk L$. This is in contrast to the setting of uniform bipolar-oriented triangulations, where LDP and SDP distances are believed to have fundamentally different scaling limits (see Conjecture~\ref{conj-directed}). 
+%In the directed landscape, each semi-infinite geodesic is associated with a direction $\xi\in\BB R$, so there is a one-parameter family of Busemann functions, one for each $\xi $. In contrast, for uniform bipolar-oriented triangulations, there is only one ``direction'' for semi-infinite geodesics (see, e.g., Lemma~\ref{lem-infty-cut}), hence only one Busemann function. 
+
+\ewain{It follows from the local Brownian behavior of the Airy-2 process~\cite[Corollary 4.2]{ch-brownian-gibbs} that} the Busemann function in the directed landscape on a fixed horizontal line $ \BB R \times \{t\} $, with geodesics going in a fixed direction, is a Brownian motion (see, e.g.,~\cite[Corollary 3.22]{rv-infinite-geo}). The joint law of the Busemann functions on $\BB R\times \{t\}$, for all directions, has the law of the stationary horizon~\cite[Theorem 5.3(iii)]{bss-dl-semi}(see the above discussion on Busemann functions in different directions for exponential LPP).  The coupling for the Busemann functions with different values of $t$ is described in terms of the KPZ fixed point of~\cite{mqr-kpz-fixed-pt}, see~\cite[Theorem 5.1(iv)]{bss-dl-semi}). 
+
+For the directed $\sqrt{4/3}$-LQG metrics as in Conjecture~\ref{conj-directed}, the interface $\bdy \eta(-\infty,t]$ (which, for $t=0$, is the continuum analog of the discrete interface $\bdy M_{0,\infty}$) plays a role analogous to $\BB R\times \{t\}$. 
+Theorem~\ref{thm-busemann-conv} suggests that the Busemann function along this interface for a fixed value of $t$ is a certain stable Lévy process.
+We do not yet have a $\sqrt{4/3}$-LQG analog of the KPZ dynamics which governs how these Busemann functions evolve when $t$ varies (see Problem~\ref{prob-busemann-joint}). 
+ 
+We expect that the directed LQG metrics have deterministic limits when $\gamma\to 0$, but it is natural to also look at the second order behavior. We have the following tantalizing question. 
+
+\begin{prob} \label{prob-dl}
+Do the directed LQG metrics of Conjecture~\ref{conj-directed} converge, in some sense, to the directed landscape when we send $\gamma\to 0$ (with some appropriate behavior for $\wt\theta$) and re-center and re-scale appropriately?
+\end{prob} 
+
+A possible guess for the appropriate behavior of $\wt\theta$ in Problem~\ref{prob-dl} is to take $\wt\theta = \wt\theta_*(\gamma)$ as in~\eqref{eqn-special-theta} and send $\gamma\to 0$. Since $\wt\theta_*(\gamma) \to 0$, directed paths in this setting will converge to straight lines, but the second-order fluctuations around these straight lines could be interesting. If the directed LQG metric does indeed converge to the directed landscape in this regime, then we would have, conjecturally, a one-parameter family of solvable models which interpolate between the directed landscape at $\gamma=0$ and Brownian surfaces at $\gamma=\sqrt{8/3}$ (see the solid red curve in Figure~\ref{fig-directed-lqg-graph}, right).
+
+
+\begin{comment}
+
+FROM SAYAN
+
+
+In KPZ literature, the first paper that proves the iid increments for the Busemann function is this one: https://arxiv.org/pdf/1303.1229 -- this is for the log-gamma polymer model. I think the fact that this paper can be adapted to the Exponential LPP model easily was probably known to the experts. Nobody didn't bother writing it down for some time. It formally appeared for Exp LPP in the lecture notes of Timo Seppalainen https://arxiv.org/pdf/1709.05771 (Theorem 4.3). [There are many works on busemann functions (prior to these two papers) under general setup mainly showing existence and certain qualitative properties of it.]
+
+The key fact that proves the iid increment result in these two models is the so-called Burke property which was discovered for Exponential LPP in https://arxiv.org/pdf/math/0603306 and for log-gamma in https://arxiv.org/pdf/0911.2446 
+
+I understand your second question and it sounds interesting but I'm not sure if this kind of directed model has been considered or if anything conjecturally formulated in the literature. The half-space models that we consider have similar flavor with theta=pi/2 but it's not exactly what you are looking for. I wonder how you would define such a model in the discrete setting. Maybe you can explain about what you and Jacopo have in your setting on Tuesday. 
+
+
+Here is the timeline of Busemann literature review. I am only highlighting the main papers.
+
+1. The first study of the existence of Busemann functions in FPP/LPP models was done by Newman and his collaborators. The main paper is this one: https://link.springer.com/chapter/10.1007/978-3-0348-9078-6_94 In this paper, Newman showed busemann functions exist for general (undirected) FPP with mild assumptions on weights but a uniform curvature assumption on the limit shape. There are some subsequent works by Newman and his collaborators either proving an almost sure statement or considering an FPP not quite on lattice. However, this uniform curvature assumption was not verified for any lattice FPP model.
+
+2. For (directed) Exp LPP, the existence of Busemann functions (without any assumptions) was proven by Ferrari Pimentel in https://arxiv.org/abs/math/0406333. Exp LPP has a bijection to TASEP and for TASEP the limit shape has been known since the work of Rost (1980). So, the explicit limit shape for Exp LPP was there for quite some time (and so uniform curvature assumption can be checked). Ferrari-Pimentel carried out the approach of Newman to show the existence of Buseman functions (without any assumptions). They had to redo Newman's approach as Newman considered the undirected model and this Exp LPP was directed.
+
+3. Then came the important work https://arxiv.org/pdf/math/0603306 which proved a Burke property for Exp LPP. Burke property is a very special property that produces a stationary version of the Exp LPP model. The focus of this paper was to use Burke property to get 1/3 and 2/3 exponents. The reason this paper is in EJP (which is not a high level journal) is because 1/3 exponent was already known via deeper integrable properties of Exp LPP: the RSK correspondence. https://arxiv.org/pdf/math/9903134 is the paper that first proves the precise 1/3 fluctuations in Exp LPP. Anyway, the appeal of Burke property is that it is relatively simple to describe property and doesn't require too much machinery. The paper https://arxiv.org/pdf/math/060330 only uses probabilistic techniques. An analogous Burke property and 1/3,2/3 exponent was proven for log-gamma polymer in https://arxiv.org/pdf/0911.2446. For log-gamma, however, this 1/3 exponent was not known previously. And the fact that it was a positive temperature model, attracted quite a lot of attention. So, this paper made it to AoP.
+
+4. This Burke property turned out to be useful to establish the iid increment property for Busemann functions. This was done for log-gamma in https://arxiv.org/pdf/1303.1229 and for Exp LPP in https://arxiv.org/pdf/1709.05771 
+
+5. After the above progress, the subsequent paper https://arxiv.org/abs/1808.09069 proved joint law for Busemann functions in Exp LPP. This is relevant to the question that you were asking about different time level distributions. In Lemma 3.3 of this paper, they gave how Busemann functions at different time levels are related. This is essentially the discrete analogue of the variational problem that I mentioned about DL.
+
+6. Ofer Busani showed that the above joint laws has a scaling limit and called the scaling limit as stationary horizon https://arxiv.org/pdf/2110.03808
+
+7. For the directed landscape the systematic study for Busemann functions was initiated by https://arxiv.org/abs/2112.06849 . The fact that the joint process for Busemann functions in DL should be the stationary horizon was proven in https://arxiv.org/abs/2203.13242.   
+
+\end{comment}

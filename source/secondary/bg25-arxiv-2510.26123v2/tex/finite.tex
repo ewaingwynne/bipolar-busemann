@@ -1,0 +1,695 @@
+
+The goal of this section is to prove the finite-volume versions of our results, i.e.\ Theorems~\ref{thm-boltzmann-ldp}--\ref{thm-cell-sdp}.
+%Theorems~\ref{thm-cell-ldp}, \ref{thm-cell-sdp}, and Theorem~\ref{thm-boltzmann-ldp}. 
+We will first prove the statements for size-$n$ KMSW cells (Theorems~\ref{thm-cell-ldp} and \ref{thm-cell-sdp}), then use these to deduce the statement for Boltzmann bipolar-oriented triangulations (Theorem~\ref{thm-boltzmann-ldp}).
+
+\subsection{LDP in size-$n$ KMSW cells}
+\label{sec-cell-ldp}
+
+Recall that $M_{-\infty,\infty}$ denotes the UIBOT, the random walk $\mcl Z =(\mcl L,\mcl R): \BB Z \to\BB Z^2$ is its KMSW encoding walk as in Proposition~\ref{prop-kmsw-uibot}, $\{x_k\}_{k\in\BB Z}$ is the ordered sequence of boundary vertices of $M_{0,\infty}$ (as in Theorem~\ref{thm-busemann}), and $\tau_k$ (introduced in~\eqref{eqn-bdy-vertex-hit}) is the smallest $n\in\BB N$ such that $x_k$ is the initial vertex of the active edge $\lambda_n$. 
+
+For $n\in\BB N$, let $M_{0,n}$ be the submap of $M_{0,\infty}$ obtained by applying the KMSW procedure (Definition~\ref{def-kmsw}) to $\mcl Z|_{[0,n]}$, as in Section~\ref{sec-cell-intro}. In this subsection we will deduce Theorem~\ref{thm-cell-ldp} from our results for the UIBOT. 
+
+We will only be working with longest directed paths in this subsection, so in what follows we assume that $\mcl X$ is the Busemann function in Theorem~\ref{thm-busemann} with $\XDP = \op{LDP}$. 
+The following deterministic lemma is the main input in the proof of the lower bound for LDP distances in $M_{0,n}$. 
+
+ 
+ 
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/fig-long-path.pdf}  
+\caption{\label{fig-long-path}  
+Illustration of the proof of Lemma~\ref{lem-long-path}. We prove a lower bound for the length of the segment of the leftmost LDP geodesic $P_{x_{-\el}}$ before it hits $z$. 
+}
+\end{center}
+\end{figure}
+
+
+
+\begin{lem} \label{lem-long-path}
+Let $\el ,k \in\BB N$ with $\el < k$ and recall that $\tau_{-k}$ is the time from~\eqref{eqn-bdy-vertex-hit}. There is a directed path contained in $M_{0,\tau_{-k}}$ with length at least 
+\eqbn
+\max\left\{ \mcl X(-\el) - \mcl X(-k) , 0\right\} .
+\eqen
+\end{lem}
+\begin{proof} 
+This is an elementary geometric argument. 
+See Figure~\ref{fig-long-path} for an illustration. 
+To lighten notation, we abbreviate $\op{LDP} = \op{LDP}_{M_{0,\infty}}$. 
+Let $P_{x_{-\el}}$ and $P_{x_{-k}}$ be the leftmost LDP geodesics in $M_{0,\infty}$ from $x_{-\el}$ and $x_{-k}$ to $\infty$, as in Lemma~\ref{lem-geo-infty}. 
+
+Let $T$ be the smallest time for which the edge $P_{x_{-\el}}(T+1)$ does not belong to $  M_{0,\tau_{-k}}$ and let $z$ be the initial vertex of $P_{x_{-\el}}(T+1)$. Then $P_{x_{-\el}}|_{[0,T]}$ is a directed path in $M_{0,\tau_{-k}}$ from $x_{-\el}$ to $z$, of length $T = \op{LDP}(x_{-\el} , z)$. We will prove a lower bound for this length. 
+
+Let $w$ be any vertex with the property that the segments of $P_{x_{-\el}}$ and $P_{x_{-k}}$ after they hit $w$ are identical (such a vertex exists by Lemma~\ref{lem-geo-infty}). By the definition of the Busemann function in Theorem~\ref{thm-busemann}, we can choose $w$ so that
+\eqb \label{eqn-long-path-busemann}
+  \op{LDP}(x_{-\el} , w )  - \op{LDP}(x_{-k}, w)  = \mcl X(-\el) - \mcl X(-k) .
+\eqe  
+The vertices $x_{-k}$ and $z$ each lie on the right boundary of $M_{\tau_{-k},\infty}$. The segment of this right boundary between $x_{-k}$ and $z$ is a directed path from $x_{-k}$ to $z$ in $M_{0,\infty}$. Therefore,
+\eqb  \label{eqn-long-path-mono}
+\op{LDP}(z,w) \leq \op{LDP}(x_{-k} , w) .
+\eqe 
+Since $z$ and $w$ are both hit by the LDP geodesic $P_{x_{-\el}}$, 
+\eqb \label{eqn-long-path-geo}
+ \op{LDP}(x_{-\el} , w)  =  \op{LDP}(x_{-\el} ,z )  + \op{LDP}(z,w)  .
+\eqe
+We have
+\allb
+ \op{LDP}(x_{-\el} ,z )
+&=  \op{LDP}(x_{-\el} , w)  -  \op{LDP}(z,w) \quad &&\text{by~\eqref{eqn-long-path-geo}} \notag\\
+&=   \mcl X(-\el) - \mcl X(-k) +   \op{LDP}(x_{-k} , w)  -   \op{LDP}(z,w) \quad &&\text{by~\eqref{eqn-long-path-busemann}} \notag\\
+&\geq   \mcl X(-\el) - \mcl X(-k)   \quad &&\text{by~\eqref{eqn-long-path-mono}} .
+\alle
+As we saw above, the directed path $P_{x_{-\el}}|_{[0,T]}$ is a directed path in $M_{0,\tau_{-k}}$ with length $ \op{LDP}(x_{-\el} ,z )$, so this concludes the proof.
+\end{proof}
+
+
+We can now prove the lower bound in Theorem~\ref{thm-cell-ldp}. We actually obtain a slightly more quantitative statement. 
+
+\begin{lem} \label{lem-cell-ldp-lower}
+For each $n\in\BB N$ and $A> 1$, 
+\eqb \label{eqn-cell-ldp-lower}
+\BB P\left[ \text{$M_{0,n}$ contains a directed path of length at least $A^{-1} n^{3/4}$}  \right] 
+\geq 1 -  A^{-2/3 + o(1)} ,
+\eqe
+where the $o(1)$ goes to zero as $A\to\infty$, at a rate which is uniform in $n$. 
+\end{lem}
+
+
+\begin{proof}
+Fix \jb{$\ep\in(0,2/3)$}, which we will eventually send to zero to get the $o(1)$ error in~\eqref{eqn-cell-ldp-lower}.
+
+\jb{If $n\leq A^{4/3}$, then $A^{-1}n^{3/4}\leq1$, so the root edge $\lambda_0$ gives the required path with probability one. Henceforth assume that $n>A^{4/3}$, so that $A^{-1}n^{3/4}>1$.}
+
+By Theorem~\ref{thm-busemann-property}, the increments $\mcl X(-k+1)-\mcl X(-k)$ for $k\geq1$ are i.i.d.
+By Theorem~\ref{thm-busemann-tail}, there is a universal constant $c_1>0$ such that for all $k\geq1$
+\eqb \label{eqn-use-lower-tail}
+\BB P\left[\mcl X(-k+1)-\mcl X(-k)\geq A^{-1}n^{3/4}\right]
+\geq c_1A^{2/3}n^{-1/2}.
+\eqe
+By multiplying the bound~\eqref{eqn-use-lower-tail} over $\lfloor A^{-2/3+\ep}n^{1/2}\rfloor$ values of $k$, we obtain
+\allb \label{eqn-lower-tail-prod}
+&\BB P\left[
+\max\left\{\mcl X(-k+1)-\mcl X(-k):
+k\in\jb{[2,A^{-2/3+\ep}n^{1/2}+1]}\cap\BB Z\right\}
+\geq A^{-1}n^{3/4}
+\right]\notag\\
+&\qquad\qquad\qquad\qquad
+\geq1-\left(1-c_1A^{2/3}n^{-1/2}\right)^{\lfloor A^{-2/3+\ep}n^{1/2}\rfloor}\notag\\
+&\qquad\qquad\qquad\qquad
+\geq1-c_2e^{-c_3A^\ep}
+\alle
+for constants $c_2,c_3>0$ depending only on $\ep$.
+
+The process $\mcl L$ is a random walk with i.i.d.\ increments sampled uniformly from $\{-1,0,1\}$. By~\eqref{eqn-bdy-vertex-kmsw}, the time $\tau_{-k}$ is the first positive time at which $\mcl L$ hits $-k$. By standard estimates for random walk,
+\eqb \label{eqn-lower-tail-time}
+\BB P\left[
+\tau_{\jb{-(\lfloor A^{-2/3+\ep}n^{1/2}\rfloor+1)}}\leq n
+\right]\geq1-c_4A^{-2/3+\ep},
+\eqe
+for a universal constant $c_4>0$\jb{, where we used $n^{-1/2}\leq A^{-2/3}\leq A^{-2/3+\ep}$ to absorb the extra $1$ in the hitting level}.
+
+By Lemma~\ref{lem-long-path}, if the event in~\eqref{eqn-lower-tail-prod} occurs, then the map $M_{0,\tau_{\jb{-(\lfloor A^{-2/3+\ep}n^{1/2}\rfloor+1)}}}$ contains a directed path of length at least $A^{-1}n^{3/4}$. If the event in~\eqref{eqn-lower-tail-time} also occurs, then $M_{0,n}$ also contains a directed path of length at least $A^{-1}n^{3/4}$. These events occur simultaneously with probability at least $1-O(A^{-2/3+\ep})$. Since $\ep>0$ is arbitrary, this gives~\eqref{eqn-cell-ldp-lower}.
+\end{proof}
+
+We now turn our attention to the upper bound. The main input is the following elementary estimate for the maximum of the Busemann function. 
+
+
+\begin{lem} \label{lem-ldp-fluctuation}
+For each $k\in\BB N$ and $A> 1$,  
+\eqb \label{eqn-cell-ldp-fluctuation}
+\BB P\left[ \max_{\el \in [-k,k] \cap \BB Z} |\mcl X(\el)| \leq  A k^{3/2}  \right] 
+\geq 1 - O(A^{-2/3}),
+\eqe
+with the implicit constant in the $O(1)$ uniform in $k$. 
+\end{lem}
+
+\begin{proof}
+By Theorems~\ref{thm-busemann-property} and~\ref{thm-busemann-tail}, the increments $\mcl X(\el)-\mcl X(\el-1)$ are independent and each $|\mcl X(\el)-\mcl X(\el-1)|$ is stochastically dominated by a positive $2/3$-stable random variable \jb{plus a deterministic constant $C\geq1$} (the scale parameter for this stable random variable \jb{and the constant $C$} can be taken to be uniform in $\el$ by the stationarity property in Theorem~\ref{thm-busemann-property}).
+Hence, we can couple $\mcl X$ with a collection $\{Y_\el\}_{\el\in\BB Z}$ of i.i.d.\ stable random variables in such a way that $|\mcl X(\el)-\mcl X(\el-1)|\leq\jb{C+}Y_\el$ for each $\el\in\BB Z$. Under this coupling,
+\eqbn
+\max_{\el\in[-k,k]\cap\BB Z}|\mcl X(\el)|
+\leq \jb{2Ck+}\sum_{\el=-k+1}^kY_\el,
+\eqen
+which has the same law as $\jb{2Ck+}(2k)^{3/2}Y_0$ by the stability property. The bound~\eqref{eqn-cell-ldp-fluctuation} then follows from the standard tail estimate for the stable distribution\jb{, since $2Ck\leq2Ck^{3/2}$; increasing the implicit constant covers bounded values of $A$}.
+\end{proof}
+
+
+\begin{lem} \label{lem-cell-ldp-upper}
+For each $n\in\BB N$ and $A >1$, 
+\eqb  \label{eqn-cell-ldp-upper}
+\BB P\left[ \max\left\{ \op{LDP}_{M_{0,n}}(x,y)  : x,y\in\mcl V(M_{0,n}) \right\} \leq A n^{3/4} \right] \geq 1 - A^{-2/3 + o(1)}
+\eqe 
+where the $o(1)$ goes to zero as $A\to\infty$, uniformly in $n$, and we set $\op{LDP}_{M_{0,n}}(x,y) = -\infty$ if there is no directed path in $M_{0,n}$ from $x$ to $y$. 
+\end{lem}
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.99\textwidth]{figures/fig-long-path2.pdf}  
+\caption{\label{fig-long-path2}  
+Illustration of the proofs of Lemmas~\ref{lem-cell-ldp-upper}~and~\ref{lem-cell-sdp-upper}. The edge $\lambda_0$ is part of $\beta_0^R$ and the edge $\lambda_n$ is part of $\beta_n^R$. 
+}
+\end{center}
+\end{figure}
+
+\begin{proof} 
+Recall that $M_{n,\infty}$ is the submap of $M_{-\infty,\infty}$ obtained by applying the KMSW procedure to $(\mcl Z(\cdot+n) - \mcl Z(n))|_{[0,\infty)}$. 
+Let $\mcl X_n$ be the Busemann function for $M_{n,\infty}$, defined in the same way as $\mcl X$ but with $M_{n,\infty}$ in place of $M_{0,\infty}$. Since $M_{n,\infty} \eqD M_{0,\infty}$, we have $\mcl X \eqD \mcl X_n$. The basic idea of the proof is as follows. By~\eqref{eqn-kmsw-bdy} of Lemma~\ref{lem-kmsw-bdy}, the number of edges on the boundary of $M_{0,n}$ is bounded above by $2\max_{j \in [0,n]\cap\BB Z} |\mcl Z(j)| +1$ (with $|\mcl Z(j)|$ denoting the Euclidean norm), which is typically of order $n^{1/2}$. 
+Using Lemma~\ref{lem-ldp-fluctuation}, we can therefore upper-bound the maximal values of each of $|\mcl X|$ and $|\mcl X_n|$ at the times corresponding to vertices on the boundary of $M_{0,n}$ by $O(n^{3/4})$ (see~\eqref{eqn-cell-bdy-sup}). If there is a long directed path between two vertices of $M_{0,n}$, then by concatenating paths we would find that the values of $|\mcl X_n|$ on the upper boundary of $M_{0,n}$ are much larger than the values of $|\mcl X|$ on the lower boundary of $M_{0,n}$. This would violate our bounds for $\mcl X$ and $\mcl X_n$. 
+We now proceed with the details. See Figure~\ref{fig-long-path2} for an illustration.
+\medskip
+
+\noindent\textit{Step 1: bounds for $\mcl X$ and $\mcl X_n$.} \jbb{Recall that $M_{0,n}$ is obtained by applying the KMSW procedure to $\mcl Z|_{[0,n]}$.}
+Let $\beta_0^R$ (resp.\ $\beta_n^R$) be the directed path which traverses the portion of the boundary of $M_{0,\infty}$ (resp.\ $M_{n,\infty}$) lying to the right of the initial vertex of $\lambda_0$ (resp.\ initial vertex of $\lambda_n$). \jbb{Write $LR$ and $UR$ for the lower-right and upper-right boundaries of $M_{0,n}$, respectively, and set $\sigma_0^R=|LR|$ and $\sigma_n^R=1+|UR|$, where $|\cdot|$ counts the number of edges. The first $\sigma_0^R$ edges of $\beta_0^R$ traverse $LR$, while the first $\sigma_n^R$ edges of $\beta_n^R$ traverse $\lambda_n$ followed by the images of $UR$ in $M_{n,\infty}$ (recall Definition~\ref{def-kmsw}). These prefixes have vertices indexed from $0$ to $\sigma_0^R$ and from $0$ to $\sigma_n^R$, respectively, and the edges of $UR$ are missing and unoriented in $M_{0,n}$.} Then
+\eqb \label{eqn-cell-merge-time-R}
+\beta_0^R(k  + \sigma_0^R) = \beta_n^R(k + \sigma_n^R) ,\quad \forall k \geq 1 . 
+\eqe  
+In an exactly analogous manner, we also define the left boundary paths $\beta_0^L$ and $\beta_n^L$ and the times $\sigma_0^L$ and $\sigma_n^L$, for which~\eqref{eqn-cell-merge-time-R} holds with $L$ in place of $R$. 
+
+By~\eqref{eqn-kmsw-bdy} of Lemma~\ref{lem-kmsw-bdy}, $\sigma_0^R, \sigma_n^R , \sigma_0^L, \sigma_n^L$ are each bounded above by $2\max_{j\in [0,n]\cap\BB Z} |\mcl Z(j)| +1$. 
+By Hoeffding's inequality for sums of i.i.d.\ bounded random variables, for any fixed $\ep \in \jbb{(0,2/3)}$,
+\eqb \label{eqn-cell-bdy-tail}
+\BB P\left[ \max\left\{ \sigma_0^R, \sigma_n^R , \sigma_0^L, \sigma_n^L \right\} \leq A^\ep n^{1/2} \right] \geq 1  -  c_1 e^{-c_2 A^{2\ep}} 
+\eqe
+for universal constants $c_1,c_2 > 0$. 
+
+By~\eqref{eqn-cell-bdy-tail} combined with Lemma~\ref{lem-ldp-fluctuation} (applied once for each of $\mcl X$ and $\mcl X_n$ and with $k = A^\ep n^{1/2}$), it holds with probability at least $1 - O(A^{\jbb{-2/3+\ep}}) $ that 
+\eqb \label{eqn-cell-bdy-sup}
+  \max\left\{ \max_{\el \in [-\sigma_0^L ,\sigma_0^R ] \cap \BB Z} |\mcl X(\el)| ,  \max_{\el \in [-\sigma_n^L ,\sigma_n^R ] \cap \BB Z} |\mcl X_n(\el)| \right\}  \leq  A n^{3/4}    .
+\eqe  
+\medskip
+
+\noindent\textit{Step 2: relating $\mcl X$ and $\mcl X_n$ to longest directed paths.}
+Henceforth assume that the event in~\eqref{eqn-cell-bdy-sup} occurs.  
+Let $\{x^n_k\}_{k\in\BB Z}$ (resp.\ $\{x_k\}_{k\in\BB Z}$) be the vertices on the boundary of $M_{n,\infty}$ (resp.\ $M_{0,\infty}$), enumerated in west to east order so that $\lambda_n =  (x_{0}^n , x_1^n) $ (resp.\ $\lambda_0 = (x_{0} , x_1)$). By~\eqref{eqn-cell-merge-time-R} and its analog with $L$ in place of $R$,
+\eqb \label{eqn-cell-vertex-merge} 
+x_{k + \sigma_0^R} = x_{k + \sigma_n^R}^n \quad \text{and} \quad x_{-k-\sigma_0^L} = x_{-k-\sigma_n^L}^n ,\quad\forall k \geq 0.
+\eqe 
+
+By the definition of the Busemann function in Theorem~\ref{thm-busemann}, applied, e.g., to a sequence of points $\{w_j\}_{j\in\BB N}$ on the right boundary of $M_{0,\infty}$, we can find a vertex $w$ of $M_{0,\infty}$ such that
+\allb \label{eqn-cell-ldp-infty}
+\mcl X(\el) &= \op{LDP}_{M_{0,\infty}}(x_\el , w) - \op{LDP}_{M_{0,\infty}}(x_0 , w)  , \quad\forall \el \in [-\sigma_0^L , \sigma_0^R] \cap\BB Z \quad \text{and} \notag\\
+\mcl X_n(\el) &= \op{LDP}_{M_{n,\infty}}(x_\el^n , w) - \op{LDP}_{M_{n,\infty}}(x_0^n , w)  , \quad\forall \el \in [-\sigma_n^L , \sigma_n^R] \cap\BB Z  .
+\alle
+We claim that every directed path in $M_{0,\infty}$ started from $x_{\sigma_n^R}^n$ must stay in $M_{n,\infty}$. Indeed, such a path cannot hit the boundary of $M_{n,\infty}$ to the west of $x_{\sigma_n^R}^n$ since this would create a directed cycle in $M_{-\infty,\infty}$. Such a path cannot cross the boundary of $M_{n,\infty}$ to the east of $x_{\sigma_n^R}^n$ since by the definition of $\sigma_n^R$, the portion of the boundary of $M_{n,\infty}$ to the right of $x_{\sigma_n^R}^n$ is also part of the boundary of $M_{0,\infty}$. By~\eqref{eqn-cell-vertex-merge}, $x^n_{\sigma_n^R}  =x_{\sigma_0^R}$. Hence 
+\eqb \label{eqn-cell-ldp-agree}
+ \op{LDP}_{M_{n,\infty}}(x_{\sigma_n^R}^n , w) =  \op{LDP}_{M_{0,\infty}}(x_{\sigma_0^R} , w).
+\eqe
+We thus obtain that with probability at least $1 - O(A^{\jbb{-2/3+\ep}}) $
+\allb \label{eqn-ldp-upper-shift}
+&\left| \op{LDP}_{M_{n,\infty}}(x_0^n , w) - \op{LDP}_{M_{0,\infty}}(x_0 , w) \right| \notag\\
+&\qquad \leq \left|   \op{LDP}_{M_{n,\infty}}(x_{\sigma_n^R}^n , w) -  \op{LDP}_{M_{0,\infty}}(x_{\sigma_0^R} , w)  \right| 
++  \left|    \mcl X_n(\sigma_n^R) - \mcl X(\sigma_0^R) \right| \quad &&\text{by~\eqref{eqn-cell-ldp-infty}} \notag\\
+&\qquad = \left|    \mcl X_n(\sigma_n^R) - \mcl X(\sigma_0^R) \right|  \quad &&\text{by~\eqref{eqn-cell-ldp-agree}} \notag\\
+&\qquad \leq 2 A n^{3/4}  \quad &&\text{by~\eqref{eqn-cell-bdy-sup}}  . 
+\alle
+\medskip
+
+\noindent\textit{Step 3: bound for paths in $M_{0,n}$.}
+Now let $x,y \in \mcl V(M_{0,n})$ be vertices which can be joined by a directed path in $M_{0,n}$. There is a vertex on $\bdy M_{0,n} \cap \bdy M_{0,\infty}$, i.e., a vertex $x_\el$ for $\el \in [-\sigma_0^L ,\sigma_0^R]\cap\BB Z$, which can be joined to $x$ by a directed path in $M_{0,n}$. Indeed, it is enough to consider a segment of the upper-left boundary of $M_{0,j}$ (whose edges are included in $M_{0,j}$), where $j \in [0,n]\cap\BB Z$ is chosen so that $x$ is one of the vertices of $\lambda_j$. 
+Similarly, there exists $k\in [-\sigma_n^L ,\sigma_n^R]$ such that $y$ can be joined to $x_k^n$ by a directed path in $M_{0,n}$. By concatenating paths from $x_\el$ to $x$ to $y$ to $x_k^n$ to $w$, we get 
+\eqbn
+\op{LDP}_{M_{0,\infty}}(x_\el , w) 
+\geq \op{LDP}_{M_{0,n}}(x,y) + \op{LDP}_{M_{n,\infty}}(x_k^n ,w) .
+\eqen
+Re-arranging gives that with probability at least $1 - O(A^{\jbb{-2/3+\ep}}) $
+\begin{align*}
+\op{LDP}_{M_{0,n}}(x,y) 
+&\leq \op{LDP}_{M_{0,\infty}}(x_\el , w)  - \op{LDP}_{M_{n,\infty}}(x_k^n ,w) \notag\\ 
+&= \op{LDP}_{M_{0,\infty}}(x_0 , w) - \op{LDP}_{M_{n,\infty}}(x_0^n , w) + \mcl X(\el) - \mcl X_n(k) \quad &&\text{by~\eqref{eqn-cell-ldp-infty}} \notag\\
+&\leq 4 A n^{3/4}   \quad &&\text{by~\eqref{eqn-cell-bdy-sup} and~\eqref{eqn-ldp-upper-shift}}  .
+\end{align*}
+Since 
+%we know that the event in~\eqref{eqn-ldp-upper-shift} holds with probability at least $1 - O(A^{-2(1-\ep)/3}) $ and 
+$\ep > 0$ is arbitrary, this gives~\eqref{eqn-cell-ldp-upper}.
+\end{proof}
+
+ 
+
+\begin{proof}[Proof of Theorem~\ref{thm-cell-ldp}]
+Combine Lemmas~\ref{lem-cell-ldp-lower} and~\ref{lem-cell-ldp-upper}. 
+\end{proof}
+
+
+
+
+
+
+\subsection{SDP in size-$n$ KMSW cells}
+\label{sec-cell-sdp}
+
+
+In this section, we prove Theorem~\ref{thm-cell-sdp}.  
+Throughout, we assume that $\mcl X$ is the Busemann function of Theorem~\ref{thm-busemann} with $\XDP = \op{SDP}$. 
+We also let $\{x_k\}_{k\in\BB Z}$ be the ordered sequence of vertices on the boundary of $M_{0,\infty}$, as in Theorem~\ref{thm-busemann}, so that $x_0$ is the initial vertex of the root edge. 
+We begin with a lower bound for shortest directed paths. 
+
+
+
+\begin{lem} \label{lem-sdp-tri}
+Almost surely, for each $\el , k \in \BB Z_{\geq 0}$ with $\el < k$,
+\eqb  \label{eqn-sdp-tri}
+\op{SDP}_{M_{0,\infty}}(x_\el,x_k) \geq   \mcl X(\el) - \mcl X(k) .
+\eqe 
+\end{lem}
+\begin{proof}
+By the definition of the Busemann function (Theorem~\ref{thm-busemann}), we can find $w\in M_{0,\infty}$ (depending on $\el$ and $k$) such that 
+\eqb  \label{eqn-sdp-lower-busemann}
+\mcl X(k) - \mcl X(\el) = \op{SDP}_{M_{0,\infty}}(x_k , w) - \op{SDP}_{M_{0,\infty}}(x_\el, w) .
+\eqe 
+Concatenating a directed path from $x_\el$ to $x_k$ with a directed path from $x_k$ to $w$ gives a directed path from $x_\el$ to $w$, so
+\eqb  \label{eqn-sdp-conc} 
+ \op{SDP}_{M_{0,\infty}}(x_\el, w) \leq  \op{SDP}_{M_{0,\infty}}(x_k , w)  + \op{SDP}(x_\el , x_k) .
+\eqe 
+(Note that there is at least one directed path from $x_\el$ to $x_k$, namely a segment of the right boundary of $M_{0,\infty}$.)
+By re-arranging~\eqref{eqn-sdp-conc}, then applying~\eqref{eqn-sdp-lower-busemann}, we get~\eqref{eqn-sdp-tri}.
+\end{proof}
+ 
+
+\begin{lem} \label{lem-cell-sdp-lower}
+Recall the definition of the lower-right boundary of $M_{0,n}$ from Definition~\ref{def-kmsw}, and recall that $M_{0,n}$ contains all of the edges on its lower-right boundary. 
+For each $\delta > 0$, there exists $A = A(\delta) > 1$ 
+such that for each $n \in \BB N$, the following is true. With probability at least $1-\delta$, there exists a vertex $y$ on the lower-right boundary of $M_{0,n}$ such that
+\eqbn
+\op{SDP}_{M_{0,n}}(x_0 , y) \geq A^{-1} n^{3/8}   .
+\eqen 
+\end{lem}
+\begin{proof}
+By Theorem~\ref{thm-busemann-conv}, the re-scaled Busemann function $k^{-3/4} \mcl X(\lfloor k \cdot \rfloor)$ restricted to positive times converges in the scaling limit when $k\to\infty$ to a $4/3$-stable Lévy process with only positive jumps. Such a process has probability zero to stay positive during any positive-length time interval. From this, we get that there exists $A = A(\delta) > 1$ and $k_* = k_*(\delta) \in\BB N$ such that for each $k\geq k_*$, (the choice of $A^{-1/2}$ is for later convenience) 
+\eqb \label{eqn-cell-sdp-lower-stable}
+\BB P\left[ \text{$\exists r \in [0,k]\cap\BB Z$ such that $\mcl X(r) \leq -  A^{-1/2} k^{3/4} $}  \right] \geq 1 - \delta/2 .
+\eqe 
+
+The second coordinate $\mcl R$ of the KMSW encoding function is a random walk with i.i.d.\ increments sampled uniformly from $\{-1,0,1\}$. 
+By~\eqref{eqn-bdy-vertex-kmsw}, when $k\geq 1$, the time $\tau_k$ (which is the smallest time $j$ that $x_k$ is the initial vertex of $\lambda_j$) is the first positive time at which $\mcl R$ it hits $-k$. By standard estimates for random walks, there exists $A = A(\delta) > 1$ such that~\eqref{eqn-cell-sdp-lower-stable} holds and for each large enough $n\in\BB N$ (how large depends only on $\delta$), 
+\eqb \label{eqn-cell-sdp-lower-bdy}
+\BB P\left[ \tau_{ \lceil A^{-1/2} n^{1/2}\rceil} \leq n  \right] \geq 1-\delta /2 .
+\eqe 
+
+If $\tau_{\lceil A^{-1/2} n^{1/2} \rceil} \leq n$, then the vertices $x_1,\dots, x_{\lceil A^{-1/2} n^{1/2} \rceil}$ all lie on the lower-right boundary of $M_{0,n}$. 
+By~\eqref{eqn-cell-sdp-lower-stable} (with $k = \lceil A^{-1/2} n^{1/2} \rceil$) and~\eqref{eqn-cell-sdp-lower-bdy}, for each sufficiently large $n\in\BB N$ (how large depends only on $\delta$), the following is true.
+It holds with probability at least $1-\delta$ that there exists $r \in \BB N$ such that $x_r$ lies on the lower-right boundary of $M_{0,n}$ and $\mcl X(r) \leq -  A^{-1} n^{3/8}$. By Lemma~\ref{lem-sdp-tri} (applied with $(0,r)$ in place of $(\el,k)$), this implies that
+\eqb \label{eqn-cell-sdp-lower-end}
+\op{SDP}_{M_{0,\infty}}(x_0 , x_r )  \geq  A^{-1} n^{3/8}  .
+\eqe 
+Since $M_{0,n} \subset M_{0,\infty}$, we have $\op{SDP}_{M_{0,n}}(x_0 , x_r ) \geq \op{SDP}_{M_{0,\infty}}(x_0 , x_r)$, which concludes the proof after enlarging the constant $A$ so that the bound in \eqref{eqn-cell-sdp-lower-end} holds for all $n\in \BB N$ (this is always possible because $\op{SDP}_{M_{0,n}}(x_0 , x_1 )\geq 1 $ since $\lambda_0=(x_0,x_1)$ is in $M_{0,n}$ for all $n\in\BB N$). 
+\end{proof}
+
+
+ 
+Next we prove an upper bound for the SDP in $M_{0,n}$, which will be done via a similar argument as in the LDP case (Lemma~\ref{lem-cell-ldp-upper}). 
+
+
+\begin{lem} \label{lem-sdp-fluctuation}
+For each $k\in\BB N$, it holds with probability tending to 1 as $A\to \infty$ (uniformly in $k$) that 
+\eqb \label{eqn-cell-sdp-fluctuation}
+  \max_{\el \in [-k,k] \cap \BB Z} |\mcl X(\el)| \leq  A k^{3/4} . 
+\eqe 
+\end{lem}
+\begin{proof}
+This is immediate from the fact that $k^{-3/4} X(\lfloor k \cdot \rfloor)$ converges in law to a stable Lévy process (Theorem~\ref{thm-busemann-conv}). 
+\end{proof} 
+
+
+\begin{lem} \label{lem-cell-sdp-upper} 
+%Recall that the \textbf{lower boundary} and \textbf{upper boundary} of $M_{0,n}$ are sets $M_{0,n} \cap M_{-\infty,0}$ and $M_{0,n} \cap M_{n,\infty}$, respectively. 
+For each $n\in\BB N$, it holds with probability tending to 1 as $A\to\infty$ (uniformly in $n$) that the following is true:
+\begin{itemize}
+\item For every vertex $x$ on the lower boundary of $M_{0,n}$, there exists a vertex $y$ on the upper boundary of $M_{0,n}$ such that $\op{SDP}_{M_{0,n}}(x , y) \leq A n^{3/8}$.
+\item For every vertex $y$ on the upper boundary of $M_{0,n}$, there exists a vertex $x$ on the lower boundary of $M_{0,n}$ such that $\op{SDP}_{M_{0,n}}(x , y) \leq A n^{3/8}$. 
+\end{itemize}
+\end{lem}
+\begin{proof} 
+The proof is very similar to that of Lemma~\ref{lem-cell-ldp-upper}, except for some minor changes in Step 3. So, we will be brief. See again Figure~\ref{fig-long-path2} for an illustration.
+Let $\mcl X_n$ be the Busemann function for $M_{n,\infty}$, defined in the same way as $\mcl X$ but with $M_{n,\infty}$ in place of $M_{0,\infty}$. Since $M_{n,\infty} \eqD M_{0,\infty}$, we have $\mcl X \eqD \mcl X_n$.  
+\medskip
+
+\noindent\textit{Step 1: bounds for $\mcl X$ and $\mcl X_n$.}
+Let $\beta_0^R$ (resp.\ $\beta_n^R$) be the directed path which traverses the portion of the boundary of $M_{0,\infty}$ (resp.\ $M_{n,\infty}$) lying to the right of the initial vertex of $\lambda_0$ (resp.\ $\lambda_n$). \jbb{Write $LR$ and $UR$ for the lower-right and upper-right boundaries of $M_{0,n}$, respectively, and set $\sigma_0^R=|LR|$ and $\sigma_n^R=1+|UR|$. The first $\sigma_0^R$ edges of $\beta_0^R$ traverse $LR$, while the first $\sigma_n^R$ edges of $\beta_n^R$ traverse $\lambda_n$ followed by the images of $UR$ in $M_{n,\infty}$ (recall Definition~\ref{def-kmsw}). These prefixes have vertices indexed from $0$ to $\sigma_0^R$ and from $0$ to $\sigma_n^R$, respectively, and the edges of $UR$ are missing and unoriented in $M_{0,n}$.} Then
+\eqb \label{eqn-cell-merge-time-sdp}
+\beta_0^R(k  + \sigma_0^R) = \beta_n^R(k + \sigma_n^R) ,\quad \forall k \geq 1. 
+\eqe  
+In an exactly analogous manner, we also define the left boundary paths $\beta_0^L$ and $\beta_n^L$ and the times $\sigma_0^L$ and $\sigma_n^L$, for which~\eqref{eqn-cell-merge-time-R} holds with $L$ in place of $R$. 
+ 
+By Lemma~\ref{lem-sdp-fluctuation}, applied exactly as in the proof of~\eqref{eqn-cell-bdy-sup} from Lemma~\ref{lem-cell-ldp-upper}, it holds with probability tending to 1 as $A\to\infty$ (uniformly in $n$) that
+\eqb \label{eqn-cell-bdy-sdp}
+  \max\left\{ \max_{\el \in [-\sigma_0^L ,\sigma_0^R ] \cap \BB Z} |\mcl X(\el)| ,  \max_{\el \in [-\sigma_n^L ,\sigma_n^R ] \cap \BB Z} |\mcl X_n(\el)| \right\}  \leq  A n^{3/8}    .
+\eqe 
+\medskip
+
+\noindent\textit{Step 2: relating $\mcl X$ and $\mcl X_n$ to \jbb{shortest} directed paths.}
+Henceforth assume that the event in~\eqref{eqn-cell-bdy-sdp} occurs. 
+Let $\{x_k\}_{k\in\BB Z}$ be the vertices on the boundary of $M_{0,\infty}$, enumerated in west to east order so that $\lambda_0 = (x_{0} , x_1)$. Similarly, let $\{x^n_k\}_{k\in\BB Z}$ be the vertices on the boundary of $M_{n,\infty}$, enumerated in west to east order so that $\lambda_n = (x_{0}^n , x_1^n)$. By~\eqref{eqn-cell-merge-time-R} and its analog with $L$ in place of $R$,
+\eqb \label{eqn-cell-vertex-sdp} 
+x_{k + \sigma_0^R} = x_{k + \sigma_n^R}^n \quad \text{and} \quad x_{-k-\sigma_0^L} = x_{-k-\sigma_n^L}^n ,\quad\forall k \geq 0.
+\eqe 
+\jbb{In this step, let $w$ be any common target for which the following Busemann identities hold. In Step 3 below, we will choose such a target sufficiently far along the selected geodesic:}
+\allb \label{eqn-cell-sdp-infty}
+\mcl X(\el) &= \op{SDP}_{M_{0,\infty}}(x_\el , w) - \op{SDP}_{M_{0,\infty}}(x_0 , w)  , \quad\forall \el \in [-\sigma_0^L , \sigma_0^R] \cap\BB Z \quad \text{and} \notag\\
+\mcl X_n(\el) &= \op{SDP}_{M_{n,\infty}}(x_\el^n , w) - \op{SDP}_{M_{n,\infty}}(x_0^n , w)  , \quad\forall \el \in [-\sigma_n^L , \sigma_n^R] \cap\BB Z  .
+\alle
+By the same argument leading to~\eqref{eqn-cell-ldp-agree}, 
+\eqb \label{eqn-cell-sdp-agree}
+ \op{SDP}_{M_{n,\infty}}(x_{\sigma_n^R}^n , w) =  \op{SDP}_{M_{0,\infty}}(x_{\sigma_0^R} , w) .
+\eqe
+By exactly the same calculation as in~\eqref{eqn-ldp-upper-shift}, we then obtain with probability tending to 1 as $A\to\infty$ (uniformly in $n$)
+\allb \label{eqn-sdp-upper-shift}
+&\left| \op{SDP}_{M_{n,\infty}}(x_0^n , w) - \op{SDP}_{M_{0,\infty}}(x_0 , w) \right| \notag\\
+&\qquad \leq \left|   \op{SDP}_{M_{n,\infty}}(x_{\sigma_n^R}^n , w) -  \op{SDP}_{M_{0,\infty}}(x_{\sigma_0^R} , w)  \right| 
++  \left|    \mcl X_n(\sigma_n^R) - \mcl X(\sigma_0^R) \right| \quad &&\text{by~\eqref{eqn-cell-sdp-infty}} \notag\\
+&\qquad= \left|    \mcl X_n(\sigma_n^R) - \mcl X(\sigma_0^R) \right|  \quad &&\text{by~\eqref{eqn-cell-sdp-agree}} \notag\\
+&\qquad\leq 2 A n^{3/8}  \quad &&\text{by~\eqref{eqn-cell-bdy-sdp}}  . 
+\alle
+\medskip
+
+\noindent\textit{Step 3: bound for paths in $M_{0,n}$.}
+Let $x  $ be a vertex on the lower boundary $ M_{0,n}$. 
+Let $P_x : \BB N \to\mcl E(M_{0,\infty})$ be \jbb{the leftmost} SDP geodesic from $x$ to $\infty$ in $M_{0,\infty}$ (which exists by Lemma~\ref{lem-geo-infty}). 
+Let $T$ be the smallest time for which $P_x(T+1) \notin M_{0,n}$ and let $z$ be the initial vertex of $P_x(T+1)$. Then $z$ lies on the upper boundary $M_{0,n}$. 
+\jbb{By the KMSW construction, the first edge after exit belongs to $M_{n,\infty}$. The suffix of $P_x$ from $z$ stays in $M_{n,\infty}$: it cannot leave through the missing left boundary, whose vertices have no incoming edges in this map, or cross outward through its rightmost right boundary (Lemma~\ref{lem-uibot-bdy}). This suffix is a leftmost SDP geodesic in $M_{n,\infty}$. By coalescence (Lemma~\ref{lem-geo-infty}, applied in each map), vertices sufficiently far along this suffix are reachable from all of the finitely many boundary vertices appearing in~\eqref{eqn-cell-sdp-infty}. Theorem~\ref{thm-busemann} therefore allows us to choose $w$ on this suffix, beyond $z$, so that both identities in~\eqref{eqn-cell-sdp-infty} hold. The geodesic segments from $x$ to $z$ and from $z$ to $w$ lie in $M_{0,n}$ and $M_{n,\infty}$, respectively. Consequently,}
+\eqb   \label{eqn-sdp-upper-geo}
+\op{SDP}_{M_{0,n}}(x,z) = \op{SDP}_{M_{0,\infty}}(x,z) = \op{SDP}_{M_{0,\infty}}(x,w) - \op{SDP}_{\jbb{M_{n,\infty}}}(z,w) .
+\eqe 
+We can write $x = x_\el$ and $z = x_k^n$ for some $\el \in [-\sigma_0^L , \sigma_0^R]\cap\BB Z$ and $k \in [-\sigma_n^L , \sigma_n^R]\cap\BB Z$. We then have with probability tending to 1 as $A\to\infty$ (uniformly in $n$)
+\begin{align*}
+    \op{SDP}_{M_{0,n}}(x,z) 
+&=   \op{SDP}_{M_{0,\infty}}(x_\el ,w) - \op{SDP}_{\jbb{M_{n,\infty}}}(x^n_k ,w) \quad &&\text{by~\eqref{eqn-sdp-upper-geo}} \notag\\
+&=  \mcl X(\el) - \mcl X_n(k) + \op{SDP}_{M_{0,\infty}}(x_0, w) - \op{SDP}_{\jbb{M_{n,\infty}}}(x_0^n , w)\quad &&\text{by~\eqref{eqn-cell-sdp-infty}} \notag\\
+&\leq 4 A n^{3/8} \quad &&\text{by~\eqref{eqn-cell-bdy-sdp} and~\eqref{eqn-sdp-upper-shift}} .
+\end{align*}
+\jbb{Absorbing the factor $4$ into $A$}, we get that with probability tending to 1 as \jbb{$A\to\infty$, uniformly in $n$}, each vertex on the lower boundary of $M_{0,n}$ can be joined to the upper boundary by a directed path of length at most $A n^{3/8}$. 
+
+The statement with the upper and lower boundaries revered follows since the law of $M_{0,n}$ is invariant under reversing the orientations of the edges and applying an orientation-reversing homeomorphism $\BB C\to\BB C$. This, in turn, follows since $\mcl Z(n-\cdot) -\mcl Z(n)$ has the same law as $(\mcl R(\cdot), \mcl L(\cdot))$.  
+\end{proof}
+
+
+
+
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm-cell-sdp}]
+Combine Lemma~\ref{lem-cell-sdp-upper} and Lemma~\ref{lem-cell-sdp-lower}. 
+\end{proof}
+
+
+
+
+
+\subsection{Boltzmann bipolar-oriented triangulations}
+\label{sec-boltzmann}
+
+In this section we will prove Theorem~\ref{thm-boltzmann-ldp}. The key idea is to find a submap $\wh M(r) \subset M_{0,\infty}$ with a marked left boundary vertex $\wh z(r)$ such that $(\wh M(r) , \wh z(r))$ has the same law as the pair $(M(r), z(r))$ from the theorem statement; see Lemma~\ref{lem-uiqbot-boltzmann}. Once we have done this, the proof of Theorem~\ref{thm-boltzmann-ldp} will proceed by comparing the map $\wh M(r)$ to the map $M_{0,n}$ from Theorems~\ref{thm-cell-ldp} and~\ref{thm-cell-sdp}, with $n$ chosen to be comparable to $r^2$. 
+
+To find the map $\wh M(r)$, we first let $\wh M_{0,\infty} \subset M_{0,\infty}$ be as in Proposition~\ref{prop-future-map-law}, so that $\wh M_{0,\infty}$ has the law of the UIQBOT (Definition~\ref{def-uiqbot}). 
+Recall that $\mcl Z$ is the KMSW encoding walk for the UIBOT $M_{-\infty,\infty}$ as in Proposition~\ref{prop-kmsw-uibot}. 
+Let $\wh{\mcl Z} = (\wh{\mcl L} , \wh{\mcl R})$ be the KMSW encoding walk for $\wh M_{0,\infty}$, so that $\wh{\mcl Z}$ is obtained by conditioning $\mcl Z$ on the event that its first coordinate stays non-negative for all time (Definition~\ref{def-uiqbot}).  
+
+We couple $\wh{\mcl Z}$ and $\mcl Z$ together as in~\eqref{eqn-walk-quadrant}: that is, for $m\in\BB N$ let $S_m \in \BB N_0$ be the smallest number for which
+\eqb \label{eqn-boltzmann-uiqbot-time}
+m = \# \left\{ \jb{1 \leq} n \leq S_m : \lambda_n \in \wh M_{0,\infty} \right\} .
+\eqe
+Then we can take $\wh{\mcl Z}(0) = (0,0)$ and
+\eqb \label{eqn-boltzmann-uiqbot-coupling}
+\wh{\mcl Z}(m) - \wh{\mcl Z}(m-1) = \mcl Z(S_m) - \mcl Z(S_m-1), \quad \forall m \geq 1 .
+\eqe
+By Lemma~\ref{lem-quad-kmsw}, the walk defined by~\eqref{eqn-boltzmann-uiqbot-coupling} is indeed the KMSW encoding walk for $\wh M_{0,\infty}$. 
+  
+We now identify a submap of $\wh M_{0,\infty}$ which has the same law as the Boltzmann map of Theorem~\ref{thm-boltzmann-ldp}. See Figure~\ref{fig-boltzmann-subset} for an illustration. 
+
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/fig-boltzmann-subset.pdf}  
+\caption{\label{fig-boltzmann-subset}  
+The map $\wh M(r) \subset \wh M_{0,\infty}$, which has sink $x_0$, source $x_{r}$, and marked left boundary vertex $\wh z(r)$. We show in Lemmas~\ref{lem-uiqbot-boltzmann} 
+%and~\ref{lem-uiqbot-boltzmann-cond} 
+that $(\wh M(r) , \wh z(r))$ has the same law as a Boltzmann bipolar-oriented triangulation with right boundary length $r$ and a marked left boundary vertex. 
+}
+\end{center}
+\end{figure}
+
+
+
+
+ 
+
+
+\begin{lem} \label{lem-uiqbot-boltzmann}
+For $r\geq 1$, let
+\eqb \label{eqn-uiqbot-boltzmann}
+\wh\tau_r^R := \min\left\{ n\in\BB N : \wh{\mcl R}(n) = -r \right\}. 
+\eqe
+Let $\wh M(r)$ be the submap of $\wh M_{0,\infty}$ obtained by applying the KMSW procedure to $\wh{\mcl Z}|_{[0,\wh\tau_r^R-1]}$. 
+Also, let $\wh z(r)$ be the last (in directed order) vertex on the left boundary of $\wh M(r)$ which also lies on the left boundary of $\wh M_{0,\infty}$. 
+Then the law of $(\wh M(r) , \wh z(r))$ is the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ and a marked left boundary vertex (Definition~\ref{def-boltzmann-right}). In particular, $\wh M(r)$ is a bipolar-oriented map with no missing edges. 
+Moreover,  with probability tending to one as $A\to\infty$, uniformly in the choice of $r$,
+\begin{equation}\label{eq:edges-in-Mr}
+    A^{-1}r^{2} \leq \#\mcl E(\wh M(r)) \leq Ar^2.
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Recalling the comment immediately after Definition~\ref{def-boltzmann-right}, it is enough to show the following:
+\begin{itemize}
+\item  $\wh M(r)$ is sampled from the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ (Definition~\ref{def-boltzmann-right}), weighted by (a constant times) $L+1$, where $L$ is the left boundary length.  
+\item Conditional on $\wh M(r)$,  $\wh z(r)$ is uniformly sampled from the set of left boundary vertices of $\wh M(r)$. 
+\end{itemize}
+
+We start by determining the marginal law of  $\wh M(r)$. For $r\geq 1$, as in~\eqref{eqn-bdy-vertex-hit} and~\eqref{eqn-bdy-vertex-kmsw}, let $\tau_r$ be the smallest $n \in \BB N$ for which the unconditioned walk $\mcl Z$ satisfies $\mcl R(n) = -r$. 
+By the definition of $\wh{\mcl Z}$ (recall~\eqref{eqn-cond-walk-rn}), the law of $\wh{\mcl Z}|_{[0,\wh\tau_r^R]}$ is the same as the law of $\mcl Z|_{[0,\tau_r ]}$ weighted by the Radon-Nikodym derivative 
+\eqbn
+(\mcl L(\tau_r) + 1) \BB 1\left\{ \mcl L(j) \geq 0 ,\: \forall j \in [0,\tau_r]\cap\BB Z\right\} .
+\eqen
+Since the event in the indicator function is the same as the conditioning event in Lemma~\ref{lem-kmsw-boltzmann}, this lemma implies that the marginal law of $\wh M(r)$ is as described in the first item above. 
+
+We now show that the conditional law of $\wh z(r)$ given $\wh M(r)$ is uniform on the set of left boundary vertices of $\wh M(r)$.  The map $\wh M(r)$ has $\wh{\mcl L}(\wh \tau_r^R)+1$ vertices on its left boundary.
+Let $\wh\el_r \in \BB N_0$ be chosen so that $\wh z(r)$ is the $\wh\el_r$th vertex in order along the left boundary of $\wh M(r)$. \jbb{Here the boundary vertices are indexed starting from $0$. Using Assertion~\ref{item-lower-left} of Lemma~\ref{lem-kmsw-bdy} starting from time $\wh\tau_r^R$ determines the last boundary vertex that remains in $\wh M_{0,\infty}$ and yields}  
+\eqb  \label{eqn-left-bdy-time}
+\jbb{\wh\el_r = \min\left\{ \wh{\mcl L}(j) : j \geq \wh\tau_r^R \right\}} .
+\eqe 
+By the strong Markov property, the conditional law of $\wh{\mcl Z}(\cdot+\wh\tau_r^R)|_{[0 ,\infty)}$ given $\wh{\mcl Z}|_{[0,\wh\tau_r^R]}$ is that of a random walk with the same increment distribution as $\mcl Z$ started at $(\wh{\mcl L}(\wh\tau_r^R) , -r)$ and conditioned so that its first coordinate stays non-negative. 
+By Lemma~\ref{lem-walk-pos-prob} and \eqref{eqn-left-bdy-time}, for each $s\in \jbb{[0,\wh{\mcl L}(\wh\tau_r^R)-1]} \cap\BB Z$, 
+\begin{align*}
+    \BB P\left[ \wh\el_r  \leq s \,\middle|\,  \wh{\mcl Z}|_{[0,\wh\tau_r^R]} \right]&=1-\BB P\left[ \wh\el_r  > s \,\middle|\,  \wh{\mcl Z}|_{[0,\wh\tau_r^R]} \right]\\
+&=1-\BB P\left[ \wh{\mcl L}(j)  \geq \wh{\mcl L}(\wh\tau_r^R)- (\wh{\mcl L}(\wh\tau_r^R)-s-1), \forall j\geq \jbb{\wh\tau_r^R} \,\middle|\,  \wh{\mcl Z}|_{[0,\wh\tau_r^R]} \right]\\
+&= 1-\frac{\wh{\mcl L}(\wh\tau_r^R)-s}{\wh{\mcl L}(\wh\tau_r^R) + 1}= \frac{s+1}{\wh{\mcl L}(\wh\tau_r^R) + 1}  .
+\end{align*}
+\jbb{The same formula holds for $s=\wh{\mcl L}(\wh\tau_r^R)$, since the minimum in~\eqref{eqn-left-bdy-time} is at most its starting value.}
+Hence, the conditional law of $\wh\el_r$ given $\wh{\mcl Z}|_{[0,\wh\tau_r^R]}$ is uniform on $[0,\wh{\mcl L}(\wh\tau_r^R)] \cap\BB Z$, which implies that the conditional law of $\wh z(r)$ given $\wh M(r)$ is uniform on the set of left boundary vertices of $\jbb{\wh M(r)}$. 
+
+
+It remains to show~\eqref{eq:edges-in-Mr}. By the convergence of $n^{-1/2} \wh{\mcl Z}(\lfloor n \cdot \rfloor)$ to a correlated two-dimensional Brownian motion started at $(0,0)$ and conditioned to stay in the upper half-plane (Lemma~\ref{lem-cond-walk-bm}), with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, 
+\eqbn  
+A^{-1}  r^2 \leq \wh\tau_r^R\leq A r^2.
+\eqen 
+Hence, with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, the map $\wh M(r)$ (which is obtained by applying the KMSW procedure to $\wh{\mcl Z}|_{[0,\wh\tau_r^R-1]}$) satisfies~\eqref{eq:edges-in-Mr}.
+\end{proof}
+
+
+
+
+Let $(\wh M(r), \wh z(r))$ be as in Lemma~\ref{lem-uiqbot-boltzmann}. Since $(\wh M(r), \wh z(r))$ has the same law of $( M(r),  z(r))$ from Theorem~\ref{thm-boltzmann-ldp}, it will suffice to prove Theorem~\ref{thm-boltzmann-ldp} with $(\wh M(r), \wh z(r))$ in place of $( M(r),  z(r))$.
+
+The vertices along the right boundary of the UIQBOT $\wh M_{0,\infty}$, starting from the source vertex, are the same as the vertices along the right boundary of $M_{0,\infty}$, starting from the initial vertex of $\lambda_0$. As in Theorem~\ref{thm-busemann}, we call these vertices $x_0,x_1,\dots$. 
+By Assertion~\ref{item-lower-right} of Lemma~\ref{lem-kmsw-bdy}, the time $\wh\tau_r^R$ of~\eqref{eqn-uiqbot-boltzmann} is the smallest $m \in\BB N_0$ for which the initial vertex of $\wh\lambda_m$ is $x_r$ in the map $\wh M(r)$. 
+In particular, the source and sink vertices of $\wh M(r)$ are the vertices $x_0$ and $x_{r}$, respectively.
+ 
+Let $\tau_r$ be as in~\eqref{eqn-bdy-vertex-hit}, so that $\tau_r$ is the smallest $n\in\BB N_0$ for which the initial vertex of $\lambda_n$ is $x_r$. By the coupling~\eqref{eqn-boltzmann-uiqbot-coupling},
+\eqb \label{eqn-hit-coupling}
+\tau_r = S_{\wh\tau_r^R} .
+\eqe 
+
+We will now prove upper and lower bounds for LDPs and SDPs in $\wh M(r)$.  
+
+
+
+\begin{lem} \label{lem-boltzmann-ldp-upper} 
+With probability tending to one as $A\to\infty$, uniformly in the choice of $r$, 
+\eqb  \label{eqn-boltzmann-ldp-upper} 
+ \op{LDP}_{\wh M(r)} \left(  x_0 , x_{r} \right)  \leq A  r^{3/2} .
+\eqe 
+\end{lem}
+\begin{proof} 
+By~\eqref{eqn-bdy-vertex-kmsw}, the time $\tau_r$ is the smallest $n\in\BB N$ such that $\mcl R(n) \leq -r$. 
+Since $\mcl R$ is a lazy random walk, it holds with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, that $\tau_r \leq A^{2/3}  r^2$ (the reason for the choice of $A^{2/3}$ will be clearer later).
+By~\eqref{eqn-hit-coupling}, if this is the case, then 
+\eqb  \label{eqn-boltzmann-ldp-contain}
+\wh M(r) \subset M_{0,\lfloor A^{2/3} r^2 \rfloor},   
+\eqe 
+where here we recall that $M_{0,n} $ is the submap of $M_{0,\infty}$ obtained by applying the KMSW procedure to $\mcl Z|_{[0,n]}$. 
+By Theorem~\ref{thm-cell-ldp} (with $A^{1/2}$ in place of $A$ and  $\lfloor A^{2/3}r^2 \rfloor$ in place of $n$), it holds with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, that every directed path in $M_{0,\lfloor A^{2/3} r^2 \rfloor}$ has length at most $A r^{3/2}$. Since also~\eqref{eqn-boltzmann-ldp-contain} holds with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, we obtain the lemma statement.
+\end{proof}
+
+ 
+
+\begin{lem} \label{lem-boltzmann-ldp-lower} 
+With probability tending to one as $A\to\infty$, uniformly in the choice of $r$, 
+\eqb  \label{eqn-boltzmann-ldp-lower} 
+ \op{LDP}_{\wh M(r)} \left(  x_0 , x_{r} \right)  \geq A^{-1}  r^{3/2} .
+\eqe 
+\end{lem}
+
+\begin{proof}
+Fix $\delta \in (0,1)$. We will show that if $A$ is chosen to be large enough (depending only on $\delta$), then~\eqref{eqn-boltzmann-ldp-lower} holds with probability at least $1-\delta$. 
+
+Recall that $\wh\tau_r^R$ is the first time that $\wh{\mcl R}$ reaches $-r$. 
+The idea of the proof is to argue that for a suitably chosen $C > 1$, depending on $\delta$, the law of the walk segment
+\eqb  \label{eqn-boltzmann-ldp-lower-shift} 
+\left( \wh{\mcl Z}(\cdot  + \wh\tau_{\lfloor r / 2 \rfloor}^R) - \wh{\mcl Z}( \wh\tau_{\lfloor r / 2 \rfloor}^R)    \right) |_{[0, \lfloor r^2 / C \rfloor ] }
+\eqe 
+is absolutely continuous with respect to the law of $\mcl Z|_{[0,\lfloor r^2/C \rfloor]}$, with a Radon-Nikodym derivative which can be controlled independently of $r$. We will then apply the lower bound in~Theorem~\ref{thm-cell-ldp} to get that, if $A$ and $C$ are chosen appropriately, then with high probability, the submap of $\wh M_{0,\infty}$ obtained by applying the KMSW procedure to~\eqref{eqn-boltzmann-ldp-lower-shift} contains a directed path of length at least $A^{-1} r^{3/2}$ and is contained in $\wh M(r)$. This will give us a directed path of length at least $A^{-1} r^{3/2}$ contained in $\wh M(r)$, which is sufficient since any vertex of $\wh M(r)$ can be joined by directed paths from the source and to the sink. 
+\medskip
+
+\noindent\textit{Step 1: reducing to a lower bound for an event depending on a segment of $\wh{\mcl Z}$.}
+Let $\ep \in (0,1)$ be a small number, which we will eventually choose to be small enough depending only on $\delta$. 
+For $C > 1$, \jbb{write $N=\lfloor r^2/C\rfloor$, $t=\wh\tau_{\lfloor r/2\rfloor}^R$ and $T=\wh\tau_r^R$. Let} $G_r = G_r(C)$ be the event that $\tau_{\lceil r/2\rceil } \jbb{>N}$ and there is a directed path in $M_{0, \lfloor r^2 /C \rfloor}$ with length at least $A^{-1} r^{3/2}$. By an elementary estimate for the lazy random walk $\mcl R$, followed by Theorem~\ref{thm-cell-ldp}, we can find $C = C(\ep)  > 1$ and $A = A(\ep) > 1$ such that 
+\eqb \label{eqn-boltzmann-ldp-lower-cell}
+\BB P[G_r] \geq 1-\ep ,\quad \forall r \in \BB N .
+\eqe
+ 
+Let $\wh G_r$ be defined in the same manner as the event $G_r$ of~\eqref{eqn-boltzmann-ldp-lower-cell} but with the walk~\eqref{eqn-boltzmann-ldp-lower-shift} in place of $\mcl Z|_{\jbb{[0,N]}}$. 
+That is, $\wh G_r$ is the event that $\jbb{T-t>N}$ and the map obtained by applying the KMSW procedure to the walk~\eqref{eqn-boltzmann-ldp-lower-shift} contains a directed path of length at least $A^{-1} r^{3/2}$. 
+
+If $\wh G_r$ occurs, then $\jbb{T-t>N}$, \jbb{so that $t+N\leq T-1$}, which implies that the map in the definition of $\wh G_r$ is a submap of $\wh M(r)$. Hence on $\wh G_r$, the map $\wh M(r)$ contains a directed path of length at least $A^{-1} r^{3/2}$. The longest directed path in a bipolar-oriented map is between the source and the sink, so if $\wh G_r$ occurs, then~\eqref{eqn-boltzmann-ldp-lower} holds. 
+
+The left side of~\eqref{eqn-boltzmann-ldp-lower} is always at least one, so it suffices to prove the lemma statement only for sufficiently large values of $r$ (finitely many small values of $r$ can be dealt with by increasing $A$). 
+Hence it suffices to prove that for each sufficiently large $r\in\BB N$ (how large can depend on $\delta$), 
+\eqb \label{eqn-boltzmann-ldp-lower-show}
+ \BB P[\wh G_r] \geq 1- \delta .
+\eqe
+
+\smallskip
+
+\noindent\textit{Step 2: conditional law given $\wh{\mcl Z}|_{[0,\jbb{t}]}$.}
+For $\el\in\BB N$, by the strong Markov property, the conditional law of $\wh{\mcl Z}(\cdot  + \wh\tau_{\lfloor r / 2 \rfloor}^R)|_{[0,\infty)}$ given $\wh{\mcl Z}|_{[0,\wh\tau_{\lfloor r / 2 \rfloor}^R]}$ on the event $\{\wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R)  = \el\}$ is that of a random walk with the same increment distribution as $\mcl Z$ started from $(\el , -\lfloor r/2 \rfloor)$ and conditioned so that its first coordinate is non-negative for all time. 
+ 
+By combining this with~\eqref{eqn-cond-walk-rn}, we find that the conditional law of $\wh{\mcl Z}(\cdot  + \wh\tau_{\lfloor r / 2 \rfloor}^R)|_{[0, \lfloor r^2 /C \rfloor ] }$ given $\wh{\mcl Z}|_{[0,\wh\tau_{\lfloor r / 2 \rfloor}^R]}$ on the event $\{\wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R)  = \el\}$ is described as follows. Let $\mcl Z' = (\mcl L',\mcl R')$ be a random walk with the same increment distribution as $\mcl Z$ but started from $(\el , -\lfloor r/2\rfloor)$. Consider the law of $\mcl Z'|_{[0,r^2/C]}$ weighted by 
+\eqbn
+(\el+1)^{-1} (\mcl L'(\lfloor r^2/C \rfloor)+1) \BB 1\left\{ \mcl L'(j) \geq 0,\: \forall j \in [0,r^2/C]\cap\BB Z\right\} .
+\eqen
+
+By shifting space by $-(\el , -\lfloor r/2\rfloor)$, we get that the conditional law of the walk~\eqref{eqn-boltzmann-ldp-lower-shift} given $\wh{\mcl Z}|_{[0,\wh\tau_{\lfloor r / 2 \rfloor}^R]}$ on the event $\{\wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R)  = \el\}$ is the same as the law of the walk $\mcl Z|_{[0, \lfloor r^2 /C \rfloor ]}$ weighted by $(\el+1)^{-1}(\jb{\el+}\mcl L(\jbb{N})+1)\BB 1_{F_{\el,r}}$, where 
+\eqb \label{eqn-boltzmann-ldp-lower-cond} 
+F_{\el,r} := \left\{ \mcl L(j) \geq - \el , \: \forall j \in [0,   r^2 /C  ]\cap\BB Z\right\}  .
+\eqe  
+\smallskip
+
+\noindent\textit{Step 3: bounding the Radon-Nikodym derivative.}
+Recall the events $G_r$ and $\wh G_r$ defined immediately before and after~\eqref{eqn-boltzmann-ldp-lower-cell}.
+By the previous paragraph, on the event $\{\wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R) = \el\}$,
+\eqb \label{eqn-boltzmann-ldp-lower-rn}
+\BB P\left[ \wh G_r^c \,\middle|\, \wh{\mcl Z}|_{[0,\wh\tau_{\lfloor r / 2 \rfloor}^R]} \right]
+= (\el+1)^{-1} \BB E\left[ (\jb{\el+}\mcl L(\lfloor r^2/C\rfloor) +1) \BB 1_{F_{\el,r}} \BB 1_{G_r^c} \right] .
+\eqe
+Since $\mcl L$ is a lazy random walk and $C > 1$,
+\eqb \label{eqn-second-moment}
+\BB E\left[ (\jb{\el+}\mcl L(\lfloor r^2/C\rfloor) +1)^2 \right]
+\leq \jb{(\el+1)^2+}2r^2 .
+\eqe
+We apply the Cauchy-Schwarz inequality to the right-hand side of~\eqref{eqn-boltzmann-ldp-lower-rn}, followed by~\eqref{eqn-boltzmann-ldp-lower-cell} and~\eqref{eqn-second-moment}.
+We get that, on $\{\wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R) = \el\}$,
+\allb \label{eqn-boltzmann-ldp-lower-cs}
+\BB P\left[ \wh G_r^c \,\middle|\, \wh{\mcl Z}|_{[0,\wh\tau_{\lfloor r / 2 \rfloor}^R]} \right]
+&\leq (\el+1)^{-1} \BB E\left[ (\jb{\el+}\mcl L(\lfloor r^2/C\rfloor) +1)^2 \BB 1_{F_{\el,r}} \right]^{1/2} \BB P\left[ G_r^c \right]^{1/2} \notag \\
+&\leq \jb{\left(1+\frac{2r^2}{(\el+1)^2}\right)^{1/2}} \ep^{1/2} .
+\alle
+
+By the convergence of $n^{-1/2} \wh{\mcl Z}(\lfloor n \cdot \rfloor)$ to conditioned Brownian motion (Lemma~\ref{lem-cond-walk-bm}), there exists $c_\delta > 0$ such that for each sufficiently large $r\in\BB N$ (how large depends only on $\delta$),
+\eqb \label{eqn-boltzmann-ldp-lower-half}
+\BB P\left[ \wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R) \geq c_\delta r \right] \geq 1 - \delta/2 .
+\eqe
+By~\eqref{eqn-boltzmann-ldp-lower-cs} and~\eqref{eqn-boltzmann-ldp-lower-half}, for each such $r$,
+\allb \label{eqn-boltzmann-ldp-lower-end}
+\BB P\left[ \wh G_r^c \right]
+&\leq \BB P\left[ \wh G_r^c \,\middle|\, \wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R) \geq c_\delta r \right]
++ \BB P\left[ \wh{\mcl L}(\wh\tau_{\lfloor r / 2 \rfloor}^R) < c_\delta r \right] \notag\\
+&\leq \jb{\left(1+\frac{2r^2}{(c_\delta r+1)^2}\right)^{1/2}} \ep^{1/2} + \delta/2 .
+\alle
+If we choose $\ep$ to be small enough (and hence $A$ and $C$ to be large enough), depending on $\delta$, \jb{so that $\ep \leq \delta^2/[4(1+2/c_\delta^2)]$,} then the right side of~\eqref{eqn-boltzmann-ldp-lower-end} is at most $\delta$ for every $r \in \BB N$. This implies~\eqref{eqn-boltzmann-ldp-lower-show} for all sufficiently large $r\in\BB N$, as required.
+\end{proof}
+
+
+
+
+\begin{lem} \label{lem-boltzmann-sdp-lower}
+With probability tending to one as $A\to\infty$, uniformly in the choice of $r$, there exists a vertex $y$ on the right boundary of $\wh M(r)$ such that 
+\eqb  \label{eqn-boltzmann-sdp-lower} 
+ \op{SDP}_{\wh M(r)} \left(  x_0 ,  y\right)  \geq A^{-1}  r^{3/4} .
+\eqe 
+\end{lem}
+\begin{proof} 
+Since $\mcl R$ is a lazy random walk and $\tau_r$ is the first time it hits $-r$, it holds with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, that $\tau_r \jbb{>} A^{-1/2}  r^2$. \jbb{Indeed, the non-strict bound with $A/2$ in place of $A$ implies this strict bound.}
+By~\eqref{eqn-hit-coupling}, if this is the case, then 
+\eqb  \label{eqn-boltzmann-sdp-contain}
+ M_{0,\lfloor A^{-1/2} r^2 \rfloor} \cap \wh M_{0,\infty}  \subset \wh M(r) .    
+\eqe  
+Since the lower-right boundary of $ M_{0,\lfloor A^{-1/2} r^2 \rfloor}$ is a subset of the right boundary of $M_{0,\infty}$, which equals the right boundary of $\wh M_{0,\infty}$, if~\eqref{eqn-boltzmann-sdp-contain} holds, then the right boundary of $ M_{0,\lfloor A^{-1/2} r^2 \rfloor} $ is a subset of the right boundary of $\wh M(r)$. 
+ 
+By the proof of Lemma~\ref{lem-cell-sdp-lower} (with $A^{1/2}$ in place of $A$), see in particular~\eqref{eqn-cell-sdp-lower-end}, it holds with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, that there exists a vertex $y$ on the right boundary of $ M_{0,\lfloor A^{-1/2} r^2 \rfloor} $ such that 
+\eqbn   
+ \op{SDP}_{M_{0, \infty}} \left(  x_0 ,  y\right)  \geq A^{-1}  r^{3/4} . 
+\eqen 
+Since $ \op{SDP}_{\wh M(r)} \left(  x_0 ,  y\right) \geq  \op{SDP}_{M_{0, \infty}} \left(  x_0 ,  y\right)$, 
+combining this with the previous paragraph concludes the proof. 
+\end{proof}
+
+
+
+
+\begin{lem} \label{lem-boltzmann-sdp-upper}
+With probability tending to one as $A\to\infty$, uniformly in the choice of $r$, 
+\eqb  \label{eqn-boltzmann-sdp-upper} 
+ \op{SDP}_{\wh M(r)} \left(  x_0 , x_r \right)  \leq A  r^{3/4} .
+\eqe 
+\end{lem}
+\begin{proof}
+Let $I_r$ (resp.\ $J_r$) be the set of vertices and edges along the left boundary of $\wh M(r)$ which lie between $x_0$ and $\wh z(r)$ (resp.\ $\wh z(r)$ and $x_{r}$), including the endpoints. 
+\medskip
+
+\noindent
+\textit{Step 1: path from $x_0$ to $J_r$.} 
+We first argue that with probability tending to one as $A\to\infty$, uniformly in the choice of $r$,  
+\eqb \label{eqn-boltzmann-sdp-upper-half} 
+\text{$\exists y\in J_r$ such that $\op{SDP}_{\wh M(r)} \left(  x_0 ,  y \right)  \leq A  r^{3/4}$} . 
+\eqe 
+We will eventually combine~\eqref{eqn-boltzmann-sdp-upper-half} with a forward/reverse symmetry argument for $\wh M(r)$ to obtain~\eqref{eqn-boltzmann-sdp-upper}. 
+
+As in the proof of Lemma~\ref{lem-boltzmann-ldp-upper}, see \eqref{eqn-boltzmann-ldp-contain}, it holds with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, that 
+\eqb  \label{eqn-boltzmann-sdp-contain-upper}
+\wh M(r) \subset M_{0,\lfloor A^{4/3} r^2 \rfloor}    . 
+\eqe  
+By the first item of Theorem~\ref{thm-cell-sdp} (applied with $A^{1/2}$ in place of $A$ and with $\lfloor A^{4/3}r^2 \rfloor$ in place of $n$) it holds with probability tending to one as $A\to\infty$, uniformly in the choice of $r$, that there exists a directed path $P$ from $x_0$ to the upper boundary of $M_{0,\lfloor A^{4/3} r^2 \rfloor} $ with length at most $A r^{3/4}$. 
+Now assume that this is the case and~\eqref{eqn-boltzmann-sdp-contain-upper} holds. We will show that~\eqref{eqn-boltzmann-sdp-upper-half} holds. 
+
+The path $P$ is a directed path in $M_{0,\infty}$ started from $x_0$, so by the definition of $\wh M_{0,\infty}$ (third paragraph of Section~\ref{sec-busemann-setup}), $P$ is contained in $\wh M_{0,\infty}$. 
+By the definition of $\wh z(r)$ in Lemma~\ref{lem-uiqbot-boltzmann}, the vertices in $J_r$ form a (directed) path in $\wh M_{0,\infty}$ from the left boundary of $\wh M_{0,\infty}$ to $x_{r}$. By planarity and~\eqref{eqn-boltzmann-sdp-contain-upper}, the path $P$ must intersect $J_r$. 
+Thus~\eqref{eqn-boltzmann-sdp-upper-half} holds. 
+\medskip
+
+\noindent
+\textit{Step 2: path from $x_0$ to $x_{r}$ via symmetry.}
+Recall from Lemma~\ref{lem-uiqbot-boltzmann} that the law of $(\wh M(r) , \wh z(r))$ is the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ and a marked left boundary vertex.
+By this and Definition~\ref{def-boltzmann-right}, reversing all of the orientations of the edges of $\wh M(r)$, then applying an orientation-reversing homeomorphism $\BB C\to\BB C$, gives us another decorated map with the same law as $(\wh M(r) , \wh z(r))$. 
+This procedure has the effect of switching the source and the sink and also switching $I_r$ with $J_r$. Hence the main result of Step 1 (see~\eqref{eqn-boltzmann-sdp-upper-half}) implies that with probability tending to one as $A\to\infty$, uniformly in the choice of $r$,  
+\eqb \label{eqn-boltzmann-sdp-upper-reverse}
+\text{$\exists y' \in I_r $ such that $ \op{SDP}_{\wh M(r)} \left( y' , x_r \right)  \leq A  r^{3/4} $} .
+\eqe 
+
+By planarity, any path from $x_0$ to a vertex of $J_r$ and any path from a vertex of $I_r$ to $x_r$ must have a vertex in common. By concatenating a segment of the first path with a segment of the second path, we obtain from~\eqref{eqn-boltzmann-sdp-upper-half} and \eqref{eqn-boltzmann-sdp-upper-reverse} that with probability tending to one as $A\to\infty$, uniformly in the choice of $r$,  
+ \eqb \label{eqn-boltzmann-sdp-upper0}
+  \op{SDP}_{\wh M(r)} \left(  x_0 ,  x_r \right)  \leq 2 A  r^{3/4}  .
+\eqe 
+Applying this with $A/2$ in place of $A$ concludes the proof.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{thm-boltzmann-ldp}]
+Recall from Lemma~\ref{lem-uiqbot-boltzmann} that the map $\wh M(r)$ has the same law as the map $M(r)$ in the theorem statement. The theorem therefore follows from Lemmas~\ref{lem-boltzmann-ldp-upper}, \ref{lem-boltzmann-ldp-lower}, \ref{lem-boltzmann-sdp-lower}, and~\ref{lem-boltzmann-sdp-upper}. 
+\end{proof}
+
+
+
+
+
+
+

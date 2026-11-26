@@ -1,0 +1,362 @@
+
+
+
+\subsection{Overview} 
+\label{sec-overview}
+
+A planar map is a graph embedded in the complex plane $\BB C$, viewed modulo orientation-preserving homeomorphisms $\BB C\to\BB C$. %A \textbf{triangulation} is a planar map whose faces all have degree three, except possibly the external (unbounded) face. 
+Random planar maps have attracted an enormous amount of attention in probability and mathematical physics in recent years. One reason for this is that random planar maps are discrete analogs of \textbf{Liouville quantum gravity (LQG)}, a one-parameter family of random fractal surfaces, indexed by $\gamma \in (0,2]$, which arise in various areas of physics. 
+Although the results of this paper are partially motivated by LQG, we will not use this theory in this paper; see~\cite{bp-lqg-notes,sheffield-icm,gwynne-ams-survey} for introductory expository articles. 
+
+There is a vast literature concerning graph distances in random planar maps which are sampled uniformly from some finite set of possibilities. 
+A major achievement in this area is the independent proofs by Le Gall~\cite{legall-uniqueness} and Miermont~\cite{miermont-brownian-map} of the following statement. If we take a uniform triangulation (or uniform $p$-angulations for even $p\geq 4$) with $n$ edges and scale distances by $n^{-1/4}$, then the resulting metric space converges in law as $n\to\infty$, with respect to the Gromov-Hausdorff topology, to a random metric space called the \textbf{Brownian map}. There are numerous extensions of the Brownian map convergence result to other models, including different local constraints on the maps and different underlying topologies; see, e.g., the survey~\cite{legall-brownian-geometry}. Miller and Sheffield~\cite{lqg-tbm1,lqg-tbm2} showed that the Brownian map is isomorphic to LQG with parameter $\gamma=\sqrt{8/3}$. 
+ 
+In contrast, much less is known about graph distances in \textbf{decorated random planar maps}, where instead of sampling a planar map uniformly from a set of possibilities, we sample a random pair $(M,S)$ consisting of a planar map $M$ and some sort of decoration $S$ on $M$. Some interesting choices of decoration include, e.g., a spanning tree, a statistical physics model, or a bipolar orientation. When we sample a decorated planar map, the marginal law of $M$ is not uniform: rather, it is sampled with probability proportional to the partition function of the decoration (which, roughly speaking, is the weighted number of possibilities for $S$ on a given choice of $M$). 
+
+For most interesting choices of decoration, it is believed that $M$ should have very different large-scale behavior as compared to uniform random planar maps. In many cases, the scaling limit of $M$ is believed to be described by LQG with parameter $\gamma \in (0,2]\setminus \{\sqrt{8/3}\}$ depending on the particular type of decoration (see~\cite{ghs-mating-survey} or~\cite[Section 4]{bp-lqg-notes} for an overview of conjectures of this type). Moreover, for a map with $n$ edges, the proper scaling for distances is believed to be $n^{-1/d_\gamma}$, where $d_\gamma$ is the Hausdorff dimension of the $\gamma$-LQG metric space. In some cases (including bipolar-oriented triangulations, as defined just below), this can be proven up to an $n^{o(1)}$ multiplicative error, see~\cite{ghs-map-dist,dg-lqg-dim}. However, the value of $d_\gamma$ is unknown for $\gamma\not=\sqrt{8/3}$ (we have $d_{\sqrt{8/3}}=4$), and computing it is one of the most important open problems in LQG theory. 
+
+%The study of distances in uniform planar maps relies on various combinatorial miracles, including the Schaeffer bijection~\cite{schaeffer-bijection} and the peeling procedure~\cite{angel-peeling,curien-peeling-notes}. Combinatorial miracles exist for some decorated random planar map models, often in the form of mating-of-trees bijections (see the survey~\cite{ghs-mating-survey}). However, these bijections do not encode graph distances in a tractable way.
+
+In this paper, we study \textbf{directed distances} (lengths of shortest and longest directed paths) in a natural model of directed random planar maps, namely uniform bipolar-oriented triangulations (Definition~\ref{def-bipolar} just below). This is the random planar map analog of studying \emph{directed} first- or last-passage percolation (as opposed to \emph{undirected} first-passage percolation). See Section~\ref{sect:fpp-lpp} for further discussion of the analogy between this paper and results for directed first- and last-passage percolation.
+
+\begin{defn} \label{def-bipolar}
+A \textbf{directed planar map} is a planar map together with an orientation on its edges. The orientation is \textbf{acyclic} if there are no directed cycles. The orientation is \textbf{bipolar} if it is acyclic and it has at most one \textbf{source} (vertex with only outgoing edges) and  at most one \textbf{sink} (vertex with only incoming edges).\footnote{For a finite planar map, an acyclic orientation always has at least one source and at least one sink, but for an infinite planar map the source, the sink, or both can be ``at $\infty$''.}
+A \textbf{bipolar-oriented triangulation} is a bipolar-oriented planar map whose faces all have degree three, except possibly the external (unbounded) face. \jb{We always assume that both the sink and the source of a bipolar-oriented triangulation are on the boundary of the external face.}
+See the left-hand side of Figure~\ref{fig-bipolar} for an illustration. 
+\end{defn}
+
+Whenever we speak about \emph{left} and \emph{right}, we always refer to left and right with respect to the orientation of the map (and not with respect to how we draw the map on the plane).
+
+ 
+
+Bipolar orientations on planar graphs, often also called $st$-planar orientations, have been intensively studied in combinatorics. Indeed, they are related to the study of upward planar graph drawing and more general graph drawing on surfaces~\cite{tamassia2013handbook}, the study of the distributive lattice on the set of $st$-orientations of a fixed plane graph under cycle-flip moves~\cite{propp2002lattice,felsner2004lattice}, and the enumerative and bijective properties of various combinatorial structures, including Baxter permutations and non-intersecting lattice paths~\cite{fps-counting-bipolar,bbf-baxter}. Moreover, they have been used as bridges to study other structures on planar graphs, including (grand-)Schnyder woods~\cite{ffno-baxter-family,lsw-schnyder-wood,bernardi2025grand}.
+Bipolar orientations enjoy the following properties: (i) given a finite bi-connected planar map and a designated source and sink pair on the outer face, there is always a way to orient the edges so that the result is a bipolar orientation~\cite{lempel1967algorithm}; (ii) every bipolar-oriented map can be drawn in the plane with every edge oriented from south-west to north-east~\cite{di1988algorithms} (see also Figure~\ref{fig-bipolar}); (iii) a bipolar orientation on a map induces a bipolar orientation on its dual map~\cite{de1995bipolar}.
+ 
+A key tool in the study of bipolar-oriented random planar maps is the KMSW bijection of Kenyon, Miller, Sheffield, and Wilson~\cite{kmsw-bipolar}, which, when restricted to triangulations, encodes a bipolar-oriented triangulation in terms of a walk in $\BB Z^2$ with increments in 
+\[\{(1,-1), (-1,0) , (0,1)\}.\] 
+We review this bijection in Section~\ref{sec-kmsw}. 
+It can be seen from the KMSW bijection that uniform bipolar-oriented triangulations should be in the universality class of LQG with $\gamma=\sqrt{4/3}$~\cite[Section 4]{kmsw-bipolar}.  
+
+The main results of this paper show that, in apparent contrast to undirected distances, directed distances in uniform bipolar-oriented triangulations are exactly solvable.  
+In particular, we first establish the existence of the \textbf{Busemann function}, which measures ``directed distances to $\infty$'' along a natural interface in the uniform infinite bipolar-oriented triangulation (UIBOT); see Theorem~\ref{thm-busemann}. We then show that the Busemann function converges in the scaling limit to a $2/3$-stable Lévy process in the case of longest directed paths, and to a $4/3$-stable Lévy process in the case of shortest directed paths (Theorem~\ref{thm-busemann-conv}). 
+
+We also obtain the exact exponents for the typical lengths of shortest and longest directed paths in certain finite bipolar-oriented triangulations, with no $o(1)$ error in the exponent (Theorems~\ref{thm-boltzmann-ldp}, \ref{thm-cell-ldp}, and~\ref{thm-cell-sdp}). In particular, these results imply that in typical size-$n$ submaps of the UIBOT, the lengths of longest directed paths grow like $n^{3/4}$ and the lengths of shortest directed paths grow like $n^{3/8}$. Prior to this work, almost\footnote{It is possible to extract from~\cite[Corollary 1.14]{bgs-meander} that the length of the longest directed path in a uniform bipolar-oriented map with $n$ edges is typically of order $o(n)$.} no non-trivial bounds were known for directed distances in any model of bipolar-oriented random planar maps. 
+
+The only inputs in our proof are the KMSW bijection and some elementary probabilistic facts. We do not use any continuum theory. See Section~\ref{sec-outline} for an outline. 
+
+Our results can be viewed as a substantial first step toward obtaining a full scaling limit of (shortest and longest) directed distances in uniform bipolar-oriented triangulations, analogous to the scaling limit of undirected distances in uniform planar maps to the Brownian map~\cite{legall-uniqueness,miermont-brownian-map}. The limiting objects should be \textbf{directed versions of the $\sqrt{4/3}$-LQG metric} (one version for longest paths and one for shortest paths), or equivalently $\sqrt{4/3}$-LQG analogs of the \textbf{directed landscape} of~\cite{dov-dl}. Our results suggest that the scaling exponents for the longest (resp.\ shortest) directed path version of the $\sqrt{4/3}$-LQG metric should be $3/4$ (resp.\ $3/8$). These scaling exponents are the directed analogs of the (reciprocal of) the dimension of the undirected $\sqrt{4/3}$-LQG metric space. We discuss this in more detail in Section~\ref{sec-lqg}.
+
+Moreover, our proof strategy is fairly general. It can potentially be extended to obtain similar results for, e.g., (a) directed distances in other random planar map models, including bipolar-oriented maps with other face degree distributions and planar maps decorated by Schnyder woods; (b) shortest directed paths hit in order by various paths on random planar maps, such as the contour exploration of a uniform spanning tree or a percolation interface; and (c) longest increasing subsequences in various types of random permutations, such as Baxter permutations, semi-Baxter permutations, and strong Baxter permutations. We have several works in progress along these lines with various coauthors. See Section~\ref{sec-other} for further discussion. 
+
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.52\textwidth]{figures/fig-bipolar-map.pdf}  
+\includegraphics[width=0.47\textwidth]{figures/fig-uibot.pdf}  
+\caption{\label{fig-bipolar} 
+\textbf{Left:}  A finite bipolar-oriented triangulation, drawn so that edges are directed from south-west to north-east (i.e.\ edges can point in the direction highlighted in yellow in the top-left circle).
+The four colored directed path denote the leftmost/rightmost paths introduced just before Definition~\ref{defn-future-map}.
+\textbf{Right:} A portion of the infinite rooted submap $(M_{0,\infty},\lambda_0)$ of the UIBOT introduced in Definition~\ref{defn-future-map}. Edges on the boundary of $M_{0,\infty}$ lying to the west of 
+the root edge $\lambda_0$ are not considered to be part of $M_{0,\infty}$. See Definition~\ref{defn:planar-map-with-missing-edges} for a precise definition of planar map with missing edges.}
+\end{center}
+\end{figure}
+
+
+\subsection{Busemann function on the UIBOT}
+\label{sec-busemann-intro}
+
+
+
+We will henceforth assume that all of the planar maps considered in this paper are equipped with an acyclic orientation (Definition~\ref{def-bipolar}). Submaps of a map $\frk m$ are always assumed to be equipped with the orientation they inherit from $\frk m$. 
+
+
+\begin{defn} \label{def-ldp} 
+For a directed planar map $\frk m$ and vertices $x,y\in \frk m$, we write $\op{LDP}_{\frk m}(x,y)$ 
+(resp.\ $\op{SDP}_{\frk m}(x,y)$) for the \textbf{length of the longest} (resp.\ \textbf{shortest}) \textbf{directed path} in $\frk m$ from $x$ to $y$, if at least one such path exists. 
+If there is no directed path from $x$ to $y$, we instead write $\op{LDP}_{\frk m}(x,y) = -\infty$ and $\op{SDP}_{\frk m}(x,y) = \infty$. 
+Many of our theorem statements and proofs are the same for both longest and shortest directed paths. To express this concisely, we write $\XDP \in \{\op{LDP} , \op{SDP}\}$ to refer to either shortest or longest directed paths.  
+\end{defn}
+ 
+
+
+
+The \textbf{uniform infinite bipolar-oriented triangulation} is an infinite bipolar-oriented triangulation\footnote{See Definition~\ref{defn-future-map} for the motivation for the notation $M_{-\infty,\infty}$.} $(M_{-\infty,\infty},\lambda_0 )$, equipped with a directed root edge $\lambda_0$, with no source or sink (the source is at $-\infty$ and the sink is at $\infty$). It arises as the (directed) Benjamini-Schramm~\cite{benjamini-schramm-topology} local limit of uniform bipolar-oriented triangulations with $n$ edges and a fixed number of left and right boundary edges, rooted at a uniformly chosen edge~\cite[Proposition 3.16]{ghs-map-dist}; see Definition~\ref{def-bs-topology}. 
+
+As explained in~\cite[Section 1.2]{kmsw-bipolar}, for each vertex $v$ of $M_{-\infty,\infty}$, the edges of $M_{-\infty,\infty}$ incident to $v$ in cyclic order consist of a single group of incoming edges followed by a single group of outgoing edges. Hence, there is a unique outgoing edge from $v$ that is leftmost in the sense that the edge immediately to its left is directed toward $v$. 
+By traversing the leftmost outgoing edge from $v$, then the leftmost outgoing edge from the endpoint of this edge, and so forth, we obtain the \textbf{leftmost directed path} $\beta$ from $v$ to $\infty$. The path $\beta$ has the property that each edge traversed by $\beta$ is the leftmost outgoing edge from its initial vertex. The leftmost directed path is called the ``northwest path'' in~\cite{kmsw-bipolar}. Since our convention is that edges go from south-west to north-east, instead of from south to north as in~\cite{kmsw-bipolar}, the leftmost directed path travels in the north direction in our setting. See the green path on the left-hand side of Figure~\ref{fig-bipolar} for an example (in the finite setting).
+
+Similarly, we can define the \textbf{rightmost directed path} from $v$ to $\infty$, which travels in the east direction; see the blue path on the left-hand side of Figure~\ref{fig-bipolar} for an example. By performing the above procedure with the orientations of the edges reversed, then reversing the resulting path, we can also define the \textbf{leftmost} and \textbf{rightmost} directed paths from $-\infty$ to $v$. The time reversals of these paths travel in the west and south directions, respectively. See the red and purple paths on the left-hand side of Figure~\ref{fig-bipolar} for an example.
+
+Let $\beta_0^R$ be the rightmost directed path from the terminal endpoint of the root edge $\lambda_0$ to $\infty$. 
+Let $\beta_0^L$ be the leftmost directed path from $-\infty$ to the initial endpoint of $\lambda_0$. 
+
+\begin{defn}\label{defn-future-map}
+    Let $(M_{0,\infty},\lambda_0)$ be the rooted submap of $(M_{-\infty,\infty},\lambda_0)$ consisting of the vertices, edges, and faces of $M_{-\infty,\infty}$ that lie to the left of $\beta_0^R \cup \{\lambda_0\} \cup \beta_0^L$. We consider all of the vertices lying on $\beta_0^R \cup \{\lambda_0\} \cup \beta_0^L$, the edge $\lambda_0$, and the edges on $\beta_0^R$ to be part of $M_{0,\infty}$, but not the edges on $\beta_0^L$. 
+    This means that $M_{0,\infty}$ is an infinite acyclically oriented triangulation with some missing\footnote{See Definition~\ref{defn:planar-map-with-missing-edges} for a precise definition of a planar map with missing edges.} boundary edges. 
+\end{defn}
+
+
+The reason why $M_{0,\infty}$ is natural is that $M_{0,\infty}$ is exactly the submap of $M_{-\infty,\infty}$ explored by the KMSW procedure after time 0; see Lemma~\ref{lem-uibot-bdy}. 
+See the right-hand side of Figure~\ref{fig-bipolar} for an illustration of $M_{0,\infty}$. 
+ 
+Let $\{x_k\}_{k\in\BB Z}$ be the vertices on the boundary of $M_{0,\infty}$, enumerated in directed order (i.e.\ from west to east) so that $\lambda_0 = (x_0 ,x_1)$. All vertices of $M_{0,\infty}$, including the boundary vertices, have an outgoing edge (Lemma~\ref{lem-uibot-bdy}). In particular, there is always a directed path starting from each boundary vertex.
+Our first theorem establishes the existence of the Busemann function for longest (and shortest) directed paths from the boundary vertices of $M_{0,\infty}$ to $\infty$. 
+Heuristically speaking, we want the Busemann function to be the function $\mcl X : \BB Z\to\BB Z$ defined by 
+\eqb  \label{eqn-busemann-heuristic} 
+\mcl X(k) = \XDP_{M_{0,\infty}} (x_k,\infty) -  \XDP_{M_{0,\infty}} (x_0 , \infty)   .
+\eqe  
+This definition does not make literal sense since $\XDP_{M_{0,\infty}} (x_k,\infty)=\infty$. But we can make sense of~\eqref{eqn-busemann-heuristic} by, roughly speaking, taking a limit of $ \XDP_{M_{0,\infty}} (x_k,w) - \XDP_{M_{0,\infty}} (x_0,w)$ as $w\to\infty$. 
+
+
+\begin{thm}\label{thm-busemann}
+Let $\XDP \in \{\op{LDP} , \op{SDP}\}$. 
+Let $\{x_k\}_{k\in\BB Z}$ be the boundary vertices of $M_{0,\infty}$, as above.
+There exists a unique function 
+\[\mcl X :  \BB Z \to \BB Z,\] 
+called the \textbf{Busemann function}, such that $\mcl X(0) = 0$ and the following is true. Let $k,k' \in \BB Z$ and let\footnote{Our convention is that $\BB N = \{1,2,\dots\}$ and $\BB N_0 = \{0,1,2,\dots\}$.}
+$\{w_j\}_{j\in\BB N}$ be a sequence\footnote{The existence of at least one such sequence is ensured by Lemma~\ref{lem-uibot-bdy}: the rightmost directed paths in $M_{0,\infty}$ started from $x_k$ and $x_{k'}$ coalesce into each other, so we can take $\{w_j\}$ to be a sequence of points hit by both of these rightmost directed paths.} of distinct vertices of $M_{0,\infty}$ such that, for each $j\in\BB N$, each of $x_k$ and $x_{k'}$ can be joined to $w_j$ by a directed path in $M_{0,\infty}$. 
+Then
+\eqb \label{eqn-busemann-lim}
+\mcl X(k') -\mcl X(k) = \XDP_{M_{0,\infty}}(x_{k'} , w_j) - \XDP_{M_{0,\infty}}(x_{k } , w_j) ,\quad \text{for each sufficiently large $j\in\BB N$.}
+\eqe 
+\end{thm}
+
+\begin{remark} \label{remark-busemann}
+The term Busemann function originates from the work~\cite{busemann-geodesics}. 
+Busemann functions are an important tool in the theory of first-passage percolation, in which setting they have been studied extensively; see~\cite[Chapter 5]{ahd-fpp-survey} for a survey. In the context of (exponential) last-passage percolation, the  existence of Busemann functions was established in~\cite{fp-second-class} and led to the construction of the stationary horizon~\cite{busani-busemann-lpp}. 
+Recently, Busemann functions have also been important in the study of the directed landscape~\cite{dov-dl}, see~\cite{rv-infinite-geo, gz-difference-profile, bss-dl-semi} and the references therein. See Section~\ref{sect:fpp-lpp} for further discussion.
+\end{remark}
+
+To prove Theorem~\ref{thm-busemann}, we, roughly speaking, show that there are infinitely many vertices of $M_{0,\infty}$ that are each visited by every sufficiently long directed path started from $x_k$ or $x_{k'}$ (Lemma~\ref{lem-infty-cut}). 
+In particular, this implies (Lemma~\ref{lem-geo-infty}) that there exists a (unique) leftmost infinite $\XDP$ geodesic started from each boundary vertex $x_k$ (Definition~\ref{def-infinite-geo}), and the leftmost infinite $\XDP$ geodesics from $x_k$ and $x_{k'}$ eventually coalesce into each other, i.e.\ we have coalescence of geodesics. But we currently do not have any quantitative bounds on the positions of the coalescence points. Lemma~\ref{lem-busemann-cls} expresses the Busemann function in terms of the coalescence times of the leftmost $\XDP$ geodesics.
+%See Section~\ref{sec-outline} for a more detailed outline.
+Our next main result gives the scaling limit of the Busemann function. 
+
+\begin{thm} \label{thm-busemann-conv}
+The following two scaling limit results for the Busemann function $\mcl X$ introduced in Theorem~\ref{thm-busemann} hold with respect to the local Skorokhod topology on $\BB R$ (here, all stable processes are strictly stable):
+\begin{itemize}
+\item
+In the LDP case, the re-scaled Busemann function $\{k^{-3/2} \mcl X( \lfloor k t \rfloor)\}_{t\in\BB R}$ converges in law  to a process $X : \BB R\to\BB R$ such that $-X|_{[0,\infty)}$ is a $2/3$-stable subordinator; and $X(-\cdot)|_{[0,\infty)}$ is a symmetric $2/3$-stable Lévy process independent of $X|_{[0,\infty)}$. 
+\item  
+In the SDP case, the re-scaled Busemann function $\{k^{-3/4} \mcl X(\lfloor k t \rfloor)\}_{t\in\BB R}$ converges in law  to a process $X : \BB R\to\BB R$ such that $X|_{[0,\infty)}$ is a $4/3$-stable Lévy process with only upward jumps; and $X(-\cdot)|_{[0,\infty)}$ is a symmetric $4/3$-stable Lévy process independent of $  X|_{[0,\infty)}$.
+\end{itemize} 
+\end{thm}
+
+In Theorem~\ref{thm-busemann-conv}, the stable processes are specified only up to a positive multiplicative constant. Theorem~\ref{thm-busemann-tail} below shows that, in each case (LDP or SDP), the multiplicative constants for $X|_{[0,\infty)}$ and  $X(-\cdot)|_{[0,\infty)}$ are the same.
+
+Theorem~\ref{thm-busemann-conv} may be viewed as the $\sqrt{4/3}$-directed LQG analog of the description of the law of the Busemann function for the directed landscape restricted to a horizontal line, as given in~\cite{bss-dl-semi}. See the end of Section~\ref{sec-lqg} and Section~\ref{sect:fpp-lpp} for further discussion.
+To prove Theorem~\ref{thm-busemann-conv}, we will establish the following five properties of the Busemann function, then apply the heavy-tailed functional central limit theorem. 
+
+\begin{thm} \label{thm-busemann-property}
+Let $\XDP \in \{\op{LDP} , \op{SDP}\}$ and let $\mcl X$ be the Busemann function as in Theorem~\ref{thm-busemann}. The following properties hold:
+\begin{enumerate}[label=(\roman*),ref=(\roman*)]
+\item \label{item-busemann-ind} \textbf{Independent increments.} The increments $\{\mcl X(k) - \mcl X(k-1)\}_{k\in\BB Z}$ are independent.
+\item \label{item-busemann-stationary} \textbf{Stationary increments.} The increments $\{\mcl X(k) - \mcl X(k-1)\}_{k \geq 1}$ all have the same distribution, and the increments $\{\mcl X(k) - \mcl X(k-1)\}_{k \leq 0}$ all have the same distribution.
+\item \label{item-busemann-pos} \textbf{Bounds on the increments for $k\geq 1$.} In the LDP case, for $k\geq 1$ we have the bound $\mcl X(k) - \mcl X(k-1)  \leq -1$ . In the SDP case, for $k\geq 1$, we have the bound $\mcl X(k) - \mcl X(k-1) \geq -1$. 
+\item \label{item-busemann-sym} \textbf{Symmetry for $k\leq 0$.} For $k\leq 0$, we have $\mcl X(k)-\mcl X(k-1) \eqD \mcl X(k-1) - \mcl X(k)$.
+\end{enumerate} 
+\end{thm}
+
+The fifth property provides the following tail estimates for the increments of the Busemann function.
+
+\begin{thm} \label{thm-busemann-tail}
+Let $\XDP \in \{\op{LDP} , \op{SDP}\}$ and let $\mcl X$ be the Busemann function, as in Theorem~\ref{thm-busemann}. 
+\begin{enumerate}[label=(v\alph*),ref=(v\alph*)]
+ \item\label{item-busemann-tail-LDP} If $\XDP = \op{LDP}$, then there is a constant $c_1 > 0$ such that as $x\to\infty$, 
+\begin{align} \label{eqn-busemann-tail-ldp}
+&\BB P\left[ \mcl X(1) - \mcl X(0) \leq -x \right] = c_1 \, x^{-2/3} + o(x^{-2/3}) ,\notag\\
+&\BB P\left[ |\mcl X(0) - \mcl X(-1)| \geq x \right] = 2c_1 \, x^{-2/3} + o(x^{-2/3}) .
+\end{align} 
+ \item\label{item-busemann-tail-SDP} If $\XDP = \op{SDP}$, then there is a constant $c_2 > 0$ such that as $x\to\infty$,
+\begin{align} \label{eqn-busemann-tail-sdp}
+&\BB P\left[ \mcl X(1) - \mcl X(0) \geq   x \right] = c_2 \, x^{-4/3} + o(x^{-4/3}),\notag\\  
+&\BB P\left[ |\mcl X(0) - \mcl X(-1)| \geq x \right] = 2c_2 \, x^{-4/3} + o(x^{-4/3}) .
+\end{align}  
+Moreover, in this case $\BB E[\mcl X(k) - \mcl X(k-1)] = 0$ for all $k\in\BB Z$.  
+\end{enumerate} 
+\end{thm}
+
+The proofs of Theorems~\ref{thm-busemann-property} and~\ref{thm-busemann-tail} constitute the bulk of the work in this paper. See Section~\ref{sec-outline} for a detailed outline. 
+To briefly summarize, the independent increments property~\ref{item-busemann-ind} of Theorem~\ref{thm-busemann-property} will eventually follow from the fact that an $\XDP$ geodesic cuts a finite bipolar-oriented triangulation into two pieces that are conditionally independent given its length (Lemma~\ref{lem-lr-ind}). The stationary increments property~\ref{item-busemann-stationary}  will ultimately be a consequence of the stationarity of $M_{-\infty,\infty}$ under the KMSW procedure (Section~\ref{sec-busemann-ind}). The bounds~\ref{item-busemann-pos} for $k\geq 1$ are immediate from the fact that the right boundary of $M_{0,\infty}$ is a directed path in $M_{0,\infty}$. The symmetry~\ref{item-busemann-sym} for $k\leq 0$ comes from a non-trivial ``local reflection symmetry'' at the edges along the left boundary of $M_{0,\infty}$ (Section~\ref{sec-busemann-sym}). Theorem~\ref{thm-busemann-tail} is obtained by analyzing a recursive relation for the laws of $\mcl X(1) - \mcl X(0)$ and $\mcl X(0) - \mcl X(-1)$ which comes from applying one step of the KMSW procedure (Section~\ref{sec-recursive}).
+In principle, it may be possible to extract from this recursive relation a complete characterization of the laws of $\mcl X(1)-\mcl X(0)$ and $\mcl X(0) - \mcl X(-1)$, up to a single unknown constant. But we only need the leading-order tail asymptotics.
+
+
+\subsection{Directed distances in finite bipolar-oriented triangulations} 
+\label{sec-finite-intro}
+
+From the existence and scaling limit of the Busemann function on the UIBOT, one can deduce up-to-constants estimates for directed distances in various types of finite random bipolar-oriented triangulations. 
+We will state and prove results to this effect in two settings: Boltzmann bipolar-oriented triangulations with fixed right boundary length (Section~\ref{sec-boltzmann-intro}) and submaps of the UIBOT explored by $n$ steps of the KMSW procedure (Section~\ref{sec-cell-intro}). We decided to work with these models of finite bipolar orientations in order to illustrate the main ideas while keeping the exposition concise. 
+We expect that one can also obtain analogous results for, e.g., uniform bipolar-oriented triangulations with specified left boundary length, right boundary length, and total number of edges. However, proving such results would require some technical estimates for conditioned random walks, so we do not carry it out here (the estimates we need do not seem to immediately follow from the results of~\cite{dw-cones}).
+
+
+
+\subsubsection{Directed distances in Boltzmann bipolar-oriented triangulations} 
+\label{sec-boltzmann-intro}
+
+ 
+\begin{defn} \label{def-bipolar-bdy}
+For $\el , r \in \BB N$, a bipolar-oriented planar map with \textbf{left boundary length} $\el$ and \textbf{right boundary length} $r$ is a finite bipolar-oriented planar map $\frk m$ with the following properties. The source and the sink both lie on the boundary of the external face, and the oriented path from the source to the sink on the boundary of the external face, with the external face immediately to its left (resp.\ right), has length $\el$ (resp.\ $r$).
+\end{defn}
+
+For example, the bipolar-oriented triangulation on the left-hand side of Figure~\ref{fig-bipolar} has left boundary length 5 and right boundary length 4. 
+
+\begin{defn}\label{def-boltzmann-right} \leavevmode\par
+
+\begin{itemize}
+\item
+The \textbf{Boltzmann distribution} on bipolar-oriented triangulations \textbf{with right boundary length} $r\in\BB N$ is the law of the random bipolar-oriented triangulations $M(r)$ such that for each bipolar-oriented triangulation $\frk m$ with $r$ right boundary edges and $n\in\BB N$ total edges, 
+\eqb  \label{eqn-boltzmann-right}
+\BB P\left[ M(r) = \frk m \right] = \frac{3^{-n}}{C_r},  
+\eqe 
+where $C_r > 0$ is a normalizing constant.
+\item 
+The \textbf{Boltzmann distribution} on bipolar-oriented triangulations \textbf{with right boundary length} $r$ \textbf{and a marked left boundary vertex} is the law of the random pair $(M(r) , z(r))$, where $M(r)$ is a bipolar-oriented triangulation with $r$ right boundary edges and $z(r)$ is a vertex on its left boundary, such that the following is true. For each bipolar-oriented triangulation $\frk m$ with $r$ right boundary edges and $n\in\BB N$ total edges, and each vertex $\frk z$ on its left boundary, 
+\eqb  \label{eqn-boltzmann-right-marked}
+\BB P\left[ (M(r) , z(r))  = (\frk m , \frk z) \right] = \frac{3^{-n}}{\wt C_r}, 
+\eqe  
+where $\wt C_r > 0$ is a normalizing constant. 
+\end{itemize}
+\end{defn}
+
+If $(M(r) , z(r))$ is sampled from the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ and a marked left boundary vertex, then the marginal law of $M(r)$ is equal to the Boltzmann distribution~\eqref{eqn-boltzmann-right} weighted by a constant times the number of possibilities for $z(r)$, which is equal to the left boundary length of $M(r)$ plus one. 
+
+
+It follows from the KMSW bijection that the distributions in Definition~\ref{def-boltzmann-right} are well-defined, in the sense that the total mass of the measure on triangulations is finite; see Lemmas~\ref{lem-kmsw-boltzmann} and~\ref{lem-boltzmann-finite}.
+
+The normalization factor $3^{-n}$ in~\eqref{eqn-boltzmann-right} and~\eqref{eqn-boltzmann-right-marked} comes directly from the KMSW encoding: a bipolar-oriented triangulation with $n$ edges is encoded by a length-$n$ walk with \emph{three} possible step types, so a uniformly sampled encoding has probability $(1/3)^n$. Thus a map with $n$ edges naturally receives weight $3^{-n}$.
+It should be possible to also argue that this choice is \emph{critical}. Let $a_{n,r}$ be the number of bipolar-oriented triangulations with right boundary length $r$ and $n$ edges. Via the KMSW representation, $a_{n,r}$ is the number of length-$n$ walks constrained to stay in a cone, and results on random walks in cones (see~\cite[Theorem~1]{dw-cones}) should yield $a_{n,r}=c_r\,3^{n}\,n^{-\alpha}\,(1+o(1))$ as $n\to\infty$, for some $\alpha>1$ and constant $c_r>0$. Consequently, under the Boltzmann weight $3^{-n}$, we obtain $\mathbb{P}\left(\#\mcl E(M(r))=n\right)\ \propto\ a_{n,r}\,3^{-n}\ \asymp\ n^{-\alpha}$. So the size distribution has a power-law tail. 
+
+
+Our main theorem for directed distances in Boltzmann bipolar-oriented triangulations is as follows. 
+
+\begin{thm} \label{thm-boltzmann-ldp}
+For $r\in\BB N$, let $(M(r) ,z(r))$ be sampled from the Boltzmann distribution on bipolar-oriented triangulations with right boundary length $r$ and a marked left boundary vertex (Definition~\ref{def-boltzmann-right}). 
+Let $\op{Source}(r)$ and $\op{Sink}(r)$ denote the source and sink vertices of $M(r)$. 
+For each $\delta \in (0,1)$, there exists $A = A(\delta)  > 1$ such that for each $r\in \BB N$, it holds with probability at least $1-\delta$ that the following is true.  
+\begin{itemize}
+\item $A^{-1} r^{3/2} \leq  \op{LDP}_{M(r)} \left(  \op{Source}(r)  , \op{Sink}(r)  \right) \leq A r^{3/2}$. 
+\item $ \op{SDP}_{M(r)} \left(  \op{Source}(r)  , \op{Sink}(r)  \right) \leq A r^{3/4}$.
+\item There exists a vertex $y$ on the right boundary of $M(r)$ such that 
+\eqbn
+\op{SDP}_{M(r)} \left(  \op{Source}(r)  , y \right) \geq A^{-1} r^{3/4} .
+\eqen
+\end{itemize}
+\end{thm}
+ 
+ 
+Thanks to the result in~\eqref{eq:edges-in-Mr}~of~Lemma~\ref{lem-uiqbot-boltzmann}, by possibly increasing $A$, we can arrange that with probability at least $1-\delta$,
+\begin{equation*}
+    A^{-1}r^{2} \leq \#\mcl E( M(r)) \leq Ar^2 
+\end{equation*}
+where $\mcl E(M(r))$ is the set of edges of $M(r)$.
+Therefore, Theorem~\ref{thm-boltzmann-ldp} implies that LDP distances in $M(r)$ (resp.\ SDP distances in $M(r)$) are typically comparable to $\#\mcl E( M(r))^{3/4}$ (resp.\ $\#\mcl E( M(r))^{3/8}$); see also Theorems~\ref{thm-cell-ldp}~and~\ref{thm-cell-sdp} below.
+
+We expect that also $\op{SDP}_{M(r)} \left(  \op{Source}(r)  , \op{Sink}(r)  \right) \geq A^{-1} r^{3/4}$ with high probability when $A$ is large, but we do not prove this here. The reason we work with the Boltzmann distribution with a marked left boundary vertex in Theorem~\ref{thm-boltzmann-ldp} is for technical convenience: weighting the law of $M(r)$ by its left boundary length allows us to relate it more directly to the uniform infinite quarter-plane bipolar-oriented triangulation of Definition~\ref{def-uiqbot}. We expect that Theorem~\ref{thm-boltzmann-ldp}, in the case where we do not have a left marked boundary vertex, can be deduced from the current version of Theorem~\ref{thm-boltzmann-ldp} together with some estimates for the KMSW encoding walk. However, for the sake of brevity, we do not carry this out here. 
+
+ 
+
+\subsubsection{Directed distances in size-$n$ KMSW cells} 
+\label{sec-cell-intro}
+ 
+For $n\in\BB N$, let $M_{0,n}$ be the submap\footnote{To be precise, this is a map with some missing edges on the boundary following our Definition~\ref{defn:planar-map-with-missing-edges}. See the precise  definition of the KMSW procedure in Definition~\ref{def-kmsw} for more details.} of the UIBOT $\uibot$ (Section~\ref{sec-busemann-intro}) explored by the KMSW procedure between time 0 and time $n$. In other words, $M_{0,n}$ is the directed map obtained by applying the procedure of Definition~\ref{def-kmsw} to the walk $\mcl Z|_{[0,n]}$, where $\mcl Z$ is a walk on $\BB Z^2$ with i.i.d.\ increments sampled uniformly from $\{(1,-1) , (-1,0) ,(0,1)\}$. The map $M_{0,n}$ is not bipolar-oriented since, for a vertex on the boundary of $M_{0,n}$, it could be that all of the incoming (or outgoing) edges for this vertex are not contained in $M_{0,n}$; see, for instance, the map $\frk{m}_6$ in Figure~\ref{fig-kmsw}. However, $M_{0,n}$ is believed to exhibit the same behavior in the bulk as a uniform bipolar-oriented triangulation of size $n$. In terms of LQG, the map $M_{0,n}$ is the discrete analog of a unit-size mated-CRT map cell. 
+
+Our results for $M_{0,n}$ are as follows. 
+
+\begin{thm} \label{thm-cell-ldp}
+For each $\delta \in (0,1)$, there exists $A = A(\delta) >1$ such that for each $n\in\BB N$, it holds with probability at least $1-\delta$ that 
+\eqb  \label{eqn-cell-ldp}
+ A^{-1} n^{3/4} \leq \sup\left\{ \op{LDP}_{M_{0,n}}(x,y)  : x,y\in\mcl V(M_{0,n}) \right\} \leq A n^{3/4} ,   
+\eqe 
+where here we recall that $\op{LDP}_{M_{0,n}}(x,y) = -\infty$ if there is no directed path in $M_{0,n}$ from $x$ to $y$. 
+\end{thm}
+
+The map $M_{0,n}$ has a \textbf{lower boundary}, defined as its intersection with the boundary of $M_{0,\infty}$, and an \textbf{upper boundary} defined as the intersection of its boundary with the submap of $\uibot$ explored by the KMSW procedure after time $n$. See Definition~\ref{defn:bound-edges} for an alternative definition. 
+  
+\begin{thm} \label{thm-cell-sdp}
+For each $\delta \in (0,1)$, there exists $A = A(\delta) > 1$ 
+such that for each $n\in\BB N$,
+it holds with probability at least $1-\delta$ that the following is true. 
+\begin{itemize}
+\item For every vertex $x$ on the lower boundary of $M_{0,n}$, there exists a vertex $y$ on the upper boundary of $M_{0,n}$ such that $\op{SDP}_{M_{0,n}}(x , y) \leq A n^{3/8}$.
+\item For every vertex $y$ on the upper boundary of $M_{0,n}$, there exists a vertex $x$ on the lower boundary of $M_{0,n}$ such that $\op{SDP}_{M_{0,n}}(x , y) \leq A n^{3/8}$. 
+\item There exists a vertex $y$ on the lower boundary of $M_{0,n}$, lying to the right of the root edge $\lambda_0=(x_0,x_1)$, such that $\op{SDP}_{M_{0,n}}(x_0 , y) \geq A^{-1} n^{3/8} $. 
+\end{itemize}
+\end{thm}
+
+
+\begin{remark} \label{remark-nontrivial}
+Prior to this work, the only known non-trivial bounds for undirected graph distances in random planar maps in the $\gamma$-LQG universality class, $\gamma\not=\sqrt{8/3}$, were obtained using LQG methods (see~\cite[Section 5.2]{ghs-mating-survey} for an explanation of how this is done).  
+By (crudely) upper-bounding undirected graph distance by directed graph distance, Theorem~\ref{thm-boltzmann-ldp} (in the SDP case) and Theorem~\ref{thm-cell-sdp} provide the first non-trivial bounds for undirected distances in such maps which can be proven using only discrete arguments. 
+However, known upper bounds for the dimension of LQG~\cite[Corollary 2.5]{gp-lfpp-bounds} show that the dimension of $\sqrt{4/3}$-LQG satisfies $0.304 \leq 1/d_{\sqrt{4/3}} \leq 0.326$. Hence the directed graph distance exponent $3/8$ provides a worse bound for the undirected graph distance exponent than what one can get from LQG. 
+\end{remark}
+
+
+\begin{comment}
+
+dBound[gamma_] := (
+ 12 - Sqrt[6] gamma + 3 Sqrt[10] gamma + 3 gamma^2)/(4 + Sqrt[15])
+
+dUpper[gamma_] :=
+ If[gamma <= Sqrt[8/3],
+  Min[1/3 (4 + gamma^2 + Sqrt[16 + 2 gamma^2 + gamma^4]) ,(* 
+   Monotonicity *)
+   2 + gamma^2/2 + Sqrt[2] gamma  (* Ball counting *) ],  
+  dBound[gamma]  (* monotonicity *)
+  
+  ]
+
+
+dLower[gamma_] :=
+ If[gamma >= Sqrt[8/3],
+   1/3 (4 + gamma^2 + Sqrt[16 + 2 gamma^2 + gamma^4]) ,  
+  Max[2 gamma^2/(4 + gamma^2 - Sqrt[16 + gamma^4]), (* KPZ *) 
+   dBound[gamma]   ] 
+  
+  ]
+
+FullSimplify[1/dUpper[Sqrt[4/3]]]
+N[%]
+
+FullSimplify[1/dLower[Sqrt[4/3]]]
+N[%]
+
+\end{comment}
+
+
+
+\subsection{Outline}
+\label{sec-outline}
+
+
+
+In Section~\ref{sec-related}, we discuss possible extensions to other models, relationships to directed versions of Liouville quantum gravity, and analogies to first- and last-passage percolation. This section exists only to provide additional context and is not needed for our proofs.
+
+In Section~\ref{sec-prelim}, we review the KMSW bijection~\cite{kmsw-bipolar}, which will be the main tool in our proofs.
+In particular, we explain that the UIBOT can be encoded via the KMSW bijection by a bi-infinite random walk $\mcl Z : \BB Z\to\BB Z^2$ whose increments are i.i.d.\ uniform samples from $\{(1,-1), (-1,0) , (0,1)\}$ (Proposition~\ref{prop-kmsw-uibot}). 
+We also make the following observation (Lemma~\ref{lem-lr-ind}). Suppose that $M$ is a Boltzmann bipolar-oriented triangulation with specified left and right boundary lengths, and let $P$ be the leftmost $\XDP$ geodesic in $M$ from its source vertex to its sink vertex (Definition~\ref{def-geodesic}). Then the submaps of $M$ lying to the left and right of $P$ are conditionally independent given the length of $P$. This observation will ultimately be the source of the independent increments property of the Busemann function (Theorem~\ref{thm-busemann-property}). We also note that Lemma~\ref{lem-lr-ind} is not true for undirected graph distance geodesics, which is one reason why our proofs do not work for undirected distances.
+
+In Section~\ref{sec-uiqbot}, we study the \textbf{uniform infinite quarter-plane bipolar-oriented triangulation (UIQBOT)} (Definition~\ref{def-uiqbot}), which is an infinite bipolar-oriented triangulation with infinite left and right boundary lengths, with a finite source and a sink at $\infty$. We show in Proposition~\ref{prop-cut-vertex} that a.s.\ there are infinitely many \textbf{cut vertices} $v$ of the UIQBOT with the property that removing $v$ disconnects the UIQBOT. The existence of such vertices will be very useful for the proof of Theorem~\ref{thm-boltzmann-ldp}, since long directed paths are forced to pass through them. The proof of Proposition~\ref{prop-cut-vertex} is based on estimates for the KMSW encoding walk. We also show in Proposition~\ref{prop-thin-ind} that the submaps of the UIQBOT lying to the left and right of its leftmost $\XDP$ geodesic from the source to $\infty$ are independent. This is done by applying the aforementioned conditional independence statement for finite bipolar-oriented triangulations (Lemma~\ref{lem-lr-ind}) and comparing such finite bipolar-oriented triangulations to the UIQBOT. However, some non-trivial work is involved to get rid in the limit of the conditioning on the length of the $\XDP$ geodesic (we use an argument based on the Hewitt-Savage zero-one law).
+
+In Section~\ref{sec-busemann}, we prove Theorems~\ref{thm-busemann} and~\ref{thm-busemann-property} on the existence and basic properties of the Busemann function. To do this, we show that if $(\uibot,\lambda_0)$ is the UIBOT, then the submap $\wh M_{0,\infty}$ of $M_{0,\infty}$ induced by the vertices of $M_{0,\infty}$ which are reachable by a directed path started from the initial vertex of $\lambda_0$ has the law of the UIQBOT (Proposition~\ref{prop-future-map-law}). This allows us to apply the result on the existence of cut vertices in the UIQBOT (Proposition~\ref{prop-cut-vertex}) to show that infinite $\XDP$ geodesics in $M_{0,\infty}$ exist, and any two such geodesics have to have infinitely many points in common. This leads easily to the proof of Theorem~\ref{thm-busemann}. 
+
+We deduce the stationarity and independent increments properties of Theorem~\ref{thm-busemann-property} using the independence property from Proposition~\ref{prop-thin-ind} and the stationarity of the law of the KMSW encoding walk $\mcl Z$. In particular, we show (Lemma~\ref{lem-geo-slice}) that $M_{0,\infty}$ can be decomposed into countably many independent ``slices'' bounded by leftmost $\XDP$ geodesics started from the boundary vertices $\{x_k\}_{k\in\BB Z}$. We remark that decompositions of planar maps by geodesic slices have been used extensively in probability and combinatorics, see, e.g.,~\cite{miermont-compact-survey,bgm-tight-map,ab-hypermap-slice} and the references therein. To our knowledge this is the first use of such decompositions in the setting of bipolar-oriented maps. 
+
+To prove the symmetry property $\mcl X(0)-\mcl X(-1) \eqD \mcl X(-1)-\mcl X(0)$, we introduce (Definition~\ref{def-uihbot}) an infinite directed planar map with boundary, which we call the uniform infinite boundary-channeled half-plane bipolar-oriented triangulation (UIBHBOT). The UIBHBOT describes the local behavior of $M_{0,\infty}$ near a typical edge on its left boundary. We deduce the symmetry of $\mcl X$ from a non-obvious reflection symmetry of the UIBHBOT (Proposition~\ref{prop-uihbot-sym}). This reflection symmetry, in turn, follows from a symmetry of finite boundary-channeled bipolar-oriented triangulations (Lemma~\ref{lem-bdy-reverse}) and a local limit argument (Proposition~\ref{prop-disk-bs-conv}).
+
+In Section~\ref{sec-recursive}, we deduce Theorem~\ref{thm-busemann-tail} from Theorem~\ref{thm-busemann-property}. This is the part of the argument that leads to the exact exponents in our theorem statements. If the reader takes Theorems~\ref{thm-busemann} and~\ref{thm-busemann-property} as a black box, Section~\ref{sec-recursive} can be read independently from the rest of the paper. The idea of the proof is as follows. Let $M_{1,\infty}$ be the map obtained from $M_{0,\infty}$ by applying one step of the KMSW procedure. We know that $M_{1,\infty} \eqD M_{0,\infty}$, so the Busemann function $\mcl X^1$ associated with $M_{1,\infty}$ has the same law as $\mcl X$. Furthermore, we can explicitly express $\mcl X$ in terms of $\mcl X^1$ (Lemmas~\ref{lem:LDP-relating-X1-X}~and~\ref{lem:SDP-relating-X1-X}). Using this and the properties in Theorem~\ref{thm-busemann-property}, we obtain in Propositions~\ref{prop:LDP-recursive-equation}~and~\ref{prop:SDP-recursive-equation} a recursive equation satisfied by the probabilities
+\eqbn
+f(x) := \BB P\left[ \mcl X(0) - \mcl X(-1) = x \right] \quad \text{and} \quad g(y):= \BB P\left[ \mcl X(1) - \mcl X(0) = y \right] .
+\eqen
+By multiplying by $e^{i t x+i s y}$ and summing over $x$ and $y$, we convert this equation into a functional equation for the characteristic functions $F$ and $G$ of  $\mcl X(0) -\mcl X(-1)$ and $\mcl X(1)-\mcl X(0)$ (see~\eqref{eq:big-rel} and \eqref{eq:big-rel2}). By analyzing the leading-order behavior of the terms in this equation, we can determine the asymptotic behavior of these characteristic functions as $t,s\to 0$.\footnote{
+In the LDP case, the equation uniquely determines the leading order asymptotics of the characteristic functions as $t\to 0$. In the SDP case, matters are slightly more complicated. There are two possible leading order asymptotics, depending on the value of an a priori unknown parameter which we call $\kappa$. The $\kappa=0$ case leads to the correct $x^{-4/3}$ tail in Theorem~\ref{thm-busemann-tail}; the $\kappa > 0$ case instead leads to an $x^{-2/3}$ tail. We rule out the $\kappa > 0$ case by showing that it violates the trivial $n^{1/2}$ upper bound for SDPs in a size-$n$ KMSW cell.} 
+By a Tauberian theorem (Proposition~\ref{prop:Tauberian}), this leads to Theorem~\ref{thm-busemann-tail}. Theorems~\ref{thm-busemann-property} and~\ref{thm-busemann-tail} immediately imply Theorem~\ref{thm-busemann-conv} by a standard heavy-tailed functional central limit theorem (see, e.g.,~\cite{js-limit-thm}).  
+
+In Section~\ref{sec-finite}, we deduce our results for finite-volume planar maps from Theorems~\ref{thm-busemann-conv} and~\ref{thm-busemann-tail}. The results for the KMSW cell $M_{0,n}$ (Theorems~\ref{thm-cell-ldp} and~\ref{thm-cell-sdp}) follow from the results for the Busemann function and relatively straightforward geometric arguments. To prove Theorem~\ref{thm-boltzmann-ldp}, we find a submap $\wh M(r)$ of $M_{0,\infty}$ that has the same law as the map $M(r)$ of Theorem~\ref{thm-boltzmann-ldp} (see Lemma~\ref{lem-uiqbot-boltzmann}). We then compare $\wh M(r)$ to the size-$n$ cell $M_{0,n}$, with $n$ chosen to be comparable to $r^2$. 
+
+In Section~\ref{sec-open-problems}, we discuss some open problems. In Appendix~\ref{sect:proofTau}, we prove the Tauberian-type result for characteristic functions (Proposition~\ref{prop:Tauberian}) needed in Section~\ref{sec-recursive}.
+
+\begin{remark} \label{remark-separable}
+The recent paper~\cite{abbds-separable-lis} obtains the exponent for longest increasing subsequences in Brownian separable permutons using a recursive equation. However, the proof strategy in~\cite{abbds-separable-lis} has essentially nothing in common with the proofs in this paper. In the setting of~\cite{abbds-separable-lis}, the recursive equation arises from an encoding of the permuton in terms of a labeled tree, rather than a stationarity property as in this paper. Moreover, in~\cite{abbds-separable-lis}, to extract the exponent from the recursive equation one has to show a priori that the distribution of the longest increasing subsequence has a regularly varying tail. In contrast, in this paper, we derive the exact tail behavior (Theorem~\ref{thm-busemann-tail}) directly from the recursive equation, with no a priori assumptions. 
+See Remark~\ref{remark-critical-metric} for some discussion about the results of~\cite{abbds-separable-lis} in the context of directed LQG metrics.
+\end{remark}
+

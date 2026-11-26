@@ -1,0 +1,453 @@
+
+\subsection{Definitions and results}
+\label{sec-uiqbot-def}
+
+Throughout this section, we fix $\XDP \in \{\op{LDP} , \op{SDP}\}$. 
+
+Let $\mcl Z=(\mcl L , \mcl R) : \BB N_0 \to \BB Z^2$ be a walk whose increments are i.i.d.\ uniform samples from the set of steps $\{( 1, -1), (-1,0) , (0, 1)\}$. 
+For $z=(x,y)\in\BB Z^2$, we write $\BB P_z$ for the law of $\mcl Z$ starting from $z$.
+Let $\wh{\mcl Z} = (\wh{\mcl L} , \wh{\mcl R})$ be the random walk obtained from $\mcl Z$ by conditioning $\mcl L$ to stay non-negative for all time in the sense of~\cite{bd-conditioning}. To describe this process more explicitly, for $z\in \BB N_0 \times \BB Z$, we write $\wh{\BB P}_z$ for the law of $\wh{\mcl Z}$ starting from $z$. 
+The process $\wh{\mcl Z}$ is a Markov process, and for each $n \geq 0$, the $\wh{\BB P}_z$-law of $\wh{\mcl Z}|_{[0,n]}$ is obtained by weighting the $\BB P_z$-law of $\mcl Z|_{[0,n]}$ by  
+\eqb \label{eqn-cond-walk-rn}
+(x+1)^{-1} ( \mcl L(n) + 1)  \BB 1\{\mcl L(j) \geq 0 ,\, \forall j\in [0,n]\cap\BB Z\}  . 
+\eqe 
+In this section, we will study the following infinite bipolar-oriented triangulation. 
+
+\begin{defn} \label{def-uiqbot}
+Assume that $\wh{\mcl Z}$ starts from $(0,0)$, i.e.\ we are working under $\wh{\BB P}_{(0,0)}$. Let $\wh M$ be the infinite bipolar-oriented triangulation obtained from $\wh{\mcl Z}$ via the KMSW procedure (Definition~\ref{def-kmsw} and Remark~\ref{remark-kmsw-infinite}). We call $\wh M$ the \textbf{uniform infinite quarter-plane bipolar-oriented triangulation (UIQBOT)}. The root edge of $\wh M$ is the edge $\wh \lambda_0$ where the KMSW procedure starts.
+\end{defn}
+
+The map $\wh M$ is equipped with an acyclic orientation with a unique source, which is the initial vertex of the root edge of $\wh M$, and no sink (the sink is ``at $\infty$'').
+We stress that the map $\wh M$ has no missing edges (as opposed to $M_{0,\infty}$); this follows from Assertions~\ref{item-lower-left}~and~\ref{item-upper-right} of Lemma~\ref{lem-kmsw-bdy}.
+Analogously to Definition~\ref{defn:bound-edges},
+we define the \textbf{left} (resp.\ \textbf{right}) \textbf{boundary} of $\wh M$ to be the path on the boundary of the external face of $\wh M$ from the source vertex to $\infty$ with the external face immediately to the left (resp.\ right). 
+For later convenience, we note that the left (resp.\ right) boundary edges of $\wh M$ are upper-left (resp.\ lower-right) boundary edges according to Definition~\ref{defn:bound-edges}.
+
+
+The reason for the name ``quarter plane'' is that we will eventually show that the UIQBOT has the same law as the ``first quadrant'' in the UIBOT bounded by the rightmost directed path from the terminal vertex of the root edge (i.e.\ the right boundary of $M_{0,\infty}$) and the leftmost directed path from the initial vertex of the root edge (Proposition~\ref{prop-future-map-law}). 
+
+We expect that $\wh M$ arises as the Benjamini-Schramm local limit around the source vertex of Boltzmann bipolar-oriented triangulations with given left and right boundary lengths (see~\eqref{eqn-boltzmann}) as the left and right boundary lengths approach $\infty$. We will not prove this here, but see Lemma~\ref{lem-past-map}.  
+
+
+The first main result of this subsection is that the UIQBOT a.s.\ has infinitely many cut vertices, defined as follows. 
+
+\begin{defn} \label{def-cut-vertex}
+A vertex $v$ of $\wh M$ is a \textbf{cut vertex} of $\wh M$ if $v$ lies on both the left and right boundaries of $\wh M$. Equivalently, $v$ is a cut vertex if and only if either $v$ is the source vertex or removing $v$ disconnects $\wh M$.  
+\end{defn}
+
+\begin{prop} \label{prop-cut-vertex} 
+Almost surely, the UIQBOT $\wh M$ has infinitely many cut vertices. 
+\end{prop}
+
+We will prove Proposition~\ref{prop-cut-vertex} in Section~\ref{sec-cut-vertex} using estimates for the walk $\wh{\mcl Z}$. 
+Proposition~\ref{prop-cut-vertex} will play an essential role in the proof of the existence of the Busemann function (Theorem~\ref{thm-busemann}). The reason is that the existence of cut vertices forces any two sufficiently long directed paths in $\wh M$ to have a vertex in common. Taking these paths to be $\XDP$ geodesics will allow us to verify the condition in~\eqref{eqn-busemann-lim} of Theorem~\ref{thm-busemann}.
+
+\begin{remark}
+Proposition~\ref{prop-cut-vertex} may be surprising in light of known facts in the continuum. 
+Indeed, from mating of trees theory (see, e.g.,~\cite[Theorems 1.3 and 3.5]{ag-disk}) the map $\wh M$ is the discrete analog of a weight $\gamma^2/2 = 2/3$ LQG wedge, with $\gamma=\sqrt{4/3}$. The walk $\wh{\mcl Z}$ is the discrete analog of the left/right boundary length process for an SLE$_{12}(2;0)$ curve on this LQG wedge. Weight $\gamma^2/2$ is exactly the critical weight for an LQG wedge to have cut points: an LQG wedge of weight $W \geq \gamma^2/2$  is homeomorphic to the half-plane, whereas an LQG wedge of weight $W < \gamma^2/2$ is homeomorphic to a countable string of domains that are homeomorphic to a disk with two marked points, glued together end-to-end~\cite[Sections 4.2 and 4.4]{wedges}. Intuitively, the reason why our infinite planar map $\wh M$ has cut vertices whereas its continuum counterpart is homeomorphic to the half-plane is that the cut vertices of $\wh M$ are very sparse, so they disappear when one passes to the scaling limit.
+\end{remark}
+
+
+As an easy consequence of Proposition~\ref{prop-cut-vertex}, we get that infinite $\XDP$ geodesics in the UIQBOT exist.
+The following definition generalizes Definition~\ref{def-geodesic} to infinite planar maps. 
+
+\begin{defn} \label{def-infinite-geo}
+Let $\frk{m}$ be an infinite planar map equipped with an acyclic orientation. A directed path $\frk{p} : \BB N \to \mcl E(\frk{m})$ started from $x\in\mcl V(\frk{m})$ is an \textbf{$\XDP$ geodesic from $x$ to $\infty$} if for any integers $1 \leq a \leq b < \infty$, the path $\frk{p}|_{[a,b]}$ is the longest (if $\XDP = \op{LDP}$) or shortest (if $\XDP = \op{SDP}$) directed path between its starting and terminal vertices. We say that $\frk{p}$ is a \textbf{leftmost $\XDP$ geodesic from $x$ to $\infty$} if any other infinite $\XDP$ geodesic from $x$ to $\infty$ lies (weakly) to the right of $\frk{p}$. That is, any such $\XDP$ geodesic is contained in the submap of $\frk{m}$ lying to the right of $\frk{p}$ and to the left of the rightmost directed path started from $x$ (including the vertices and edges on these paths). 
+\end{defn}
+
+
+\begin{lem} \label{lem-geo-exist}
+Let $\wh M$ be the UIQBOT as in Definition~\ref{def-uiqbot}. \jbb{Almost surely,} for each $x\in \mcl V(\wh M)$, there is a (unique) leftmost \jbb{$\XDP$} geodesic from $x$ to $\infty$ in $\wh M$. 
+\end{lem}
+
+Lemma~\ref{lem-geo-exist} will be proven at the end of Section~\ref{sec-cut-vertex}.
+The second main result of this section is the following proposition, which extends Lemma~\ref{lem-lr-ind} to the infinite map $\wh M$. 
+
+\begin{prop} \label{prop-thin-ind}
+Let $\wh P$ be the leftmost $\XDP$ geodesic from the source vertex to $\infty$ in the UIQBOT $\wh M$, as provided by Lemma~\ref{lem-geo-exist}. 
+Let $\wh M^L$ and $\wh M^R$ be the submaps of $\wh M$ lying (weakly) to the left and right of $\wh P$, respectively. 
+Then $\wh M^L$ and $\wh M^R$ are independent. 
+\end{prop}
+
+Proposition~\ref{prop-thin-ind} will be proven in Section~\ref{sec-thin-ind}. 
+
+
+\subsection{Existence of cut vertices in the UIQBOT}
+\label{sec-cut-vertex}
+  
+In this subsection, we will prove Proposition~\ref{prop-cut-vertex}. 
+For $n\in\BB N_0$, let $\wh\lambda_n$ be the time-$n$ active edge of the KMSW procedure for $\wh M $ (Definition~\ref{def-kmsw}). 
+Just below, we will prove the following statement using basic observations about the KMSW procedure. 
+
+\begin{lem} \label{lem-cut-equiv}
+For $n\in \BB N_0$, let $\wh\lambda^-_n$ be the initial vertex of $\wh\lambda_n$. The following are equivalent. 
+\begin{itemize}
+\item $\wh\lambda^-_n$ is a cut vertex for $\wh M$ and $\wh\lambda^-_j \not= \wh\lambda^-_n$ for each $j\leq n-1$. 
+\item The event $A_n\cap B_n$ occurs, where 
+\eqb  \label{eqn-walk-bdy-event}
+A_n := \left\{ \wh{\mcl R}(n) \leq \wh{\mcl R}(j) -1 ,\: \forall j \leq  n-1 \right\} \quad \text{and} \quad 
+B_n := \left\{ \wh{\mcl L}(j) \geq \wh{\mcl L}(n)   ,\: \forall j \geq n   \right\} .
+\eqe  
+\end{itemize}
+\end{lem}  
+
+\begin{proof}
+Assume that $A_n\cap B_n$ occurs. By Assertion~\ref{item-lower-right} of Lemma~\ref{lem-kmsw-bdy} (recall also Remark~\ref{remark-kmsw-infinite}), the occurrence of $A_n$ implies that $\wh\lambda^-_n$ lies on the right boundary of $\wh M$ and $\wh\lambda^-_j \not=\wh\lambda^-_n$ for each $j\leq n-1$. Furthermore, by Assertion~\ref{item-upper-left} of Lemma~\ref{lem-kmsw-bdy}, 
+the occurrence of $B_n$ implies that $\wh\lambda^-_n$ lies on the left boundary of $\wh M$. The converse is checked similarly.
+\end{proof}
+ 
+By Lemma~\ref{lem-cut-equiv}, Proposition~\ref{prop-cut-vertex} is equivalent to the statement that a.s.\ there are infinitely many $n\in\BB N$ such that $A_n\cap B_n$ occurs. To prove this statement, we will first observe that the set of such $n$ is a discrete-time renewal process (Lemma~\ref{lem-renewal}). We will then show using basic estimates for random walk that $\sum_{n=1}^\infty \BB P[A_n\cap B_n] = \infty$ (Lemma~\ref{lem-walk-bdy-sum}). This implies that a.s.\ $\sum_{n=1}^\infty \BB 1_{A_n\cap B_n} = \infty$ by a standard argument for discrete-time renewal processes. 
+
+ 
+\begin{lem} \label{lem-renewal} 
+Let $T_0 = 0$ and for $m \in\BB N$, let $T_m$ be the $m$th smallest time $n \in \BB N $ for which $A_n\cap B_n$ occurs, or $T_m = \infty$ if there are fewer than $m$ such times. Equivalently, by Lemma~\ref{lem-cut-equiv}, $T_m$ is the $m$th smallest $n\in\BB N$ for which $\wh\lambda^-_n$ is a cut vertex of $\wh M$ which is visited by $\wh\lambda^-$ for the first time at time $n$. 
+On the event $\{T_m < \infty\}$, the conditional law of $(\wh{\mcl Z} (\cdot +T_m)- \wh{\mcl Z} (T_m))|_{[0,\infty)}$ given $\wh{\mcl Z} |_{[0,T_m]}$ is the same as the law $\wh{\BB P}_{(0,0)}$ of $\wh{\mcl Z}$. 
+\end{lem}
+\begin{proof}
+We have $T_m = n$ if and only if the following is true:
+\begin{itemize}
+\item $\wh{\mcl R} $ attains a running minimum at time $n$, i.e., $A_n$ occurs. 
+\item There are exactly $m$ times $j \in [1,n] \cap\BB Z$ such that $\wh{\mcl R} $ attains a running minimum at time $j$ and $\wh{\mcl L} (i) \geq \wh{\mcl L}(j)$ for each $i \in [j,n]\cap\BB Z$.
+\item $\wh{\mcl L} (j) \geq \wh{\mcl L} (n)  $ for each $j\geq n $, i.e., $B_n$ occurs.  
+\end{itemize}
+The first two itemized conditions depend only on $\wh{\mcl Z} |_{[0,n]}$. Hence, conditioning on $\wh{\mcl Z} |_{[0,n]}$ and $\{T_m = n\}$ is the same as conditioning on $\wh{\mcl Z} |_{[0,n]}$ and the event $B_n$. By the Markov property, the conditional law of $(\wh{\mcl Z} (\cdot + n)  - \wh{\mcl Z} (n) )|_{[0,\infty)}$ given $\wh{\mcl Z} |_{[0,n]}$ and $\{T_m = n\}$ is that of a random walk started at $(0,0)$ with the same increment distribution as $\mcl Z$ conditioned so that its first component stays non-negative. That is, its conditional law is the same as the law $\wh{\BB P}_{(0,0)}$ of $\wh{\mcl Z} $. 
+\end{proof}
+%If we start at $\mcl L(0) = x$ and we want to condition $\mcl L$ to stay above $x$, then by Lemma~\ref{lem-walk-pos-prob} with $s = \mcl L(n) - x$ and Bayes' rule, we need to re-weight the law $(x+1)^{-1} (\mcl L(n) + 1) \BB 1\{\mcl L(j)\geq 0 ,\forall j \in [0,n]\} \, d\mcl L$ by $(x+1) (\mcl L(n) - x + 1) / (\mcl L(n) + 1) \BB 1\{\mcl L(n) \geq x , \forall j \in [0,n]\}$. This gives the law $(\mcl L(n)-x+1) \BB 1\{\mcl L(n) - x\geq 0 ,\, \forall j\in [0,n]\} \,d\mcl L$. 
+
+As noted above, to show that a.s.\ there exist infinitely many $n$ such that $A_n\cap B_n$ occurs, we want to show that $\sum_{n=1}^\infty \BB P[A_n\cap B_n] = \infty$. To accomplish this, we will prove a lower bound for the conditional probability of $B_n$ given $A_n$ (Lemma~\ref{lem-walk-pos-prob}) and then combine this with a lower bound for the number of values of $n$ for which $A_n$ occurs (Lemma~\ref{lem-walk-bdy-sum}). 
+ 
+ 
+\begin{lem} \label{lem-walk-pos-prob}
+Recall that $\wh{\BB P}_{(x,y)}$ denotes the law of the (conditioned) walk $\wh{\mcl Z}$ started from $(x,y)$.
+For $x\geq 0$ and $s \in [0,x]\cap\BB Z$,
+\eqbn
+\wh{\BB P}_{(x,y)}\left[ \wh{\mcl L}(j)  \geq x  - s , \, \forall j \geq 0 \right] 
+= \frac{ s+1}{x+1}. 
+\eqen 
+\end{lem}
+\begin{proof}
+For $k\in \BB N$, let
+\eqbn
+\wh\sigma_k = \min\left\{n\in\BB N : \wh{\mcl L}(n) \geq k \right\}, 
+\eqen
+and similarly define $\sigma_k$ with the unconditioned walk $\mcl L$ in place of $\wh{\mcl L}$. 
+By the definition of $\wh{\mcl Z}$ from~\eqref{eqn-cond-walk-rn}, for $k\geq x+1$, 
+\alb
+\wh{\BB P}_{(x,y)}\left[ \wh{\mcl L}(j)  \geq x - s, \, \forall j \in [0,\wh\sigma_k] \cap \BB Z \right] 
+&= \frac{1}{x+1} \BB E_{(x,y)}\left[  ( \mcl L(\sigma_k) + 1)  \BB 1\left\{  {\mcl L}(j)  \geq x - s , \, \forall j \in [0,\sigma_k] \cap \BB Z \right\} \right]  \\
+&= \frac{k+1}{x + 1} \BB P_{(x,y)}\left[  {\mcl L}(j)  \geq x - s , \, \forall j \in [0,\sigma_k] \cap \BB Z  \right].  
+\ale 
+Since $\mcl L$ is a lazy random walk, by the standard Gambler's ruin formula, the probability in the last line above is equal to
+$(s+1) / (k-x+s+1)$.
+Sending $k\to\infty$ and using~\cite[Theorem 1]{bd-conditioning} concludes the proof. 
+\end{proof}
+ 
+
+We will need the following fact, which is a special case of the much more general result~\cite[Theorem 2]{dw-limit}. 
+
+\begin{lem}[\cite{dw-limit}] \label{lem-cond-walk-bm}
+Under $\wh{\BB P}_{(0,0)}$, the re-scaled walk $\{n^{-1/2} \wh{\mcl Z}(\lfloor t n \rfloor) \}_{t \geq 0}$ converges in law with respect to the topology of uniform convergence on compact subsets of $[0,\infty)$. The limiting process is $\sqrt{2/3}$ times a 2d Brownian motion of correlation $-1/2$ started from $(0,0)$ and conditioned to stay in the right half-plane, i.e., it is described as follows. Let $\mcl A$ be a 3d Bessel process and let $\mcl B$ be an independent standard linear Brownian motion.
+Then consider the process $\sqrt{2/3} (\mcl A , \frac{\sqrt3}{2} \mcl B - \frac12 \mcl A)$. 
+\end{lem} 
+
+
+
+\begin{proof}
+Apply~\cite[Theorem 2]{dw-limit} with the cone equal to the half-plane $\{(x,y) \in \BB R^2 : x \geq 0\}$, to the random walk obtained by applying a linear transformation to make the coordinates of $\mcl Z$ uncorrelated. The constant $\sqrt{2/3}$ appears because the variance of each coordinate of $\mcl Z$ is $2/3$.
+\end{proof}
+
+ 
+
+
+\begin{lem} \label{lem-walk-bdy-sum} 
+With $A_n$ and $B_n$ as in~\eqref{eqn-walk-bdy-event},
+\eqbn
+\sum_{n=1}^\infty \wh{\BB P}_{(0,0)} [A_n\cap B_n] = \infty. 
+\eqen
+\end{lem}
+\begin{proof}
+For $n\in\BB N$, let 
+\eqb  \label{eqn-running-min-reg}
+F_n := A_n \cap \left\{ \wh{\mcl L} (n) \in \left[ \frac{1}{100} n^{1/2} , 100 n^{1/2} \right]  \right\} .
+\eqe 
+In words, $F_n$ is the event that $\wh{\mcl R}$ attains a running minimum at time $n$ and $\wh{\mcl L} (n)$ is comparable to $n^{1/2}$. 
+
+By the Markov property, if we condition on $\wh{\mcl Z}|_{[0,n]}$, then the conditional law of 
+$\wh{\mcl Z}(\cdot + n)  |_{[0,\infty)}$ is $\wh{\BB P}_{\wh{\mcl Z}(n)}$.  By Lemma~\ref{lem-walk-pos-prob} applied with $s=0$, the conditional probability given $\wh{\mcl Z}|_{[0,n]}$ that the event $B_n$ occurs is $1/ (\wh{\mcl L}(n)+1) $.  
+Since $\wh{\mcl L} (n) \leq 100  n^{ 1/2}$ on $F_n$,
+\eqb \label{eqn-pos-given-reg}
+\wh{\BB P}_{(0,0)}\left[ B_n \,|\, F_n   \right] \geq \frac{1}{101} n^{-1/2} .
+\eqe
+
+We will now argue that there are many times $n$ for which $\wh{\BB P}_{(0,0)} [F_n]$ is bounded below.   
+For $N\in\BB N$, let $E_N$ be the event that the following is true:
+\begin{enumerate}
+\item $\wh{\mcl L} (n) \in \left[ \frac{1}{100} n^{1/2} , 100 n^{1/2} \right]$ for each $n\in [N/2,N] \cap\BB Z$;
+\item $\min_{n \in [0,N/2]\cap\BB Z} \wh{\mcl R} (n)  \geq - N^{1/2}$;
+\item $\wh{\mcl R} (N) \leq -2 N^{1/2}$. 
+\end{enumerate}
+\jbb{For every continuous path $f:[0,1]\to[0,\infty)\times\mathbb R$ with $f(0)=(0,0)$, and every $\varepsilon>0$, the limiting process in Lemma~\ref{lem-cond-walk-bm} has positive probability of lying within $\varepsilon$ of $f$ in uniform distance.}
+By Lemma~\ref{lem-cond-walk-bm}, there is a universal constant $p\in (0,1)$ such that $\wh{\BB P}_{(0,0)} [E_N] \geq p$ for each $N \geq 100$, say (we can decrease $p$ to deal with finitely many small values of $N$).
+If $E_N$ occurs, then there are at least $N^{1/2}$ times $n\in [N/2,N]$ at which $\wh{\mcl R} $ attains a running minimum. By~\eqref{eqn-running-min-reg} and the definition of $E_N$, the event $F_n$ occurs for each of these times $n$. Consequently,
+\eqb  \label{eqn-min-count}
+p N^{1/2} 
+\leq \wh{\BB P}_{(0,0)} [E_N] N^{1/2} 
+\leq \wh{\BB E}_{(0,0)} \left[ \sum_{n=\lceil N/2 \rceil }^N  \BB 1_{F_n} \right] 
+=  \sum_{n=\lceil N/2 \rceil }^N \wh{\BB P}_{(0,0)} \left[  F_n \right]  .
+\eqe 
+
+Recall that $F_n\subset A_n$. 
+By combining~\eqref{eqn-pos-given-reg} and~\eqref{eqn-min-count}, we find that there is a universal constant $c > 0$ such that for every $N \geq 100$, 
+\eqbn
+ c \leq \sum_{n=\lceil N/2 \rceil }^N \wh{\BB P}_{(0,0)} \left[ B_n\,|\, F_n \right]\, \wh{\BB P}_{(0,0)}[F_n] 
+ \leq  \sum_{n=\lceil N/2 \rceil }^N \wh{\BB P}_{(0,0)}\left[ A_n \cap B_n \right]  . 
+\eqen
+Applying this with $N = 2^k$ and summing over $k$ concludes the proof. 
+\end{proof}
+
+
+
+
+
+
+\begin{proof}[Proof of Proposition~\ref{prop-cut-vertex}] 
+Let $S $ be the set of $n\in\BB N_0$ for which $A_n \cap B_n$ occurs. By Lemma~\ref{lem-cut-equiv}, it suffices to show that $\wh{\BB P}_{(0,0)}$-a.s.\ $\# S = \infty$.  
+With $T_m$ as in Lemma~\ref{lem-renewal}, 
+\eqbn
+\# S = \min\left\{ m \in \BB N : T_m = \infty \right\}. 
+\eqen
+By Lemma~\ref{lem-renewal}, if $\wh{\BB P}_{(0,0)}[\# S < \infty] > 0$, then $\wh{\BB P}_{(0,0)}[T_1 = \infty] > 0$ and for each $m\in\BB N$, on the event $\{T_{m-1} < \infty\}$, 
+\eqb  \label{eqn-renewal-geometric}
+\wh{\BB P}_{(0,0)}\left[ T_m = \infty \,\middle|\, \mcl Z|_{[0,T_{m-1}]} \right]  = \wh{\BB P}_{(0,0)}[T_1 = \infty] > 0 .
+\eqe 
+By~\eqref{eqn-renewal-geometric}, if $\wh{\BB P}_{(0,0)}[\# S < \infty] > 0$, then $\# S$ has a geometric distribution with positive success probability, so $\wh{\BB E}_{(0,0)}[\# S] < \infty$. 
+But, Lemma~\ref{lem-walk-bdy-sum} implies that $\wh{\BB E}_{(0,0)}[\# S] = \infty$. 
+Hence we conclude that  $\wh{\BB P}_{(0,0)}[\# S < \infty] = 0$. 
+\end{proof} 
+ 
+
+
+We conclude this section by providing the proof of Lemma~\ref{lem-geo-exist} regarding the existence of infinite geodesics in $\wh M$.  
+
+
+\begin{proof}[Proof of Lemma~\ref{lem-geo-exist}]
+Define the times $T_m$ as in Lemma~\ref{lem-renewal}, so that $\wh\lambda^-_{T_m}$ is the $m$th cut vertex of $\wh M$ (we know that $T_m < \infty$ a.s.\ for every $m \in\BB N$ by Proposition~\ref{prop-cut-vertex}). 
+
+Fix $x\in \mcl V(\wh M)$  and consider the infinite rightmost directed path from $x$ in $\wh M$. This path has to visit a cut vertex. Let $m_0$ be the smallest $m\in\BB N$ for which this path visits the cut vertex $\wh\lambda^-_{T_m}$.
+%Let $m_0$ be the smallest $m\in\BB N$ for which $x$ can be joined to $\wh\lambda^-_{T_m}$ by a directed path.
+For $m\geq m_0$, let $\wh P_m$ be the leftmost $\XDP$ geodesic from $x$ to $\wh\lambda^-_{T_m}$ (Definition~\ref{def-geodesic}).   By the definition of a cut vertex, for $m' \geq m \geq m_0$, the path $\wh P_{m'}$ must visit the vertex $\wh\lambda^-_{T_m}$. By the uniqueness of leftmost $\XDP$ geodesics between finite points, the portion of $\wh P_{m'}$ up to the time when it hits $\wh\lambda^-_{T_m}$ coincides with $\wh P_m$. Hence we can define a leftmost $\XDP$ geodesic $\wh P $ from $x$ to $\infty$ by declaring that $\wh P $ coincides with $\wh P_m$ until the first time when it hits $\wh\lambda^-_{T_m}$, for each $m\geq m_0$. This leftmost $\XDP$ geodesic is unique since the leftmost $\XDP$ geodesic from $x$ to $\wh\lambda^-_{T_m}$ is unique for each $m\geq m_0$. 
+\end{proof}
+
+
+
+
+
+\subsection{Independence in the UIQBOT}
+\label{sec-thin-ind}
+
+In this subsection, we will only consider walks started from $(0,0)$, so we just write $\BB P = \wh{\BB P}_{(0,0)}$. 
+The idea of the proof of Proposition~\ref{prop-thin-ind} is as follows. Let $\wh P$ be the leftmost $\XDP$ geodesic from the source vertex to $\infty$ in the UIQBOT $\wh M$, as provided by Lemma~\ref{lem-geo-exist}. Using the existence of cut vertices of $\wh M$ (Proposition~\ref{prop-cut-vertex}), we can find arbitrarily large finite submaps of $\wh M$ that have the law of a Boltzmann bipolar-oriented triangulation conditional on their left and right boundary lengths (Lemma~\ref{lem-past-map}). By Lemma~\ref{lem-lr-ind}, the leftmost $\XDP$ geodesic $\wh P$ of $\wh M$ divides each of these submaps into two pieces that are conditionally independent given the length of the portion of $\wh P$ in the submap (Lemma~\ref{lem-finite-ind}). It remains to send the size of the submap to $\infty$ and get rid of the conditioning. We do this using a combination of the backward martingale convergence theorem and the Hewitt-Savage zero-one law (the latter is applied to the i.i.d.\ submaps of $\wh M$ between its successive cut vertices). 
+
+Define the times $T_m$ as in Lemma~\ref{lem-renewal}, so that $\wh\lambda^-_{T_m}$ is the $m$th cut vertex of $\wh M$. For $k \in\BB N_0$, let
+\eqb \label{eqn-R-inf}
+\tau_k^R = \min\left\{ n\in\jbb{\BB N_0} :
+\wh{\mcl R}(n) = -k \right\},
+\eqe
+so that $\wh\lambda_{\tau_k^R}$ is the $k+1$th edge on the
+right boundary of $\wh M$ thanks to Assertion~\ref{item-lower-right}
+in Lemma~\ref{lem-kmsw-bdy}.
+For $k\in\BB N_0$, let
+\eqb \label{eqn-last-cut}
+m_k := \max\left\{ m\jbb{\in\BB N_0} : T_m \leq \tau_k^R \right\}.
+\eqe
+That is, $\wh\lambda^-_{T_{m_k}}$ is the last cut vertex along
+the right boundary of $\wh M$ which comes before
+$\wh\lambda_{\tau_k^R}$ in directed order.
+\jbb{On the event $\{T_{m_k}>0\}$, let}
+\[
+\wh M(T_{m_k}) := \wh M_{0,T_{m_k}-1}
+\]
+be the submap of $\wh M$ obtained by applying the KMSW procedure
+to $\wh Z|_{[0,T_{m_k}-1]}$.
+Then $\wh M(T_{m_k})$ is a bipolar-oriented triangulation with
+the same source as $\wh M$ and sink equal to
+$\wh\lambda^-_{T_{m_k}}$.
+\jbb{On the event $\{T_{m_k}=0\}$, we instead define $\wh M(0)$
+to be the pointed map consisting only of the vertex
+$\wh\lambda^-_0$, with no edges; its source and sink both
+coincide with $\wh\lambda^-_0$.}
+See Figure~\ref{fig-past-map} for an illustration.
+ 
+ 
+ 
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/fig-past-map.pdf}  
+\caption{\label{fig-past-map}  
+Illustration of the map $\wh M(T_{m_k})$, in grey, defined just after~\eqref{eqn-last-cut}. We show in Lemma~\ref{lem-past-map} that the conditional law of $\wh M(T_{m_k})$ given its left and right boundary lengths is that of a Boltzmann bipolar-oriented triangulation with given left and right boundary lengths (Definition~\ref{def-boltzmann-lr}). 
+} 
+\end{center}
+\end{figure}
+ 
+ 
+\begin{lem} \label{lem-past-map}
+Let $k \in \BB N$ and let $\wh M(T_{m_k})$ be the map defined just above. If we condition on
+$\wh{\mcl Z}(\cdot + T_{m_k})|_{[0,\infty)}$
+(which in particular determines $\wh{\mcl Z}(T_{m_k})$),
+then \jbb{on the event $\{T_{m_k}>0\}$,} the conditional law of
+$\wh{\mcl Z}|_{[0,T_{m_k}]}$ is that of a random walk with the
+law of $\mcl Z$ started at $(0,0)$, conditioned to first hit
+$\BB R \times \{\wh{\mcl R}(T_{m_k})\}$ at
+$(\wh{\mcl L}(T_{m_k}),\wh{\mcl R}(T_{m_k}))$ and to stay in
+$[0,\infty)\times[\wh{\mcl R}(T_{m_k}),\infty)$ until this
+hitting time.
+Under the same conditioning, \jbb{on the event $\{T_{m_k}>0\}$,}
+the conditional law of $\wh M(T_{m_k})$ is that of a Boltzmann
+bipolar-oriented triangulation with left and right boundary
+lengths $\wh{\mcl L}(T_{m_k})$ and
+$-\wh{\mcl R}(T_{m_k})$, respectively
+(Definition~\ref{def-boltzmann-lr}).
+\jbb{On the event $\{T_{m_k}=0\}$, the stopped walk consists
+only of $(0,0)$ at time zero, and $\wh M(T_{m_k})$ consists
+only of its source vertex.}
+\end{lem}
+
+
+\begin{proof}  
+Define the times $\tau_k^R$ as in~\eqref{eqn-R-inf}. 
+By the definition of $T_m$ from Lemma~\ref{lem-renewal}, $\{T_m\}_{m\in\BB N_0} \subset \{\tau_k^R\}_{k\in\BB N_0}$. 
+Fix $\el , r \geq 1$ with $r \leq k$. Define the event 
+\eqbn
+E_{\el,r}=E_{\el,r}(k) := \left\{\wh{\mcl Z}(T_{m_k}) = (\el  , -r)\right\} = \left\{T_{m_k} = \tau_r^R ,\, \wh{\mcl L}(\tau_r^R)  =\el  \right\} .
+\eqen
+By unpacking the definitions of $\tau_r^R$ and $T_{m_k}$ and noting that $T_{m_k} \leq \tau_k^R$ by definition, we see that $E_{\el,r}$ is the same as the event that the following is true: 
+\begin{itemize}
+\item $\wh{\mcl L}(\tau_r^R) = \el $;
+\item $\wh{\mcl L}(j) \geq \el $ for each $j \geq \tau_r^R$ (combined with the first item, this is the event $B_{\tau_r^R}$ in \eqref{eqn-walk-bdy-event} and, by the definitions of $\tau_r^R$ and $T_m$, this ensures that $\tau_r^R = T_m$ for some $m\in \BB N_0$); 
+\item there are no numbers $s\in [r+1,k ]\cap\BB Z$ such that $\wh{\mcl L}(n) \geq \wh{\mcl L}(\tau_s^R)$ for each $n \geq \tau_s^R  $ (by~\eqref{eqn-last-cut}, this ensures that $T_{m_k} = \tau_r^R$, instead of $T_{m_k} = \tau_s^R$ for some  $s\in[r+1,k ] \cap\BB Z$ ). 
+\end{itemize}
+The first itemized condition depends only on $\wh{\mcl Z}(\tau_r^R)$ and the other two itemized conditions depend only on $\wh{\mcl Z}(\cdot + \tau_r^R)|_{[0 ,\infty)}$. By the strong Markov property, $\wh{\mcl Z}|_{[0, \tau_r^R]}$ is conditionally independent from $\wh{\mcl Z}(\cdot + \tau_r^R)|_{[0 ,\infty)}$ given $\wh{\mcl Z}(\tau_r^R)$. Hence, on the event $E_{\el,r}$, the conditional law of $\wh{\mcl Z}|_{[0,\tau_r^R]} =  \wh{\mcl Z}|_{[0,T_{m_k}]}$ given $\wh{\mcl Z}(\cdot + \tau_r^R)|_{[0 ,\infty)}$ is the same as the conditional law of $\wh{\mcl Z}|_{[0,\tau_r^R]}$ given only $\{\wh{\mcl L}(\tau_r^R) = \el\}$. By the definition~\eqref{eqn-R-inf} of $\tau_r^R$, we get the desired description of the conditional law of $\wh{\mcl Z}|_{[0,T_{m_k}]}$. The description of the conditional law of $\wh M(T_{m_k}) $ then follows by applying Lemma~\ref{lem-kmsw-boltzmann} and conditioning on the left boundary length. 
+\end{proof}
+
+By Definition~\ref{def-cut-vertex} of a cut vertex, the leftmost $\XDP$ geodesic  $\wh P$ from the source vertex to $\infty$ in $\wh M$ must pass through the cut vertex $\wh\lambda^-_{T_m}$ for each $m\in\BB N$.  
+Note that $\wh\lambda^-_{T_0} = \wh\lambda^-_0$ is the source vertex of $\wh M$. 
+For $k \geq 1$, define the $\sigma$-algebra  
+\eqb \label{eqn-cut-filtration} 
+\mcl F_k := \sigma\left(   \wh{\mcl Z}( \cdot + T_{m_k})|_{[0 ,\infty)} ,\, \XDP_{\wh M}\left(\wh\lambda^-_0 ,  \wh\lambda^-_{T_{m_k} } \right) \right). 
+\eqe
+
+
+\begin{lem} \label{lem-finite-ind}
+Let $\wh M^L(T_{m_k})$ and $\wh M^R(T_{m_k})$ be the submaps of $\wh M(T_{m_k})$ lying to the left and right of $\wh P$, respectively, both including the vertices and edges which lie on $\wh P \cap \wh M(T_{m_k})$. Then $\wh M^L(T_{m_k})$ and $\wh M^R(T_{m_k})$ are conditionally independent given the $\sigma$-algebra $\mcl F_k$ of~\eqref{eqn-cut-filtration}.
+\end{lem}
+\begin{proof}
+\jbb{On the event $\{T_{m_k}=0\}$, both $\wh M^L(T_{m_k})$ and $\wh M^R(T_{m_k})$ consist only of the source vertex, so their conditional independence is immediate. Henceforth assume that $T_{m_k}>0$.}
+Recall that the source of $\wh M(T_{m_k})$ is the same as the source $\wh\lambda^-_0$ of $\wh M$, and the sink of $\wh M(T_{m_k})$ is the vertex $\wh\lambda^-_{T_{m_k}}$.  
+Since $\wh P$ must visit the cut vertex $\wh\lambda^-_{T_{m_k} }$, the portion of $\wh P$ which lies in $\wh M(T_{m_k})$ is the leftmost $\XDP$ geodesic from the source to the sink of $\wh M(T_{m_k})$, and the length of this portion of $\wh P$ is $\XDP_{\wh M}(\wh\lambda^-_0 ,  \wh\lambda^-_{T_{m_k} } )$.
+The lemma then follows by combining the description of the conditional law of $\wh M(T_{m_k})$ given $ \wh{\mcl Z}( \cdot + T_{m_k})|_{[0 ,\infty)}$ from Lemma~\ref{lem-past-map} with the conditional independence statement of Lemma~\ref{lem-lr-ind}.  
+\end{proof}
+
+
+\begin{lem} \label{lem-filtration-mono}
+The $\sigma$-algebras $\mcl F_k$ of~\eqref{eqn-cut-filtration} are decreasing in $k$, i.e., $\mcl F_{K} \subset\mcl F_k$ whenever $K  > k$. Moreover, any event in the intersection $\sigma$-algebra $\bigcap_{k \geq 1} \mcl F_k$ has probability zero or one. 
+\end{lem}
+\begin{proof}
+The monotonicity is proven essentially by inspection, but we give the details. Let $K > k$. Define the walk 
+\eqbn
+\wh{\mcl Z}' = (\wh{\mcl L}',\wh{\mcl R}') := \wh{\mcl Z}(\cdot + T_{m_k})|_{[0 ,\infty)} .   
+\eqen
+By definition, $\wh{\mcl Z}'$ is $\mcl F_k$-measurable.
+The time $T_{m_{K}} - T_{m_k}$ is determined by $\wh{\mcl Z}'$: indeed, to recover $T_{m_{K}} - T_{m_k}$ from $\wh{\mcl Z}'$, we first let $\acute\tau_K^R$ be the smallest $n\in\BB N$ for which $\wh{\mcl R}'(n)  = -K$. Then $T_{m_{K}} - T_{m_k}$ is the largest $n\leq \acute\tau_K^R$ at which the event $A_n\cap B_n$ of~\eqref{eqn-walk-bdy-event} occurs with $\wh{\mcl Z}'$ in place of $\wh{\mcl Z}$. 
+We also note that $\wh\lambda^-_{T_{m_k}}$ is the source vertex for the map constructed from $\wh{\mcl Z}'$ via the KMSW procedure. 
+From this, it follows that $\XDP_{\wh M}( \wh\lambda^-_{T_{m_k}} , \wh\lambda^-_{T_{m_K}}    )$ is determined by $\wh{\mcl Z}'$. 
+Since $\wh P$ must pass through each of the cut vertices $\wh\lambda^-_{T_m}$, 
+\eqb \label{eqn-filtration-ldp}
+\XDP_{\wh M}\left(\wh\lambda^-_0  , \wh\lambda^-_{T_{m_K}}  \right) =\XDP_{\wh M}\left(\wh\lambda^-_0  , \wh\lambda^-_{T_{m_k}} \right) +\XDP_{\wh M}\left(\wh\lambda^-_{T_{m_k}}  , \wh\lambda^-_{T_{m_K}} \right) .
+\eqe 
+Since $\XDP_{\wh M}( \wh\lambda^-_{T_{m_k}} , \wh\lambda^-_{T_{m_K}}    )$ is determined by $\wh{\mcl Z}'$, it follows from~\eqref{eqn-filtration-ldp} and the definition~\eqref{eqn-cut-filtration} of $\mcl F_k$ that $\XDP_{\wh M}\left(\wh\lambda^-_0  , \wh\lambda^-_{T_{m_K}}  \right)$ is $\mcl F_k$-measurable. Clearly, $\wh{\mcl Z}(\cdot + T_{m_K})|_{[0 ,\infty)}$ is also $\mcl F_k$-measurable. Therefore, $\mcl F_K \subset\mcl F_k$. 
+
+To prove the tail triviality, we will argue using the Hewitt-Savage zero-one law. We will apply this result to the collection of i.i.d.\ random variables $(Z_j)_{j\in\BB N}$, given by the walk segments 
+\eqb \label{eqn-cut-increments}
+Z_j:=\left(\wh{\mcl Z}(\cdot + T_{j-1}) - \wh{\mcl Z}(T_{j-1})\right)|_{[0,T_j - T_{j-1}]}  ,\quad j \in \BB N,
+\eqe
+which are i.i.d.\ by Lemma~\ref{lem-renewal}.
+The $j$th walk segment $Z_j$ determines the submap of $\wh M$ between the cut vertices $\wh \lambda^-_{T_{j-1}}$ and $\wh\lambda^-_{T_j}$ via the KMSW procedure, so in particular it determines $\XDP_{\wh M}\left(\wh\lambda^-_{T_{j-1}}  , \wh\lambda^-_{T_j} \right)$.
+Since the $\XDP$ geodesic $\wh P$ must pass through each of the cut vertices $\wh\lambda^-_{T_m}$,
+\eqb
+\wh{\mcl Z}(T_m) = \sum_{j=1}^m (\wh{\mcl Z}(T_j) - \wh{\mcl Z}(T_{j-1}) )  \quad \text{and} \quad 
+\XDP_{\wh M}\left(\wh\lambda^-_0  ,  \wh\lambda^-_{T_m} \right) = \sum_{j=1}^m \XDP_{\wh M}\left(\wh\lambda^-_{T_{j-1}}  , \wh\lambda^-_{T_j} \right) .
+\eqe
+Consequently, $\wh{\mcl Z}(T_m)$ and $ \XDP_{\wh M}(\wh\lambda^-_0 ,  \wh\lambda^-_{T_m} )$ remain unchanged if we make any finite permutation of the first $m$ walk segments $(Z_j)_{j\in[1,m]\cap \BB Z}$.
+This implies that $\wh{\mcl Z}( \cdot + T_{m })|_{[0 ,\infty)}$ also remains unchanged if we make any finite permutation of the first $m$ walk segments $(Z_j)_{j\in[1,m]\cap \BB Z}$. 
+The $\sigma$-algebra $\mcl F_k$ of~\eqref{eqn-cut-filtration}  is generated by  $\wh{\mcl Z}( \cdot + T_{m })|_{[0 ,\infty)}$ and $ \XDP_{\wh M}(\wh\lambda^-_0 ,  \wh\lambda^-_{T_m} )$ and with $m = m_k$, so any $\mcl F_k$-measurable event is invariant under finite permutations of the first $m_k$ walk segments $(Z_j)_{j\in[1,m_k]\cap \BB Z}$; indeed, such permutations cannot change the value of $m_k$. 
+Since $m_k\to\infty$ as $k\to\infty$ by Proposition~\ref{prop-cut-vertex}, any $\bigcap_{k=0}^\infty \mcl F_k$-measurable event must be invariant under finite permutations of the walk segments $(Z_j)_{j\in\BB N}$.
+Since these walk segments are i.i.d., the Hewitt-Savage zero-one law implies that any such event has probability zero or one. 
+\end{proof}
+
+ 
+
+
+
+\begin{figure}[ht!]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/fig-thin-ind.pdf}  
+\caption{\label{fig-thin-ind}  
+Illustration for the proof of Proposition~\ref{prop-thin-ind}. To get that the submaps $\wh M^L$ and $\wh M^R$ lying (weakly) to the left and right of $\wh P$ are independent, we first fix $s$ and send $k\to\infty$ to deduce the independence of $\wh M_s^L$ and $\wh M_s^R$; highlighted in light blue and green, respectively (the red vertices are the $s$th vertices along the left and right boundaries of $\wh M$). We then send $s\to\infty$. 
+}
+\end{center}
+\end{figure}
+ 
+ 
+ 
+\begin{proof}[Proof of Proposition~\ref{prop-thin-ind}]
+See Figure~\ref{fig-thin-ind} for an illustration. 
+Fix $s\in\BB N$. Let $\wh M_s^L$ be the submap of $\wh M^L$ consisting of all vertices of $\wh M^L$ which can be joined to the $s$th vertex on the left boundary of $\wh M^L$ by a directed path in $\wh M^L$, and all edges and faces of $\wh M^L$ whose vertices are all of this type. Similarly define $\wh M_s^R$ with ``right'' in place of ``left''. On the event 
+\eqb \label{eqn-min-coord}
+E_k = E_k(s) := \left\{\min\{ \wh{\mcl L}(T_{m_k}), - \wh{\mcl R}(T_{m_k}) \} \geq s+1 \right\} ,
+\eqe
+the cut vertex $\wh\lambda^-_{T_{m_k}}$ comes after the $s$th vertex on both the left and right boundaries of $\wh M$. Hence on $E_k$, we have $\wh M_s^L \subset \wh M^L(T_{m_k})$ and $\wh M_s^R \subset \wh M^R(T_{m_k})$, where we are using the same notation as in Lemma~\ref{lem-finite-ind}. Moreover, on $E_k$ the map $\wh M_s^L$ is determined by $\wh M^L(T_{m_k})$: indeed, the definition of $\wh M_s^L$ with $\wh M^L(T_{m_k})$ in place of $\wh M^L$ gives us the same map. The same is true for $\wh M^R_s$. 
+ 
+Let $\mcl F_k$ be as in~\eqref{eqn-cut-filtration} and note that the event $E_k$ of~\eqref{eqn-min-coord} is $\mcl F_k$-measurable. 
+By Lemma~\ref{lem-finite-ind} and the previous paragraph, we get that on $E_k$, the maps $\wh M_s^L$ and $\wh M_s^R$ are conditionally independent given $\mcl F_k$.
+Hence, if $X^L$ and $X^R$ are bounded real-valued random variables which are a.s.\ given by measurable functions of $\wh M_s^L$ and $\wh M_s^R$, respectively, then 
+\eqb \label{eqn-use-cond-ind}
+\BB E\left[ X^L X^R \,\middle|\, \mcl F_k \right] \BB 1_{E_k}  
+= \BB E\left[ X^L \,\middle|\, \mcl F_k \right] \BB E\left[ X^R \,\middle|\, \mcl F_k \right]  \BB 1_{E_k}   .
+\eqe
+
+By Lemma~\ref{lem-filtration-mono} and the backward martingale
+convergence theorem, we get the a.s.\ convergence
+$\BB E[X^L X^R \,|\, \mcl F_k] \to \BB E[X^L X^R]$
+as $k\to\infty$, and similarly for the other two conditional
+expectations in~\eqref{eqn-use-cond-ind}.
+\jbb{By the definition of $T_m$ in Lemma~\ref{lem-renewal},
+the event $A_{T_m}$ occurs for each $m\geq1$, so the step at
+$T_m$ is $(1,-1)$. Moreover, $B_{T_{m-1}}$ occurs, with
+$B_0$ holding automatically. Consequently,
+$\wh{\mcl L}(T_m)\geq\wh{\mcl L}(T_{m-1})+1$.
+The strict running-minimum condition $A_{T_m}$ also gives
+$-\wh{\mcl R}(T_m)\geq-\wh{\mcl R}(T_{m-1})+1$.
+Since $T_0=0$ and $\wh{\mcl Z}(0)=(0,0)$, it follows that
+$\min\{\wh{\mcl L}(T_{m_k}),-\wh{\mcl R}(T_{m_k})\}\geq m_k$.
+By Proposition~\ref{prop-cut-vertex}, $T_m<\infty$ a.s.\
+for every $m$, and hence~\eqref{eqn-last-cut} and
+$\tau_k^R\to\infty$ imply that $m_k\to\infty$ a.s.\
+as $k\to\infty$. Therefore,
+$\min\{\wh{\mcl L}(T_{m_k}),-\wh{\mcl R}(T_{m_k})\}$
+goes to $\infty$ a.s.\ as $k\to\infty$, and so $\BB P[E_k] \to 1$ as $k\to\infty$.}
+Taking the limit as $k\to\infty$ in~\eqref{eqn-use-cond-ind}
+therefore gives
+$\BB E[X^L X^R]=\BB E[X^L]\BB E[X^R]$.
+Since this holds for any possible choices of $X^L$ and $X^R$,
+we get that $\wh M_s^L$ and $\wh M_s^R$ are independent.
+As $s\to\infty$, $\wh M_s^L$ and $\wh M_s^R$ increase to
+$\wh M^L$ and $\wh M^R$, respectively.
+Sending $s\to\infty$ now concludes the proof.
+\end{proof}
+
+
+
+
+
+
+

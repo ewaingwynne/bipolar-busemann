@@ -1,0 +1,392 @@
+\def\cprime{$'$}
+\begin{thebibliography}{GKMW18}
+
+\bibitem[AB14]{ambjorn-budd-lqg-dist}
+J.~{Ambj{\o}rn} and T.~G. {Budd}.
+\newblock {Geodesic distances in Liouville quantum gravity}.
+\newblock {\em Nuclear Physics B}, 889:676--691, December 2014,
+  \arxiv{1405.3424}.
+
+\bibitem[AK15]{abrams-kenyon-enharmonic}
+A.~{Abrams} and R.~{Kenyon}.
+\newblock {Fixed-energy harmonic functions}.
+\newblock {\em ArXiv e-prints}, May 2015, \arxiv{1505.05785}.
+
+\bibitem[AK16]{andres-heat-kernel}
+S.~Andres and N.~Kajino.
+\newblock Continuity and estimates of the {L}iouville heat kernel with
+  applications to spectral dimensions.
+\newblock {\em Probab. Theory Related Fields}, 166(3-4):713--752, 2016,
+  \arxiv{1407.3240}. \MR{3568038}
+
+\bibitem[Ald91a]{aldous-crt1}
+D.~Aldous.
+\newblock The continuum random tree. {I}.
+\newblock {\em Ann. Probab.}, 19(1):1--28, 1991. \MR{1085326 (91i:60024)}
+
+\bibitem[Ald91b]{aldous-crt2}
+D.~Aldous.
+\newblock The continuum random tree. {II}. {A}n overview.
+\newblock In {\em Stochastic analysis ({D}urham, 1990)}, volume 167 of {\em
+  London Math. Soc. Lecture Note Ser.}, pages 23--70. Cambridge Univ. Press,
+  Cambridge, 1991. \MR{1166406 (93f:60010)}
+
+\bibitem[Ald93]{aldous-crt3}
+D.~Aldous.
+\newblock The continuum random tree. {III}.
+\newblock {\em Ann. Probab.}, 21(1):248--289, 1993. \MR{1207226 (94c:60015)}
+
+\bibitem[Ang03]{angel-peeling}
+O.~Angel.
+\newblock Growth and percolation on the uniform infinite planar triangulation.
+\newblock {\em Geom. Funct. Anal.}, 13(5):935--974, 2003, \arxiv{0208123}.
+  \MR{2024412}
+
+\bibitem[{Ang}05]{angel-uihpq-perc}
+O.~{Angel}.
+\newblock {Scaling of Percolation on Infinite Planar Maps, I}.
+\newblock {\em ArXiv Mathematics e-prints}, December 2005,
+  \arxiv{math/0501006}.
+
+\bibitem[Ang19]{ang-discrete-lfpp}
+M.~Ang.
+\newblock {Comparison of discrete and continuum Liouville first passage
+  percolation}.
+\newblock {\em ArXiv e-prints}, Apr 2019, \arxiv{1904.09285}.
+
+\bibitem[AS03]{angel-schramm-uipt}
+O.~Angel and O.~Schramm.
+\newblock Uniform infinite planar triangulations.
+\newblock {\em Comm. Math. Phys.}, 241(2-3):191--213, 2003. \MR{2013797
+  (2005b:60021)}
+
+\bibitem[BB09]{bernardi2007catalan}
+O.~Bernardi and N.~Bonichon.
+\newblock Intervals in {C}atalan lattices and realizers of triangulations.
+\newblock {\em J. Combin. Theory Ser. A}, 116(1):55--75, 2009.
+
+\bibitem[BBMF11]{bbf-bipolar-bijection}
+N.~Bonichon, M.~Bousquet-M{\'e}lou, and {\'E}.~Fusy.
+\newblock Baxter permutations and plane bipolar orientations.
+\newblock {\em S\'em. Lothar. Combin.}, 61A:Art. B61Ah, 29, 2009/11,
+  \arxiv{arXiv:0805.4180}. \MR{2734180 (2011m:05023)}
+
+\bibitem[BDFG04]{bdg-bijection}
+J.~Bouttier, P.~Di~Francesco, and E.~Guitter.
+\newblock Planar maps as labeled mobiles.
+\newblock {\em Electron. J. Combin.}, 11(1):Research Paper 69, 27, 2004,
+  \arxiv{math/0405099}. \MR{2097335 (2005i:05087)}
+
+\bibitem[Ber07a]{bernardi-dfs-bijection}
+O.~Bernardi.
+\newblock Bijective counting of {K}reweras walks and loopless triangulations.
+\newblock {\em J. Combin. Theory Ser. A}, 114(5):931--956, 2007.
+
+\bibitem[Ber07b]{bernardi-maps}
+O.~Bernardi.
+\newblock Bijective counting of tree-rooted maps and shuffles of parenthesis
+  systems.
+\newblock {\em Electron. J. Combin.}, 14(1):Research Paper 9, 36 pp.
+  (electronic), 2007, \arxiv{math/0601684}. \MR{2285813 (2007m:05125)}
+
+\bibitem[BHS18]{bhs-site-perc}
+O.~{Bernardi}, N.~{Holden}, and X.~{Sun}.
+\newblock {Percolation on triangulations: a bijective path to Liouville quantum
+  gravity}.
+\newblock {\em ArXiv e-prints}, July 2018, \arxiv{1807.01684}.
+
+\bibitem[BKR17]{bkr-gessel-walk}
+A.~Bostan, I.~Kurkova, and K.~Raschel.
+\newblock A human proof of {G}essel's lattice path conjecture.
+\newblock {\em Trans. Amer. Math. Soc.}, 369(2):1365--1393, 2017,
+  \arxiv{1309.1023}. \MR{3572277}
+
+\bibitem[BLR17]{blr-exponents}
+N.~Berestycki, B.~Laslier, and G.~Ray.
+\newblock Critical exponents on {F}ortuin-{K}asteleyn weighted planar maps.
+\newblock {\em Comm. Math. Phys.}, 355(2):427--462, 2017, \arxiv{1502.00450}.
+  \MR{3681382}
+
+\bibitem[BM16]{mbm-gessel-walk}
+M.~Bousquet-M\'elou.
+\newblock An elementary solution of {G}essel's walks in the quadrant.
+\newblock {\em Adv. Math.}, 303:1171--1189, 2016, \arxiv{1503.08573}.
+  \MR{3552547}
+
+\bibitem[BS01]{benjamini-schramm-topology}
+I.~Benjamini and O.~Schramm.
+\newblock Recurrence of distributional limits of finite planar graphs.
+\newblock {\em Electron. J. Probab.}, 6:no. 23, 13 pp. (electronic), 2001,
+  \arxiv{0011019}. \MR{1873300 (2002m:82025)}
+
+\bibitem[Che17]{chen-fk}
+L.~Chen.
+\newblock Basic properties of the infinite critical-{FK} random map.
+\newblock {\em Ann. Inst. Henri Poincar\'e D}, 4(3):245--271, 2017,
+  \arxiv{1502.01013}. \MR{3713017}
+
+\bibitem[dFdMR95]{fmor-bipolar}
+H.~de~Fraysseix, P.~O. de~Mendez, and P.~Rosenstiehl.
+\newblock Bipolar orientations revisited.
+\newblock {\em Discrete Appl. Math.}, 56(2-3):157--179, 1995.
+\newblock Special Issue: Fifth Franco-Japanese Days (Kyoto, 1992). \MR{1318743
+  (96i:05073)}
+
+\bibitem[DG16]{ding-goswami-watabiki}
+J.~{Ding} and S.~{Goswami}.
+\newblock {Upper bounds on Liouville first passage percolation and Watabiki's
+  prediction}.
+\newblock {\em {C}ommunications in {P}ure and {A}pplied {M}athematics}, to
+  appear, 2016, \arxiv{1610.09998}.
+
+\bibitem[DG18]{dg-lqg-dim}
+J.~{Ding} and E.~{Gwynne}.
+\newblock {The fractal dimension of {L}iouville quantum gravity: universality,
+  monotonicity, and bounds}.
+\newblock {\em {C}ommunications in {M}athematical {P}hysics}, to appear, 2018,
+  \arxiv{1807.01072}.
+
+\bibitem[DMS14]{wedges}
+B.~{Duplantier}, J.~{Miller}, and S.~{Sheffield}.
+\newblock {Liouville quantum gravity as a mating of trees}.
+\newblock {\em ArXiv e-prints}, September 2014, \arxiv{1409.7055}.
+
+\bibitem[DW15a]{dw-cones}
+D.~Denisov and V.~Wachtel.
+\newblock Random walks in cones.
+\newblock {\em Ann. Probab.}, 43(3):992--1044, 2015, \arxiv{1110.1254}.
+  \MR{3342657}
+
+\bibitem[DW15b]{dw-limit}
+J.~{Duraj} and V.~{Wachtel}.
+\newblock {Invariance principles for random walks in cones}.
+\newblock {\em ArXiv e-prints}, August 2015, \arxiv{1508.07966}.
+
+\bibitem[DZZ18]{dzz-heat-kernel}
+J.~{Ding}, O.~{Zeitouni}, and F.~{Zhang}.
+\newblock {Heat kernel for Liouville Brownian motion and Liouville graph
+  distance}.
+\newblock {\em {C}ommunications in {M}athematical {P}hysics}, to appear, 2018,
+  \arxiv{1807.00422}.
+
+\bibitem[FFNO11]{Felner}
+S.~Felsner, E.~Fusy, M.~Noy, and D.~Orden.
+\newblock Bijections for {B}axter families and related objects.
+\newblock {\em J. Combin. Theory Ser. A}, 118(3):993--1020, 2011. \MR{2763051}
+
+\bibitem[FK72]{fk-cluster}
+C.~M. Fortuin and P.~W. Kasteleyn.
+\newblock On the random-cluster model. {I}. {I}ntroduction and relation to
+  other models.
+\newblock {\em Physica}, 57:536--564, 1972. \MR{0359655 (50 \#12107)}
+
+\bibitem[FPS09]{fps-counting-bipolar}
+{\'E}.~Fusy, D.~Poulalhon, and G.~Schaeffer.
+\newblock Bijective counting of plane bipolar orientations and {S}chnyder
+  woods.
+\newblock {\em European J. Combin.}, 30(7):1646--1658, 2009,
+  \arxiv{arXiv:0803.0400}. \MR{2548656 (2010j:05047)}
+
+\bibitem[FZ08]{felsner2008schnyder}
+S.~Felsner and F.~Zickfeld.
+\newblock Schnyder woods and orthogonal surfaces.
+\newblock {\em Discrete Comput. Geom.}, 40(1):103--126, 2008.
+
+\bibitem[GH18]{gh-displacement}
+E.~{Gwynne} and T.~{Hutchcroft}.
+\newblock {Anomalous diffusion of random walk on random planar maps}.
+\newblock {\em ArXiv e-prints}, July 2018, \arxiv{1807.01512}.
+
+\bibitem[GHS16]{ghs-bipolar}
+E.~{Gwynne}, N.~{Holden}, and X.~{Sun}.
+\newblock {Joint scaling limit of a bipolar-oriented triangulation and its dual
+  in the peanosphere sense}.
+\newblock {\em ArXiv e-prints}, March 2016, \arxiv{1603.01194}.
+
+\bibitem[GHS19]{ghs-dist-exponent}
+E.~{Gwynne}, N.~{Holden}, and X.~{Sun}.
+\newblock {A distance exponent for Liouville quantum gravity}.
+\newblock {\em {Probability Theory and Related Fields}}, 173(3):931--997, 2019,
+  \arxiv{1606.01214}.
+
+\bibitem[GKMW18]{gkmw-burger}
+E.~Gwynne, A.~Kassel, J.~Miller, and D.~B. Wilson.
+\newblock Active {S}panning {T}rees with {B}ending {E}nergy on {P}lanar {M}aps
+  and {SLE}-{D}ecorated {L}iouville {Q}uantum {G}ravity for {$\kappa > 8$}.
+\newblock {\em Comm. Math. Phys.}, 358(3):1065--1115, 2018, \arxiv{1603.09722}.
+  \MR{3778352}
+
+\bibitem[GM17]{gm-spec-dim}
+E.~{Gwynne} and J.~{Miller}.
+\newblock {Random walk on random planar maps: spectral dimension, resistance,
+  and displacement}.
+\newblock {\em ArXiv e-prints}, November 2017, \arxiv{1711.00836}.
+
+\bibitem[GM19]{gm-uniqueness}
+E.~Gwynne and J.~Miller.
+\newblock Existence and uniqueness of the {L}iouville quantum gravity metric
+  for {$\gamma \in (0,2)$}.
+\newblock {\em ArXiv e-prints}, May 2019, \arxiv{1905.00383}.
+
+\bibitem[GMS17]{gms-tutte}
+E.~{Gwynne}, J.~{Miller}, and S.~{Sheffield}.
+\newblock {The Tutte embedding of the mated-CRT map converges to Liouville
+  quantum gravity}.
+\newblock {\em ArXiv e-prints}, May 2017, \arxiv{1705.11161}.
+
+\bibitem[GMS19]{gms-burger-cone}
+E.~Gwynne, C.~Mao, and X.~Sun.
+\newblock Scaling limits for the critical {F}ortuin--{K}asteleyn model on a
+  random planar map {I}: {C}one times.
+\newblock {\em Ann. Inst. Henri Poincar\'{e} Probab. Stat.}, 55(1):1--60, 2019,
+  \arxiv{1502.00546}. \MR{3901640}
+
+\bibitem[GP19a]{gp-lfpp-bounds}
+E.~{Gwynne} and J.~{Pfeffer}.
+\newblock {Bounds for distances and geodesic dimension in Liouville first
+  passage percolation}.
+\newblock {\em {E}lectronic {C}ommunications in {P}robability}, 24:no. 56, 12,
+  2019, \arxiv{1903.09561}.
+
+\bibitem[GP19b]{gp-dla}
+E.~{Gwynne} and J.~{Pfeffer}.
+\newblock {External diffusion limited aggregation on a spanning-tree-weighted
+  random planar map}.
+\newblock {\em ArXiv e-prints}, January 2019, \arxiv{1901.06860}.
+
+\bibitem[GP19c]{gp-kpz}
+E.~{Gwynne} and J.~{Pfeffer}.
+\newblock {KPZ formulas for the Liouville quantum gravity metric}.
+\newblock {\em {T}ransactions of the {A}merican {M}athematical {S}ociety}, to
+  appear, 2019.
+
+\bibitem[KKZ09]{kkz-gessel-walk}
+M.~{Kauers}, C.~{Koutschan}, and D.~{Zeilberger}.
+\newblock {Proof of Ira Gessel's lattice path conjecture}.
+\newblock {\em Proceedings of the National Academy of Science},
+  106:11502--11505, July 2009, \arxiv{0806.4300}.
+
+\bibitem[KMSW16]{kmsw-6vertex}
+R.~{Kenyon}, J.~{Miller}, S.~{Sheffield}, and D.~B. {Wilson}.
+\newblock {The six-vertex model and Schramm-Loewner evolution}.
+\newblock {\em ArXiv e-prints}, May 2016, \arxiv{1605.06471}.
+
+\bibitem[KMSW19]{kmsw-bipolar}
+R.~Kenyon, J.~Miller, S.~Sheffield, and D.~B. Wilson.
+\newblock Bipolar orientations on planar maps and {${\rm SLE}_{12}$}.
+\newblock {\em Ann. Probab.}, 47(3):1240--1269, 2019, \arxiv{1511.04068}.
+  \MR{3945746}
+
+\bibitem[KMT76]{kmt}
+J.~Koml\'os, P.~Major, and G.~Tusn\'ady.
+\newblock An approximation of partial sums of independent {RV}'s, and the
+  sample {DF}. {II}.
+\newblock {\em Z. Wahrscheinlichkeitstheorie und Verw. Gebiete}, 34(1):33--58,
+  1976. \MR{0402883}
+
+\bibitem[{Le }05]{legall-tree-survey}
+J.-F. {Le Gall}.
+\newblock Random trees and applications.
+\newblock {\em Probab. Surv.}, 2:245--311, 2005, \arxiv{math/0511515}.
+  \MR{2203728 (2007h:60078)}
+
+\bibitem[{Le }13]{legall-uniqueness}
+J.-F. {Le Gall}.
+\newblock Uniqueness and universality of the {B}rownian map.
+\newblock {\em Ann. Probab.}, 41(4):2880--2960, 2013, \arxiv{1105.4842}.
+  \MR{3112934}
+
+\bibitem[LL10]{lawler-limic-walks}
+G.~F. Lawler and V.~Limic.
+\newblock {\em Random walk: a modern introduction}, volume 123 of {\em
+  Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, Cambridge, 2010. \MR{2677157
+  (2012a:60132)}
+
+\bibitem[LSW17]{lsw-schnyder-wood}
+Y.~{Li}, X.~{Sun}, and S.~S. {Watson}.
+\newblock {Schnyder woods, SLE(16), and Liouville quantum gravity}.
+\newblock {\em ArXiv e-prints}, May 2017, \arxiv{1705.03573}.
+
+\bibitem[Mie13]{miermont-brownian-map}
+G.~Miermont.
+\newblock The {B}rownian map is the scaling limit of uniform random plane
+  quadrangulations.
+\newblock {\em Acta Math.}, 210(2):319--401, 2013, \arxiv{1104.1606}.
+  \MR{3070569}
+
+\bibitem[MRVZ16]{mrvz-heat-kernel}
+P.~Maillard, R.~Rhodes, V.~Vargas, and O.~Zeitouni.
+\newblock Liouville heat kernel: regularity and bounds.
+\newblock {\em Ann. Inst. Henri Poincar\'e Probab. Stat.}, 52(3):1281--1320,
+  2016, \arxiv{1406.0491}. \MR{3531710}
+
+\bibitem[MS15]{lqg-tbm1}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Liouville quantum gravity and the Brownian map I: The QLE(8/3,0)
+  metric}.
+\newblock {\em Inventiones Mathematicae}, to appear, 2015, \arxiv{1507.00719}.
+
+\bibitem[MS16a]{lqg-tbm2}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Liouville quantum gravity and the Brownian map II: geodesics and
+  continuity of the embedding}.
+\newblock {\em ArXiv e-prints}, May 2016, \arxiv{1605.03563}.
+
+\bibitem[MS16b]{lqg-tbm3}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Liouville quantum gravity and the Brownian map III: the conformal
+  structure is determined}.
+\newblock {\em ArXiv e-prints}, August 2016, \arxiv{1608.05391}.
+
+\bibitem[MS17]{ig4}
+J.~Miller and S.~Sheffield.
+\newblock Imaginary geometry {IV}: interior rays, whole-plane reversibility,
+  and space-filling trees.
+\newblock {\em Probab. Theory Related Fields}, 169(3-4):729--869, 2017,
+  \arxiv{1302.4738}. \MR{3719057}
+
+\bibitem[Mul67]{mullin-maps}
+R.~C. Mullin.
+\newblock On the enumeration of tree-rooted maps.
+\newblock {\em Canad. J. Math.}, 19:174--183, 1967. \MR{0205882 (34 \#5708)}
+
+\bibitem[Sch89]{schnyder1989planar}
+W.~Schnyder.
+\newblock Planar graphs and poset dimension.
+\newblock {\em Order}, 5(4):323--343, 1989.
+
+\bibitem[Sch90]{Schnyder}
+W.~Schnyder.
+\newblock Embedding planar graphs on the grid.
+\newblock In {\em Proceedings of the First Annual ACM-SIAM Symposium on
+  Discrete Algorithms}, SODA '90, pages 138--148, Philadelphia, PA, USA, 1990.
+  Society for Industrial and Applied Mathematics.
+
+\bibitem[Sch97]{schaeffer-bijection}
+G.~Schaeffer.
+\newblock Bijective census and random generation of {E}ulerian planar maps with
+  prescribed vertex degrees.
+\newblock {\em Electron. J. Combin.}, 4(1):Research Paper 20, 14 pp.\
+  (electronic), 1997. \MR{1465581 (98g:05074)}
+
+\bibitem[She16]{shef-burger}
+S.~Sheffield.
+\newblock Quantum gravity and inventory accumulation.
+\newblock {\em Ann. Probab.}, 44(6):3804--3848, 2016, \arxiv{1108.2241}.
+  \MR{3572324}
+
+\bibitem[Wat93]{watabiki-lqg}
+Y.~Watabiki.
+\newblock {Analytic study of fractal structure of quantized surface in
+  two-dimensional quantum gravity}.
+\newblock {\em Progr. Theor. Phys. Suppl.}, (114):1--17, 1993.
+\newblock Quantum gravity (Kyoto, 1992).
+
+\bibitem[Zai98]{zaitsev-kmt}
+A.~Y. Zaitsev.
+\newblock Multidimensional version of the results of {K}oml\'os, {M}ajor and
+  {T}usn\'ady for vectors with finite exponential moments.
+\newblock {\em ESAIM Probab. Statist.}, 2:41--108, 1998. \MR{1616527}
+
+\end{thebibliography}
