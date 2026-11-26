@@ -21,8 +21,13 @@ SEALED_THIS_TURN: 0
 ## M1 (running)
 - 2026-11-26: S1 source audit §§1–2.1 + KMSW19 §2 DONE (`review/source-audit/S1.md`): T1 P12 Q5 F0; reference model
   `tools/ref/kmsw.py` selftest passes (Baxter counts n ≤ 8, Lemmas 2.7/2.8, Cor 2.6, mirror, reversal = time reversal).
-- 2026-11-26: spike B fluctuation theory / tube bound / Lemma 3.11 route (brief
-  `briefs/SB-fluctuation-design.md`, Sonnet) — running.
+- 2026-11-26: spike B DONE (`review/plans/fluctuation-design.md`, `tools/ref/walksim.py`): Lemma 3.12 by a DIRECT route
+  (exact h-transform identities, elementary persistence bound P[T>n] ≤ C/√n, L̂ submartingale / R̂ supermartingale,
+  Doob, truncated 4th-moment + Paley–Zygmund) — no Lemma 3.11, no LLT, no Donsker. Exact ladder law h(j)=P[a≤−j]/ν₁,
+  c_U = 2ν₁/σ_L². Prop 4.1 law statement by a combinatorial identity (no [Ber93]). Lemma 3.11 route (b) for M10.
+  28 packets ≈ 17k lines (critical path ≈ 10k). Orchestrator checked Parts I–IV by hand (F1, F4, F5, K3, Steps 1–4,
+  B-comb/B-law): correct. Independent refute-first check of Parts I–IV folded into S3; Part V audited before M10.
 - 2026-11-26: spike A carriers (brief `briefs/SA-carriers.md`, Sonnet) — running.
-- Queued: S2 (§2.2–2.3 + App. A), S3 (§3 + App. B + BG25 §4), S4 (§4 + BG25 §5),
+- 2026-11-26: S2 source audit §§2.2–2.3 + App. A (brief `briefs/S2-source-audit.md`, Sonnet) — running.
+- Queued: S3 (§3 + App. B + BG25 §4), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.
