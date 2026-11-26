@@ -73,7 +73,8 @@ SEALED_THIS_TURN: 0
   exists_unique_quadrantLaw, prop_3_3, lemma_3_6, prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12);
   elaborates with exactly 35 sorry warnings and nothing else. Writer's binder table `.lake/probes/surface/ANCHORS.md`
   (RC-1..RC-20, open questions 1–5).
-- 2026-11-26: pre-approval anchor audit AU-M1-anchors (brief `briefs/AU-M1-anchors.md`) — running. Definitions audit next.
+- 2026-11-26: pre-approval anchor audit AU-M1-anchors (brief `briefs/AU-M1-anchors.md`) — running. 
+- 2026-11-26: pre-approval definitions audit AU-M1-defs (brief `briefs/AU-M1-defs.md`) — running.
 - 2026-11-26: spike A′ DONE (`review/plans/thm25-design.md`, `tools/ref/kmsw_inverse.py` selftest passes): surjectivity by
   strong induction over one-sided marked maps Q1 with a 3-case local `peel`; planarity via Euler lower bound + DLQG1
   `eulerChar_le_two_of_isConnected`; face-shape lemma FS; packets K0–K8 ≈ 9k lines. Oracle: inverse∘forward = id on all
