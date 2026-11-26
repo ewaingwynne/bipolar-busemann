@@ -79,5 +79,7 @@ SEALED_THIS_TURN: 0
   (1511 lines): `SkipFreeStepLaw` + non-vacuity, Wald I/II at bounded coordinate stopping times, reversal + first-max
   decomposition, `persistProb_le` (P[T>n] ≤ σ/(√2 ν₁² √(n+1))), `ae_negTime_ne_top`, recurrence `measure_exists_walkSum_ge_one`
   (CLT + DLQG1 Hewitt–Savage). Orchestrator verified build, grep, axioms (standard).
+- 2026-11-26: off-frontier infrastructure FL2 (ladder process, exact ladder law, U incl. Lemma 3.9 and harmonicity; brief
+  `briefs/FL2-fluct-part2.md`) — running.
 - Queued: F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
