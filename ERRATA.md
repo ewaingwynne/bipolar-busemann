@@ -34,8 +34,8 @@ ball classes; DLQG1 as a Lake dependency with narrow imports; small generic file
 
 - **E-cand-1** paper.txt:L2317: "[BG25, Lemma 3.8]" is v1 numbering; in the pinned v2 it is
   [BG25, Lemma 3.10] (the paper elsewhere uses v2 numbering, e.g. Remark 2.12, "[BG25, Definition 3.8]").
-- **E-cand-2** paper.txt:L1076: `c1 exp(−c2 n_k^{−α})` should read `c1 exp(−c2 n_k^{α})` (cf. Prop 2.11).
-- **E-cand-3** paper.txt:L987: "{λ0} ∪ β0R (resp. β0L) the right (resp. left) boundary of Mn,∞" should
+- **E-cand-2 (CONFIRMED S2-T1)** paper.txt:L1076: `c1 exp(−c2 n_k^{−α})` should read `c1 exp(−c2 n_k^{α})` (cf. Prop 2.11).
+- **E-cand-3 (CONFIRMED S2-T2)** paper.txt:L987: "{λ0} ∪ β0R (resp. β0L) the right (resp. left) boundary of Mn,∞" should
   read {λn} ∪ βnR (resp. βnL).
 - **E-cand-4** paper.txt:L2626 (Lemma 4.10): "for each k ∈ Z" should read k ∈ Z≥0.
 - **S1 findings** (`review/source-audit/S1.md`, 2026-11-26; T1 P12 Q5 F0; selftest of `tools/ref/kmsw.py`
@@ -49,4 +49,34 @@ ball classes; DLQG1 as a Lake dependency with narrow imports; small generic file
   - S1-Q2 β_0^V, β_{−1}^V: "leftmost directed path in M_{0,∞}" read as leftmost over non-missing outgoing edges.
   - S1-Q3 the general (cone-free) KMSW bijection remark L697 is not used; out of scope unless a later slice needs it.
   - S1-Q4 Thm 2.5 is proved in the paper's convention, following KMSW19 Thm 1's inverse argument (dictionary in S1 §Q4).
+- **S3 findings** (`review/source-audit/S3.md`, 2026-11-26; T2 P11 Q4 F0; spike-B Parts I–IV: 15 ACCEPT,
+  4 ACCEPT-WITH-FIX, 0 REJECT; `tools/ref/quadrant.py` new: Lemma 3.8 on 280k (walk, n) pairs, bead criterion,
+  renewal identity (3.11) ↔ Lemma 4.9 to 6e-14):
+  - S3-T1 (3.12) L1988: second-line event `L̂(j) ≥ 0` should be `L̂(j) ≥ L̂(0)`. S3-T2 L1527: `∀ n ≥ j` → `n > j`.
+  - S3-P3 the "stochastically dominated" sentence (L1507) is unproved; true as ν̂_x[b ≥ t] ≤ ν[b ≥ t] (Strassen
+    coupling), which gives inf R̂ = −∞; also derive L̂ → ∞ from Lemma 3.10 + (3.4). Graph nodes; Lemma 3.6 consumes them.
+  - S3-P4 L1873–1879: finiteness of τ_k^R under P̂ justified wrongly (R̂ steps are not i.i.d.); use S3-P3.
+  - S3-P7 Lemma 3.11 needs |ρ| < 1, i.e. (1.3), not only (1.9) (App. B divides by √(1−ρ²)).
+  - S3-P8 the literal BG25 route to Lemma 3.12 needs P̂[E_N] > 0 for all N and a support theorem (not stated);
+    moot under the direct route (fluctuation-design D1).
+  - S3-P9 "[BG25, Lemma 4.9] remains unchanged" needs Lemma 3.10 with general s (design H4).
+  - S3-P10 the proof of Lemma 3.14 omits three small arguments (minimality of T, L ≥ 0 on [0,T], uniqueness of the
+    walk behind a bead). S3-P6 Lemma 3.9 is a leaf (U(x) ≤ x+1 suffices in Lemma 3.12); still formalized (anchor).
+  - S3-P11 Prop 3.7: independence of the pair (M̂^L, M̂^R) as rooted map classes (LocalMap).
+  - Design fixes: F5(e) limsup bound 1/(μ − E[H;H>K]); add K3′ (the coupling of S3-P3); B-comb wording; H5 additions.
+- **S2 findings** (`review/source-audit/S2.md`, 2026-11-26; T4 P13 Q3 F0; `tools/ref/kmsw.py` selftest (g) and new
+  `tools/ref/geodesic.py` pass: Lemma 2.18 numerators match an exact walk recursion for s ≤ 8; Lemma 2.19 (LDP/SDP,
+  leftmost/rightmost) on all 13,373 bipolar maps with ≤ 8 edges: Φ bijective onto M^h_{ℓ,r}, (2.19)–(2.21) exact):
+  - S2-P2 Def 2.9: identification of edges across start times n′ < n is implicit; consistent rule = match face boundary
+    paths position by position (carriers.md persistent ids implement the forward direction; the backward one is a lemma).
+  - S2-P3 the "a.s." in Remark 2.10 / Lemma 2.13 is exactly the four oscillation conditions (2.10); the proof of
+    Lemma 2.13 conflates "non-missing" and "outgoing" at one step (statement verified in finite-window form).
+  - S2-P9 Def 2.16's three-path region is meaningful only source-to-sink in a bipolar map (the only use).
+  - S2-P10 Def 2.17 / Lemma 2.19: footnote 10 (M_{ℓ,r} ≠ ∅) is always true; the needed premise is footnote 11
+    (positive total weight, C_{ℓ,r} > 0), e.g. ω_{3,1} = ω_{1,3} = 1/2 gives weight 0 for ℓ + r odd. Anchors carry 0 < C.
+  - S2-P12 Lemma 2.19's proof omits the geodesic prefix property (written out in S2.md).
+  - S2-P13 Appendix A formulas correct; D_n in (A.3) lacks the cone constraint; [Sto67] needs a sublattice sentence;
+    [GHS20, Lemma 3.13] locality true for unbounded steps (+1 sentence); Rosenthal → Marcinkiewicz–Zygmund + Doob,
+    [DZ10] → Hoeffding on a truncated alphabet, LLT → pigeonhole + deterministic path: re-routes keeping statements.
+  - S2-Q1 "no sink and no source" of M_{−∞,∞} (L929) is never proved (true a.s. from (2.10)); graph node.
 

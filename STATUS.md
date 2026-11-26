@@ -33,8 +33,14 @@ SEALED_THIS_TURN: 0
   `LocalMap` = compatible ball-class sequences with DLQG1 `localClassTopology`; Busemann predicate deterministic.
   Open Q1–Q8 (§11): Q1, Q3, Q4, Q5, Q7, Q8 AUTO candidates after a fresh carrier audit; Q2 FYI in the M2 packet; Q6 → spike C.
   Note for spike C/Prop 4.1: Lemma 2.14 as a law identity on LocalMap must be transported to submaps (M_0^L, M_0^R).
-- 2026-11-26: S2 source audit §§2.2–2.3 + App. A (brief `briefs/S2-source-audit.md`, Sonnet) — running.
-- 2026-11-26: S3 source audit §3 + App. B + BG25 §4 + refute-check of spike B Parts I–IV (brief `briefs/S3-source-audit.md`) — running.
+- 2026-11-26: S2 DONE (`review/source-audit/S2.md`): T4 P13 Q3 F0; E-cand-2, E-cand-3 confirmed; Lemma 2.19 checked on all
+  13,373 maps ≤ 8 edges; premise of Def 2.17/Lemma 2.19 = positive total weight (S2-P10); Appendix A elementary re-routes
+  (S2-P13). New `tools/ref/geodesic.py`.
+- 2026-11-26: S3 DONE (`review/source-audit/S3.md`): T2 P11 Q4 F0; every BG25 §4 step holds for general faces; extras
+  needed beyond the change list: S3-P9 (Lemma 3.10 general s in Lemma 4.9), S3-P7 (|ρ|<1 in Lemma 3.11), S3-P3/P4 (R̂
+  domination coupling, L̂ → ∞). Spike-B Parts I–IV: 15 ACCEPT, 4 ACCEPT-WITH-FIX, 0 REJECT. Lemma 3.11 consumed only by
+  the literal Lemma 3.12 route → off the critical path (M10). New `tools/ref/quadrant.py`.
+- 2026-11-26: S4 source audit §4 + BG25 §5 (brief `briefs/S4-source-audit.md`) — running.
 - Queued: carrier audit (fresh), spike C (App. A local limit, Lemma 2.14 and its transport to submaps, Prop 4.1),
   spike A′ (Thm 2.5 peeling), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.

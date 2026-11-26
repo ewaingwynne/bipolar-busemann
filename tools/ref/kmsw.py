@@ -1090,6 +1090,15 @@ def selftest(argv=()):
     for ln in reversal_tests(tables, nmax):
         report(True, ln)
 
+    section("(g) S2 additions (tools/ref/geodesic.py): Lemma 2.19, Lemma 2.18, Lemma A.1, Def 2.9 embedding, Lemma 2.13 windows")
+    import os
+    sys.modules.setdefault("kmsw", sys.modules[__name__])      # geodesic.py imports kmsw: reuse this module object
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:                                  # python3 -I removes the script directory from sys.path
+        sys.path.insert(0, here)
+    import geodesic
+    ok = geodesic.run_checks(tables, nmax, full, report=lambda c, m: None, jobs=jobs) and ok
+
     print("\nSELFTEST " + ("PASSED" if ok else "FAILED"))
     return 0 if ok else 1
 
