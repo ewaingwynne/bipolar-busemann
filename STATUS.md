@@ -56,7 +56,11 @@ SEALED_THIS_TURN: 0
   ball lemma + total ofRooted, localOfRel_unique, guard leftOutHalf a ≤ j, rightPart?, wf_step, no lawOfPartial in
   anchors → cylinder-characterized laws). Carriers accepted modulo F1–F9. AUTO-1..AUTO-12 recorded (ERRATA).
 - 2026-11-26: F0a surface definitions part 1 (finite objects; brief `briefs/F0a-surface-finite.md`) — running.
-- 2026-11-26: spike A′ Thm 2.5 bijection design + Python inverse (brief `briefs/SA2-thm25-design.md`) — running.
+- 2026-11-26: spike A′ DONE (`review/plans/thm25-design.md`, `tools/ref/kmsw_inverse.py` selftest passes): surjectivity by
+  strong induction over one-sided marked maps Q1 with a 3-case local `peel`; planarity via Euler lower bound + DLQG1
+  `eulerChar_le_two_of_isConnected`; face-shape lemma FS; packets K0–K8 ≈ 9k lines. Oracle: inverse∘forward = id on all
+  cone walks n ≤ 8, inverse of the brute-force enumeration n ≤ 5, intrinsic Q-class counts N ≤ 7, negative controls.
+  DLQG1 `PlanarMap.CombinatorialMapEulerBound` (3 modules, 1483 lines) added to the allowed import set.
 - Queued: F0b (infinite maps, LocalMap, conditioned walk via the (3.4) prefix-density predicate + ∃! anchor, §4 objects),
   F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   proof-route spikes C (Prop 2.11, Lemma 2.14, IS-1..IS-5, Prop 4.1) after the packet is out.

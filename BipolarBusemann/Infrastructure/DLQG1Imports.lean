@@ -7,6 +7,7 @@ public import DirectedDistances.DirectedPath.Separator
 public import DirectedDistances.DirectedPath.LongestDistance
 public import DirectedDistances.DirectedPath.Acyclic
 public import DirectedDistances.PlanarMap.CombinatorialMap
+public import DirectedDistances.PlanarMap.CombinatorialMapEulerBound
 public import DirectedDistances.PlanarMap.MirrorMap
 public import DirectedDistances.PlanarMap.GeneralEndpointGeodesic
 public import DirectedDistances.PlanarMap.FiniteBipolarBoundary
