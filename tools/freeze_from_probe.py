@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NS = "BipolarBusemann"
-BANNER = "/-\nDirected distances in spanning-tree-decorated planar maps: a Lean formalization.\n-/\n"
+BANNER = "/-\nBusemann functions for directed distances in bipolar-oriented planar maps: a Lean formalization.\n-/\n"
 DECL = re.compile(r"^(def|theorem|structure|abbrev|instance|inductive) (\S+)")
 
 

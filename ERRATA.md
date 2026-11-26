@@ -28,7 +28,45 @@ ball classes; DLQG1 as a Lake dependency with narrow imports; small generic file
 
 ## AUTO approvals
 
-(none yet)
+Each with two fresh ACCEPT reviews or following an earlier ruling/base convention (CLAUDE.md "Approvals"); the
+author may veto retroactively (they are listed in the M1-M2 packet).
+
+- **AUTO-1 (2026-11-26, carriers Q1).** Steps as `inductive Step | east | face (x y : ℕ)` with `Step.vec` injective and
+  range I (1.6)/(2.1) (a lemma). Reviews: AU-carriers, AU-carriers-2.
+- **AUTO-2 (S1-P4).** Def 2.3 is read with the forced placement and reference orientation of new missing edges
+  (S1 §P4); the Lean state machine `KState` implements it and reproduces `tools/ref/kmsw.py` (Fig. 3 walk, random walks).
+  Reviews: S1 (forced reading, three mutations caught), AU-carriers (Fig. 3 exact), AU-carriers-2.
+- **AUTO-3 (carriers Q3, S3-P5).** The frozen M_{0,∞} is the walk-built map (paper L947–956, Remark 2.12); Def 1.4's
+  geometric description is the second part of Lemma 2.13. x_k are read off the boundary lists of the walk-built map
+  (L986–987), skipping chain vertices without outgoing edges (S1-P8). Cut vertices (Def 3.2) from the eventual boundary
+  lists of the quadrant map (S3-P5).
+- **AUTO-4 (carriers Q4).** Lemma 2.14's "orientation-reversing homeomorphism ϕ" acts on combinatorial maps as the mirror
+  (rotation inverted, orientations kept); every such ϕ induces the same mirror. Not a weakening (AU-carriers Q4).
+- **AUTO-5 (S1-P5, S1-P6).** The Busemann predicate (Def 1.5) is deterministic, takes U : K → ℤ, and requires the XDP
+  values in (1.12) to be finite (LDP may be +∞ in infinite maps). Thm 1.7 and Prop 1.8 (i)–(v) are stated for every
+  measurable X that a.s. satisfies the predicate (BGW26a convention, its AUTO-8).
+- **AUTO-6 (carriers Q6, B1).** Local topology: `LocalMap` = compatible sequences of radius-r stub-ball classes (distance
+  ≤ r, far ends as stubs) with DLQG1 `localClassTopology`; same topology as BG25 Def 3.8 (the ball sequences interleave);
+  rooted at the tail dart of the root edge; Prop 2.11 roots at a uniform EDGE. `LocalMap` contains non-planar points;
+  planarity of limits is stated separately where needed.
+- **AUTO-7 (S1-P1, carriers Q7, Q8).** (1.7) "c < ∞" read as 0 < c ≤ 1, i.e. Σω < ∞ (from (1.5)); `Weights` carries
+  (1.3)–(1.5) as fields with a non-vacuity lemma (triangulation weights ω_{1,2} = ω_{2,1} = 1).
+- **AUTO-8 (carriers Q9).** Thm 1.6 includes that every boundary vertex x_k, k ∈ ℤ, exists (the paper presupposes the
+  enumeration {x_k}_{k∈ℤ}, L372).
+- **AUTO-9 (carriers Q10, AU-carriers-2).** Laws of random infinite rooted maps are stated as probability measures on
+  `LocalMap` characterized by their cylinder probabilities (∃ μ, μ(ball_r = c) = P[walk event]); no `lawOfPartial`, no
+  hidden mass on "undefined".
+- **AUTO-10 (fluctuation-design D1, D3, D4; S3 verdicts).** Re-routes keeping the statements: Lemma 3.12 by the direct
+  route (exact h-transform identities, elementary persistence bound, Doob, truncated fourth moment + Paley–Zygmund), not
+  through Lemma 3.11; Lemma 3.9 via the exact ladder law h(j) = P[a ≤ −j]/ν₁ and Wald (no Wiener–Hopf/Blackwell);
+  Prop 4.1's law statement via the B-comb/B-law identity (no [Ber93]); Lemma 4.9 via Lemma 3.10 with general s (S3-P9);
+  the R̂-domination coupling ν̂_x[b ≥ t] ≤ ν[b ≥ t] for inf R̂ = −∞ (S3-P3/P4). Reviews: S3 (15 ACCEPT, 4 with fixes),
+  S4 (B-law), orchestrator check of Parts I–IV.
+- **AUTO-11 (S2-P13).** Appendix A re-routes keeping the statements: Marcinkiewicz–Zygmund + Doob for Rosenthal,
+  Hoeffding on a truncated alphabet for [DZ10], a pigeonhole + deterministic connecting path (or an LLT) for [Sto67],
+  a deterministic ball-from-window comparison for [GHS20, Lemma 3.13] (decided in spike C).
+- **AUTO-12 (S2-P10).** Def 2.17 and Lemma 2.19 carry the premise of positive total weight (footnote 11, C_{ℓ,r} > 0),
+  not footnote 10 (always true). Literal source premise.
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 

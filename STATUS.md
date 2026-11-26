@@ -52,7 +52,9 @@ SEALED_THIS_TURN: 0
   limit evLimBot; B4 KState.faceTypes for stage maps, faceType only on Mnlr; B5 MAll, MapWM, leftPart? by ∃!-choice;
   B6 KState.wf decidable invariant). New Q9 (Thm 1.6 asserts all x_k exist: faithful), Q10 (prefer laws on Option LocalMap
   over lawOfPartial), Q11.
-- 2026-11-26: fresh delta review AU-carriers-2 (brief `briefs/AU-carriers-2.md`) — running.
+- 2026-11-26: AU-carriers-2 DONE (`review/audits/AU-carriers-2.md`): B2, B4 ACCEPT; B1, B3, B5, B6 ACCEPT-WITH-FIX (F1–F9:
+  ball lemma + total ofRooted, localOfRel_unique, guard leftOutHalf a ≤ j, rightPart?, wf_step, no lawOfPartial in
+  anchors → cylinder-characterized laws). Carriers accepted modulo F1–F9. AUTO-1..AUTO-12 recorded (ERRATA).
 - Queued: spike C (App. A local limit, Lemma 2.14 and its transport to submaps, Prop 4.1),
   spike A′ (Thm 2.5 peeling), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.
