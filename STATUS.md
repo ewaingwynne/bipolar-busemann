@@ -67,7 +67,13 @@ SEALED_THIS_TURN: 0
   Window checks: lr rules, x_k, τ_k (Lemma 4.3), cut vertices (Lemma 3.8), first bead, (3.4) sums to 1 (triangulations).
   For the audit: lawMnRootedBall sums over labelled reps (prefer class-level); evLim-level forms untested; snapshot
   `Carriers.part12.lean`.
-- 2026-11-26: F0c theorem statements (brief `briefs/F0c-surface-statements.md`) — running.
+- 2026-11-26: F0c DONE: candidate `.lake/probes/surface/Surface.lean` (2450 lines; sha256 c9205672…f625 after deleting the
+  unused `lawMnRootedBall`) = 242 definitions + Part-3 support definitions + 35 theorem anchors (thm_1_6, thm_1_7_i..iv,
+  prop_1_8 ×8, thm_2_5, cor_2_6, prop_2_11 ×3, lemma_2_13 ×2, lemma_2_14, lemma_2_15 ×2, lemma_2_18, lemma_2_19 ×2,
+  exists_unique_quadrantLaw, prop_3_3, lemma_3_6, prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12);
+  elaborates with exactly 35 sorry warnings and nothing else. Writer's binder table `.lake/probes/surface/ANCHORS.md`
+  (RC-1..RC-20, open questions 1–5).
+- 2026-11-26: pre-approval anchor audit AU-M1-anchors (brief `briefs/AU-M1-anchors.md`) — running. Definitions audit next.
 - 2026-11-26: spike A′ DONE (`review/plans/thm25-design.md`, `tools/ref/kmsw_inverse.py` selftest passes): surjectivity by
   strong induction over one-sided marked maps Q1 with a 3-case local `peel`; planarity via Euler lower bound + DLQG1
   `eulerChar_le_two_of_isConnected`; face-shape lemma FS; packets K0–K8 ≈ 9k lines. Oracle: inverse∘forward = id on all
