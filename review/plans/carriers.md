@@ -1,4 +1,4 @@
-# Spike A: Lean carriers for maps, the KMSW procedure, infinite maps, local topology
+# Spike A: Lean carriers for maps, the KMSW procedure, infinite maps, local topology (Rev 2)
 
 Author: worker SA. Status: design, all key definitions elaborated in untracked probes (deleted; the
 final text is in the code blocks below, excerpted: blank lines dropped, proofs that were elaborated
@@ -9,6 +9,30 @@ used `Probe`); module-system boilerplate (`module`, `public import`, `@[expose] 
 omitted in the listings and was NOT exercised by the probes (they are plain files importing the
 module-system DLQG1 `.olean`s). Probes were run as
 `cd ~/bipolar-busemann && lake env lean .lake/probes/spikeA/<F>.lean`.
+
+## Rev 2 changes (response to `review/audits/AU-carriers.md`)
+
+Rev 2 supersedes Rev 1 where they differ. All listings below are `module` files
+(`module`, `public import`, `@[expose] public section` replaced by `noncomputable section` in the
+probe) that elaborated against the real DLQG1 `.olean`s; the file is longer than the 800-line target
+because the final probe text is kept verbatim (blank lines and routine docstrings dropped).
+
+| audit item | verdict | resolution in Rev 2 |
+|---|---|---|
+| B1 `LocalMap` | REJECT | `LocalMap := {c : ℕ → BallClass // ∀ r, RestrictRel r (c r) (c (r+1))}`: no `none` inside; `RestrictRel` is a RELATION (`x` is the radius-`r` ball of some representative of `y`), so no `Quotient.lift` obligation sits in a definition; `hcompat` is the theorem `LocalMap.compat` (uses `ballCls_iso`, `cls_eq_iff`, both `sorry` theorems in the probe); DLQG1 `tendsto_iff_localCylinder` and `measurable_to_localClass_iff` instantiate (elaborated). `RFMap`, `RFIso` (refl/symm/trans proved), `rfSetoid.iseqv` (proved), `Countable BallClass` (proved), `Reach`, `Keep`, `ballOn` (rotation bijection proved) and `ballCls` are concrete. Extraction `ballOfHalf`, `ballOfPlane : Option LocalMap` through the generic `localOfRel`; `none` = not locally finite, no value. Root = TAIL dart `2 * lamId …` of the root edge; finite maps `LocalMap.ofRooted`; partial laws `lawOfPartial`. |
+| B2 `xWest` | blocker | `xWest ξ a i := if h : ∃ t, WestOut t ∧ Nat.count WestOut t = i then westVtx h.choose else none`: `none` exactly when fewer than `i+1` vertices (characterised by `xWest_eq_some_iff`, sorry theorem). Thm 1.6 for all `k`: `Thm16 X ξ := ∃ u, HasBoundarySeq ξ 0 u ∧ BusemannExists …`, i.e. `∀ k, xk ξ 0 k = some (u k)`; for `k ≤ 0` this asserts that `WestOut` is infinite (a.s. lemma: chain vertices with an edge, S1-Q5). |
+| B3 leftmost/rightmost | blocker | rule in `KState.isLeftOut/isRightOut`: present outgoing dart `d` is leftmost iff `d` lies on `outerCycle` (outer corner on its left) OR its left neighbour `α(φ⁻¹ d)` is `d` itself, missing, or incoming. NOTHING is skipped. Unique at every vertex of 400 random walks × 31 prefixes and on Fig. 3; at vertices 3, 9 of Fig. 3: leftmost edges 10, 15, rightmost 5, 13 (Lean and Python agree). Independent Python reference `lr_ref.py` (listing in §4) agrees with Lean on 12 seeds (checksum), and on 300 random CONE maps the leftmost (rightmost) path from the source equals `UL` (`LR`). Whole plane: double limit `leftOutPlane` (`evLimBot` over `a`, `evLim` over `k`), numerically stable in `(a,k)` on 4 seeds; monotonicity lemma `glue_mono` stated (sorry). |
+| B4 `faceType` | blocker | `faceType`/`faceCount`/`weightRep` are documented and used ONLY on maps without missing edges (`IsBipolar.noMissing`); faces of stage maps use `KState.faceTypes := (|left|, |right|)` which gives `[(1,5),(2,1),(2,1),(2,2),(2,2),(2,1),(2,1),(3,2)]` on Fig. 3 (= the paper's `(y+1,x+1)`; the audit's `(1,5)`, `(2,2)` faces). |
+| B5 universal class, `M^L` | blocker | `MAll := Σ n ℓ r, Mnlr n ℓ r` (countable, `⊤`), `MapWM` (classes with missing edges; countable); `Option MAll` has `⊤`. `IsLeftmostGeodesic`, `IsLeftPart` (relation), `leftPart? : Mnlr → Option MAll` by `∃!`-choice (no default). Lemmas to prove before sealing Lemma 2.19: `leftmostGeodesic_exists_unique`, `leftPart_isSome` (both stated, sorry), plus `DIso.faceSucc_comm`, class-level invariance of `IsLeftPart`, and `geodLen?` is `some`. |
+| B6 `KState` junk | blocker | `KState.wf : Bool` (decidable well-formedness: `UL ≠ []`, ids `< |E|`, endpoints `< nv`, present/missing flags per list, cycles nodup, disjoint, of total length `2|E|`, all darts `< 2|E|`) holds on 300 random 25-step walks and all their prefixes (`#eval`); `wf init` and `wf s → wf (s.step ξ)` are the invariant to prove (statement `wf_step`, sorry). `edge`, `active`, `getD`/`headD` are internal and unreachable on `wf` states; every anchor consuming them is stated about `stage`, whose states are reachable. |
+| Q5 infinite `M̊` | fix | `M̊^{L,q}` rooted at the tail dart of the first edge of the geodesic: `localOfRel` with `IsBallAtSub` = `IsBallAt` composed with `IsRestriction` to `SideDarts`; same `Option LocalMap` type (design §5; sub-ball relation not elaborated). |
+| D7 infinite sides | fix | `faceLeftOf/faceRightOf : ℤ → Option ℤ` (double limit), `FaceAdjPlane`, `LeftFacesPlane`, `RightFacesPlane` elaborated (§4). |
+| D10 one-sided stage | fix | `stageN : (ℕ → Step) → ℕ → KState`, `stage ξ a k := stageN (fun i => ξ (a+i+1)) k` (by `rfl`); `ulEntry`, `lrEntryN`, `edgeEnd`, `leftBdyVtx`, `rightBdyVtx`, `CutVertex` elaborated. |
+| D2/Q8 | fix | obligations recorded: `IsProbabilityMeasure W.nu` (needs `∑ω<∞`, proved by the auditor), triangulation non-vacuity lemma, `Weights.dual` fields (proved in Rev 1; `sorry` in the Rev 2 listing only to save space). |
+| Q2 | fix | `DIso.outer` compares FACES (`M'.IsOuter (e M.outer)`), so the marked dart is irrelevant; `DIso.faceSucc_comm` is the lemma for `symm`. |
+| Q6 root | fix | roots are TAIL darts (`ofRooted`, `ballOfHalf`, `ballOfPlane`); Prop 2.11 uses a uniform edge rooted at its tail dart. |
+| smaller | fix | `HalfPlane` is `@[expose]` with own `Quiver`; `u` in Thm 1.6 via `HasBoundarySeq` (no `getD`); Prop 2.11 is stated as `∀ ℓ r n, (c₁,c₂,α bound for them) → Tendsto …` plus the identification of the limit. |
+| D1, D9, Q1, Q3, Q4, Q7 | ACCEPT | unchanged. |
 
 ## 0. Decisions in one table
 
@@ -21,13 +45,13 @@ module-system DLQG1 `.olean`s). Probes were run as
 | D5 | KMSW procedure | list-based state machine `KState`, one total function `KState.step`, matches `tools/ref/kmsw.py` on all tested walks; the map is read off RELATIONALLY (`KIso`, `KReps`), so no definition needs a proof obligation | def anchors (state, step, `KIso`) |
 | D6 | infinite maps | no infinite map structure. Edge/vertex ids persist along the run, so `M_{a,∞}` (a finite) is a quiver on ℕ ids with arrows ℕ (`HalfPlane`); `M_{-∞,∞}` has edges `ℤ`, faces `{j : ξ j ≠ east}`, vertices `Quot Glue` of `ℤ × Bool`; rotation/leftmost/boundaries are eventual limits (`evLim : Option`) | def anchors |
 | D7 | sides of a path | combinatorial dual reachability (`LeftFaces`/`RightFaces`) avoiding path edges and the external face; submaps by the relation `IsRestriction` (first-return rotation) | def anchors, risky |
-| D8 | local topology | `LocalMap := {c : ℕ → Option BallClass // compat}`; topology = DLQG1 `localClassTopology`; `BallClass` = iso classes of finite rooted flagged rotation systems; `none` = ball not finite | def anchors |
+| D8 | local topology | `LocalMap := {c : ℕ → BallClass // ∀ r, RestrictRel r (c r) (c (r+1))}` (Rev 2: no `none` inside); topology = DLQG1 `localClassTopology`; `BallClass` = iso classes of finite rooted flagged rotation systems (stub balls, tail-dart root); extraction `Option LocalMap` | def anchors |
 | D9 | distances | DLQG1 `ldp : WithBot ℕ∞`, `sdp : ℕ∞` on a `Quiver`; Busemann predicate deterministic with finiteness (`XDPKind.fin?`) | def anchors |
 | D10 | quadrant map | `stage` of a one-sided step sequence `ℕ → Step`; cut vertices and the first bead from eventual boundary lists | def anchors |
 
 Principle used everywhere: a carrier is either a total function with no junk branch, or an
 `Option`/relation whose domain predicate IS the paper's side condition (e.g. "the radius-r ball is a
-finite map"). No `if h then … else default` appears in a source-facing definition.
+finite map"). Choice-based extractions (`if h : ∃! … then some h.choose else none`) return `none`, never a default value.
 
 ## 1. Weights, steps, walk laws (design question 1)
 
@@ -46,61 +70,7 @@ Choice `ω : ℕ+ → ℕ+ → ℝ≥0` keeps the paper's indices `a,b ≥ 1`; `
 `nuDual := ν.map Step.swap` is (2.13). Deviation from the paper: none; one convention: ν is a
 `Measure` (sum of Diracs) rather than a `PMF`, so no proof is needed inside the definition.
 
-Probe A1 (compiled, no errors; two linter warnings):
-
-```lean
-inductive Step
-  | east                    -- (1,-1)
-  | face (x y : ℕ)          -- (-x, y)
-  deriving DecidableEq
-instance : MeasurableSpace Step := ⊤
-instance : MeasurableSingletonClass Step := ⟨fun _ => trivial⟩
-instance : DiscreteMeasurableSpace Step := ⟨fun _ => trivial⟩
-def Step.vec : Step → ℤ × ℤ
-  | .east => (1, -1)
-  | .face x y => (-(x : ℤ), (y : ℤ))
-theorem Step.vec_injective : Function.Injective Step.vec := by
-  intro s t h
-  cases s <;> cases t <;> simp [Step.vec, Prod.ext_iff] at h ⊢ <;> omega
-theorem Step.range_vec : Set.range Step.vec =
-    {v : ℤ × ℤ | v = (1, -1) ∨ (v.1 ≤ 0 ∧ 0 ≤ v.2)} := by
-  ext v; constructor
-  · rintro ⟨s, rfl⟩; cases s <;> simp [Step.vec]
-  · rintro (rfl | ⟨h1, h2⟩)
-    · exact ⟨.east, rfl⟩
-    · exact ⟨.face (-v.1).toNat v.2.toNat, by simp [Step.vec, Prod.ext_iff]; omega⟩
-structure Weights where
-  ω : ℕ+ → ℕ+ → ℝ≥0
-  η : ℝ
-  η_pos : 0 < η
-  nonDiag : ∃ a b, a ≠ b ∧ ω a b ≠ 0
-  sum_left : ∑' p : ℕ+ × ℕ+, (((p.1 : ℕ) - 1 : ℕ) : ℝ≥0∞) * (ω p.1 p.2 : ℝ≥0∞) = 1
-  sum_right : ∑' p : ℕ+ × ℕ+, (((p.2 : ℕ) - 1 : ℕ) : ℝ≥0∞) * (ω p.1 p.2 : ℝ≥0∞) = 1
-  moment : ∑' p : ℕ+ × ℕ+,
-      (((p.1 : ℕ) : ℝ≥0∞) ^ (2 + η) + ((p.2 : ℕ) : ℝ≥0∞) ^ (2 + η)) * (ω p.1 p.2 : ℝ≥0∞) < ∞
-namespace Weights
-variable (W : Weights)
-noncomputable def c : ℝ≥0∞ := (1 + ∑' p : ℕ+ × ℕ+, (W.ω p.1 p.2 : ℝ≥0∞))⁻¹
-noncomputable def nuMass : Step → ℝ≥0∞
-  | .east => W.c
-  | .face x y => W.c * (W.ω ⟨y + 1, by omega⟩ ⟨x + 1, by omega⟩ : ℝ≥0∞)
-noncomputable def nu : Measure Step := Measure.sum fun s => W.nuMass s • Measure.dirac s
-def dual : Weights := { ω := fun a b => W.ω b a, η := W.η, η_pos := W.η_pos,
-  nonDiag := _, sum_left := _, sum_right := _, moment := _ }
-def Step.swap : Step → Step
-  | .east => .east
-  | .face x y => .face y x
-noncomputable def nuDual : Measure Step := (W.nu).map Step.swap
-end Weights
-noncomputable def lawℤ (ν : Measure Step) [IsProbabilityMeasure ν] : Measure (ℤ → Step) :=
-  Measure.infinitePi fun _ => ν
-noncomputable def lawℕ (ν : Measure Step) [IsProbabilityMeasure ν] : Measure (ℕ → Step) :=
-  Measure.infinitePi fun _ => ν
-def incr (ξ : ℤ → Step) (m n : ℤ) : ℤ × ℤ :=
-  ∑ k ∈ Finset.Ioc m n, (ξ k).vec
-def Zwalk (ξ : ℤ → Step) (n : ℤ) : ℤ × ℤ :=
-  if 0 ≤ n then incr ξ 0 n else - incr ξ n 0
-```
+Probe A1 (Rev 1, re-elaborated as a module in Rev 2; listing in §3 end).
 
 ## 2. Finite maps (design question 2)
 
@@ -145,149 +115,40 @@ and brute-force enumeration for n ≤ 5) is evidence for the S1-P3 reading; the 
 literal transcription of it. This is an *interpretation of "planar map up to homeomorphism"* and is
 listed as open question Q2.
 
-Probe A2 (compiled; `sorry` only in `iseqv`, `weightRep_iso`, `mirrorRep`):
-
-```lean
-theorem DMap_finite (N : ℕ) : Finite (DirectedMapWithMissing (Fin N)) := by
-  -- injection into Perm × Perm × (Fin N → Bool) × (Fin N → Bool) × Fin N (elaborated)
-  sorry
-/-- Isomorphism of finite directed maps with missing edges (Def 2.1): dart bijection commuting with
-the rotation system, preserving missing flags and edge orientations, and the external face. -/
-structure DIso {N N' : ℕ} (M : DirectedMapWithMissing (Fin N)) (M' : DirectedMapWithMissing (Fin N'))
-    where
-  e : Fin N ≃ Fin N'
-  edgeInv : ∀ d, e (M.edgeInv d) = M'.edgeInv (e d)
-  rot : ∀ d, e (M.rot d) = M'.rot (e d)
-  missing : ∀ d, M.missing d ↔ M'.missing (e d)
-  tail : ∀ d, M.tail d ↔ M'.tail (e d)
-  outer : M'.IsOuter (e M.outer)
-noncomputable def faceType {N : ℕ} (M : DirectedMapWithMissing (Fin N)) (d : Fin N) : ℕ × ℕ :=
-  (Nat.card {e : Fin N // M.toCombinatorialMap.faceSucc.SameCycle d e ∧ ¬ M.tail e},
-   Nat.card {e : Fin N // M.toCombinatorialMap.faceSucc.SameCycle d e ∧ M.tail e})
-noncomputable def faceCount {N : ℕ} (M : DirectedMapWithMissing (Fin N)) (a b : ℕ) : ℕ :=
-  Nat.card {q : CombinatorialMap.FaceQuotient M.toCombinatorialMap //
-    ∃ d, Quotient.mk _ d = q ∧ ¬ M.IsOuter d ∧ faceType M d = (a, b)}
-noncomputable abbrev size {N : ℕ} (M : DirectedMapWithMissing (Fin N)) : ℕ := M.numPresentEdges
-/-- Outer-face dart counts: `ℓ` = #forward darts, `r` = #backward darts on the external face. -/
-noncomputable def leftLen {N : ℕ} (M : DirectedMapWithMissing (Fin N)) : ℕ :=
-  Nat.card {e : Fin N // M.IsOuter e ∧ ¬ M.missing e ∧ M.tail e}
-noncomputable def rightLen {N : ℕ} (M : DirectedMapWithMissing (Fin N)) : ℕ :=
-  Nat.card {e : Fin N // M.IsOuter e ∧ ¬ M.missing e ∧ ¬ M.tail e}
-/-- Vertex of the map (rotation orbit). -/
-abbrev VtxOf {N : ℕ} (M : DirectedMapWithMissing (Fin N)) := CombinatorialMap.VertexQuotient M.toCombinatorialMap
-/-- Bipolar with source and sink on the external face (Def 1.1, S1-P3). -/
-structure IsBipolar {N : ℕ} (M : DirectedMapWithMissing (Fin N)) : Prop where
-  noMissing : ∀ d, ¬ M.missing d
-  planar : M.toCombinatorialMap.IsPlanar
-  acyclic : M.IsAcyclic
-  exists_source : ∃ v : VtxOf M, (¬ ∃ u, M.directedStep u v) ∧ ∀ w, (¬ ∃ u, M.directedStep u w) → w = v
-  exists_sink : ∃ v : VtxOf M, (¬ ∃ u, M.directedStep v u) ∧ ∀ w, (¬ ∃ u, M.directedStep w u) → w = v
-  source_outer : ∀ v : VtxOf M, (¬ ∃ u, M.directedStep u v) →
-    ∃ d, M.IsOuter d ∧ Quotient.mk (Equiv.Perm.SameCycle.setoid M.rot) d = v
-  sink_outer : ∀ v : VtxOf M, (¬ ∃ u, M.directedStep v u) →
-    ∃ d, M.IsOuter d ∧ Quotient.mk (Equiv.Perm.SameCycle.setoid M.rot) d = v
-/-- The set `M_{n,ℓ,r}` of reps: darts `Fin (2n)`. -/
-def IsMnLR (n ℓ r : ℕ) (M : DirectedMapWithMissing (Fin (2 * n))) : Prop :=
-  IsBipolar M ∧ leftLen M = ℓ ∧ rightLen M = r
-def Rep (n ℓ r : ℕ) := {M : DirectedMapWithMissing (Fin (2 * n)) // IsMnLR n ℓ r M}
-def isoSetoid (n ℓ r : ℕ) : Setoid (Rep n ℓ r) where
-  r M M' := Nonempty (DIso M.1 M'.1)
-  iseqv := sorry
-/-- `M_{n,ℓ,r}`: the isomorphism classes (S1 convention 1). -/
-def Mnlr (n ℓ r : ℕ) := Quotient (isoSetoid n ℓ r)
-instance (n ℓ r : ℕ) : Finite (Mnlr n ℓ r) := by
-  have : Finite (DirectedMapWithMissing (Fin (2 * n))) := DMap_finite _
-  have : Finite (Rep n ℓ r) := Subtype.finite
-  exact Quotient.finite _
-instance (n ℓ r : ℕ) : MeasurableSpace (Mnlr n ℓ r) := ⊤
-/-- (1.2): `∏_{a,b} ω_{a,b}^{f_{a,b}(m)}` literally (finprod; `0^0 = 1`). -/
-noncomputable def weightRep (ω : ℕ+ → ℕ+ → ℝ≥0) {N : ℕ} (M : DirectedMapWithMissing (Fin N)) : ℝ≥0 :=
-  ∏ᶠ p : ℕ+ × ℕ+, ω p.1 p.2 ^ faceCount M p.1 p.2
-theorem weightRep_iso (ω : ℕ+ → ℕ+ → ℝ≥0) {n ℓ r} (M M' : Rep n ℓ r) (h : isoSetoid n ℓ r M M') :
-    weightRep ω M.1 = weightRep ω M'.1 := sorry
-noncomputable def weight (ω : ℕ+ → ℕ+ → ℝ≥0) {n ℓ r} : Mnlr n ℓ r → ℝ≥0 :=
-  Quotient.lift (fun M => weightRep ω M.1) (fun _ _ h => weightRep_iso ω _ _ h)
-/-- Def 1.3: law of `M_n` (normalization `C_{n,ℓ,r}`; a probability measure iff `0 < C < ∞`). -/
-noncomputable def lawMn (ω : ℕ+ → ℕ+ → ℝ≥0) (n ℓ r : ℕ) : MeasureTheory.Measure (Mnlr n ℓ r) :=
-  (∑' m : Mnlr n ℓ r, (weight ω m : ℝ≥0∞))⁻¹ • MeasureTheory.Measure.sum fun m : Mnlr n ℓ r => (weight ω m : ℝ≥0∞) • MeasureTheory.Measure.dirac m
-/-- `M_{ℓ,r}` (Def 2.17): all sizes. -/
-def MLR (ℓ r : ℕ) := Σ n : ℕ, Mnlr n ℓ r
-instance (ℓ r : ℕ) : Countable (MLR ℓ r) := by
-  have : ∀ n, Finite (Mnlr n ℓ r) := inferInstance
-  unfold MLR; infer_instance
-instance (ℓ r : ℕ) : MeasurableSpace (MLR ℓ r) := ⊤
-noncomputable def weightLR (ω : ℕ+ → ℕ+ → ℝ≥0) {ℓ r} : MLR ℓ r → ℝ≥0∞ := fun m => (weight ω m.2 : ℝ≥0∞)
-/-- Def 2.17 with `c^{s(m)}`. -/
-noncomputable def lawMLR (ω : ℕ+ → ℕ+ → ℝ≥0) (c : ℝ≥0∞) (ℓ r : ℕ) : MeasureTheory.Measure (MLR ℓ r) :=
-  (∑' m : MLR ℓ r, c ^ m.1 * weightLR ω m)⁻¹ •
-    MeasureTheory.Measure.sum fun m : MLR ℓ r => (c ^ m.1 * weightLR ω m) • MeasureTheory.Measure.dirac m
-/-- mirror on reps -/
-def mirrorRep {n ℓ r} (M : Rep n ℓ r) : Rep n r ℓ := sorry
-```
+The finite carrier code is in §5 (listing `FIN`).
 
 ## 3. KMSW procedure (design question 3)
 
-State `KState` = `E : List ERec` (tail vertex id, head vertex id, missing flag; the orientation
-west to east is the reference orientation of S1-P4, kept also for missing edges), `nv`, the four
-boundary lists `UL UR LR LL` (edge ids listed in direction of orientation; `UL` ends with the active
-edge), and `faces : List (right boundary edges × left boundary edges)`. Edge ids and vertex ids are
-creation counters, never reused or merged; edge `λ_j` of step `j` is `UL.getLast` after step `j`.
+Unchanged in substance from Rev 1 (state record, `stepEast`, `stepFace` with the S1-P4 placement,
+`outerCycle`/`faceCycle`/`phi?`, relational `KIso`/`KReps`; matches `tools/ref/kmsw.py` on Fig. 3, two
+hand walks and 40 random walks, edge by edge including `phi`). Rev 2 adds:
+* `phiInv?` and `faceTypes` (B4), `wf` (B6), `presentFwd`, `dartVtx`, `leftNb`, `rightNb`,
+  `isLeftOut`, `isRightOut`, `outDarts`, `leftOut`, `rightOut`, `uniqueOK` (B3);
+* `stageN` (one-sided) and `stage` (D10).
+**Fencing (B6).** `step` is total, but `edge`/`active`/`getD`/`headD` defaults are reached only on
+states violating `wf`. The anchored objects are the `stage`s, all reachable; the fencing lemma is
+`wf_step` (below): `wf init = true`, `wf s = true → wf (s.step t) = true`. Its proof is the
+`Wf` induction of Rev 1 (cycles partition the darts: each step replaces the outer cycle and adds one
+face cycle). Hence `phi?` is a bijection of `{d < 2|E|}` on reachable states and `KState.cls?`
+(internal) is total.
+**Induction plan** for planarity/acyclicity/Lemmas 2.7, 2.8: as in Rev 1 (Euler: each step changes
+`V - E + F` by 0; acyclicity by a boundary-position potential; 2.7 and 2.8 by induction on `KState`).
 
-`stepEast` is Def 2.3(1): (a) the first element of `UR` (the missing edge east of `λ_{j-1}`) becomes
-`λ_j`, flag cleared, appended to `UL`; (b) a new edge from the terminal vertex of `λ_{j-1}`, appended
-to `UL` and `LR`. `stepFace x y` is Def 2.3(2) with the S1-P4 placement: `sU = min (#UL-1) x` edges
-west of `λ_{j-1}` are used (`consumed`), `m = x - sU` new missing edges form a chain ending at the old
-initial vertex of the westernmost used edge and are prepended to `LL`; the new face has right
-boundary `newLL ++ consumed` and left boundary `λ_j :: newMissing` where the `y` new missing edges are
-prepended to `UR`; `UL` is truncated to the part west of the used edges and `λ_j` appended. The face
-type is `(y+1, x+1)`: `y+1` edges on the left boundary, `x+1` on the right (`sU+1+m = x+1`).
-
-**Reading the map off the state.** The dart permutation is `phi? s d`: the successor of `d` on the
-cycle containing it among `outerCycle` (`fwd UL ++ fwd UR ++ bwd (rev LR) ++ bwd (rev LL)`) and the
-cycles `faceCycle` of the recorded faces (`fwd right ++ bwd (rev left)`); darts are `2e` (forward) and
-`2e+1`. This is exactly the update rule of `tools/ref/kmsw.py` (overwrite the outer cycle and the new
-face cycle). `phi?` is `Option`-valued so that no junk is invented; the invariant `Wf s` (the
-cycles partition all darts, are nodup) makes it a bijection and is proved by induction (below). The
-abstract map is attached relationally: `KIso s M` for `M : DirectedMapWithMissing (Fin N)` says the
-dart bijection `Fin N ≃ {d < 2|E|}` commutes with `edgeInv` (xor 1), sends `faceSucc` to `phi?`,
-and matches missing, tail (`2e` and present), and the outer dart lies in `outerCycle`. `KReps s c`
-says `s` represents the class `c`. Because `KIso` is a relation, Thm 2.5 and Cor 2.6 are stated with
-no proof inside a definition (anchors stay free of `sorry` in definition bodies). For map-valued
-random variables the class is extracted by `Option`-valued choice (`KState.cls?`, internal).
-
-**Verification against the reference model** (probe A3): Fig. 3 walk gives sizes
-`(#LL,#LR,#UL,#UR) = (4,2,3,4)`, 22 edges, 15 vertices as in `kmsw.py demo`; two hand walks with
-`x > #UL-1` and `y > 0`, and 40 pseudo-random walks of 14 steps (an LCG over a 12-letter alphabet
-with coordinates ≤ 4) were compared with the Python model on `E` (tail, head, flag), `UL, UR, LR, LL`
-and `phi` on every dart: **0 mismatches**.
-
-**Induction plan (sketch only).**
-(i) `Wf` invariant: `outerCycle` and the face cycles are pairwise disjoint, nodup, cover `{d < 2|E|}`;
-each step replaces the outer cycle by a new one and adds one face cycle (a rotation of consumed
-darts), a list identity. (ii) Euler: for the map read off by `KIso`, `V - E + F = 2` with `V = nv`
-minus unattached vertices (none: every vertex id is an endpoint of an edge, even missing ones),
-`E = |E|`, `F = 1 + |faces|`; each step adds either (1)(b): 1 edge + 1 vertex (`ΔV-ΔE=0`,
-`ΔF=0`) or (1)(a): nothing, or (2): `x-s` chain edges + vertices, `1+y` edges and `y` vertices,
-`ΔF=1` (so `ΔV-ΔE+ΔF=0`). Connectedness: every new edge is attached to an existing vertex. (iii)
-Acyclicity: every directed (present) edge points from an older vertex to a newer one or inside the
-same step from `sf` to `T`; the S1 evidence is `check_stage`, "acyclic including missing edges";
-formal: a potential function `pos : vertex id → ℤ` (position along the boundary chain) strictly
-increasing along present edges, or induction using Lemma 2.7(4). (iv) Lemma 2.7(1)-(4) and 2.8 are
-induction statements on `KState` (`lemma27_UL` and `lemma28_init` below elaborate with `sorry`).
-
-Probe A3 (kernel of the listing; compiled, outputs compared with Python as stated above):
+Listing `KM` (steps, `KState`, `stageN`, `stage`, `faceTypes`, `wf`, leftmost/rightmost rule):
 
 ```lean
-/-- An edge record: tail vertex id, head vertex id (reference orientation west to east), missing flag. -/
+inductive Step
+  | east
+  | face (x y : ℕ)
+  deriving DecidableEq, Repr
+def Step.vec : Step → ℤ × ℤ
+  | .east => (1, -1)
+  | .face x y => (-(x : ℤ), (y : ℤ))
 structure ERec where
   tail : ℕ
   head : ℕ
   missing : Bool
   deriving DecidableEq, Repr
-/-- State of the KMSW procedure (Def 2.3): `UL` ends with the active edge; boundary lists are
-listed west to east (in the direction of the orientation).  `faces` records, for each non-external
-face, its right boundary edges (west to east; new missing lower-left edges first) and its left
-boundary edges (`λ_j` first, then the new missing edges). -/
 structure KState where
   E : List ERec
   nv : ℕ
@@ -298,7 +159,6 @@ structure KState where
   faces : List (List ℕ × List ℕ)
   deriving Repr
 namespace KState
-/-- `(m_0, λ_0)`: one edge `0 → 1`. -/
 def init : KState where
   E := [⟨0, 1, false⟩]
   nv := 2
@@ -308,33 +168,28 @@ def init : KState where
   LL := []
   faces := []
 def edge (s : KState) (e : ℕ) : ERec := s.E.getD e ⟨0, 0, false⟩
-/-- the active edge `λ_j` (last edge of the upper-left boundary) -/
 def active (s : KState) : ℕ := s.UL.getLast?.getD 0
-/-- Step case (1) of Def 2.3: `(1,-1)`. -/
 def stepEast (s : KState) : KState :=
   match s.UR with
-  | e :: UR' =>   -- (1)(a): the missing edge east of λ_{j-1} becomes λ_j
+  | e :: UR' =>
     { s with E := s.E.set e { s.edge e with missing := false }, UL := s.UL ++ [e], UR := UR' }
-  | [] =>         -- (1)(b): new edge hanging off the terminal vertex of λ_{j-1}
+  | [] =>
     let e := s.E.length
     { s with E := s.E ++ [⟨(s.edge s.active).head, s.nv, false⟩], nv := s.nv + 1,
              UL := s.UL ++ [e], LR := s.LR ++ [e] }
-/-- Step case (2) of Def 2.3: `(-x, y)`, with the S1-P4 placement of the new missing edges. -/
 def stepFace (s : KState) (x y : ℕ) : KState :=
   let k := s.UL.length
-  let sU := min (k - 1) x                       -- number of UL edges west of λ_{j-1} that are used
-  let m := x - sU                               -- number of new missing lower-left edges
-  let consumed := s.UL.drop (k - 1 - sU)        -- λ_{j-1} and the sU edges west of it
-  let told := (s.edge s.active).head            -- terminal vertex of λ_{j-1}
-  let uOld := (s.edge (consumed.headD 0)).tail  -- initial vertex of the westernmost used edge
-  -- vertices of the lower-left chain, west to east: nv, …, nv+m-1, uOld
+  let sU := min (k - 1) x
+  let m := x - sU
+  let consumed := s.UL.drop (k - 1 - sU)
+  let told := (s.edge s.active).head
+  let uOld := (s.edge (consumed.headD 0)).tail
   let chain : List ℕ := (List.range m).map (s.nv + ·) ++ [uOld]
   let nE := s.E.length
   let nEdges : List ℕ := (List.range m).map (nE + ·)
   let nRecs : List ERec := (List.range m).map fun i => ⟨chain.getD i 0, chain.getD (i + 1) 0, true⟩
-  let sf := chain.headD 0                       -- source of the new face
+  let sf := chain.headD 0
   let nv1 := s.nv + m
-  -- left boundary vertices: sf, y new vertices, told
   let ls : List ℕ := [sf] ++ (List.range y).map (nv1 + ·) ++ [told]
   let lam := nE + m
   let lamRec : ERec := ⟨ls.getD 0 0, ls.getD 1 0, false⟩
@@ -350,272 +205,690 @@ def stepFace (s : KState) (x y : ℕ) : KState :=
 def step (s : KState) : Step → KState
   | .east => s.stepEast
   | .face x y => s.stepFace x y
-/-- Outer face cycle of darts (Def 2.2 / S1 convention 2). -/
 def outerCycle (s : KState) : List ℕ :=
   s.UL.map (2 * ·) ++ s.UR.map (2 * ·) ++ (s.LR.reverse.map (2 * · + 1)) ++ (s.LL.reverse.map (2 * · + 1))
-/-- Cycle of darts of the `i`-th inner face. -/
 def faceCycle (rl : List ℕ × List ℕ) : List ℕ :=
   rl.1.map (2 * ·) ++ (rl.2.reverse.map (2 * · + 1))
 def cycles (s : KState) : List (List ℕ) := s.outerCycle :: s.faces.map faceCycle
-/-- Face successor on darts: next dart on the cycle containing `d` (no junk branch needed once the
-invariant `d ∈ some cycle` holds; stated as an `Option`). -/
 def phi? (s : KState) (d : ℕ) : Option ℕ :=
   (s.cycles.find? (fun c => d ∈ c)).bind (fun c => (c.drop ((c.idxOf d + 1) % c.length)).head?)
-def sizes (s : KState) : ℕ × ℕ × ℕ × ℕ := (s.LL.length, s.LR.length, s.UL.length, s.UR.length)
+def phiInv? (s : KState) (d : ℕ) : Option ℕ :=
+  (s.cycles.find? (fun c => d ∈ c)).bind (fun c => (c.drop ((c.idxOf d + c.length - 1) % c.length)).head?)
+/-- Paper type `(y+1, x+1)` of the `i`-th recorded face = (#left edges, #right edges), counting
+missing edges with the reference orientation (S1-P4); this, not the carrier `faceType`, is the face
+type of a stage map with missing edges. -/
+def faceTypes (s : KState) : List (ℕ × ℕ) := s.faces.map fun rl => (rl.2.length, rl.1.length)
+/-! ### Well-formedness (B6) -/
+/-- Decidable well-formedness: every edge id in the lists is `< |E|`, endpoints `< nv`, `UL` is
+non-empty and ends with the active edge, `UL ∪ LR` edges are present, `UR ∪ LL` edges missing, and
+the cycles are nodup, pairwise disjoint and cover exactly the darts `< 2|E|`. -/
+def wf (s : KState) : Bool :=
+  let nd := s.E.length
+  let all := s.cycles.flatten
+  decide (s.UL ≠ []) &&
+  (s.UL ++ s.UR ++ s.LR ++ s.LL).all (· < nd) &&
+  s.E.all (fun e => decide (e.tail < s.nv ∧ e.head < s.nv)) &&
+  s.UL.all (fun e => !(s.edge e).missing) && s.LR.all (fun e => !(s.edge e).missing) &&
+  s.UR.all (fun e => (s.edge e).missing) && s.LL.all (fun e => (s.edge e).missing) &&
+  decide all.Nodup && decide (all.length = 2 * nd) && all.all (· < 2 * nd)
 end KState
 def runSteps (l : List Step) : KState := l.foldl KState.step KState.init
+/-- one-sided run (D10 refactor): state after the first `k` steps of `ζ : ℕ → Step`
+(`ζ i` is the `(i+1)`-st increment). -/
+def stageN (ζ : ℕ → Step) : ℕ → KState
+  | 0 => KState.init
+  | k + 1 => (stageN ζ k).step (ζ k)
+def stage (ξ : ℤ → Step) (a : ℤ) (k : ℕ) : KState := stageN (fun i => ξ (a + i + 1)) k
+namespace KState
+def presentFwd (s : KState) (d : ℕ) : Bool :=
+  d % 2 == 0 && (s.E[d / 2]?.map ERec.missing == some false)
+def dartVtx (s : KState) (d : ℕ) : Option ℕ :=
+  (s.E[d / 2]?).map fun e => if d % 2 == 0 then e.tail else e.head
+def leftNb (s : KState) (d : ℕ) : Option ℕ := (s.phiInv? d).map (· ^^^ 1)
+def rightNb (s : KState) (d : ℕ) : Option ℕ := s.phi? (d ^^^ 1)
+/-- B3 rule: a present outgoing dart is leftmost iff the dart next to it on the left is NOT a
+present outgoing dart.  Incoming present, MISSING, and the outer-face corner all count as extremal:
+nothing is skipped. -/
+def isLeftOut (s : KState) (d : ℕ) : Bool :=
+  s.presentFwd d && (d ∈ s.outerCycle ||
+    match s.leftNb d with | some n => n == d || !(s.presentFwd n) | none => true)
+def isRightOut (s : KState) (d : ℕ) : Bool :=
+  s.presentFwd d && ((d ^^^ 1) ∈ s.outerCycle ||
+    match s.rightNb d with | some n => n == d || !(s.presentFwd n) | none => true)
+def outDarts (s : KState) (v : ℕ) : List ℕ :=
+  (List.range (2 * s.E.length)).filter fun d => s.presentFwd d && s.dartVtx d == some v
+def leftOut (s : KState) (v : ℕ) : Option ℕ :=
+  match (s.outDarts v).filter s.isLeftOut with | [d] => some (d / 2) | _ => none
+def rightOut (s : KState) (v : ℕ) : Option ℕ :=
+  match (s.outDarts v).filter s.isRightOut with | [d] => some (d / 2) | _ => none
+def uniqueOK (s : KState) : Bool :=
+  (List.range s.nv).all fun v => (s.outDarts v).isEmpty ||
+    (((s.outDarts v).filter s.isLeftOut).length == 1 && ((s.outDarts v).filter s.isRightOut).length == 1)
+end KState
+```
+
+Weights (unchanged from Rev 1):
+
+```lean
+noncomputable section
+open MeasureTheory
+structure Weights where
+  ω : ℕ+ → ℕ+ → ℝ≥0
+  η : ℝ
+  η_pos : 0 < η
+  nonDiag : ∃ a b, a ≠ b ∧ ω a b ≠ 0
+  sum_left : ∑' p : ℕ+ × ℕ+, (((p.1 : ℕ) - 1 : ℕ) : ℝ≥0∞) * (ω p.1 p.2 : ℝ≥0∞) = 1
+  sum_right : ∑' p : ℕ+ × ℕ+, (((p.2 : ℕ) - 1 : ℕ) : ℝ≥0∞) * (ω p.1 p.2 : ℝ≥0∞) = 1
+  moment : ∑' p : ℕ+ × ℕ+,
+      (((p.1 : ℕ) : ℝ≥0∞) ^ (2 + η) + ((p.2 : ℕ) : ℝ≥0∞) ^ (2 + η)) * (ω p.1 p.2 : ℝ≥0∞) < ∞
+namespace Weights
+variable (W : Weights)
+def c : ℝ≥0∞ := (1 + ∑' p : ℕ+ × ℕ+, (W.ω p.1 p.2 : ℝ≥0∞))⁻¹
+def nuMass : Step → ℝ≥0∞
+  | .east => W.c
+  | .face x y => W.c * (W.ω ⟨y + 1, by omega⟩ ⟨x + 1, by omega⟩ : ℝ≥0∞)
+def nu : Measure Step := Measure.sum fun s => W.nuMass s • Measure.dirac s
+/-- (2.12); the fields `sum_left`, `sum_right`, `moment` are `Equiv.prodComm` reindexings (Rev 1 probe proved them). -/
+def dual : Weights where
+  ω a b := W.ω b a
+  η := W.η
+  η_pos := W.η_pos
+  nonDiag := by obtain ⟨a, b, h, h'⟩ := W.nonDiag; exact ⟨b, a, h.symm, h'⟩
+  sum_left := sorry
+  sum_right := sorry
+  moment := sorry
+end Weights
+def lawZ (ν : Measure Step) [IsProbabilityMeasure ν] : Measure (ℤ → Step) := Measure.infinitePi fun _ => ν
+def lawN (ν : Measure Step) [IsProbabilityMeasure ν] : Measure (ℕ → Step) := Measure.infinitePi fun _ => ν
+def incr (ξ : ℤ → Step) (m n : ℤ) : ℤ × ℤ := ∑ k ∈ Finset.Ioc m n, (ξ k).vec
+def Zwalk (ξ : ℤ → Step) (n : ℤ) : ℤ × ℤ := if 0 ≤ n then incr ξ 0 n else - incr ξ n 0
+end
+```
+
+Busemann predicate and Thm 1.6 shape (Rev 1 plus `Thm16`, B2):
+
+```lean
+noncomputable section
+def XDPKind.fin? {V : Type*} [Quiver V] (X : XDPKind) (a b : V) : Option ℕ := by
+  classical
+  exact match X with
+  | .ldp => if h : ∃ n : ℕ, DirectedDistances.ldp a b = ((n : ℕ∞) : WithBot ℕ∞) then some h.choose else none
+  | .sdp => if h : ∃ n : ℕ, DirectedDistances.sdp a b = (n : ℕ∞) then some h.choose else none
+section
+variable {V : Type*} [Quiver V]
+def Admissible (K : Set ℤ) (u : ℤ → V) (w : ℕ+ → V) : Prop :=
+  Function.Injective w ∧ ∀ k ∈ K, ∀ᶠ j in atTop, Nonempty (Quiver.Path (u k) (w j))
+def IsBusemann (X : XDPKind) (K : Set ℤ) (h0 : (0 : ℤ) ∈ K) (u : ℤ → V) (U : K → ℤ) : Prop :=
+  U ⟨0, h0⟩ = 0 ∧ ∀ w : ℕ+ → V, Admissible K u w → ∀ k k' : K, ∀ᶠ j in atTop,
+    ∃ m n : ℕ, X.fin? (u k') (w j) = some m ∧ X.fin? (u k) (w j) = some n ∧
+      U k' - U k = (m : ℤ) - n
+def BusemannExists (X : XDPKind) (K : Set ℤ) (h0 : (0 : ℤ) ∈ K) (u : ℤ → V) : Prop :=
+  (∃ w, Admissible K u w) ∧ ∃! U : K → ℤ, IsBusemann X K h0 u U
+end
+/-- Thm 1.6 shape: no defaults; for `k ≤ 0` this requires `xWest` to be `some` for every `i`. -/
+def Thm16 (X : XDPKind) (ξ : ℤ → Step) : Prop :=
+  ∃ u : ℤ → HalfPlane ξ 0, HasBoundarySeq ξ 0 u ∧ BusemannExists X Set.univ (Set.mem_univ 0) u
+end
 ```
 
 ## 4. Infinite maps (design question 4)
 
-**Representation.** For `ξ : ℤ → Step` and a start time `a`, `stage ξ a k : KState` is the state after
-steps `ξ (a+1) … ξ (a+k)` (probe A4). Ids persist along the run (never reused, never merged), so a
-vertex or edge of `M_{a,j}` is the same object in `M_{a,j'}`, `j' ≥ j`; the increasing union of
-Def 2.9 needs no quotient. Consequently:
-* `M_{a,∞}` for finite `a` is `HalfPlane ξ a := ℕ` (vertex ids) with `Quiver` arrows
-  `Hom v w := {k // endId ξ a k false = v ∧ endId ξ a k true = w}` (the present edges are exactly
-  `λ_a, λ_{a+1}, …`, S1 convention 9 / paper L953-954). This works for EVERY `ξ` (pointwise, no
-  hypothesis); degenerate walks give vertices of infinite degree, which the quiver does not mind.
-  A directed path is a `Quiver.Path`; `ldp`/`sdp` of DLQG1 apply verbatim.
-* `M_{-∞,∞}`: edges `ℤ` (the paper's own enumeration `λ_n`), faces `{j | ξ j ≠ east}` (face `f_j`
-  created at step `j`; its boundary edge times are eventual limits), vertices
-  `Vtx ξ := Quot (Glue ξ)` over `ℤ × Bool` (endpoint `σ` of `λ_j`), where `Glue` identifies two endpoints that
-  carry the same id in some half-plane build `M_{a,∞}`, `a ≤ min`. Vertices are never merged by later
-  steps (S1 conv 5), so the relation is monotone in `a`; it is NOT used as a characterization (Lemma
-  2.8 is a lemma). `Vtx ξ` carries `Quiver` with arrows `Hom v w := {j // ⟦(j,false)⟧ = v ∧ ⟦(j,true)⟧ = w}`
-  (no `Quot.lift`, so no invariance proof inside a definition).
-* **Rotation, leftmost/rightmost.** Defined from the finite stages by eventual limits, `evLim f :=
-  some c` iff `f k = some c` for all large `k` (else `none`). A leftmost outgoing dart at `v`
-  in the stage-`k` map is the present outgoing dart `d` whose left neighbour in `σ = α∘φ⁻¹`
-  (skipping missing darts) is not an outgoing present dart (S1-Q2: "leftmost non-missing outgoing";
-  at interior vertices it is the unique outgoing dart whose left neighbour is incoming); `leftOut ξ a v :=
-  evLim (k ↦ leftOut at stage k)`, also in `M_{-∞,∞}` by the double limit `a → -∞` then `k → ∞`.
-  The leftmost path from `v` is the iterate; "from `-∞`" uses the reversed construction (swap
-  tail/head, mirror) exactly as in the paper (L330-331). These are `Option`-valued: `none` exactly
-  where the paper's object does not exist; Lemma 2.13 and local finiteness give a.s. totality.
-* Boundaries: `lrEntry ξ a m`, `westVtx ξ a i`, `xEast`, `xWest`, `xk ξ a k : Option ℕ` (probe A4):
-  `x_k` for `k ≥ 1` is the terminal vertex of the `(k-1)`-th lower-right edge (the lists only grow
-  by appending, so entries are eventually constant); `x_{-i}` is the `i`-th vertex, going west along
-  the lower-left chain, that has an outgoing present edge (`Nat.nth`), which is the paper's
-  enumeration (L372-374; P8: chain-internal vertices without edges are skipped). `y_k`, `z_k`:
-  vertices of the leftmost path from `x_0`, `x_{-1}` in `M_{0,∞}` (Q2 reading); `β_n^L, β_n^R, β_n`:
-  leftmost/rightmost paths in `M_{-∞,∞}` as above; M_{0,∞} is `HalfPlane ξ 0`.
-* `M̂_{n,∞}`, `M̂′_{n,∞}` ((4.1), L2148-2168): submaps of `HalfPlane ξ n` cut by `β_n`; defined through
-  the side machinery of §5. Remark 4.0 / Lemma 4.2 (reachability from `λ_n^-`) is the lemma that
-  identifies `M̂` with the set of vertices reachable from `λ_n^-`.
+Representation as in Rev 1: persistent ids, `HalfPlane ξ a` a quiver on ℕ, `Vtx ξ := Quot (Glue ξ)`
+for the whole plane, `evLim` for eventual limits (`evLim_eq_some` proved). Rev 2 changes:
+* **B2** `xWest` via `Nat.count` (listing `INF`); `xk` unchanged for `k ≥ 1`.
+* **B3** Leftmost/rightmost outgoing edge at stage `k`: `KState.leftOut`/`rightOut` (§3); at the
+  vertex that is endpoint `σ` of `λ_j` seen from start `a ≤ j`: `leftOutTime ξ a k j σ`
+  (edge id turned into a TIME by `edgeTime`, so that starts `a ≠ a'` are comparable).
+  Half plane `leftOutHalf := evLim_k`; whole plane `leftOutPlane ξ j σ := evLimBot_a (evLim_k …)`,
+  the order of Def 2.9 (`m_{a,∞}` first, then `a → -∞`); `leftPathPlane` iterates. Numerics (probe
+  `P2t`): on 4 seeds, for `a ∈ {-30,-60,-100}` and `k ∈ {150,250,400}` the leftmost outgoing time at
+  `(0,false)` is the same (`0,1,0,1`), and the rightmost at `(0,false)` and `(5,false)` stabilises
+  likewise; at `(0,true)` there is no outgoing edge in these windows (`none`: the head of `λ_0` has
+  no outgoing edge by time 400, a legitimate `none`, not a defect). A first run with `k` smaller
+  than `j - a` showed `none`, as expected (the edge `λ_j` does not exist yet).
+  **Monotonicity lemma needed** (stated as `glue_mono`): vertex coincidence at start `a`
+  persists for every `a' ≤ a` (vertices never merge, ids of old vertices embed; Lemma 2.7(3));
+  with it the outer limit `a → -∞` is an eventually-constant family, and `leftOutPlane` equals
+  the paper's leftmost edge once `ξ` is in the a.s. event of Lemma 2.13. Two further lemmas:
+  (M1) `leftOut` is constant in `k` once the vertex has left the outer face (degree stabilises:
+  Remark 2.10), (M2) the answer at start `a` equals the answer at start `a'` for `a' ≤ a` as soon as
+  the vertex is interior in `m_{a,k}` (the local rotation is complete and `m_{a,k} ⊂ m_{a',k}`).
+  `β_n^L, β_n^R, β_n` are the iterates (from `-∞`: the reversed construction, swapping tail/head).
+* **D7** plane faces: `faceOfDart`, `faceTime`, `faceSideTime`, `faceLeftOf`, `faceRightOf`
+  (double limit), `FaceAdjPlane`, `LeftFacesPlane`, `RightFacesPlane` for a set `P` of edge
+  times. Lemma 2.13 (second part) then reads `M_{n,∞}`'s faces `= LeftFacesPlane ξ (β_n^L ∪ {n} ∪ β_n^R)`.
+* **D10** quadrant map: `stageN`, `ulEntry`, `lrEntryN`, `edgeEnd`, `leftBdyVtx`, `rightBdyVtx`,
+  `CutVertex` (Def 3.2: on both boundary vertex sequences).
 
-**Where the paper's "separate definition" (L955-956) stands.** The paper equates the walk-built
-`M_{0,∞}` with the geometric Def 1.4 (left of `β_0^L ∪ λ_0 ∪ β_0^R`) via Lemma 2.13. Our frozen
-`M_{0,∞}` is the walk-built one (plan §6); Def 1.4 as a geometric statement is a lemma
-(Lemma 2.13, second part) stated with `LeftFaces`. Open question Q3 asks whether the author wants an
-anchor for the geometric Def 1.4 as well.
+Independent Python reference for B3 (`lr_ref.py`, run as `python3 -I lr_ref.py` from the repo
+root; output `non-unique stages: 0`, `cone maps checked: 300`, and Fig. 3 vertices 3 and 9 give
+leftmost darts 20, 30 (edges 10, 15) and rightmost darts 10, 26 (edges 5, 13)):
 
-**Compared with DLQG1's colimit** (`WholePlaneEdge W := Quotient` on `Σ N, ℕ`, shift transition maps
-`kmswWindowEdgeMapInf`, rotation as a hypothesis structure `WholePlaneRotationHypothesis`): the
-window index and transition maps exist because DLQG1 renumbers edges per window; persistent
-creation ids make them unnecessary here; the half-plane case is a plain quiver on ℕ with no
-quotient, and the whole plane needs one `Quot` on `ℤ × Bool` for vertices only (edges and faces are
-indexed by ℤ). The rotation hypothesis is replaced by `Option`-valued eventual limits, i.e. the
-statement "rotation exists" is the a.s. fact `isSome`, not a hypothesis carried through theorems.
+```python
+import sys; sys.path.insert(0, 'tools/ref'); import kmsw
+def left_right_out(st):
+    D = 2 * len(st.E); phi = st.phi; inv = [0] * D
+    for d, p in enumerate(phi): inv[p] = d
+    outer = set(kmsw.outer_cycle(st.UL, st.UR, st.LR, st.LL))
+    pf = lambda d: d % 2 == 0 and not st.E[d // 2][2]            # present forward dart
+    vt = lambda d: st.E[d // 2][0] if d % 2 == 0 else st.E[d // 2][1]
+    res = {}
+    for v in range(st.nv):
+        outs = [d for d in range(D) if pf(d) and vt(d) == v]
+        if not outs: continue
+        left = lambda d: inv[d] ^ 1; right = lambda d: phi[d ^ 1]  # neighbours at the vertex
+        L = [d for d in outs if d in outer or left(d) == d or not pf(left(d))]
+        R = [d for d in outs if (d ^ 1) in outer or right(d) == d or not pf(right(d))]
+        res[v] = (L, R)
+    return res          # asserted: len(L) == len(R) == 1 on 400 walks x 31 prefixes
+# cone check: for walks with L>=0 throughout and R ending at its minimum, iterating the leftmost
+# (rightmost) outgoing dart from vertex 0 gives exactly st.UL (st.LR): asserted on 300 cone maps.
+```
 
-Probe A4 (compiled; two unused-variable warnings):
+Listing `INF` (infinite maps, boundary vertices, double limits, plane faces, quadrant map):
 
 ```lean
-/-! ## Stage families of a step sequence `ξ : ℤ → Step` (increment `Z(j) - Z(j-1) = ξ j`) -/
-def stage (ξ : ℤ → Step) (a : ℤ) : ℕ → KState
-  | 0 => KState.init
-  | k + 1 => (stage ξ a k).step (ξ (a + k + 1))
+noncomputable section
+def evLim {α : Type*} (f : ℕ → Option α) : Option α := by
+  classical
+  exact if h : ∃ c, ∀ᶠ k in atTop, f k = some c then some h.choose else none
+theorem evLim_eq_some {α : Type*} {f : ℕ → Option α} {c : α} (h : ∀ᶠ k in atTop, f k = some c) :
+    evLim f = some c := by
+  classical
+  have h' : ∃ c, ∀ᶠ k in atTop, f k = some c := ⟨c, h⟩
+  unfold evLim
+  obtain ⟨k, hk1, hk2⟩ := (h'.choose_spec.and h).exists
+  have hc : h'.choose = c := Option.some.inj (hk1.symm.trans hk2)
+  rw [dif_pos h', hc]
+def evLimBot {α : Type*} (g : ℤ → Option α) : Option α := by
+  classical
+  exact if h : ∃ c, ∀ᶠ a in atBot, g a = some c then some h.choose else none
 def lamId (ξ : ℤ → Step) (a : ℤ) (k : ℕ) : ℕ := (stage ξ a k).active
 def endId (ξ : ℤ → Step) (a : ℤ) (k : ℕ) (σ : Bool) : ℕ :=
   let s := stage ξ a k
   let e := s.edge s.active
   if σ then e.head else e.tail
-/-! ### Half-plane map `M_{a,∞}` as a quiver on vertex ids: arrows = the present edges λ_{a+k} -/
-/-- Quiver of present (non-missing) directed edges of `M_{a,∞}`: vertex ids are naturals,
-the arrows from `v` to `w` are the times `k ≥ 0` with `λ_{a+k}` from `v` to `w`. -/
-def HalfPlane (ξ : ℤ → Step) (a : ℤ) := ℕ
+def HalfPlane (_ξ : ℤ → Step) (_a : ℤ) : Type := ℕ
 instance (ξ : ℤ → Step) (a : ℤ) : Quiver (HalfPlane ξ a) where
   Hom v w := {k : ℕ // endId ξ a k false = v ∧ endId ξ a k true = w}
-noncomputable def ldpHP (ξ : ℤ → Step) (a : ℤ) (v w : HalfPlane ξ a) := DirectedDistances.ldp v w
-noncomputable def sdpHP (ξ : ℤ → Step) (a : ℤ) (v w : HalfPlane ξ a) := DirectedDistances.sdp v w
-/-! ### Whole plane: vertices as classes of edge endpoints -/
-/-- Two endpoints `(j,σ), (j',σ')` of whole-plane edges are glued when they coincide in some
-half-plane build `M_{a,∞}` with `a ≤ min j j'` (Def 2.9: increasing union, vertices never merged). -/
 def Glue (ξ : ℤ → Step) (p q : ℤ × Bool) : Prop :=
-  ∃ a : ℤ, a ≤ min p.1 q.1 ∧
-    endId ξ a (p.1 - a).toNat p.2 = endId ξ a (q.1 - a).toNat q.2
-def Vtx (ξ : ℤ → Step) := Quot (Glue ξ)
+  ∃ a : ℤ, a ≤ min p.1 q.1 ∧ endId ξ a (p.1 - a).toNat p.2 = endId ξ a (q.1 - a).toNat q.2
+def Vtx (ξ : ℤ → Step) : Type := Quot (Glue ξ)
 instance (ξ : ℤ → Step) : Quiver (Vtx ξ) where
   Hom v w := {j : ℤ // Quot.mk _ (j, false) = v ∧ Quot.mk _ (j, true) = w}
-/-! ### Eventual limits (pointwise, `Option`-valued; `some` iff the limit exists) -/
-open Filter in
-noncomputable def evLim {α : Type*} (f : ℕ → Option α) : Option α := by
-  classical
-  exact if h : ∃ c, ∀ᶠ k in atTop, f k = some c then some h.choose else none
-/-- `m`-th entry of the lower-right boundary list of the stage-`k` map (lists only grow by append,
-so this is eventually constant iff `LR` is eventually longer than `m`). -/
-noncomputable def lrEntry (ξ : ℤ → Step) (a : ℤ) (m : ℕ) : Option ℕ :=
-  evLim fun k => (stage ξ a k).LR[m]?
-/-- `i`-th vertex going west along the lower-left boundary: `v_0 = tail λ_a`, then tails of the
-lower-left edges from the east (reverse list order). -/
-noncomputable def westVtx (ξ : ℤ → Step) (a : ℤ) (i : ℕ) : Option ℕ :=
+/-! ### Boundary vertices `x_k` (B2: no junk) -/
+def lrEntry (ξ : ℤ → Step) (a : ℤ) (m : ℕ) : Option ℕ := evLim fun k => (stage ξ a k).LR[m]?
+def westVtx (ξ : ℤ → Step) (a : ℤ) (i : ℕ) : Option ℕ :=
   match i with
   | 0 => some (endId ξ a 0 false)
   | i + 1 => (evLim fun k => (stage ξ a k).LL.reverse[i]?).bind fun e =>
       evLim fun k => (stage ξ a k).E[e]?.map ERec.tail
 def HasOut (ξ : ℤ → Step) (a : ℤ) (v : ℕ) : Prop := ∃ k : ℕ, endId ξ a k false = v
-noncomputable def xEast (ξ : ℤ → Step) (a : ℤ) (k : ℕ) : Option ℕ :=
+def xEast (ξ : ℤ → Step) (a : ℤ) (k : ℕ) : Option ℕ :=
   (lrEntry ξ a (k - 1)).bind fun e => evLim fun j => (stage ξ a j).E[e]?.map ERec.head
-noncomputable def xWest (ξ : ℤ → Step) (a : ℤ) (i : ℕ) : Option ℕ := by
-  classical
-  exact (Nat.nth (fun t => ∃ v, westVtx ξ a t = some v ∧ HasOut ξ a v) i : ℕ) |> fun t => westVtx ξ a t
-noncomputable def xk (ξ : ℤ → Step) (a : ℤ) (k : ℤ) : Option ℕ :=
+def WestOut (ξ : ℤ → Step) (a : ℤ) (t : ℕ) : Prop := ∃ v, westVtx ξ a t = some v ∧ HasOut ξ a v
+open scoped Classical in
+/-- `x_{-i}` is the `i`-th (from 0) vertex of `WestOut`; `none` exactly when fewer than `i+1`
+such vertices exist (no `Nat.nth` default: `Nat.count` pins the index). -/
+def xWest (ξ : ℤ → Step) (a : ℤ) (i : ℕ) : Option ℕ := by
+  exact if h : ∃ t, WestOut ξ a t ∧ Nat.count (WestOut ξ a) t = i then westVtx ξ a h.choose else none
+def xk (ξ : ℤ → Step) (a : ℤ) (k : ℤ) : Option ℕ :=
   if 1 ≤ k then xEast ξ a k.toNat else xWest ξ a (-k).toNat
+open scoped Classical in
+/-- characterisation (so that Thm 1.6 for `k ≤ 0` can be stated with `isSome`):
+`xWest ξ a i = some v` iff `v` is the vertex at the `i`-th index of `WestOut`. -/
+theorem xWest_eq_some_iff (ξ : ℤ → Step) (a : ℤ) (i : ℕ) (v : ℕ) :
+    xWest ξ a i = some v ↔
+      ∃ t, WestOut ξ a t ∧ Nat.count (WestOut ξ a) t = i ∧ westVtx ξ a t = some v := by
+  sorry
+/-- Thm 1.6 for the whole sequence, written without defaults. -/
+def HasBoundarySeq (ξ : ℤ → Step) (a : ℤ) (u : ℤ → HalfPlane ξ a) : Prop :=
+  ∀ k, xk ξ a k = some (show ℕ from u k)
+/-! ### Edge times and the double limit `a → -∞`, `k → ∞` (B3) -/
+def edgeTime (ξ : ℤ → Step) (a : ℤ) (k : ℕ) (e : ℕ) : Option ℤ :=
+  ((List.range (k + 1)).find? fun i => lamId ξ a i == e).map fun i => a + i
+/-- leftmost / rightmost outgoing edge, as a time, at the vertex that is endpoint `σ` of `λ_j`,
+seen from the start `a ≤ j` after `k` steps -/
+def leftOutTime (ξ : ℤ → Step) (a : ℤ) (k : ℕ) (j : ℤ) (σ : Bool) : Option ℤ :=
+  ((stage ξ a k).leftOut (endId ξ a (j - a).toNat σ)).bind (edgeTime ξ a k)
+def rightOutTime (ξ : ℤ → Step) (a : ℤ) (k : ℕ) (j : ℤ) (σ : Bool) : Option ℤ :=
+  ((stage ξ a k).rightOut (endId ξ a (j - a).toNat σ)).bind (edgeTime ξ a k)
+def leftOutHalf (ξ : ℤ → Step) (a : ℤ) (j : ℤ) (σ : Bool) : Option ℤ :=
+  evLim fun k => leftOutTime ξ a k j σ
+/-- whole-plane leftmost outgoing edge time at the vertex `[(j,σ)]`:
+inner `k → ∞`, outer `a → -∞` (the order of Def 2.9: `m_{a,∞}` first, then `a → -∞`). -/
+def leftOutPlane (ξ : ℤ → Step) (j : ℤ) (σ : Bool) : Option ℤ :=
+  evLimBot fun a => if a ≤ j then leftOutHalf ξ a j σ else none
+def rightOutPlane (ξ : ℤ → Step) (j : ℤ) (σ : Bool) : Option ℤ :=
+  evLimBot fun a => if a ≤ j then evLim (fun k => rightOutTime ξ a k j σ) else none
+/-- Monotonicity lemma needed for the double limit to be the paper's object (statement only):
+vertex gluing seen at start `a` persists for all earlier starts (vertices are never merged and
+ids of old vertices are embedded). -/
+theorem glue_mono (ξ : ℤ → Step) (a a' : ℤ) (h : a' ≤ a) (j j' : ℤ) (hj : a ≤ j) (hj' : a ≤ j')
+    (σ σ' : Bool) (h0 : endId ξ a (j - a).toNat σ = endId ξ a (j' - a).toNat σ') :
+    endId ξ a' (j - a').toNat σ = endId ξ a' (j' - a').toNat σ' := by
+  sorry
+/-- the infinite leftmost path from `[(j,σ)]` as a sequence of edge times, step by step:
+next vertex = head of the leftmost outgoing edge (`σ = true` endpoint of the edge at that time). -/
+def leftPathPlane (ξ : ℤ → Step) : ℕ → ℤ × Bool → Option ℤ
+  | 0, p => leftOutPlane ξ p.1 p.2
+  | n + 1, p => (leftOutPlane ξ p.1 p.2).bind fun t => leftPathPlane ξ n (t, true)
+/-! ### Faces of the whole plane (D7) -/
+def faceOfDart (s : KState) (d : ℕ) : Option ℕ :=
+  (s.faces.map KState.faceCycle).findIdx? (fun c => d ∈ c) |>.bind fun i => if i < s.faces.length then some i else none
+def faceTime (ξ : ℤ → Step) (a : ℤ) (k : ℕ) (i : ℕ) : Option ℤ :=
+  ((stage ξ a k).faces[i]?.bind fun rl => rl.2.head?).bind (edgeTime ξ a k)
+def faceSideTime (ξ : ℤ → Step) (a : ℤ) (k : ℕ) (t : ℤ) (right : Bool) : Option ℤ :=
+  let s := stage ξ a k
+  (((List.range (k + 1)).find? fun (i : ℕ) => a + (i : ℤ) == t).bind fun (i : ℕ) =>
+    (faceOfDart s (2 * lamId ξ a i + (if right then 1 else 0))).bind (faceTime ξ a k))
+def faceLeftOf (ξ : ℤ → Step) (t : ℤ) : Option ℤ :=
+  evLimBot fun a => if a ≤ t then evLim (fun k => faceSideTime ξ a k t false) else none
+def faceRightOf (ξ : ℤ → Step) (t : ℤ) : Option ℤ :=
+  evLimBot fun a => if a ≤ t then evLim (fun k => faceSideTime ξ a k t true) else none
+def FaceAdjPlane (ξ : ℤ → Step) (P : Set ℤ) (j j' : ℤ) : Prop :=
+  ∃ t, t ∉ P ∧ faceLeftOf ξ t = some j ∧ faceRightOf ξ t = some j'
+def LeftFacesPlane (ξ : ℤ → Step) (P : Set ℤ) : Set ℤ :=
+  {j | ∃ t ∈ P, ∃ j₀, faceLeftOf ξ t = some j₀ ∧
+    Relation.ReflTransGen (fun x y => FaceAdjPlane ξ P x y ∨ FaceAdjPlane ξ P y x) j₀ j}
+def RightFacesPlane (ξ : ℤ → Step) (P : Set ℤ) : Set ℤ :=
+  {j | ∃ t ∈ P, ∃ j₀, faceRightOf ξ t = some j₀ ∧
+    Relation.ReflTransGen (fun x y => FaceAdjPlane ξ P x y ∨ FaceAdjPlane ξ P y x) j₀ j}
+/-! ### Quadrant map (D10): one-sided stages `stageN ζ` -/
+def ulEntry (ζ : ℕ → Step) (i : ℕ) : Option ℕ := evLim fun k => (stageN ζ k).UL[i]?
+def lrEntryN (ζ : ℕ → Step) (i : ℕ) : Option ℕ := evLim fun k => (stageN ζ k).LR[i]?
+def edgeEnd (ζ : ℕ → Step) (e : ℕ) (σ : Bool) : Option ℕ :=
+  evLim fun k => (stageN ζ k).E[e]?.map fun r => if σ then r.head else r.tail
+def leftBdyVtx (ζ : ℕ → Step) : ℕ → Option ℕ
+  | 0 => some 0
+  | i + 1 => (ulEntry ζ i).bind fun e => edgeEnd ζ e true
+def rightBdyVtx (ζ : ℕ → Step) : ℕ → Option ℕ
+  | 0 => some 0
+  | i + 1 => (lrEntryN ζ i).bind fun e => edgeEnd ζ e true
+/-- Def 3.2: `v` lies on both the left and the right boundary -/
+def CutVertex (ζ : ℕ → Step) (v : ℕ) : Prop :=
+  (∃ i, leftBdyVtx ζ i = some v) ∧ ∃ i, rightBdyVtx ζ i = some v
+end
 ```
 
-## 5. Left and right of a path without the Jordan curve theorem (design question 5)
+## 5. Sides of a path, universal class types, geodesics (design question 5; B4, B5)
 
-*Finite maps.* For a simple directed path `P` (a list of tail darts, consecutive darts glued at a
-rotation orbit, distinct vertices; `IsSimplePath`), `LeftFaces M P` is the set of inner faces
-reachable, by crossing edges not in `P` and never passing through the external face, from a face
-immediately to the left of a dart of `P`; `RightFaces` likewise from the right (probe A5). For `P`
-from the source to the sink of a finite bipolar map, `M^L` / `M^R` of Lemma 2.19 are the maps whose
-inner faces are `LeftFaces` / `RightFaces`, with all vertices and edges of `P`: stated by the relation
-`IsRestriction M M' ι` (`M'` has dart set `range ι`, `rot' =` first-return of `rot` to `range ι`, the
-flags restricted) together with `range ι = darts of P ∪ darts bounding LeftFaces` and the external
-face of `M'` containing the reversed darts of `P`. Using a relation avoids constructing a
-permutation by first return in a definition; the class of `M^L` as a random variable is `Option`
-extracted. Needed lemmas, all finite: (S1) `LeftFaces ∪ RightFaces ∪ {outer}` = all faces and the
-two sets are disjoint when `P` joins source to sink (Euler-characteristic / induction on faces);
-(S2) `IsRestriction` has a solution, it is bipolar, planar and its boundary lengths are
-`(|P|, ℓ)`-type data: `M^L` has left boundary `= left boundary of M`, right boundary `P`; (S3)
-cut/glue bijection (Lemma 2.19: `(M^L, M^R) ↔ M` for fixed `|P|`), weights multiply (`f_{a,b}`
-additive over the two sides); (S4) `P` leftmost geodesic ⇒ `M^L` contains no other geodesic
-(Def 2.16 characterization).
+Finite sides (`LeftFaces`, `RightFaces`, `SideDarts`, `IsRestriction`) as in Rev 1. Rev 2:
+* universal class types `MAll := Σ n ℓ r, Mnlr n ℓ r` and `MapWM` (all maps with missing edges,
+  `Σ N, DirectedMapWithMissing (Fin N)` modulo `DIso`), both `Countable` (proved), with `⊤`
+  σ-algebras; bipolar finite pieces (`M^L, M^R`, bead `D`) live in `Option MAll`; `G_k, H_k` and
+  finite pieces with missing edges in `Option MapWM`. Embedding `MAll → MapWM` (forget) is a lemma.
+* `IsSSPath`, `IsXDPGeodesic` (Def 2.16: source-to-sink, extremal length), `IsLeftmostGeodesic`
+  (every geodesic has all its darts in `SideDarts M P false`, the closed right side),
+  `IsRightmostGeodesic`, `IsLeftPart` (relation, via `IsRestriction`), `leftPart?` by `∃!`-choice.
+* **Lemmas required before sealing Lemma 2.19** (statements elaborated with `sorry`):
+  (L1) `leftmostGeodesic_exists_unique`: for every `M : Rep n ℓ r` there is exactly one leftmost
+  geodesic (existence by the left boundary being a source-sink path and finiteness; uniqueness:
+  two leftmost geodesics are weakly right of each other, hence equal as edge sets, hence as
+  lists); (L2) `leftPart_isSome`: the class of `M^L` exists and is unique (uses
+  `IsRestriction` existence/uniqueness up to `DIso`, `DIso.faceSucc_comm`, planarity/bipolarity of the
+  restriction); (L3) `geodLen?` is `some`; (L4) iso invariance of all of the above (so that they
+  descend to `Mnlr`); (L5) cut/glue bijection and weight multiplicativity. With L1-L4,
+  `M^L, M^R : Mnlr n ℓ r → Option MAll` are functions with `some` values; Lemma 2.19 is
+  `IndepFun L R (cond (lawMLR) {m | geodLen m = some h})` for each `h` of positive probability.
+* **Infinite sides (Q5)**: `M̊^{L,q}` is an infinite rooted submap with missing edges, i.e. a
+  point of `LocalMap` (the flags `missing`/`tail` are already in `RFMap`): its radius-`r` ball is
+  the stub ball of the stage map restricted (`IsRestriction`) to `SideDarts` of the geodesic prefix;
+  extraction `localOfRel (fun r c => ∀ᶠ k, IsBallAtSub …)`, root the tail dart of the geodesic's first
+  edge. `G_k, H_k` are finite and live in `Option MapWM`. Not elaborated beyond `IsRestriction`.
 
-*Infinite maps.* On `M_{-∞,∞}` the faces are indexed by `{j | ξ j ≠ east}` and each edge `λ_t` has
-`faceLeftOf t`, `faceRightOf t : Option ℤ` (eventual stage lookups; they are `some` a.s.). For a
-bi-infinite simple path `P` (a set of times), `LeftFaces ξ P` is dual reachability with
-crossings of edges not in `P`, no external face needed. Lemma 2.13 (second part) says `M_{n,∞}`'s
-faces are exactly `LeftFaces ξ (β_n^L ∪ {λ_n} ∪ β_n^R)`: its proof uses Lemma 2.7(2)-(4) and the
-boundary induction of the paper (proof L989-1046), not a Jordan argument. For half-plane maps and
-`M̊^{L,q}, M̊^{R,q}` (Lemma 4.5), `G_k` (Def 4.6), `H_k` (Def 4.11): the same dual reachability inside
-`HalfPlane ξ 0`, with the two (infinite) q-most geodesics as barriers; `G_k` is the region between
-`P_{x_{k-1}}[1..θ_k^-]` and `P_{x_k}[1..θ_k]`: faces reachable from the faces right of the first path
-and left of the second without crossing either (finite, because the paths merge at their endpoints).
-Basic lemmas the later proofs consume: (S5) sides partition the faces (infinite version, a.s.);
-(S6) edges of the half-plane map lie on one side or on `P`; (S7) restriction of a walk-built map
-to one side is again walk-built (this is the content of Lemma 2.13 and of Prop 4.1's first part);
-(S8) finiteness of `G_k, H_k` (merge times exist a.s.).
-
-## 6. Map-valued random variables, laws, independence, local topology (design question 6)
-
-*Finite.* `M_n` (Def 1.3), `M` (Def 2.17), `M^L, M^R`, `G_k, H_k`, bead `D` are random elements of
-countable class types with the ⊤ σ-algebra (`Mnlr`, `MLR`; for `G_k, H_k` the class type is that of
-bipolar maps with missing edges, defined by the same recipe with `missing` allowed, or `Mnlr` after
-filling in; open question Q5). Independence statements are `IndepFun` on `Option class` valued
-measurable functions (all functions on a countable ⊤ space are measurable).
-
-*Infinite rooted maps.* `LocalMap := {c : ℕ → Option BallClass // ∀ r, c r = (c (r+1)).map restrict}`
-with `localClassTopology (fun r x => x.1 r)` and its Borel σ-algebra, instance chain
-`TopologicalSpace → MeasurableSpace (borel) → BorelSpace` exactly as in DLQG1's own use (probe A6, compiles
-with DLQG1's `tendsto_iff_localCylinder` and `measurable_to_localClass_iff`; `hcompat` is a one-line
-proof from the subtype condition). `BallClass` = iso classes of finite rooted flagged rotation systems
-(`RFMap`: `edgeInv`, `rot`, `missing`, `tail` as a flag, root dart; no outer face: balls are not
-planar maps with an external face). `Countable BallClass` is proved in the probe. Why a sequence
-space and not a quotient of infinite maps: BS equivalence of rooted locally finite maps IS equality
-of all ball classes ([BG25, Def 3.8], paper L927-928), so `LocalMap` is the (Polish) completion in
-which the BS space embeds; laws of walk-built maps live on it with no infinite isomorphism relation.
-`none` (the ball is not a finite map: infinite degree or non-stabilised) is part of the type, so
-`ballOfStage`-limits are total with no fallback.
-
-Ball extraction (design, not elaborated): `ball r (M, root dart) :=` restriction of `M`
-(first-return rotation) to the edges with an endpoint at undirected distance `≤ r-1` from the root
-vertex, class in `BallClass`; for a stage state `ballAt r s root : BallClass`, and for walk-built
-infinite maps `ballOf r ξ a root := evLim (k ↦ some (ballAt r (stage ξ a k) root))` lifted to
-`LocalMap` (compatibility from `restrict (ballAt (r+1)) = ballAt r`). For finite rooted maps
-`LocalMap.ofRooted`. The mirror acts on `RFMap` by `rot ↦ rot⁻¹` and on `LocalMap` coordinatewise
-(`mirror` commutes with `restrict`); continuity and measurability are then
-`measurable_of_localClass_comp_eq`.
-
-How each statement lands (shapes, not elaborated except where marked):
-* **Prop 2.11.** `∃ ℓ r (n : ℕ → ℕ) (c₁ c₂ α)`, StrictMono, `n k` with nonempty classes, bound
-  `c₁ exp(-c₂ (n k)^α) ≤ lawℕ ν (Ev (n k) ℓ r)`, and `Tendsto (k ↦ μ_k) atTop (𝓝 μ)` in
-  `ProbabilityMeasure LocalMap` where `μ_k` = mean over uniform root dart of `ofRooted`
-  of `lawMn ω (n k) ℓ r`, `μ` = `(lawℤ ν).map (ξ ↦ ballOf … M_{-∞,∞} λ_0)`; uniqueness of the limit
-  (independence of ℓ, r, n_k) is a second conjunct. Premise "`Mnlr` nonempty" appears as `0 < C`.
-* **Lemma 2.14.** `((lawℤ ν).map M_{-∞,∞}).map LocalMap.mirror = (lawℤ ν*).map M_{-∞,∞}` (the paper's `ϕ`
-  acting on combinatorial maps is `mirror`; this is the interpretation of "orientation-reversing
-  homeomorphism", plan §6; it changes the topological formulation to a combinatorial one; open
-  question Q4).
-* **Prop 3.7, Prop 4.1, Lemmas 4.5, 4.7.** `IndepFun` of measurable `Ω → LocalMap` (or into
-  `Option (class)`) under the walk law; "law of `M̂_{n,∞}` equals the quadrant-map law" is
-  `Measure.map … = Measure.map …`; measurability of each map is by `measurable_to_localClass_iff`
-  (each ball is a function of finitely many steps once stabilised: needs a stopping argument).
+Listing `FIN` (finite carrier, universal class types, sides, geodesics):
 
 ```lean
-/-! ### Relating the KMSW state to the abstract carrier (relational, no proof obligations) -/
-abbrev KState.Dart (s : KState) := {d : ℕ // d < 2 * s.E.length}
-structure KIso {N : ℕ} (s : KState) (M : DirectedMapWithMissing (Fin N)) where
-  e : Fin N ≃ s.Dart
-  edgeInv : ∀ d, (e (M.edgeInv d)).1 = (e d).1 ^^^ 1
-  phi : ∀ d, s.phi? (e d).1 = some (e (M.toCombinatorialMap.faceSucc d)).1
-  missing : ∀ d, M.missing d ↔ ((s.E[(e d).1 / 2]?).map ERec.missing = some true)
-  tail : ∀ d, M.tail d ↔ ((e d).1 % 2 = 0 ∧ ¬ M.missing d)
-  outer : (e M.outer).1 ∈ s.outerCycle
-/-! ### Ball classes and the local space -/
-structure RFMap (N : ℕ) where
-  edgeInv : Equiv.Perm (Fin N)
+noncomputable section
+section fin
+variable {N N' : ℕ}
+/-- Isomorphism of finite directed maps with missing edges (Def 2.1). `outer` compares FACES
+(the marked dart itself is irrelevant). -/
+structure DIso (M : DirectedMapWithMissing (Fin N)) (M' : DirectedMapWithMissing (Fin N')) where
+  e : Fin N ≃ Fin N'
+  edgeInv : ∀ d, e (M.edgeInv d) = M'.edgeInv (e d)
+  rot : ∀ d, e (M.rot d) = M'.rot (e d)
+  missing : ∀ d, M.missing d ↔ M'.missing (e d)
+  tail : ∀ d, M.tail d ↔ M'.tail (e d)
+  outer : M'.IsOuter (e M.outer)
+theorem DIso.faceSucc_comm {M : DirectedMapWithMissing (Fin N)} {M' : DirectedMapWithMissing (Fin N')}
+    (h : DIso M M') (d : Fin N) :
+    h.e (M.toCombinatorialMap.faceSucc d) = M'.toCombinatorialMap.faceSucc (h.e d) := by
+  sorry
+/-- Face type of the face through `d` = (#backward darts, #forward darts) of its `faceSucc`-cycle.
+CORRECT ONLY when the map has no missing edge (B4): `tail_missing` makes both darts of a missing
+edge non-tail.  For stage maps use `KState.faceTypes`. -/
+def faceType (M : DirectedMapWithMissing (Fin N)) (d : Fin N) : ℕ × ℕ :=
+  (Nat.card {e : Fin N // M.toCombinatorialMap.faceSucc.SameCycle d e ∧ ¬ M.tail e},
+   Nat.card {e : Fin N // M.toCombinatorialMap.faceSucc.SameCycle d e ∧ M.tail e})
+def faceCount (M : DirectedMapWithMissing (Fin N)) (a b : ℕ) : ℕ :=
+  Nat.card {q : CombinatorialMap.FaceQuotient M.toCombinatorialMap //
+    ∃ d, Quotient.mk _ d = q ∧ ¬ M.IsOuter d ∧ faceType M d = (a, b)}
+def leftLen (M : DirectedMapWithMissing (Fin N)) : ℕ :=
+  Nat.card {e : Fin N // M.IsOuter e ∧ ¬ M.missing e ∧ M.tail e}
+def rightLen (M : DirectedMapWithMissing (Fin N)) : ℕ :=
+  Nat.card {e : Fin N // M.IsOuter e ∧ ¬ M.missing e ∧ ¬ M.tail e}
+abbrev VtxOf (M : DirectedMapWithMissing (Fin N)) :=
+  CombinatorialMap.VertexQuotient M.toCombinatorialMap
+def IsSourceV (M : DirectedMapWithMissing (Fin N)) (v : VtxOf M) : Prop := ¬ ∃ u, M.directedStep u v
+def IsSinkV (M : DirectedMapWithMissing (Fin N)) (v : VtxOf M) : Prop := ¬ ∃ u, M.directedStep v u
+structure IsBipolar (M : DirectedMapWithMissing (Fin N)) : Prop where
+  noMissing : ∀ d, ¬ M.missing d
+  planar : M.toCombinatorialMap.IsPlanar
+  acyclic : M.IsAcyclic
+  exists_source : ∃ v, IsSourceV M v ∧ ∀ w, IsSourceV M w → w = v
+  exists_sink : ∃ v, IsSinkV M v ∧ ∀ w, IsSinkV M w → w = v
+  source_outer : ∀ v, IsSourceV M v →
+    ∃ d, M.IsOuter d ∧ Quotient.mk (Equiv.Perm.SameCycle.setoid M.rot) d = v
+  sink_outer : ∀ v, IsSinkV M v →
+    ∃ d, M.IsOuter d ∧ Quotient.mk (Equiv.Perm.SameCycle.setoid M.rot) d = v
+def IsMnLR (n ℓ r : ℕ) (M : DirectedMapWithMissing (Fin (2 * n))) : Prop :=
+  IsBipolar M ∧ leftLen M = ℓ ∧ rightLen M = r
+def Rep (n ℓ r : ℕ) := {M : DirectedMapWithMissing (Fin (2 * n)) // IsMnLR n ℓ r M}
+theorem DMap_finite (N : ℕ) : Finite (DirectedMapWithMissing (Fin N)) := by
+  classical
+  refine Finite.of_injective
+    (fun M : DirectedMapWithMissing (Fin N) =>
+      (M.edgeInv, M.rot, fun d => decide (M.missing d), fun d => decide (M.tail d), M.outer)) ?_
+  rintro ⟨⟨e1, a1, b1, r1⟩, m1, mi1, t1, ti1, tm1, o1, mo1⟩
+         ⟨⟨e2, a2, b2, r2⟩, m2, mi2, t2, ti2, tm2, o2, mo2⟩ h
+  simp only [Prod.mk.injEq] at h
+  obtain ⟨rfl, rfl, hm, ht, rfl⟩ := h
+  have hm' : m1 = m2 := by funext d; have := congrFun hm d; simpa using this
+  have ht' : t1 = t2 := by funext d; have := congrFun ht d; simpa using this
+  subst hm' ht'
+  rfl
+theorem diso_equiv : Equivalence (fun (M M' : Σ N, DirectedMapWithMissing (Fin N)) => Nonempty (DIso M.2 M'.2)) := by
+  sorry
+def MapWM : Type := Quotient (⟨_, diso_equiv⟩ : Setoid (Σ N, DirectedMapWithMissing (Fin N)))
+instance : Countable MapWM := by
+  have : Countable (Σ N, DirectedMapWithMissing (Fin N)) := by
+    refine @instCountableSigma _ _ _ fun N => ?_
+    have := DMap_finite N
+    exact Finite.to_countable
+  unfold MapWM; infer_instance
+theorem isoRep_equiv (n ℓ r : ℕ) :
+    Equivalence (fun (M M' : Rep n ℓ r) => Nonempty (DIso M.1 M'.1)) := by sorry
+def isoSetoid (n ℓ r : ℕ) : Setoid (Rep n ℓ r) := ⟨_, isoRep_equiv n ℓ r⟩
+def Mnlr (n ℓ r : ℕ) := Quotient (isoSetoid n ℓ r)
+instance (n ℓ r : ℕ) : Finite (Mnlr n ℓ r) := by
+  have : Finite (DirectedMapWithMissing (Fin (2 * n))) := DMap_finite _
+  have : Finite (Rep n ℓ r) := Subtype.finite
+  exact Quotient.finite _
+/-- the universal class type (B5): all finite bipolar classes `(n,ℓ,r,class)` -/
+def MAll : Type := Σ n ℓ r : ℕ, Mnlr n ℓ r
+instance : Countable MAll := by
+  have : ∀ n ℓ r, Countable (Mnlr n ℓ r) := fun n ℓ r => Finite.to_countable
+  unfold MAll; infer_instance
+instance : MeasurableSpace MAll := ⊤
+instance : MeasurableSpace (Option MAll) := ⊤
+/-! ### sides, restriction, geodesics -/
+variable (M : DirectedMapWithMissing (Fin N))
+def IsDartPath (P : List (Fin N)) : Prop :=
+  (∀ d ∈ P, ¬ M.missing d ∧ M.tail d) ∧ P.IsChain (fun d d' => M.rot.SameCycle (M.edgeInv d) d')
+def pathVertex (d : Fin N) : VtxOf M := Quotient.mk (Equiv.Perm.SameCycle.setoid M.rot) d
+def IsSimplePath (P : List (Fin N)) : Prop :=
+  IsDartPath M P ∧ (P.map (pathVertex M) ++ (P.getLast?.map (fun d => pathVertex M (M.edgeInv d))).toList).Nodup
+abbrev Face := CombinatorialMap.FaceQuotient M.toCombinatorialMap
+def faceOf (d : Fin N) : Face M := Quotient.mk _ d
+def IsOuterFace (q : Face M) : Prop := ∃ d, faceOf M d = q ∧ M.IsOuter d
+def FaceAdj (P : List (Fin N)) (q q' : Face M) : Prop :=
+  ∃ d, faceOf M d = q ∧ faceOf M (M.edgeInv d) = q' ∧ ¬ IsOuterFace M q ∧ ¬ IsOuterFace M q' ∧
+    d ∉ P ∧ M.edgeInv d ∉ P
+def LeftFaces (P : List (Fin N)) : Set (Face M) :=
+  {q | ¬ IsOuterFace M q ∧ ∃ d ∈ P, Relation.ReflTransGen (FaceAdj M P) (faceOf M d) q}
+def RightFaces (P : List (Fin N)) : Set (Face M) :=
+  {q | ¬ IsOuterFace M q ∧ ∃ d ∈ P, Relation.ReflTransGen (FaceAdj M P) (faceOf M (M.edgeInv d)) q}
+/-- darts of the closed left (`true`) / right (`false`) side of `P`: path darts, both orientations,
+and the darts bounding the side's faces (edge-closed). -/
+def SideDarts (P : List (Fin N)) (left : Bool) : Set (Fin N) :=
+  {d | d ∈ P ∨ M.edgeInv d ∈ P ∨
+    ∃ q ∈ (if left then LeftFaces M P else RightFaces M P), ∃ d', faceOf M d' = q ∧ (d = d' ∨ d = M.edgeInv d')}
+def IsRestriction {N'} (M' : DirectedMapWithMissing (Fin N')) (ι : Fin N' ↪ Fin N) : Prop :=
+  (∀ d, ι (M'.edgeInv d) = M.edgeInv (ι d)) ∧
+  (∀ d, ∃ k, 0 < k ∧ M.rot^[k] (ι d) = ι (M'.rot d) ∧
+      ∀ j, 0 < j → j < k → M.rot^[j] (ι d) ∉ Set.range ι) ∧
+  (∀ d, M'.missing d ↔ M.missing (ι d)) ∧ (∀ d, M'.tail d ↔ M.tail (ι d))
+inductive XDPKind | ldp | sdp
+def IsSSPath (P : List (Fin N)) : Prop :=
+  IsDartPath M P ∧ ∃ s t, IsSourceV M s ∧ IsSinkV M t ∧ P ≠ [] ∧
+    (P.head?.map (pathVertex M)) = some s ∧ (P.getLast?.map (fun d => pathVertex M (M.edgeInv d))) = some t
+/-- Def 2.16: XDP geodesic from source to sink (in an acyclic map every directed path is simple) -/
+def IsXDPGeodesic (X : XDPKind) (P : List (Fin N)) : Prop :=
+  IsSSPath M P ∧ ∀ Q, IsSSPath M Q → match X with
+    | .ldp => Q.length ≤ P.length
+    | .sdp => P.length ≤ Q.length
+def IsLeftmostGeodesic (X : XDPKind) (P : List (Fin N)) : Prop :=
+  IsXDPGeodesic M X P ∧ ∀ Q, IsXDPGeodesic M X Q → ∀ d ∈ Q, d ∈ SideDarts M P false
+def IsRightmostGeodesic (X : XDPKind) (P : List (Fin N)) : Prop :=
+  IsXDPGeodesic M X P ∧ ∀ Q, IsXDPGeodesic M X Q → ∀ d ∈ Q, d ∈ SideDarts M P true
+/-- `x` is (the class of) `M^L` for the leftmost `X`-geodesic of `M` (Lemma 2.19) -/
+def IsLeftPart (X : XDPKind) {n ℓ r : ℕ} (M : Rep n ℓ r) (x : MAll) : Prop :=
+  ∃ P, IsLeftmostGeodesic M.1 X P ∧ ∃ (N' : ℕ) (M' : DirectedMapWithMissing (Fin N')) (ι : Fin N' ↪ Fin (2 * n)),
+    IsRestriction M.1 M' ι ∧ Set.range ι = SideDarts M.1 P true ∧
+    (∀ d ∈ P, ∃ d', ι d' = M.1.edgeInv d ∧ M'.IsOuter d') ∧
+    ∃ (M'' : Rep x.1 x.2.1 x.2.2.1), x.2.2.2 = Quotient.mk (isoSetoid _ _ _) M'' ∧ Nonempty (DIso M''.1 M')
+/-- `M^L` as a FUNCTION on classes, no fallback: `none` iff the class is not uniquely determined
+(lemma `leftPart_isSome` shows this never happens) -/
+def leftPart? (X : XDPKind) {n ℓ r : ℕ} (c : Mnlr n ℓ r) : Option MAll := by
+  classical
+  exact if h : ∃! x : MAll, ∃ M : Rep n ℓ r, Quotient.mk (isoSetoid n ℓ r) M = c ∧ IsLeftPart X M x
+    then some h.choose else none
+end fin
+/-- B5: lemmas to prove before Lemma 2.19 can be sealed -/
+theorem leftmostGeodesic_exists_unique (X : XDPKind) {n ℓ r : ℕ} (M : Rep n ℓ r) :
+    ∃! P, IsLeftmostGeodesic M.1 X P := sorry
+theorem leftPart_isSome (X : XDPKind) {n ℓ r : ℕ} (c : Mnlr n ℓ r) : (leftPart? X c).isSome := sorry
+end
+```
+
+## 6. Map-valued random variables, laws, local topology (design question 6)
+
+`LocalMap` (B1) is the compatible sequences of ball classes with NO `none`. Ball: radius-`r` STUB ball
+of a rooted flagged map `A`: all darts at vertices of graph distance `≤ r` from the root vertex plus
+the far ends of their edges (stubs: flags kept, `rot` = identity, edge pairing kept). It satisfies
+`ball r (ball (r+1) A) = ball r A` (lemma) and, by the radius+1 ball, determines BG25 Def 3.8's ball
+(vertices within `r`, edges between them, faces) and conversely, so the topology and convergence
+are the same (audit Q6). Root = tail dart of the root edge. Compat in DLQG1's sense is
+`LocalMap.compat` (needs `ballCls_iso`, `cls_eq_iff`: iso invariance of balls, a routine finite
+argument). The BS space of rooted locally finite maps embeds as the points realised by maps;
+laws of walk-built maps live on `LocalMap` through `lawOfPartial` (mass `0` where the extraction is
+`none`, a proved null set), finite uniformly rooted maps through `LocalMap.ofRooted`.
+
+How statements land (shapes; elaborated where noted): Prop 2.11: `∀ ℓ r (n : ℕ → ℕ), StrictMono n →
+(∀ k, c₁ exp(-c₂ (n k)^α) ≤ P[E(n k,ℓ,r)]) → Tendsto (k ↦ μ_k) atTop (𝓝 μ)` in
+`ProbabilityMeasure LocalMap`, `μ_k` the average over the tail darts of the edges of `lawMn` of
+`lawOfPartial`-pushforwards of `ofRooted`, `μ = lawOfPartial (lawZ ν) (ballOfPlane · 0)`; plus the
+existence of `ℓ r n c₁ c₂ α` and the independence of the limit from `(ℓ,r,n_k)`. Lemma 2.14:
+`(lawOfPartial (lawZ ν) (ballOfPlane · 0)).map LocalMap.mirror = lawOfPartial (lawZ ν*) (ballOfPlane · 0)`
+with `mirror` acting by `rot ↦ rot⁻¹` on `RFMap` (commutes with `ball`; measurability by
+`measurable_of_localClass_comp_eq`). Prop 3.7, 4.1, Lemmas 4.5, 4.7: `IndepFun` on
+`Option LocalMap` / `Option MAll` / `Option MapWM`-valued variables (`⊤`-measurable on the finite
+side); the pair `(M̂, M̂′)` of Prop 4.1 is a pair of `Option LocalMap`.
+
+Listing `LOC` (rooted flagged maps, stub balls, `LocalMap`, criterion, extraction):
+
+```lean
+noncomputable section
+open Equiv
+/-- Finite rooted flagged rotation system on an arbitrary finite dart type.  `tail d` marks the
+tail dart of a PRESENT edge; `missing` flags both darts of a missing edge; `root` is a dart
+(the TAIL dart of the root edge in all our uses). -/
+structure RFMapOn (D : Type) [Fintype D] [DecidableEq D] where
+  edgeInv : Perm D
   inv_invol : ∀ d, edgeInv (edgeInv d) = d
   inv_ne : ∀ d, edgeInv d ≠ d
-  rot : Equiv.Perm (Fin N)
-  missing : Fin N → Bool
-  tail : Fin N → Bool
-  root : Fin N
-structure RFIso {N N'} (A : RFMap N) (B : RFMap N') where
-  e : Fin N ≃ Fin N'
+  rot : Perm D
+  missing : D → Bool
+  tail : D → Bool
+  root : D
+abbrev RFMap (N : ℕ) := RFMapOn (Fin N)
+section ball
+variable {D : Type} [Fintype D] [DecidableEq D] (A : RFMapOn D)
+def Reach : ℕ → Set D
+  | 0 => {d | A.rot.SameCycle A.root d}
+  | r + 1 => Reach r ∪ {d | ∃ e ∈ Reach r, A.rot.SameCycle (A.edgeInv e) d}
+theorem reach_rot (r : ℕ) (d : D) : d ∈ Reach A r ↔ A.rot d ∈ Reach A r := by
+  induction r with
+  | zero => simp [Reach, Equiv.Perm.sameCycle_apply_right]
+  | succ r ih => simp [Reach, ih, Equiv.Perm.sameCycle_apply_right]
+theorem reach_rot_symm (r : ℕ) (d : D) : d ∈ Reach A r ↔ A.rot.symm d ∈ Reach A r := by
+  rw [reach_rot A r (A.rot.symm d)]; simp
+theorem reach_root (r : ℕ) : A.root ∈ Reach A r := by
+  induction r with
+  | zero => exact Equiv.Perm.SameCycle.refl _ _
+  | succ r ih => exact Or.inl ih
+/-- darts kept in the radius-`r` stub ball: all darts at vertices within distance `r`, plus the
+far ends (stubs) of their edges.  Stubs keep their flags but have trivial rotation. -/
+def Keep (r : ℕ) : Set D := Reach A r ∪ A.edgeInv '' Reach A r
+theorem reach_sub_keep (r : ℕ) {d : D} (h : d ∈ Reach A r) : d ∈ Keep A r := Or.inl h
+theorem inv_mem_keep (r : ℕ) {d : D} (h : d ∈ Keep A r) : A.edgeInv d ∈ Keep A r := by
+  rcases h with h | ⟨e, he, rfl⟩
+  · exact Or.inr ⟨d, h, rfl⟩
+  · rw [A.inv_invol]; exact Or.inl he
+open Classical in
+def ballOn (r : ℕ) : RFMapOn {d // d ∈ Keep A r} where
+  edgeInv := ⟨fun d => ⟨A.edgeInv d.1, inv_mem_keep A r d.2⟩, fun d => ⟨A.edgeInv d.1, inv_mem_keep A r d.2⟩,
+    fun d => Subtype.ext (A.inv_invol _), fun d => Subtype.ext (A.inv_invol _)⟩
+  inv_invol := fun d => Subtype.ext (A.inv_invol _)
+  inv_ne := fun d h => A.inv_ne d.1 (congrArg Subtype.val h)
+  rot := ⟨…⟩  -- bijection with inverse `rot⁻¹` on `Reach`, identity on stubs; 14 lines of proof elided in this listing, elaborated
+  missing := fun d => A.missing d.1
+  tail := fun d => A.tail d.1
+  root := ⟨A.root, reach_sub_keep A r (reach_root A r)⟩
+end ball
+structure RFIso {D D' : Type} [Fintype D] [DecidableEq D] [Fintype D'] [DecidableEq D']
+    (A : RFMapOn D) (B : RFMapOn D') where
+  e : D ≃ D'
   edgeInv : ∀ d, e (A.edgeInv d) = B.edgeInv (e d)
   rot : ∀ d, e (A.rot d) = B.rot (e d)
   missing : ∀ d, A.missing d = B.missing (e d)
   tail : ∀ d, A.tail d = B.tail (e d)
   root : e A.root = B.root
+def RFIso.refl {D : Type} [Fintype D] [DecidableEq D] (A : RFMapOn D) : RFIso A A where
+  e := Equiv.refl D
+  edgeInv _ := rfl
+  rot _ := rfl
+  missing _ := rfl
+  tail _ := rfl
+  root := rfl
+def RFIso.symm {D D' : Type} [Fintype D] [DecidableEq D] [Fintype D'] [DecidableEq D']
+    {A : RFMapOn D} {B : RFMapOn D'} (h : RFIso A B) : RFIso B A where
+  e := h.e.symm
+  edgeInv d := by rw [Equiv.symm_apply_eq, h.edgeInv, Equiv.apply_symm_apply]
+  rot d := by rw [Equiv.symm_apply_eq, h.rot, Equiv.apply_symm_apply]
+  missing d := by rw [h.missing, Equiv.apply_symm_apply]
+  tail d := by rw [h.tail, Equiv.apply_symm_apply]
+  root := by rw [Equiv.symm_apply_eq, h.root]
+def RFIso.trans {D D' D'' : Type} [Fintype D] [DecidableEq D] [Fintype D'] [DecidableEq D']
+    [Fintype D''] [DecidableEq D''] {A : RFMapOn D} {B : RFMapOn D'} {C : RFMapOn D''}
+    (h : RFIso A B) (h' : RFIso B C) : RFIso A C where
+  e := h.e.trans h'.e
+  edgeInv d := by simp [h.edgeInv, h'.edgeInv]
+  rot d := by simp [h.rot, h'.rot]
+  missing d := by simp [h.missing, h'.missing]
+  tail d := by simp [h.tail, h'.tail]
+  root := by simp [h.root, h'.root]
+def RFMapOn.map {D D' : Type} [Fintype D] [DecidableEq D] [Fintype D'] [DecidableEq D']
+    (A : RFMapOn D) (e : D ≃ D') : RFMapOn D' where
+  edgeInv := Equiv.permCongr e A.edgeInv
+  inv_invol d' := by simp [Equiv.permCongr_apply, A.inv_invol]
+  inv_ne d' h := by
+    apply A.inv_ne (e.symm d')
+    simpa [Equiv.permCongr_apply] using congrArg e.symm h
+  rot := Equiv.permCongr e A.rot
+  missing d' := A.missing (e.symm d')
+  tail d' := A.tail (e.symm d')
+  root := e A.root
+def RFMapOn.mapIso {D D' : Type} [Fintype D] [DecidableEq D] [Fintype D'] [DecidableEq D']
+    (A : RFMapOn D) (e : D ≃ D') : RFIso A (A.map e) where
+  e := e
+  edgeInv d := by simp [RFMapOn.map, Equiv.permCongr_apply]
+  rot d := by simp [RFMapOn.map, Equiv.permCongr_apply]
+  missing d := by simp [RFMapOn.map]
+  tail d := by simp [RFMapOn.map]
+  root := rfl
 def rfSetoid : Setoid (Σ N, RFMap N) where
   r A B := Nonempty (RFIso A.2 B.2)
-  iseqv := sorry
-def BallClass := Quotient rfSetoid
+  iseqv := ⟨fun A => ⟨RFIso.refl _⟩, fun ⟨h⟩ => ⟨h.symm⟩, fun ⟨h⟩ ⟨h'⟩ => ⟨h.trans h'⟩⟩
+def BallClass : Type := Quotient rfSetoid
 instance : Countable BallClass := by
   have : Countable (Σ N, RFMap N) := by
     refine @instCountableSigma _ _ _ fun N => ?_
     have : Finite (RFMap N) := by
-      refine Finite.of_injective (fun A : RFMap N => (A.edgeInv, A.rot, A.missing, A.tail, A.root)) ?_
+      refine Finite.of_injective
+        (fun A : RFMap N => (A.edgeInv, A.rot, A.missing, A.tail, A.root)) ?_
       rintro ⟨a1, b1, c1, d1, e1, f1, g1⟩ ⟨a2, b2, c2, d2, e2, f2, g2⟩ h
       simp only [Prod.mk.injEq] at h
       obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h
       rfl
     exact Finite.to_countable
   unfold BallClass; infer_instance
-def BallClass.restrict (r : ℕ) : BallClass → BallClass := sorry
-/-- Space of rooted locally finite map classes: compatible sequences of ball classes; `none` records
-that the radius-`r` ball is not a finite map (infinite degree / not stabilised). -/
-def LocalMap : Type :=
-  {c : ℕ → Option BallClass // ∀ r, c r = (c (r + 1)).map (BallClass.restrict r)}
-def LocalMap.ball (r : ℕ) (x : LocalMap) : Option BallClass := x.1 r
-theorem LocalMap.compat : ∀ r (x y : LocalMap), LocalMap.ball (r + 1) x = LocalMap.ball (r + 1) y →
-    LocalMap.ball r x = LocalMap.ball r y := by
-  intro r x y h
-  simp only [LocalMap.ball] at h ⊢
-  rw [x.2 r, y.2 r, h]
+def RFMapOn.cls {D : Type} [Fintype D] [DecidableEq D] (A : RFMapOn D) : BallClass :=
+  Quotient.mk rfSetoid ⟨Fintype.card D, A.map (Fintype.equivFin D)⟩
+open Classical in
+def ballCls {D : Type} [Fintype D] [DecidableEq D] (A : RFMapOn D) (r : ℕ) : BallClass :=
+  (ballOn A r).cls
+/-- `x` is the radius-`r` ball of some representative of `y` (relational restriction: no
+`Quotient.lift`, hence no proof obligation inside the definition) -/
+def RestrictRel (r : ℕ) (x y : BallClass) : Prop :=
+  ∃ (N : ℕ) (A : RFMap N), A.cls = y ∧ ballCls A r = x
+theorem ballCls_iso {D D' : Type} [Fintype D] [DecidableEq D] [Fintype D'] [DecidableEq D']
+    {A : RFMapOn D} {B : RFMapOn D'} (h : RFIso A B) (r : ℕ) : ballCls A r = ballCls B r := by
+  sorry
+theorem cls_eq_iff {D D' : Type} [Fintype D] [DecidableEq D] [Fintype D'] [DecidableEq D']
+    {A : RFMapOn D} {B : RFMapOn D'} : A.cls = B.cls ↔ Nonempty (RFIso A B) := by
+  sorry
+/-- Rooted locally finite maps: compatible sequences of finite balls (NO `none`, B1). -/
+def LocalMap : Type := {c : ℕ → BallClass // ∀ r, RestrictRel r (c r) (c (r + 1))}
+def LocalMap.ball (r : ℕ) (x : LocalMap) : BallClass := x.1 r
+theorem LocalMap.compat (r : ℕ) (x y : LocalMap) (h : x.ball (r + 1) = y.ball (r + 1)) :
+    x.ball r = y.ball r := by
+  obtain ⟨N, A, hA, hx⟩ := x.2 r
+  obtain ⟨M, B, hB, hy⟩ := y.2 r
+  have hAB : A.cls = B.cls := by rw [hA, hB]; exact h
+  obtain ⟨iso⟩ := cls_eq_iff.1 hAB
+  show x.1 r = y.1 r
+  rw [← hx, ← hy, ballCls_iso iso]
 instance : TopologicalSpace LocalMap := localClassTopology (fun r x => LocalMap.ball r x)
 instance : MeasurableSpace LocalMap := borel LocalMap
 instance : BorelSpace LocalMap := ⟨rfl⟩
 example {ι : Type*} {L : Filter ι} [L.IsCountablyGenerated] {μs : ι → ProbabilityMeasure LocalMap}
     {μ : ProbabilityMeasure LocalMap} :
-    Tendsto μs L (𝓝 μ) ↔ ∀ r (c : Option BallClass), Tendsto (fun i => μs i (LocalMap.ball r ⁻¹' {c})) L
+    Tendsto μs L (𝓝 μ) ↔ ∀ r (c : BallClass), Tendsto (fun i => μs i (LocalMap.ball r ⁻¹' {c})) L
       (𝓝 (μ (LocalMap.ball r ⁻¹' {c}))) :=
   tendsto_iff_localCylinder (fun r x => LocalMap.ball r x) LocalMap.compat
 example {Ω : Type*} [MeasurableSpace Ω] (g : Ω → LocalMap) :
-    Measurable g ↔ ∀ r (c : Option BallClass), MeasurableSet (g ⁻¹' (LocalMap.ball r ⁻¹' {c})) :=
+    Measurable g ↔ ∀ r (c : BallClass), MeasurableSet (g ⁻¹' (LocalMap.ball r ⁻¹' {c})) :=
   measurable_to_localClass_iff (fun r x => LocalMap.ball r x) LocalMap.compat g
+/-! ### Extraction from stages (no fallback: `Option`) -/
+def localOfRel (R : ℕ → BallClass → Prop) : Option LocalMap := by
+  classical
+  exact if h : ∃ x : LocalMap, ∀ r, R r (x.1 r) then some h.choose else none
+abbrev KState.Dart (s : KState) := {d : ℕ // d < 2 * s.E.length}
+structure KIsoRF {N : ℕ} (s : KState) (r0 : ℕ) (A : RFMap N) where
+  e : Fin N ≃ s.Dart
+  edgeInv : ∀ d, (e (A.edgeInv d)).1 = (e d).1 ^^^ 1
+  phi : ∀ d, s.phi? (e d).1 = some (e (A.rot.symm (A.edgeInv d))).1
+  missing : ∀ d, A.missing d = (s.E[(e d).1 / 2]?.map ERec.missing == some true)
+  tail : ∀ d, A.tail d = s.presentFwd (e d).1
+  root : (e A.root).1 = r0
+def IsBallAt (r : ℕ) (s : KState) (r0 : ℕ) (c : BallClass) : Prop :=
+  ∃ (N : ℕ) (A : RFMap N), Nonempty (KIsoRF s r0 A) ∧ ballCls A r = c
+def ballOfHalf (ξ : ℤ → Step) (a : ℤ) : Option LocalMap :=
+  localOfRel fun r c => ∀ᶠ k in atTop, IsBallAt r (stage ξ a k) (2 * lamId ξ a 0) c
+def ballOfPlane (ξ : ℤ → Step) (n : ℤ) : Option LocalMap :=
+  localOfRel fun r c => ∀ᶠ a in atBot, ∀ᶠ k in atTop,
+    IsBallAt r (stage ξ a k) (2 * lamId ξ a (n - a).toNat) c
+def LocalMap.ofRooted {D : Type} [Fintype D] [DecidableEq D] (A : RFMapOn D) : Option LocalMap :=
+  localOfRel fun r c => ballCls A r = c
+def optMeasure : Option LocalMap → Measure LocalMap
+  | none => 0
+  | some x => Measure.dirac x
+def lawOfPartial {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (f : Ω → Option LocalMap) :
+    Measure LocalMap := μ.bind fun ω => optMeasure (f ω)
+end
 ```
 
 ## 7. Paths, distances, geodesics (design question 7)
@@ -634,25 +907,7 @@ on an infinite path `ℕ+ → edge`; leftmost = all other geodesics from `x` lie
 (finite value or `none`; S1-P5 finiteness is forced), `Admissible`, `IsBusemann`, `BusemannExists`
 with `U : K → ℤ` (not `ℤ → ℤ`, otherwise uniqueness fails outside `K`).
 
-```lean
-inductive XDPKind | ldp | sdp
-noncomputable def XDPKind.fin? {V : Type*} [Quiver V] (X : XDPKind) (a b : V) : Option ℕ := by
-  classical
-  exact match X with
-  | .ldp => if h : ∃ n : ℕ, DirectedDistances.ldp a b = ((n : ℕ∞) : WithBot ℕ∞) then some h.choose else none
-  | .sdp => if h : ∃ n : ℕ, DirectedDistances.sdp a b = (n : ℕ∞) then some h.choose else none
-variable {V : Type*} [Quiver V]
-def Admissible (K : Set ℤ) (u : ℤ → V) (w : ℕ+ → V) : Prop :=
-  Function.Injective w ∧ ∀ k ∈ K, ∀ᶠ j in atTop, Nonempty (Quiver.Path (u k) (w j))
-def IsBusemann (X : XDPKind) (K : Set ℤ) (h0 : (0 : ℤ) ∈ K) (u : ℤ → V) (U : K → ℤ) : Prop :=
-  U ⟨0, h0⟩ = 0 ∧ ∀ w : ℕ+ → V, Admissible K u w → ∀ k k' : K, ∀ᶠ j in atTop,
-    ∃ m n : ℕ, X.fin? (u k') (w j) = some m ∧ X.fin? (u k) (w j) = some n ∧
-      U k' - U k = (m : ℤ) - n
-/-- "The Busemann function of `M` along `{u_k}_{k∈K}` exists" (deterministic part of Def 1.5):
-a sequence as in (1) exists and there is exactly one function `U` with `U 0 = 0` satisfying (1.12). -/
-def BusemannExists (X : XDPKind) (K : Set ℤ) (h0 : (0 : ℤ) ∈ K) (u : ℤ → V) : Prop :=
-  (∃ w, Admissible K u w) ∧ ∃! U : K → ℤ, IsBusemann X K h0 u U
-```
+(listing `BUS`, end of §3)
 
 *Statements.* Thm 1.6: `∀ X, ∀ᵐ ξ ∂lawℕ-restricted(ν), (∀ k, (xk ξ 0 k).isSome) ∧ BusemannExists X
 Set.univ trivial (HalfPlane-quiver) (u := fun k => (xk ξ 0 k).getD 0)` with `u` read through `isSome`
@@ -663,135 +918,128 @@ This avoids choosing a measurable version inside the definition.
 
 ## 8. Quadrant map, cut vertices, beads (design question 8)
 
-`quadStage (ζ : ℕ → Step) k := stage` of the one-sided sequence (`stage ξ 0` with `ξ j := ζ (j-1)`;
-refactor `stage` through a generic `stageN : (ℕ → Step) → ℕ → KState` so that no junk value of `ξ` at
-negative times exists in the statement); `M̂` is `HalfPlane`-like on ids with no missing edges a.s.
-(Def 3.1). Law `P̂` is the h-transform measure on `ℕ → Step` built in spike B; carrier only here.
-Left boundary = edges that stay in `UL` forever: `ulEntry ζ i := evLim (k ↦ (stage k).UL[i]?)`;
-right boundary = `lrEntry`. `CutVertex ζ v` (Def 3.2) := `v` is an endpoint-vertex of both boundary
-lists. The equivalent description "removing `v` disconnects `M̂`" is Lemma-level. Bead (Def 3.13): a
-finite `Rep`-like map (`IsBipolar` with ≥ 1 edge, ℓ,r arbitrary) whose left and right boundary paths
-meet only at source and sink (a `Prop` on a class: the boundary paths are the forward/backward darts
-of the external face; vertex sets disjoint besides the poles). First bead `D`: the finite submap
-between `λ̂_0^-` and the first subsequent cut vertex: `D := region between the left and right
-boundary segments` via dual reachability (§5), anchor candidate; Lemma 3.14's proof identifies it
-with the stage map `m_{0,T-1}` (`T` = first positive time with `λ_T^-` a cut vertex): that identification
-is a lemma. `P̂[D = d]` is the measure of `{ζ | firstBead ζ = some (class d)}`.
+D10 refactor done (`stageN`, listing `INF`). The first bead `D` is the finite submap between `λ̂_0^-` and
+the first later cut vertex `c` (Def 3.13 as a `Prop` on a class: bipolar, ≥ 1 edge, boundary paths
+meet only at the poles); anchor candidate: `D := region` of faces reachable from the left of the
+right-boundary segment `[λ̂_0^-, c]` without crossing either boundary segment (`FaceAdjPlane`-style
+with barrier `P_L ∪ P_R`), lying in `Option MAll`. Lemma 3.14's proof identifies it with the stage map
+`m_{0,T-1}`: a lemma, not a definition.
 
 ## 9. Proposed definition anchors (names; one declaration per file; `BipolarBusemann.*`)
 
-Steps/walks: `Step`, `Step.vec`, `Weights`, `Weights.c`, `Weights.nuMass`, `Weights.nu`,
-`Weights.dual`, `Step.swap`, `Weights.nuDual`, `walkLawZ`, `walkLawN`, `incr`, `Zwalk`.
-Finite maps: `DIso`, `faceType`, `faceCount`, `leftLen`, `rightLen`, `IsBipolar`, `Rep`, `isoSetoid`,
-`Mnlr`, `weightRep`, `weight`, `lawMn`, `MLR`, `lawMLR`, `ConeWalk`, `coneEvent`.
-KMSW: `ERec`, `KState`, `KState.init`, `KState.stepEast`, `KState.stepFace`, `KState.step`, `runSteps`,
-`KState.outerCycle`, `KState.faceCycle`, `KState.phi?`, `KIso`, `KReps`.
-Infinite: `stage`, `lamId`, `endId`, `HalfPlane` (+ `Quiver` instance), `Glue`, `Vtx` (+ `Quiver`
-instance), `evLim`, `lrEntry`, `westVtx`, `HasOut`, `xEast`, `xWest`, `xk`, `leftOutgoing`,
-`rightOutgoing`, `leftPath`, `rightPath` (β's, y_k, z_k), `quadStage`, `ulEntry`, `CutVertex`, `IsBead`,
-`firstBead`.
-Sides: `IsDartPath`, `IsSimplePath`, `FaceAdj`, `LeftFaces`, `RightFaces`, `IsRestriction`,
-`IsLeftPart`, `IsRightPart` (M^L, M^R), `HatSide`, `HatPrimeSide` (M̂, M̂′), `SliceG`, `SliceH`.
-Local: `RFMap`, `RFIso`, `rfSetoid`, `BallClass`, `BallClass.restrict`, `ballAt`, `LocalMap`,
-`LocalMap.ball`, `LocalMap.ofRooted`, `LocalMap.mirror`.
-Paths: `XDPKind`, `XDPKind.fin?`, `Admissible`, `IsBusemann`, `BusemannExists`, `IsLeftmostGeodesic`
-(Def 2.16), `IsInfiniteGeodesic` (Def 3.5), `IsLeftmostInfiniteGeodesic`.
-Theorem-shaped anchors elaborated in the probes with `sorry`: Thm 2.5 (`thm25`), Cor 2.6 (`cor26`),
-Lemma 2.7(1) (`lemma27_UL`), Lemma 2.8 (`lemma28_init`).
+Steps/walks: `Step`, `Step.vec`, `Weights`, `Weights.c`, `Weights.nuMass`, `Weights.nu`, `Weights.dual`,
+`Step.swap`, `Weights.nuDual`, `lawZ`, `lawN`, `incr`, `Zwalk`.
+Finite maps: `DIso`, `faceType`, `faceCount`, `leftLen`, `rightLen`, `IsSourceV`, `IsSinkV`, `IsBipolar`,
+`IsMnLR`, `Rep`, `isoSetoid`, `Mnlr`, `weightRep`, `weight`, `lawMn`, `MLR`, `lawMLR`, `MAll`, `MapWM`,
+`ConeWalk`, `coneEvent`.
+KMSW: `ERec`, `KState`, `KState.init`, `stepEast`, `stepFace`, `KState.step`, `runSteps`, `stageN`, `stage`,
+`outerCycle`, `faceCycle`, `phi?`, `phiInv?`, `faceTypes`, `KState.wf` (documented as the fencing predicate),
+`KIso`, `KReps`, `presentFwd`, `dartVtx`, `leftNb`, `rightNb`, `isLeftOut`, `isRightOut`, `outDarts`,
+`leftOut`, `rightOut`.
+Infinite: `evLim`, `evLimBot`, `lamId`, `endId`, `HalfPlane` (+`Quiver`), `Glue`, `Vtx` (+`Quiver`), `lrEntry`,
+`westVtx`, `HasOut`, `xEast`, `WestOut`, `xWest`, `xk`, `HasBoundarySeq`, `edgeTime`, `leftOutTime`,
+`rightOutTime`, `leftOutHalf`, `leftOutPlane`, `rightOutPlane`, `leftPathPlane`, `faceOfDart`, `faceTime`,
+`faceSideTime`, `faceLeftOf`, `faceRightOf`, `FaceAdjPlane`, `LeftFacesPlane`, `RightFacesPlane`, `ulEntry`,
+`lrEntryN`, `edgeEnd`, `leftBdyVtx`, `rightBdyVtx`, `CutVertex`, `IsBead`, `firstBead`.
+Sides (finite): `IsDartPath`, `IsSimplePath`, `FaceAdj`, `LeftFaces`, `RightFaces`, `SideDarts`,
+`IsRestriction`, `IsSSPath`, `IsXDPGeodesic`, `IsLeftmostGeodesic`, `IsRightmostGeodesic`, `IsLeftPart`,
+`IsRightPart`, `leftPart?`, `rightPart?`, `geodLen?`.
+Local: `RFMapOn`, `RFMap`, `RFIso`, `RFMapOn.map`, `rfSetoid`, `BallClass`, `RFMapOn.cls`, `Reach`, `Keep`, `ballOn`,
+`ballCls`, `RestrictRel`, `LocalMap`, `LocalMap.ball`, `KIsoRF`, `IsBallAt`, `localOfRel`, `ballOfHalf`,
+`ballOfPlane`, `LocalMap.ofRooted`, `LocalMap.mirror`, `optMeasure`, `lawOfPartial`.
+Paths: `XDPKind`, `XDPKind.fin?`, `Admissible`, `IsBusemann`, `BusemannExists`, `Thm16`,
+`IsInfiniteGeodesic`, `IsLeftmostInfiniteGeodesic`.
+Theorem-shaped anchors elaborated with `sorry`: `thm25`, `cor26` (Rev 1 text), `lemma27_UL`, `lemma28_init`,
+`leftmostGeodesic_exists_unique`, `leftPart_isSome`, `xWest_eq_some_iff`, `glue_mono`, `ballCls_iso`, `cls_eq_iff`.
 
-## 10. Probe record
-
-All run with `lake env lean .lake/probes/spikeA/<F>.lean` (PATH as in CLAUDE.md); all deleted afterwards.
-* `A1_Weights` ELABORATED (linter warnings only): `Step`, `vec_injective`, `range_vec`, `Weights`, `c`,
-  `nuMass`, `nu`, `dual` (four fields proved), `nuDual`, `lawℤ`, `lawℕ`, `incr`, `Zwalk`.
-* `A2_FinMap`: first run FAILED (`iso_refl` is not a `Setoid` field, it is `iseqv`; then implicit
-  `n ℓ r` not inferable in a `tsum`); fixed, ELABORATED, `sorry` only in `iseqv`, `weightRep_iso`,
-  `mirrorRep`. `Finite (DirectedMapWithMissing (Fin N))` proved.
-* `A3_Kmsw`, `A3b` ELABORATED; Fig. 3 gives `(4,2,3,4)`; 40 random walks and 3 hand walks agree with
-  `tools/ref/kmsw.py` on `E`, the four lists and `phi` (0 mismatches). One syntax failure (`c[i]?`
-  under `bind fun c =>`) fixed.
-* `A4_Infinite`: first run FAILED (nested `Option` in `evLim`, `GetElem?` mismatch, no
-  `DirectedDistances.Reachable`); fixed, ELABORATED. `A5_Sides` ELABORATED. `A6_Local` ELABORATED with
-  DLQG1's `tendsto_iff_localCylinder` and `measurable_to_localClass_iff` (`sorry` only in
-  `rfSetoid.iseqv`, `BallClass.restrict`). `A7_Busemann` ELABORATED (a `U : ℤ → ℤ` version discarded:
-  uniqueness fails). `Anchors` (A1-A7 concatenated + `thm25`, `cor26`, `lemma27_UL`, `lemma28_init`)
-  ELABORATED after renaming the keyword `partial`.
-* NOT elaborated (shapes only, §§4-8): leftmost/rightmost outgoing, `ballAt`/`ballOf`,
-  `LocalMap.mirror`, infinite `LeftFaces`/`faceLeftOf`, `IsLeftPart`, beads and cut vertices, Lemma 2.19
-  and Prop 2.11 statements.
-
-Statement-level anchors (elaborated):
+Statement-level theorems (listing `AX`):
 
 ```lean
-/-! ## Statement-level anchors (sorry bodies only in probes) -/
-/-- cone walks (2.3)-(Thm 2.5): step lists of length `n-1` from `(0,0)` to `(ℓ-1,-r+1)` in `[0,∞)×[-r+1,∞)`. -/
+noncomputable section
+open MeasureTheory
+structure KIso {N : ℕ} (s : KState) (M : DirectedMapWithMissing (Fin N)) where
+  e : Fin N ≃ s.Dart
+  edgeInv : ∀ d, (e (M.edgeInv d)).1 = (e d).1 ^^^ 1
+  phi : ∀ d, s.phi? (e d).1 = some (e (M.toCombinatorialMap.faceSucc d)).1
+  missing : ∀ d, M.missing d ↔ ((s.E[(e d).1 / 2]?).map ERec.missing = some true)
+  tail : ∀ d, M.tail d ↔ s.presentFwd (e d).1 = true
+  outer : (e M.outer).1 ∈ s.outerCycle
+def KReps {n ℓ r : ℕ} (s : KState) (c : Mnlr n ℓ r) : Prop :=
+  ∃ M : Rep n ℓ r, Quotient.mk (isoSetoid n ℓ r) M = c ∧ Nonempty (KIso s M.1)
 def partSum (w : List Step) (j : ℕ) : ℤ × ℤ := ((w.take j).map Step.vec).sum
 def ConeWalk (n ℓ r : ℕ) : Type :=
   {w : List Step // w.length = n - 1 ∧ partSum w (n - 1) = ((ℓ : ℤ) - 1, -(r : ℤ) + 1) ∧
     ∀ j ≤ n - 1, 0 ≤ (partSum w j).1 ∧ -(r : ℤ) + 1 ≤ (partSum w j).2}
-/-- the state represents the class `c` -/
-def KReps {n ℓ r : ℕ} (s : KState) (c : Mnlr n ℓ r) : Prop :=
-  ∃ M : Rep n ℓ r, Quotient.mk (isoSetoid n ℓ r) M = c ∧ Nonempty (KIso s M.1)
-/-- Theorem 2.5 (statement form). -/
 theorem thm25 (n ℓ r : ℕ) (hn : 1 ≤ n) (hℓ : 1 ≤ ℓ) (hr : 1 ≤ r) :
     (∀ w : ConeWalk n ℓ r, ∃ c : Mnlr n ℓ r, KReps (runSteps w.1) c) ∧
     (∀ c : Mnlr n ℓ r, ∃! w : ConeWalk n ℓ r, KReps (runSteps w.1) c) := sorry
-/-- Event `E(n,ℓ,r)` on `ℕ → Step`-walks. -/
-def Ev (n ℓ r : ℕ) : Set (ℕ → Step) :=
-  {ξ | ∃ w : ConeWalk n ℓ r, ∀ i < n - 1, ξ i = w.1.getD i .east}
-instance (W : Weights) : IsProbabilityMeasure W.nu := sorry
-/-- Corollary 2.6 (statement form). -/
-theorem cor26 (W : Weights) (n ℓ r : ℕ) (hpos : 0 < (lawℕ W.nu) (Ev n ℓ r)) :
-    ∀ m : Mnlr n ℓ r,
-      (ProbabilityTheory.cond (lawℕ W.nu) (Ev n ℓ r)) {ξ | KReps (runSteps (List.ofFn fun i : Fin (n - 1) => ξ i)) m}
-        = lawMn W.ω n ℓ r {m} := sorry
+/-- Lemma 2.7(1), upper-left count -/
+theorem lemma27_UL (ξ : ℤ → Step) (a : ℤ) (k : ℕ) :
+    ((stage ξ a k).UL.length : ℤ) = (Zwalk ξ a).1 - (Finset.Icc a (a + k)).inf' ⟨a, by simp⟩ (fun j => (Zwalk ξ j).1) := sorry
+/-- Lemma 2.19 (statement form, B5): on `MLR`-like countable spaces; `L, R` are functions into `Option MAll`.
+`μ` is the law `lawMLR` transported to the disjoint union of `Mnlr`'s; conditional independence given |P|. -/
+theorem wf_init : KState.init.wf = true := by decide
+theorem wf_step (s : KState) (t : Step) (h : s.wf = true) : (s.step t).wf = true := sorry  -- B6 invariant
+def geodLen? (X : XDPKind) {n ℓ r : ℕ} (c : Mnlr n ℓ r) : Option ℕ := by
+  classical
+  exact if h : ∃! m : ℕ, ∃ M : Rep n ℓ r, Quotient.mk (isoSetoid n ℓ r) M = c ∧ ∃ P, IsXDPGeodesic M.1 X P ∧ P.length = m
+    then some h.choose else none
+end
 ```
 
-## 11. Open questions for the orchestrator (all mark possible deviations)
+## 10. Probe record (Rev 2)
 
-* **Q1** `Step` as an inductive type instead of the subset `I ⊆ ℤ²`: equivalent via `Step.range_vec`;
-  AUTO candidate (convention choice).
-* **Q2** Finite maps are combinatorial (rotation systems with a marked external face, planar =
-  connected and Euler char 2) rather than topological planar maps; the identification is the S1-P3
-  reading; `source_outer`/`sink_outer` encode "source and sink on the external face". Needs author's
-  eye because Thm 2.5's class `M_{n,ℓ,r}` is defined through it.
-* **Q3** Frozen `M_{0,∞}` is the walk-built map (paper L955); the geometric Def 1.4 appears only as
-  part of Lemma 2.13. Likewise `x_k` are read off the lower boundary lists of the walk-built map
-  (the paper's own reading after Lemma 2.13, L986-987), not from `β_0^L, β_0^R` defined inside
-  `M_{-∞,∞}`; the two agree by Lemma 2.13. Which should be the anchor?
-* **Q4** Lemma 2.14 stated with the combinatorial `mirror` instead of "orientation-reversing
-  homeomorphism" (plan §6 already decided; flagged because it is a weakening if read literally).
-* **Q5** Class type for maps with missing edges (`G_k`, `H_k`, `M̊^{L,q}`): `G_k` has missing edges only
-  where `M_{0,∞}` has (left of `x_0`); reps with `missing` allowed need `N` not equal to `2n`;
-  proposal: `RepM s := Σ N, DirectedMapWithMissing (Fin N) with s present edges`, quotient by `DIso`, which
-  is countable (sigma of finite types). Not probed.
-* **Q6** Ball radius convention (edges with an endpoint within distance `≤ r-1`) and that balls forget
-  faces beyond the rotation: BG25 Def 3.8 convention must be checked; any choice satisfying
-  compatibility and generating the same topology on locally finite maps works. Recommend choosing
-  the one that makes the proof of Prop 2.11 easiest (spike C).
-* **Q7** `IsProbabilityMeasure ν` and finiteness of `c`: S1-P1 repair (`0 < c ≤ 1`, `∑ω < ∞`) used.
-* **Q8** `ω : ℕ+ → ℕ+ → ℝ≥0` (nonneg reals) with `ℝ≥0∞` sums; hypotheses (1.4), (1.5) as fields of
-  `Weights`; it needs a non-vacuity lemma (the weights of triangulations, `ω_{2,1}=ω_{1,2}=1`,
-  satisfy them; spike must supply it, hard rule 3).
+All files are `module`s (`module`, `public import Mathlib` and DLQG1 modules, `@[expose] public section`
+replaced by `noncomputable section` where definitions are noncomputable), run with
+`cd ~/bipolar-busemann && lake env lean .lake/probes/spikeA/<F>.lean`; all deleted at the end.
+* `R1` (steps, `KState`, `wf`, `faceTypes`, rules): ELABORATED; outputs: `faceTypes` on Fig. 3
+  `[(1,5),(2,1),(2,1),(2,2),(2,2),(2,1),(2,1),(3,2)]`; `wf` true on Fig. 3, on 300 walks and on all
+  26 prefixes of 300 walks; `uniqueOK` true on Fig. 3 and 400 walks × 31 prefixes; leftmost/rightmost at
+  Fig. 3 vertices 3, 9: `(10,5)`, `(15,13)`. FIRST RUN FAILED: `uniqueOK` false at the initial state
+  (degree-1 vertex: the left neighbour of `d` is `d`) and at `[face 0 1]` (two outgoing darts, the
+  outer corner is the cut); fixed by the clauses `n == d` and `d ∈ outerCycle` (a rule WITHOUT the
+  outer-corner clause is wrong; this is the audit's B3). Python reference `lr_ref.py`: agrees (12 seeds checksum,
+  Fig. 3, 300 cone maps).
+* `P2` (infinite maps): ELABORATED, `sorry` only in `xWest_eq_some_iff`, `glue_mono` (statements).
+  `evLim_eq_some` proved. First run failed (`open … in` placed after a docstring; implicit `Decidable`
+  for `Nat.count`; `i : ℤ` vs `ℕ` in `find?`); fixed. `P2t`: double-limit numerics reported in §4.
+* `P34` (local maps): ELABORATED; `sorry` only in `ballCls_iso`, `cls_eq_iff`. First run failed
+  (`Fintype` of the subtype of kept darts: needed `open Classical in` before `ballCls`; `Reach` closure
+  lemma induction; `root` membership needed `reach_root`); fixed. DLQG1 `tendsto_iff_localCylinder` and
+  `measurable_to_localClass_iff` apply to `LocalMap`.
+* `P5` (finite maps, universal classes, sides, geodesics): ELABORATED; `sorry` only in
+  `DIso.faceSucc_comm`, `diso_equiv`, `isoRep_equiv`, `leftmostGeodesic_exists_unique`, `leftPart_isSome`.
+  First run failed (a `▸` proof of `faceSucc_comm`; `Classical.epsilon` on an empty-able type, replaced
+  by `∃ d'`); fixed.
+* `Full` = `R1 + P2 + P34 + P5 + Weights + Busemann/Thm16 + statement theorems`: ELABORATED with the
+  `sorry`s listed above plus `Weights.dual` fields (not re-proved in the listing), `thm25`, `lemma27_UL`.
+* NOT elaborated: `IsBallAtSub` and `M̊`; `LocalMap.mirror`; `IsBead`/`firstBead`; `rightPart?`; Lemma 2.19 and
+  Prop 2.11 statements; `ballCls (ballOn …) = ballCls …` (lemma); the claim `stage ξ a = stageN …` is `rfl`.
+
+## 11. Open questions for the orchestrator
+
+* **Q1** (AUTO) `Step` inductive. **Q3** (AUTO) walk-built `M_{0,∞}`; `x_k` from boundary lists.
+  **Q4** (AUTO) combinatorial `mirror` for Lemma 2.14. **Q7** (AUTO) `0 < c ≤ 1`, `∑ω < ∞`.
+* **Q2** (author) combinatorial finite maps, `source_outer`/`sink_outer`; `DIso.outer` compares faces.
+* **Q5** classes with missing edges: `MapWM` as above; confirm that `G_k`, `H_k` need no face statistic.
+* **Q6** stub-ball radius convention (distance `≤ r`, stubs for far ends) differs from BG25 Def 3.8 but
+  generates the same topology (audit); confirm, or switch to BG25's balls (then `ballOn` keeps faces).
+* **Q8** non-vacuity of `Weights` (triangulation weights) and `IsProbabilityMeasure W.nu`.
+* **Q9** (new) Thm 1.6 for `k ≤ 0` asserts that `WestOut` is infinite a.s. (a statement the paper
+  leaves implicit); the `isSome` form is the honest reading of "the boundary vertices `{x_k}_{k∈ℤ}`".
+* **Q10** (new) `lawOfPartial` gives mass 0 on `none`: acceptable only because `none` is proved
+  null in every use; alternatively state `AEMeasurable`/`isSome` a.s. as a premise-free conjunct.
+* **Q11** (new) `faceType` is not extended to maps with missing edges: the weighted law
+  (`lawMn`, `lawMLR`) is only on `Mnlr`; stage maps carry their own `faceTypes`.
 
 ## 12. Top risks
 
-1. **Planar side-of-path lemmas (S1-S8).** The dual-reachability definition is Jordan-free but the
-   facts the proofs of Lemmas 2.13, 2.19, 4.2, 4.5, Prop 4.1 consume (sides partition, restriction is
-   bipolar/planar with the right boundary data, cut/glue is a bijection preserving weights) are the
-   heaviest planar-topology content; DLQG1's equivalent is 21.5k lines (`PlanarPathCut*/Glue*`).
-   Mitigation: prove them by induction on the KMSW procedure where possible (restriction of a
-   walk-built map to a side is walk-built), and keep `IsRestriction` relational.
-2. **Eventual-limit infinite maps.** `Option`-valued eventual limits make every infinite statement
-   carry `isSome` obligations; a.s. totality of leftmost/rightmost edges and of the ball classes
-   needs (2.10) and an argument that no vertex has infinite degree (Remark 2.10), and measurability
-   of `ballOf` is by a stopping-time argument for each radius. Mitigation: prove once a single
-   lemma "for a.e. `ξ`, every vertex id stabilises" and derive the rest from it. The double limit
-   (`a → -∞`, `k → ∞`) for the whole plane additionally requires monotonicity in `a`, proved from
-   Lemma 2.7(3) (UL decreasing in `a`) plus the invariance of ids; this is the least explored part.
-3. **Thm 2.5 and `KIso` bookkeeping.** `Represents` is relational (good for anchors) but the
-   injectivity/surjectivity proofs (peeling) must construct darts bijections `Fin (2n) ≃ {d < 2|E|}`
-   and handle the arbitrary `phi?` lookups; the planarity/acyclicity induction (§3) is the first
-   thing every later file needs (estimated 5-8k lines, DLQG1's triangle analogue is 17.7k in 46
-   `Stage*` files). Also: the module-system compile of the carrier files (`@[expose]`, instances like
-   `MeasurableSpace` on `Step` as `⊤`) was not exercised.
+1. **Planar side-of-path lemmas** (L1-L5 above, S1-S8 of Rev 1): heaviest content; the relational
+   `IsRestriction` and class-level lemmas L1/L2 are where an error in the definition would surface.
+2. **Eventual limits.** Every infinite statement carries `isSome`; the double limit needs
+   `glue_mono`, (M1), (M2), none proved yet; numerics support them on 4 walks only.
+3. **KMSW/`KIso` bookkeeping and `wf_step`**: first thing every file needs; the leftmost rule's
+   uniqueness (`uniqueOK`) must be a theorem (it is checked, not proved, on 12,400 stages).
+4. **`LocalMap` extraction measurability**: each ball of `ballOfPlane` must be shown measurable
+   (stopping-time argument), and `ballCls_iso`/`cls_eq_iff` proved.
+

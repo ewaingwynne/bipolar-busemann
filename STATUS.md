@@ -45,7 +45,12 @@ SEALED_THIS_TURN: 0
   (B1: LocalMap `none` propagation forces junk); blockers B2 (xWest via Nat.nth junk), B3 (leftmost-outgoing rule fails at
   boundary vertices, whole-plane double limit undesigned), B4 (faceType wrong with missing edges), B5 (M^L class existence,
   universal class type), B6 (KState defaults need invariant). Module-system probes elaborate; KState reproduces kmsw.py on
-  the Fig. 3 walk (V−E+F = 2). → carriers.md Rev 2 by the spike-A worker (running).
+  the Fig. 3 walk (V−E+F = 2). → carriers.md Rev 2 DONE (B1 LocalMap via RestrictRel + Option extraction rooted at the tail dart; B2 xWest via
+  Nat.count; B3 corrected leftmost rule incl. outer corner, checked vs Python on Fig. 3 + random walks, whole-plane double
+  limit evLimBot; B4 KState.faceTypes for stage maps, faceType only on Mnlr; B5 MAll, MapWM, leftPart? by ∃!-choice;
+  B6 KState.wf decidable invariant). New Q9 (Thm 1.6 asserts all x_k exist: faithful), Q10 (prefer laws on Option LocalMap
+  over lawOfPartial), Q11.
+- 2026-11-26: fresh delta review AU-carriers-2 (brief `briefs/AU-carriers-2.md`) — running.
 - Queued: spike C (App. A local limit, Lemma 2.14 and its transport to submaps, Prop 4.1),
   spike A′ (Thm 2.5 peeling), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.
