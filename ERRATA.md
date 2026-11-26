@@ -67,6 +67,12 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   a deterministic ball-from-window comparison for [GHS20, Lemma 3.13] (decided in spike C).
 - **AUTO-12 (S2-P10).** Def 2.17 and Lemma 2.19 carry the premise of positive total weight (footnote 11, C_{ℓ,r} > 0),
   not footnote 10 (always true). Literal source premise.
+- **AUTO-13 (S4-Q1, AU-M1-defs).** M̂′_{n,∞} is rooted at the tail dart of β_n(1) and the edges of β_n are flagged missing
+  (to mark the external face); the paper keeps them present. Equivalent up to a measurable bijection (AU-M1-defs), so the
+  independence statement of Prop 4.1 is unaffected.
+- **AUTO-14 (AU-M1-anchors).** Anchors about map-valued random variables (Lemma 2.19, Prop 3.7, Prop 4.1, Lemmas 4.7, 4.12)
+  carry an a.s.-defined (`isSome`) conjunct; Lemma 2.13's positional identification of the missing lower-left edges with
+  β_n^L (S2-P2) is stated as explicit conjuncts. Strengthenings of the printed statements.
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 

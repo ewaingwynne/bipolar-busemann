@@ -105,7 +105,13 @@ SEALED_THIS_TURN: 0
   (3.4) `Phat_cyl`, `existsUnique_wordDens`, Lemma 3.10 `Phat_forever_ge`, regeneration `Phat_inter_Fnn` (S3-P9), K1, K2,
   K3 signs + drift bounds, K3′ domination `qHat_rstep_ge_le`, K5 occupation identities. Deferred: K4 (variance lower bound),
   submartingale beyond cylinders. Verified (build, grep, axioms).
-- 2026-11-26: off-frontier infrastructure TB4 (abstract martingale lower-deviation bound for Lemma 3.12; brief
-  `briefs/TB4-martingale-lowerbound.md`) — running.
-- Queued: fix pass F0d, (lean-statement-audit), packet `review/approvals/M1-M2.md`;
+- 2026-11-26: TB4 DONE: `Infrastructure/Probability/MartingaleLowerBound{,Example}` (1085 lines): `martingale_lower_deviation`
+  (bounded conditional variance + (2+η)-moments + linear QV ⇒ P(Σξ ≤ −c√n) ≥ p), variant with unconditional moments;
+  non-vacuity with i.i.d. signs. Verified.
+- 2026-11-26: definitions audit AU-M1-defs DONE (`review/audits/AU-M1-defs.md`): 265 definitions, 259 ACCEPT, 6 ACCEPT-WITH-FIX
+  (faceType/faceCount/weightRep restricted to maps without missing edges; ulTimes/urTimes signatures; hatMap′ convention →
+  AUTO-13), 0 REJECT; before-sealing invariants I1–I13 (I8: partial extractors a.s. some). Fix pass F0d (both audits + the
+  measurable-version clause) by the F0c worker — running.
+- 2026-11-26: TB-assembly (generic Lemma 3.12 by the direct route; brief `briefs/TB-lemma312.md`) — running.
+- Queued: (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
