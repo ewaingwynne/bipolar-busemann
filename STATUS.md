@@ -85,7 +85,11 @@ SEALED_THIS_TURN: 0
   (1511 lines): `SkipFreeStepLaw` + non-vacuity, Wald I/II at bounded coordinate stopping times, reversal + first-max
   decomposition, `persistProb_le` (P[T>n] ≤ σ/(√2 ν₁² √(n+1))), `ae_negTime_ne_top`, recurrence `measure_exists_walkSum_ge_one`
   (CLT + DLQG1 Hewitt–Savage). Orchestrator verified build, grep, axioms (standard).
-- 2026-11-26: off-frontier infrastructure FL2 (ladder process, exact ladder law, U incl. Lemma 3.9 and harmonicity; brief
-  `briefs/FL2-fluct-part2.md`) — running.
+- 2026-11-26: off-frontier infrastructure FL2 DONE: `Fluct/{Ladder,LadderLaw,RenewalCore,Renewal,Harmonic}` (2047 lines):
+  ladder process i.i.d. (`iIndepFun_ladderStep`), Green function 1/ν₁, `ladderLaw_eq` P[H₁=j] = p(Iic(−j))/ν₁, E H₁ = σ²/(2ν₁),
+  `renewalU` = Σ_k P[H_k ≤ x] with (a)–(e) incl. `tendsto_renewalU_div_atTop` (Lemma 3.9) and harmonicity
+  `sum_stepLaw_mul_renewalU`. Verified (build, grep, axioms).
+- 2026-11-26: off-frontier infrastructure HT1 (generic h-transform law, prefix densities, uniqueness, Lemma 3.10; brief
+  `briefs/HT1-htransform.md`) — running.
 - Queued: fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
