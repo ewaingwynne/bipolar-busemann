@@ -1,7 +1,8 @@
 # Launch plan: Lean formalization of *Busemann functions for directed distances in bipolar-oriented planar maps*
 
-Status: **DRAFT, awaiting the author's answers to §11.** Everything not asked in §11 is an
-orchestrator default under the approval policy of §10.
+Status: **ACCEPTED 2026-11-26.** The author chose the recommended option on Q1–Q3 (§11); recorded
+as rulings R0–R3 in `ERRATA.md`. Everything else is an orchestrator default under the approval
+policy of §10.
 Repository: private `https://github.com/ewaingwynne/bipolar-busemann`, local `~/bipolar-busemann`,
 default branch `master`.
 

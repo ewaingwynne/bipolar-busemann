@@ -1,0 +1,29 @@
+name = "bipolarbusemann"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["BipolarBusemann"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+autoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0-rc2"
+
+# DLQG1: formalization of [BG25] (Apache-2.0). Pinned; only narrow generic modules are imported
+# (closure-checked with tools/closure/clos.py; see PLAN.md §3).
+[[require]]
+name = "DirectedDistances"
+git = "https://github.com/jacopoborga/DLQG1-bipolar-triangulations-Lean.git"
+rev = "5c4602bfd296e4e095fa3ea0e489c235ca1654e1"
+
+# No root aggregator module: an aggregator would import DRAFT_SORRY anchors and
+# break draft quarantine. Every module under BipolarBusemann/ is built via the glob.
+[[lean_lib]]
+name = "BipolarBusemann"
+globs = ["BipolarBusemann.+"]
