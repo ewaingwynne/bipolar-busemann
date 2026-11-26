@@ -60,8 +60,14 @@ SEALED_THIS_TURN: 0
   and laws lawMn/lawMLR, KMSW KState machine + KIso/KReps, cone walks/events, τ_r/E(r), finite paths/geodesics/sides,
   leftPart?/rightPart?, IsBead); no sorry; axioms standard; oracle = kmsw.py on all 1,111,111 walks ≤ 6 steps (0 mismatches).
   Open for the statement audit: side/geodesic layer type-checked only; wf_step unproved.
-- 2026-11-26: F0b surface definitions part 2 (infinite maps, LocalMap, IsQuadrantLaw, §§3–4 objects; brief
-  `briefs/F0b-surface-infinite.md`) — running.
+- 2026-11-26: F0b DONE: `Carriers.lean` 1912 lines, 243 declarations (+146: stages, HalfPlane/Vtx quivers, evLim/evLimBot,
+  x_k via Nat.count, leftmost/rightmost out/in rules, β paths, y_k, z_k, plane/half-plane sides, RFMap/BallClass/RestrictRel/
+  LocalMap + mirror + ofRooted (total), extraction ballOfHalf/ballOfPlane, quadrant cut vertices + first bead, ladder T/H, U,
+  IsQuadrantLaw (3.4), A_n/B_n, τ_k, q-most geodesics, θ, slices G/H, M̊, M̂, M̂′, Busemann predicate). Part 1 byte-identical.
+  Window checks: lr rules, x_k, τ_k (Lemma 4.3), cut vertices (Lemma 3.8), first bead, (3.4) sums to 1 (triangulations).
+  For the audit: lawMnRootedBall sums over labelled reps (prefer class-level); evLim-level forms untested; snapshot
+  `Carriers.part12.lean`.
+- 2026-11-26: F0c theorem statements (brief `briefs/F0c-surface-statements.md`) — running.
 - 2026-11-26: spike A′ DONE (`review/plans/thm25-design.md`, `tools/ref/kmsw_inverse.py` selftest passes): surjectivity by
   strong induction over one-sided marked maps Q1 with a 3-case local `peel`; planarity via Euler lower bound + DLQG1
   `eulerChar_le_two_of_isConnected`; face-shape lemma FS; packets K0–K8 ≈ 9k lines. Oracle: inverse∘forward = id on all
@@ -81,5 +87,5 @@ SEALED_THIS_TURN: 0
   (CLT + DLQG1 Hewitt–Savage). Orchestrator verified build, grep, axioms (standard).
 - 2026-11-26: off-frontier infrastructure FL2 (ladder process, exact ladder law, U incl. Lemma 3.9 and harmonicity; brief
   `briefs/FL2-fluct-part2.md`) — running.
-- Queued: F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
+- Queued: fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
