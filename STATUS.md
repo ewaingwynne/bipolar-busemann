@@ -67,6 +67,11 @@ SEALED_THIS_TURN: 0
   `eulerChar_le_two_of_isConnected`; face-shape lemma FS; packets K0–K8 ≈ 9k lines. Oracle: inverse∘forward = id on all
   cone walks n ≤ 8, inverse of the brute-force enumeration n ≤ 5, intrinsic Q-class counts N ≤ 7, negative controls.
   DLQG1 `PlanarMap.CombinatorialMapEulerBound` (3 modules, 1483 lines) added to the allowed import set.
-- 2026-11-26: spike C local limit / Lemma 2.14 / reflection transport design (brief `briefs/SC-local-limit-design.md`) — running.
+- 2026-11-26: spike C DONE (`review/plans/local-limit-design.md`, `tools/ref/locallimit.py` selftest passes): transport route
+  (ii) — local walk recovery Φ : LocalMap ⇀ (ℤ → Step) (root step and neighbours read off a finite ball; rules R1–R3 tested
+  on 6,960 edges), coupling Ψ := Φ ∘ mirror ∘ M_Ω, law-preserving by Lemma 2.14; Lemma A.1 phase 3 by truncation +
+  pigeonhole + Hoeffding + exact-sumset connector lemma (no LLT, no Rosenthal); comparison event G_K (root ball off the outer
+  cycle of the window map); 22 packets ≈ 36k lines (A 4.7k, B 7.2k, C 2.1k, T 18.3k, D 3.4k). "No sink and no source" is part
+  of Prop 2.11's printed conclusion → frozen with it. Top risk: LL-T5 planar geometry of infinite maps (paper L2780–2810).
 - Queued: F0c (theorem statements), fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
