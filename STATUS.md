@@ -27,7 +27,14 @@ SEALED_THIS_TURN: 0
   c_U = 2ν₁/σ_L². Prop 4.1 law statement by a combinatorial identity (no [Ber93]). Lemma 3.11 route (b) for M10.
   28 packets ≈ 17k lines (critical path ≈ 10k). Orchestrator checked Parts I–IV by hand (F1, F4, F5, K3, Steps 1–4,
   B-comb/B-law): correct. Independent refute-first check of Parts I–IV folded into S3; Part V audited before M10.
-- 2026-11-26: spike A carriers (brief `briefs/SA-carriers.md`, Sonnet) — running.
+- 2026-11-26: spike A DONE (`review/plans/carriers.md`): Step inductive; DLQG1 `DirectedMapWithMissing (Fin N)` +
+  own iso/face types/classes `Mnlr`, `MLR`; list-based `KState` (matches kmsw.py); walk-built infinite maps with persistent
+  ids (HalfPlane quiver, whole-plane `Quot Glue`, Option-valued eventual limits); Jordan-free `LeftFaces`/`RightFaces`;
+  `LocalMap` = compatible ball-class sequences with DLQG1 `localClassTopology`; Busemann predicate deterministic.
+  Open Q1–Q8 (§11): Q1, Q3, Q4, Q5, Q7, Q8 AUTO candidates after a fresh carrier audit; Q2 FYI in the M2 packet; Q6 → spike C.
+  Note for spike C/Prop 4.1: Lemma 2.14 as a law identity on LocalMap must be transported to submaps (M_0^L, M_0^R).
 - 2026-11-26: S2 source audit §§2.2–2.3 + App. A (brief `briefs/S2-source-audit.md`, Sonnet) — running.
-- Queued: S3 (§3 + App. B + BG25 §4), S4 (§4 + BG25 §5),
+- 2026-11-26: S3 source audit §3 + App. B + BG25 §4 + refute-check of spike B Parts I–IV (brief `briefs/S3-source-audit.md`) — running.
+- Queued: carrier audit (fresh), spike C (App. A local limit, Lemma 2.14 and its transport to submaps, Prop 4.1),
+  spike A′ (Thm 2.5 peeling), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.
