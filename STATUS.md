@@ -41,6 +41,7 @@ SEALED_THIS_TURN: 0
   domination coupling, L̂ → ∞). Spike-B Parts I–IV: 15 ACCEPT, 4 ACCEPT-WITH-FIX, 0 REJECT. Lemma 3.11 consumed only by
   the literal Lemma 3.12 route → off the critical path (M10). New `tools/ref/quadrant.py`.
 - 2026-11-26: S4 source audit §4 + BG25 §5 (brief `briefs/S4-source-audit.md`) — running.
-- Queued: carrier audit (fresh), spike C (App. A local limit, Lemma 2.14 and its transport to submaps, Prop 4.1),
+- 2026-11-26: carrier audit AU-carriers (fresh Sonnet, brief `briefs/AU-carriers.md`, incl. module-system probes) — running.
+- Queued: spike C (App. A local limit, Lemma 2.14 and its transport to submaps, Prop 4.1),
   spike A′ (Thm 2.5 peeling), S4 (§4 + BG25 §5),
   spike A′ (Thm 2.5 peeling), spike C (Appendix A), anchor probes, surface review, packet M1-M2.
