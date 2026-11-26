@@ -73,7 +73,11 @@ SEALED_THIS_TURN: 0
   exists_unique_quadrantLaw, prop_3_3, lemma_3_6, prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12);
   elaborates with exactly 35 sorry warnings and nothing else. Writer's binder table `.lake/probes/surface/ANCHORS.md`
   (RC-1..RC-20, open questions 1–5).
-- 2026-11-26: pre-approval anchor audit AU-M1-anchors (brief `briefs/AU-M1-anchors.md`) — running. 
+- 2026-11-26: anchor audit AU-M1-anchors DONE (`review/audits/AU-M1-anchors.md`): 25 ACCEPT, 10 ACCEPT-WITH-FIX (a.s.
+  isSome conjuncts for lemma_2_19 ×2, prop_3_7, prop_4_1, lemma_4_7, lemma_4_12; lemma_2_13_boundaries: UR edges get times +
+  positional identification of ∂^L with β_n^L as explicit conjuncts), 0 REJECT; open questions 1–5 answered. Orchestrator
+  adds a measurable-version existence clause to thm_1_6 / prop_1_8_exists_y/z (BGW26a precedent) so Thm 1.7/Prop 1.8 are
+  not vacuous. Fix pass F0d after AU-M1-defs. 
 - 2026-11-26: pre-approval definitions audit AU-M1-defs (brief `briefs/AU-M1-defs.md`) — running.
 - 2026-11-26: spike A′ DONE (`review/plans/thm25-design.md`, `tools/ref/kmsw_inverse.py` selftest passes): surjectivity by
   strong induction over one-sided marked maps Q1 with a 3-case local `peel`; planarity via Euler lower bound + DLQG1
@@ -101,5 +105,7 @@ SEALED_THIS_TURN: 0
   (3.4) `Phat_cyl`, `existsUnique_wordDens`, Lemma 3.10 `Phat_forever_ge`, regeneration `Phat_inter_Fnn` (S3-P9), K1, K2,
   K3 signs + drift bounds, K3′ domination `qHat_rstep_ge_le`, K5 occupation identities. Deferred: K4 (variance lower bound),
   submartingale beyond cylinders. Verified (build, grep, axioms).
-- Queued: fresh statement audits (lean-statement-audit), packet `review/approvals/M1-M2.md`;
+- 2026-11-26: off-frontier infrastructure TB4 (abstract martingale lower-deviation bound for Lemma 3.12; brief
+  `briefs/TB4-martingale-lowerbound.md`) — running.
+- Queued: fix pass F0d, (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
