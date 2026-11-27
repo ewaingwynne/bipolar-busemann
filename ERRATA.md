@@ -32,6 +32,16 @@ and Lemma 2.14 proved in full; walk-built infinite maps; Benjamini–Schramm top
 ball classes; DLQG1 as a Lake dependency with narrow imports; small generic files of
 `~/directed-distance-ust` vendored; Busemann properties stated for every measurable version.
 
+- **R5 (author, 2026-11-27, packet `review/approvals/M5-surface-amendment.md`).**
+  - *F1:* option **R-a**. `IsQMostGeodesic` is repaired to the literal Definition 3.5. A competing geodesic must lie right
+    (resp. left) of `p` **and** left (resp. right) of the rightmost (resp. leftmost) directed path from `x` to ∞, which acts
+    as a barrier, in the frozen `rightPathHalf`/`leftPathHalf` form. The definition and its dependants (`qGeodFrom`, `qGeod`,
+    `qGeodY`, `thetaX`, `sliceG`, `sliceH`, `qSideMap`) are re-frozen, and the ABI hashes of `lemma_3_6`, `lemma_4_7`,
+    `lemma_4_12` and `prop_3_7` are refreshed. No theorem statement's wording changes. The new definitions get two fresh
+    reviews before the re-freeze.
+  - *M-1/M-2:* the stale docstring and manifest locators are corrected in the same re-freeze. For the sealed `lemma_2_18`
+    and `prop_2_11_limit` this changes docstring bytes only, followed by a re-seal.
+
 ## AUTO approvals
 
 Each with two fresh ACCEPT reviews or following an earlier ruling/base convention (CLAUDE.md "Approvals"); the
