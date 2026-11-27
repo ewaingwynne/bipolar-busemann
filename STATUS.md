@@ -157,5 +157,9 @@ SEALED_THIS_TURN: 0
   supplied by BG25 verbatim — a Lean obligation of Thm 1.6). Slice E running.
 - 2026-11-26: M3 slice E REVIEWED (f53fa21; 21 fixes; B-comb route gains the ladder-law step). All five slices reviewed; global
   root-closure review running (11 deferred records, AUTO-17 changes).
+- 2026-11-26: K4b DONE (b191229): `Internal/KMSW/Glue*` (15 modules, 2730 lines): `QIso.isQ` (target `IsStd`), `glue` (1a/1b/2a,
+  one formPerm splice), `glue_congr`, `kmapQ_step`, `isQ_glue_of_stage`, `present_glue`, `isBipolar_of_isFinal` (+ leftLen/rightLen).
+  Open: abstract `glue_isQ` (not needed), `admissible_of_cone_prefix` (K6). Verified. K5a launched (`briefs/K5a-peel.md`: peel,
+  peel_iso, peel_glue, peel_kmapQ_step); K5b (peel_isQ, glue_peel) after it.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
