@@ -224,5 +224,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: LL-B23 DONE 1–3 (c0f8e2c): `Internal/LocalLimit/Ball*` (5 modules, 1030 lines): window event, ball from interior,
   Lemma DC (i)–(iii); exhaustion reduced to `VertexExh` (conditional helpers). LL-B3b launched (`briefs/LLB3b-oscillation-exhaustion.md`:
   two-sided (2.10) + a.s. VertexExh).
+- 2026-11-27: Spike E DONE (b5aee41): `review/plans/maps-side-design.md`: Lemmas 2.13/2.15/2.19 in 21 packets (CG0–CG12 cut/glue
+  15.4k, IN1–IN8 infinite 9.9k); no frozen statement unprovable; oracle checks pass (maps ≤ 8 edges). AUTO-20 (PlanarFaceCycleSpace),
+  AUTO-21 (port DLQG1 cut/glue with attribution). CG01 launched (`briefs/CG01-iso-geodesic.md`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
