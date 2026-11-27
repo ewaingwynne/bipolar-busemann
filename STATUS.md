@@ -280,5 +280,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: CG1012 DONE (9ba3034): Lemma 2.19 both cases. **SEALED** `thm.lemma_2_19_leftmost.v1`, `thm.lemma_2_19_rightmost.v2`
   (1412040; CHECK_TRACKED gate ALL CHECKS PASSED, EXTERNALS OK 11). Audit AU-CG: both STATUS PROVED (EXCESS 0).
 - 2026-11-27: G78 launched (`briefs/G78-lemma314.md`: first-bead law, provider of `lemma_3_14`). LL-T1 running.
+- 2026-11-27: LL-T1 DONE (7fad3b2): `Internal/Transport/Rule*` (17 modules, ~1640 lines): rules R1–R3 as stage invariants
+  (`rules_stage`), stabilisation `Rule.Agree`. LL-T23 launched (`briefs/LLT23-recovery-coupling.md`: Φ, LOC-meas, WR, Ψ).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
