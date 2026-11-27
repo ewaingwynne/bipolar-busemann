@@ -155,5 +155,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-26: M3 slice C REVIEWED (1b42257; 46 fixes; Lemma 3.12 direct route gains the persistence-bound step). Slice D running.
 - 2026-11-26: M3 slice D REVIEWED (6a733a7; 30 fixes; new SOURCE_GAP `thm:1.6#common-sequence`: Def 1.5(1) common sequence not
   supplied by BG25 verbatim — a Lean obligation of Thm 1.6). Slice E running.
+- 2026-11-26: M3 slice E REVIEWED (f53fa21; 21 fixes; B-comb route gains the ladder-law step). All five slices reviewed; global
+  root-closure review running (11 deferred records, AUTO-17 changes).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
