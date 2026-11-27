@@ -260,5 +260,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: G01 DONE + CG7 DONE (210779d): quadrant structure + full Lemma 3.8 (13 modules, 2707 lines); seam glue (21 modules,
   3915 lines; `seam_reach_lifts` ported with attribution, PROVENANCE row). R5a launched (`briefs/R5a-qmost-candidate.md`: candidate
   repaired definition + finite validation → two fresh reviews → re-freeze). CG89 launched (`briefs/CG89-glue-geodesic-inverse.md`).
+- 2026-11-27: R5a DONE (1ab2eb7, report `review/plans/r5-candidate.md`): candidate `IsQMostGeodesic'` (barrier via
+  rightPathHalf/leftPathHalf) unique = greedy on all finite cases (old fails 3481/4177 interior ties); sliceH defect found and repaired
+  (AUTO-23; 1079/1079). Review R5b-1 running; R5b-2 after CG89 frees a slot.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
