@@ -2205,7 +2205,7 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:L3251:A5-part3
 KIND: claim
 SOURCE: source/paper.txt#A5-part3@L3251-L3254
-DISPOSITION: NODE lem:A.1#part3-lower, lem:A.1#sublattice-period, lem:A.1#route-sto67, lem:A.1#A5-route-truncation, lem:A.1#truncation-drift, lem:A.1#no-excursion, lem:A.1#pigeonhole-mass, lem:A.1#connector-path, lem:A.1#loop-padding, lem:A.1#truncated-transfer
+DISPOSITION: NODE lem:A.1#part3-lower, lem:A.1#sublattice-period, lem:A.1#route-sto67, lem:A.1#A5-route-truncation, lem:A.1#truncation-drift, lem:A.1#no-excursion, lem:A.1#pigeonhole-mass, lem:A.1#exact-connector, lem:A.1#truncated-transfer
 REASON: probability of part 3 via [Sto67] and its re-route
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
@@ -2287,7 +2287,7 @@ ITEM: cov:ext:doob-lp-maximal
 KIND: citation
 SOURCE: source/paper.txt#lem-3.12@L1839-L1845
 DISPOSITION: NODE ext:doob-lp-maximal
-REASON: standard result (Doob's L^p maximal inequality) invoked by the adopted route of Lemma 3.12; external leaf (AUTO-17: no longer used in Appendix A)
+REASON: standard result (Doob's maximal inequality, weak-type form lambda P[max M_j >= lambda] <= E[M_n] for a non-negative submartingale) invoked by the adopted route of Lemma 3.12 (Step 2); external leaf (AUTO-17: no longer used in Appendix A)
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: orchestrator/merge
 REVIEWER: -

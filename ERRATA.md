@@ -103,6 +103,9 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   The external node `ext:ghs20-prop3.16` is removed, and its two citation items are EXCLUDED as template-only. The new
   nodes `lem:A.1#truncated-transfer` (F4) and `lem:3.12#U-subadditive` (F6) are re-route-only steps; a fresh verifier
   reviews them.
+  Verifier (`graph/reviews/verifier.review.md`, 11/18 PASS): 8 fixes applied. Among them, the Lemma A.1 middle phase now
+  uses an exact-length connector (`lem:A.1#exact-connector`, design Lemma C) in place of `connector-path` + `loop-padding`;
+  those two nodes are removed. The direct route of Lemma 3.12 gains `lem:3.9` (lower bound on U).
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 

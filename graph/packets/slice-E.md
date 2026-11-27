@@ -2789,14 +2789,14 @@ FROZEN_ABI_SHA256: -
 DEPS: def:Weights.nu, def:Step, eq:1.9, def:ladderH, def:Weights.lawN, eq:3.1#Tk-finite, ext:strong-markov-walk, ext:rw-oscillation
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:Weights.nu | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | h(j) = P[a <= -j]/nu_1 from the L-marginal of nu and nu_1 = nu(1,-1)
-EDGE: def:Step | review/plans/fluctuation-design.md#part-IV-b-comb@L157-L158 | L has steps <= 1 (upward skip-free)
-EDGE: eq:1.9 | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | zero mean gives sum_j h(j) = E[a^-]/nu_1 = 1
-EDGE: def:ladderH | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | ladder heights H_k
-EDGE: def:Weights.lawN | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | the walk L on [0,inf) started from 0
-EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | ladder epochs are a.s. finite, so H_k are defined
-EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | ladder epochs are stopping times: H_k - H_{k-1} are i.i.d.
-EDGE: ext:rw-oscillation | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | the Green-function computation uses that the upward skip-free mean-zero walk reaches every level above its start almost surely (limsup L = +infinity, design F2)
+EDGE: def:Weights.nu | review/plans/fluctuation-design.md#lemma-F4@L70-L72 | P[H_1 = j] = F0 times the sum over e of p(-e-j) = F0 P[a <= -j], with the L-marginal of nu and nu_1 = nu(1,-1)
+EDGE: def:Step | review/plans/fluctuation-design.md#lemma-F4@L67-L68 | L has steps <= 1, so visits to e before the first hitting time of e+1 are counted (skip-freeness)
+EDGE: eq:1.9 | review/plans/fluctuation-design.md#lemma-F4@L71-L72 | zero mean gives sum_j P[a <= -j] = E[a^-] = nu_1 and E[a^2; a<0] = sigma^2 - nu_1
+EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F4@L65-L66 | the ladder height H_1 and the first descent time T
+EDGE: def:Weights.lawN | review/plans/fluctuation-design.md#lemma-F4@L65-L67 | the walk L on [0,inf) started from 0, sums over t of P[L_t = e, T > t]
+EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#lemma-F4@L71-L71 | P[T < infinity] = 1, so the law of H_1 sums to 1
+EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#lemma-F3-F4@L61-L69 | the ladder increments are i.i.d. (F3) and the strong Markov property at sigma_e gives g(e) = F0
+EDGE: ext:rw-oscillation | review/plans/fluctuation-design.md#lemma-F4@L68-L68 | by F2 the first hitting time sigma_e of the level e+1 is a.s. finite (limsup L = +infinity)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-E/sonnet
 REVIEWER: -

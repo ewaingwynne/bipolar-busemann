@@ -2764,7 +2764,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:IsQuadrantLaw, eq:3.4, eq:3.9, lem:3.10, eq:3.2#U-basic, def:quadA, def:quadB, def:Weights.nu, eq:1.9, ext:doob-lp-maximal, lem:3.12#persistence-bound, lem:3.12#U-subadditive
+DEPS: def:IsQuadrantLaw, eq:3.4, eq:3.9, lem:3.10, eq:3.2#U-basic, def:quadA, def:quadB, def:Weights.nu, eq:1.9, ext:doob-lp-maximal, lem:3.12#persistence-bound, lem:3.12#U-subadditive, lem:3.9
 ROUTES: -
 ROUTE_FOR: lem:3.12
 EDGE: def:IsQuadrantLaw | review/plans/fluctuation-design.md#H1@L94-L96 | law of Z-hat
@@ -2779,6 +2779,7 @@ EDGE: eq:1.9 | review/plans/fluctuation-design.md#Step3-ii@L137-L138 | zero mean
 EDGE: ext:doob-lp-maximal | review/plans/fluctuation-design.md#Step2@L131-L132 | Doob maximal inequality for the non-negative submartingale L-hat
 EDGE: lem:3.12#persistence-bound | review/plans/fluctuation-design.md#Step2-3@L131-L136 | E-hat L-hat_n <= C sqrt(n) (Step 2) and the quadratic-variation lower bound (Step 3(i)) both use P[T > j] <= C0 j^{-1/2}
 EDGE: lem:3.12#U-subadditive | review/plans/fluctuation-design.md#H2-K1-K4@L98-L107 | abs(w_x(a) - 1) <= U(abs(a))/U(x) and w_x(1) <= 3 need the subadditivity of U
+EDGE: lem:3.9 | review/plans/fluctuation-design.md#H2-K4@L103-L107 | U unbounded (design F5(d): U(x) >= (x+1)/mu) gives x1 with w_x(a2) >= 1/2 and conditional variance of b at least v0 for x >= x1
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet

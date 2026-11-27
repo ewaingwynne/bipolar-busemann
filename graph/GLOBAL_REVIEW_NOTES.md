@@ -38,3 +38,10 @@ PROPOSED and included here.
 - Orchestrator changes after the global review (AUTO-18): `ext:ghs20-prop3.16` removed; the items `inv:cite:L934:GHS20`
   and `inv:proposition:3.16` are EXCLUDED; the two new nodes added to the dispositions naming
   `lem:A.1#A5-route-truncation` and `lem:3.12#route-direct`.
+
+## After the verifier (for the second verifier)
+- New node from verifier fix F3: `lem:A.1#exact-connector`.
+- Records the verifier's fixes changed: `lem:A.1#truncation-drift` (F1, stronger drift bound), `lem:A.1#A5-route-truncation`
+  (F2), `lem:3.12#route-direct` (F4, adds `lem:3.9`), `prop:4.1#bcomb-ladder-law` (F5, locators only).
+- Orchestrator: `lem:A.1#connector-path` and `lem:A.1#loop-padding` removed. Their only consumer was the route, which now
+  uses `lem:A.1#exact-connector`. The coverage disposition that named them now names `lem:A.1#exact-connector`.
