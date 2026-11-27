@@ -70,7 +70,7 @@ theorem lemma_2_13_boundaries (W : Weights) :
       (∀ k : ℕ+, ∀ t : ℤ, betaL ξ n k = some t → ∀ᶠ a in atBot,
         ((stage ξ a (n - a).toNat).UL.reverse[(k : ℕ)]?).bind (planeEdgeTime ξ a (n - a).toNat) = some t)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_2_13_boundaries W
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

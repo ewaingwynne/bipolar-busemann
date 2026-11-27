@@ -27921,7 +27921,7 @@
         "module": "BipolarBusemann.Internal.Anchors.lemma_2_13_boundaries",
         "export": "BipolarBusemann.Internal.lemma_2_13_boundaries"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "3a3a4a0b2263dd5682ae66dade61ac13194d5347545d52fbbe00220b432d4d29",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
