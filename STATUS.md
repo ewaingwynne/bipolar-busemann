@@ -282,5 +282,10 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: G78 launched (`briefs/G78-lemma314.md`: first-bead law, provider of `lemma_3_14`). LL-T1 running.
 - 2026-11-27: LL-T1 DONE (7fad3b2): `Internal/Transport/Rule*` (17 modules, ~1640 lines): rules R1–R3 as stage invariants
   (`rules_stage`), stabilisation `Rule.Agree`. LL-T23 launched (`briefs/LLT23-recovery-coupling.md`: Φ, LOC-meas, WR, Ψ).
+- 2026-11-27: G78 PARTIAL (6209edd): `Internal/Quadrant/Bead*` (6 modules, ~730 lines): G8 (probability identity, U-cancellation,
+  face weights) and the G7 counting/cone-walk parts; `lemma_3_14_of_links` reduces the anchor to two geometric links
+  (`BeadStageLink`, `BeadNoEarlierCut`; conditional helpers, not exported). Oracles: bead 541/541, renewal ≤ 2.2e-15.
+  G78b launched (`briefs/G78b-bead-links.md`: uniqueness, no-earlier-cut, restriction, cut index, face set → provider).
+  Disk note: ~6 GB free on the shared disk (other users); workers stop below 3 GB.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
