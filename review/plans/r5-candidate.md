@@ -1,5 +1,7 @@
 # R5a candidate: repaired `IsQMostGeodesic'` (Definition 3.5 literally)
 
+Changelog: v2 replaces `CutFacesHalf`/`sliceH'` by the difference of two `BetweenFacesHalf` regions (fix F1 from fresh review 1, `review/audits/R5b-review-1.md`); `CutFacesHalf` deleted; `h_check.py` no longer filters external-face starts.
+
 Probe: `.lake/probes/r5/Candidate.lean` (elaborates against the frozen surface; `sorry` only in the four anchor `example`s).
 Python: `.lake/probes/r5/{sd_checks.py, r5_check.py, h_check.py}`, outputs `out_7.txt out_8.txt mut_*.txt hout_*.txt`.
 Nothing under `BipolarBusemann/` was touched.
@@ -82,27 +84,19 @@ def sliceH'lit (left : Bool) (X : XDPKind) (ζ : ℕ → Step) (k : ℕ) : Optio
 def qSideMap' (left : Bool) (X : XDPKind) (side : Bool) (ζ : ℕ → Step) (k : ℤ) : Option LocalMap :=
   (qGeod' left X ζ k).bind fun p => ballOfSub ζ (SideEdgesHalf ζ (Set.range p) side) ∅ (p 0)
 
-/-- The faces of `M_{0,∞}` on the left (`left = true`) or right (`left = false`) of the infinite path with edge ids `P`,
-cut open along the barrier path `B` (same start vertex): seeds are the faces next to **every** edge of `P` on that side,
-and the dual closure never crosses an edge of `P ∪ B`.  Unlike `BetweenFacesHalf` the barrier here is a cut, not a
-boundary: edges of `P` lying on `B` still seed.  It is used for the side of `P^q_{y_k}` facing the leftmost path
-`β_0^V`, where the dual cycle around the interior vertex `y_k` must be cut (`paper.txt:L2676-2680`). -/
-def CutFacesHalf (ζ : ℕ → Step) (P B : Set ℕ) (left : Bool) : Set ℕ :=
-  {f | ∃ e ∈ P, ∃ f₀, faceSideHalf ζ e (!left) = some f₀ ∧
-    Relation.ReflTransGen (fun x y => FaceAdjHalf ζ (P ∪ B) x y ∨ FaceAdjHalf ζ (P ∪ B) y x) f₀ f}
-
-/-- `sliceH` for `qGeodY'`, **with a repaired face set** (`paper.txt:L2676-2680`, Definition 4.11): the start vertices
-`y_{k-1}, y_k` of `β_0^V` are not on the external face of `M_{0,∞}`, so the frozen `LeftFacesHalf ∩ RightFacesHalf`
-(the interior-start defect of F1 again) is replaced by: the faces strictly right of the leftmost directed path from
-`y_{k-1}` and left of `P^q_{y_{k-1}}` (`BetweenFacesHalf ... true`, barrier `β` from `y_{k-1}`), intersected with the
-faces right of `P^q_{y_k}` with the dual cycle at `y_k` cut by `β` from `y_k` (`CutFacesHalf ... false`).  Start vertices
-are recovered from `edgeEnd ζ (p 0) false`.  The literal copy is `sliceH'lit`. -/
+/-- `sliceH` for `qGeodY'`, **with a repaired face set** (`paper.txt:L2676-2680`, Definition 4.11).  The start vertices
+`y_{k-1}, y_k` of `β_0^V` may be off the external face of `M_{0,∞}`, so the frozen `LeftFacesHalf ∩ RightFacesHalf`
+(the interior-start defect of F1 again) is replaced by a difference of two barrier regions (fix F1 of review 1): the
+faces left of `P^q_{y_{k-1}}` and strictly right of the leftmost directed path from `y_{k-1}`, with the faces left of
+`P^q_{y_k}` and strictly right of the leftmost directed path from `y_k` removed (`BetweenFacesHalf ... true` for both).
+After the coalescence the two regions have the same tail and cancel.  Start vertices are recovered from
+`edgeEnd ζ (p 0) false`.  The literal copy is `sliceH'lit` (reference only, not to be frozen). -/
 def sliceH' (left : Bool) (X : XDPKind) (ζ : ℕ → Step) (k : ℕ) : Option MapWM :=
   if 1 ≤ k then
     (qGeodY' left X ζ (k - 1)).bind fun p => (qGeodY' left X ζ k).bind fun q => (coalescence? p q).bind fun θ =>
       sliceMap ζ p q θ
         ({f | ∃ x, edgeEnd ζ (p 0) false = some x ∧ f ∈ BetweenFacesHalf ζ (Set.range p) (leftPathEdgesHalf ζ x) true} ∩
-         {f | ∃ x, edgeEnd ζ (q 0) false = some x ∧ f ∈ CutFacesHalf ζ (Set.range q) (leftPathEdgesHalf ζ x) false})
+         {f | ∃ x, edgeEnd ζ (q 0) false = some x ∧ f ∉ BetweenFacesHalf ζ (Set.range q) (leftPathEdgesHalf ζ x) true})
         (2 * p 0 + 1)
   else none
 
@@ -118,25 +112,41 @@ Anchor statements: four `example`s in the probe, verbatim over `IsQMostGeodesic'
   (grep over all of `BipolarBusemann/`: no other file mentions them except the anchors below; `thetaX` has no consumer yet)
 - anchors (statements textually unchanged, ABI hashes change): `Frozen/Anchors/lemma_3_6.lean` (IsQMostGeodesic),
   `lemma_4_7.lean` (sliceG), `lemma_4_12.lean` (sliceG, sliceH), `prop_3_7.lean` (qSideMap)
-- new frozen files would be: `BetweenFacesHalf`, `BetweenEdgesHalf`, `CutFacesHalf`, `rightPathEdgesHalf`, `leftPathEdgesHalf`
+- new frozen files would be: `BetweenFacesHalf`, `BetweenEdgesHalf`, `rightPathEdgesHalf`, `leftPathEdgesHalf`
   (one declaration per file). Names are unused in the project and DLQG1.
 - Unchanged and correct as is: `sliceG` face sets (x_k on the external face, 0 defect), `qSideMap` (SideEdgesHalf at x_k).
   Only the *reference* changes there, so ABI hashes of `qGeod'`-dependants change by the new constant.
 
-## 3. NEW FINDING beyond the brief: `sliceH`'s face set has the same interior-start defect
+## 3. NEW FINDING beyond the brief: `sliceH`'s face set has the same interior-start defect (repaired by `sliceH'`)
 
-`sliceH` uses `LeftFacesHalf ζ (range p) ∩ RightFacesHalf ζ (range q)` with p, q from `y_{k-1}`, `y_k`, which are interior in
-`M_{0,∞}`. The dual cycle around an interior start joins both sides, so these sets are not the faces between the geodesics,
-whatever `IsQMostGeodesic` says. Finite model (`h_check.py`: u interior, v = head of leftmost out-edge of u, p, q greedy
-geodesics from u, v, truth = faces enclosed by `p[:θ⁻] + e0 + q[:θ]`, both XDP, both q): frozen face set equals the enclosed faces
-in **0/83** (<= 7 edges) and **0/1079** (<= 8 edges) non-degenerate cases (and is non-empty in 0/837 resp. 0/8057 degenerate
-cases, where the truth is empty, i.e. wrong there too). A literal copy (`sliceH'lit` in the probe) therefore does not repair
-`lemma_4_12`. Candidate `sliceH'`: left part `BetweenFacesHalf (range p) (leftPath y_{k-1}) true` (seed rule excludes edges of
-the barrier `β`) intersected with right part `CutFacesHalf (range q) (leftPath y_k) false` (all seeds, β only cuts the dual
-cycle at `y_k`). Finite check: equals the enclosed faces in **83/83** and **1079/1079**, and empty in **837/837**, **8057/8057**
-degenerate cases. (A first variant using `BetweenFacesHalf` for the right part, i.e. excluding seeds on β, scores 3/83 and
-78/1079.) This is a statement-level change of a definition outside the brief: needs the author. Still unverified: the model is
-finite (sink instead of ∞), starts are `y_{k-1} -> y_k` pairs chosen inside a finite map, not on a half-plane β_0^V.
+`sliceH` uses `LeftFacesHalf ζ (range p) ∩ RightFacesHalf ζ (range q)` with p, q from `y_{k-1}`, `y_k`, which can be off the
+external face of `M_{0,∞}`. For interior starts the dual cycle around the start joins both sides, so the frozen sets are not the
+faces between the geodesics, whatever `IsQMostGeodesic` says; for `y_k` on the right external face they fail too. A literal copy
+(`sliceH'lit`, reference only, must not be frozen) does not repair `lemma_4_12`.
+
+Candidate `sliceH'` (fix F1 of fresh review 1): faces left of `P^q_{y_{k-1}}` and right of the leftmost path from `y_{k-1}`, minus
+faces left of `P^q_{y_k}` and right of the leftmost path from `y_k` (`BetweenFacesHalf ... true` for both, the second under `∉`).
+
+Finite check (`h_check.py`, no external-face filter). Setting: u = y_{k-1} any non-sink vertex, v = head of the leftmost out-edge e0
+of u (v not the sink); p, q = greedy q-most geodesics from u, v (both XDP, both q); truth = faces enclosed by
+`p[:θ⁻] + e0 + q[:θ]` (empty if p(0) = e0, "degenerate"). Classes of (u, v): I = interior, R = on the right external face only,
+L = on the left external face (maybe also the right). Counts "equal to truth / cases":
+
+| class (u/v) | ≤7 non-deg: F1 | ≤7 non-deg: CutFacesHalf (old cand.) | ≤7 non-deg: frozen | ≤7 degenerate (F1) | ≤8 non-deg: F1 | ≤8 non-deg: CutFacesHalf | ≤8 non-deg: frozen | ≤8 degenerate (F1) |
+|---|---|---|---|---|---|---|---|---|
+| I/I | 83/83 | 83 | 0 | 837/837 | 1079/1079 | 1079 | 0 | 8057/8057 |
+| R/I | 314/314 | 314 | 0 | 278/278 | 2669/2669 | 2669 | 0 | 2251/2251 |
+| I/R | 34/34 | **0** | 0 | 562/562 | 375/375 | **0** | 0 | 4621/4621 |
+| R/R | 200/200 | **0** | 0 | 2120/2120 | 1447/1447 | **0** | 0 | 13609/13609 |
+| I/L | 99/99 | 69 | 0 | 1017/1017 | 1062/1062 | 767 | 0 | 8038/8038 |
+| R/L | 353/353 | 211 | 0 | 1387/1387 | 2421/2421 | 1530 | 0 | 7939/7939 |
+| L/L | 5467/5467 | 4034 | 4034 | 10801/10801 | 31400/31400 | 24133 | 24133 | 58256/58256 |
+
+The F1 version equals the truth in every class (all degenerate cases give the empty set). The negative controls are the frozen column
+and the CutFacesHalf column (the first candidate: fails whenever `y_k` is on the external face, e.g. two parallel edges
+`y_{k-1} → y_k` with `y_k` on the right boundary, where the digon is lost). Remaining caveat: the model is finite (sink instead of
+∞) and the pairs `y_{k-1} → y_k` are taken inside finite maps, not along a half-plane `β_0^V`.
+This is a statement-level change of a definition outside the brief and needs the author.
 
 ## 4. Python validation (exact counts)
 
@@ -184,3 +194,4 @@ the faces beyond B lie outside every geodesic's span); argued, plus the finite c
 5. External face is never entered (as `LeftFacesHalf`); missing edges are included as bounding edges, as in `SideEdgesHalf`.
 6. `sliceG'`, `qSideMap'` keep the unbarriered face sets (boundary starts; the barrier must not be used there, it would cut off
    the faces between B and q); only `sliceH'` changes beyond the reference (Section 3).
+7. `sliceH'` removes the region left of `q` by `∉ BetweenFacesHalf` (a boundary, not a cut); seeds on the leftmost path are excluded in both regions.
