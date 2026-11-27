@@ -263,5 +263,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: R5a DONE (1ab2eb7, report `review/plans/r5-candidate.md`): candidate `IsQMostGeodesic'` (barrier via
   rightPathHalf/leftPathHalf) unique = greedy on all finite cases (old fails 3481/4177 interior ties); sliceH defect found and repaired
   (AUTO-23; 1079/1079). Review R5b-1 running; R5b-2 after CG89 frees a slot.
+- 2026-11-27: R5b-1 (93c53d0): ACCEPT IsQMostGeodesic' + dependants; REJECT sliceH' (y_k on the external face) with fix F1 (set
+  difference) → applied (07a545d; all classes match). R5b-2 (PDF-based) running.
+- 2026-11-27: CG89 DONE (eb6a307): CG8 (seam = leftmost geodesic of the glue) + CG9(a) (cut ∘ glue = id); CG9(b) open → CG9b
+  launched (`briefs/CG9b-glue-cut.md`, second Sonnet attempt; Fable fallback).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
