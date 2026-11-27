@@ -2,11 +2,11 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 32 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
-  prop_1_8_law_z, cor_2_6, prop_2_11_limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
-  lemma_2_15_right/left, lemma_2_18, lemma_2_19_leftmost/rightmost, prop_3_3, lemma_3_6,
+DRAFT_ANCHORS: 30 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+  prop_1_8_law_z, prop_2_11_limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
+  lemma_2_15_right/left, lemma_2_19_leftmost/rightmost, prop_3_3, lemma_3_6,
   prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 3 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED)
+SEALED_THEOREMS: 5 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 pending)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -203,5 +203,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: LL-B4 DONE (b017b59): `Internal/LocalLimit/Window*` + `Infrastructure/Probability/{BlockHoeffding,Scheffe}` (4 modules,
   1084 lines): LOC-2 (tail/avg/uniform/centred) + TV, cone form with the sealed `prop_2_11_exists` as input. LL-B1 launched
   (`briefs/LLB1-stage-embedding.md`: glue_mono, stage embedding, M1, M2 — Fable candidate if Sonnet fails).
+- 2026-11-27: K8 DONE (1fc7c6d): `Internal/KMSW/{Cor26,Lemma218}*` (10 modules): face census, product formula, cylinder
+  decomposition, τ_r decomposition + recurrence of −R. **SEALED** `cor_2_6`, `lemma_2_18` (a88016a; check.sh ALL CHECKS PASSED,
+  EXTERNALS OK 5). Audit AU-K8 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
