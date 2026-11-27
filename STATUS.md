@@ -112,8 +112,11 @@ SEALED_THIS_TURN: 0
   (faceType/faceCount/weightRep restricted to maps without missing edges; ulTimes/urTimes signatures; hatMap′ convention →
   AUTO-13), 0 REJECT; before-sealing invariants I1–I13 (I8: partial extractors a.s. some). Fix pass F0d DONE (candidate sha256
   ca0e162d…8a8f, 2480 lines, 265 definitions + 35 anchors, exactly 35 sorry warnings; oracle depth 4 and infinite-layer
-  checks re-run, 0 mismatches). **Statement packet `review/approvals/M1-M2.md` (+ Appendix A anchors verbatim, Appendix B
-  definition index) sent to the author 2026-11-26 — awaiting approval.**
-- 2026-11-26: TB-assembly (generic Lemma 3.12 by the direct route; brief `briefs/TB-lemma312.md`) — running.
+  checks re-run, 0 mismatches). Statement packet `review/approvals/M1-M2.md` approved (R4).
+- 2026-11-26: TB DONE: `Walk/CondWalk/Lemma312/*` (11 modules, 2048 lines): generic Lemma 3.12
+  `tsum_Phat_zero_A_inter_B` (Σ P̂₀(A_n ∩ B_n) = ⊤) and Prop 3.3 walk side `ae_infinite_cutTimes` (a.s. infinitely many
+  n ≥ 1 with A_n ∩ B_n), via coordinate-filtration Markov property, L̂ submartingale + Doob, K4, TB4, regeneration +
+  `ae_infinite_of_geometric_count`; non-vacuity for the triangulation law. Verified.
+- 2026-11-26: **author approved the statement surface (R4)**; freeze running.
 - Queued: (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
