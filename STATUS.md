@@ -126,5 +126,8 @@ SEALED_THIS_TURN: 0
   byte check 300/300 identical to the approved probe; tools adapted (freeze_from_probe per-declaration opens + textual deps +
   --overwrite; check_frozen_anchors accepts `?`/`!` in names; manifest_add REVISION; tools/packet/make_manifest_spec.py);
   `tools/check.sh` ALL CHECKS PASSED (ABI OK 300). Tag `surface-v1`.
-- Queued: (lean-statement-audit), packet `review/approvals/M1-M2.md`;
-  spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.
+- 2026-11-26: M3 started: spec `graph/EXTRACTION_SPEC.md` (FROZEN), inventory 392 items, anchor table 91 graph anchors
+  (35 roots + 56 definition anchors), 5 slices A–E. Extraction slice A running.
+- 2026-11-26: proof packet K0 (wf_step, Lemma 2.7 (1),(2),(4), Lemma 2.8 on frozen KState; brief `briefs/K0-kmsw-invariants.md`) — running.
+- Queued: extraction B–E, slice reviews A–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
+  the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
