@@ -35,7 +35,7 @@ vertices (Definition 3.2). -/
 theorem prop_3_3 (W : Weights) (μ : Measure (ℕ → Step)) (hμ : IsQuadrantLaw W 0 μ) :
     ∀ᵐ ζ ∂μ, {v : ℕ | CutVertex ζ v}.Infinite :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.prop_3_3 W μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
