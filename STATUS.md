@@ -146,5 +146,9 @@ SEALED_THIS_TURN: 0
   (A running).
 - 2026-11-26: K4a launched (`briefs/K4a-qmap-layer.md`): QMap (completed map + marking), QIso, IsQ = oracle Q, kmapQ, I9.
 - 2026-11-26: M3 slice A REVIEWED (5687890; 22 fixes; metadata erratum M-1 held for the author). Slice B review running.
+- 2026-11-26: K4a DONE (c0c3336): `Internal/KMSW/Q*` (11 modules, 1683 lines): `QMap` (completed map + miss + 4 lists),
+  `QIso`, `IsQ` (= oracle `q_markings`; UL/LR may share edges, as in the oracle), `kmapQ`, `isQ_kmapQ_runSteps` (I9),
+  `isQ_kmapQ_init`, `isFinal_kmapQ_cone`, `fsHyp_of_isQ`, `acycAll` (completed map acyclic). Verified (build, gate, grep).
+  K4b launched (`briefs/K4b-glue.md`: QIso transport, glue (1a/1b/2a), kmapQ_step, glue_isQ, isBipolar_of_isFinal).
 - Queued: slice reviews C–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
