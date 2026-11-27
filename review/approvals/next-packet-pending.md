@@ -23,3 +23,9 @@ These are collected here so that the author is asked once, at the next phase bou
 4. **[Ber93] and Lemma 3.12** (both already settled by AUTO-10). The law statement of Prop 4.1 is formalized by the
    B-comb route, not [Ber93] (whose statement nobody here has read). Lemma 3.12 is formalized by the direct route, not
    the literal BG25 route (which needs P[E_N] > 0 for every N plus a support theorem, S3-P8).
+5. **`prop_2_11_limit_properties` (AU-LC, FYI).** The audit found no defect but recorded two caveats about the frozen
+   statement, which the author approved in R4. First, the ball conjunct (on `LocalMap`) and the quiver conjuncts (on
+   `Vtx ξ`) are tied only by the shared walk ξ; no theorem in the statement says they describe the same map. Second, local
+   finiteness of the quiver on `Vtx ξ` is not asserted, although `LocalMap` builds it in for the ball side. A strengthened
+   statement is possible but not needed for the paper's uses.
+
