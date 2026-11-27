@@ -208,5 +208,10 @@ SEALED_THIS_TURN: 0
   EXTERNALS OK 5). Audit AU-K8: both STATUS PROVED (EXCESS 0).
 - 2026-11-27: LL-C12 launched (`briefs/LLC12-mirror.md`: mirror of bipolar maps/classes, weights, cone probabilities,
   `LocalMap.mirror` homeomorphism — inputs of Lemma 2.14). LL-B1 running.
+- 2026-11-27: LL-C12 DONE (79ac0f3): `Internal/Mirror/*` (5 modules, 749 lines): mirrorClassEquiv, weights/massMn/lawMn/lawMLR
+  duals, `lawZ_coneEvent_dual`, `prop_2_11_exists_pair`, `LocalMap.mirrorHomeo`, `lawMnRooted_dual`. Full gate passes.
+  P33 launched (`briefs/P33-lemma38-prop33.md`: Lemma 3.8 + provider of `prop_3_3`).
+  Lesson: `check.sh`'s `lake build` globs untracked in-progress worker files; a transient build failure there is not a
+  regression (rerun, or check the failing module's path).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
