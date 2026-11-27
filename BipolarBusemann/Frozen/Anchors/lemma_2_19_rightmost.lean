@@ -49,7 +49,7 @@ theorem lemma_2_19_rightmost (W : Weights) (xdp : XDPKind) (ℓ r : ℕ) (hℓ :
         ProbabilityTheory.cond (W.lawMLR ℓ r) ((fun ω : MLR ℓ r => geodLen? xdp ω.2) ⁻¹' {some h})
           ((fun ω : MLR ℓ r => rightPartOfRightmost? xdp ω.2) ⁻¹' B) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_2_19_rightmost W xdp ℓ r hℓ hr hC
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
