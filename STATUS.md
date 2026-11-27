@@ -294,5 +294,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: G78b PARTIAL (fd340a0): `BeadNoEarlierCut` proved (`beadNoEarlierCut`), `ksubDM_diso` (KSubDM uniqueness up to
   DIso); 3 modules, 460 lines. Oracle: all of restriction / cut index / face set pass on 1333 cut walks; one-step first-return
   restriction holds for every step (1.6M darts). Worker resumed on items 3–6 (restriction, cut index, face set, assembly).
+- 2026-11-27: IN12 DONE (bb5fd8a): `Internal/Boundary/*` (6 modules, 544 lines): 11 of 16 conjuncts of `lemma_2_13_boundaries`
+  (B1–B3, U1–U2, R1–R2, L1–L2, E1–E2), bundled as `lemma_2_13_boundaries_partial` (statement-match probe passed). Oracle 0
+  mismatches. G2 launched (`briefs/G2-regeneration.md`). IN34 brief queued (KR/KL, remaining 5 conjuncts, provider).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
