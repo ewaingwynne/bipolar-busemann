@@ -219,5 +219,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: P33 DONE (e8d3ce3): `Internal/Quadrant/*` (6 modules, 744 lines): `lemma_3_8_forward`, `ae_L_nonneg`,
   `ae_infinite_AB`. **SEALED** `thm.prop_3_3.v1` (17c8dea; check.sh ALL CHECKS PASSED, EXTERNALS OK 6). Audit AU-Q: STATUS PROVED (EXCESS 0); its informational F1 (no theorem "ids = rotation vertices") is in fact covered by K4a `Good.vt_eq_iff` (QBridge) for every good finite state.
   Open (for Lemma 3.14 / Prop 3.7): backward half and second statement of Lemma 3.8.
+- 2026-11-27: Spike E launched (`briefs/SE-maps-side-design.md` → `review/plans/maps-side-design.md`: Lemmas 2.13, 2.15, 2.19).
+  LL-B23 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
