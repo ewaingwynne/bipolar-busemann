@@ -6,7 +6,7 @@ DRAFT_ANCHORS: 22 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv
   prop_1_8_law_z, lemma_2_13_submap,
   lemma_2_15_right/left, lemma_3_6,
   prop_3_7, lemma_3_11, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 13 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN pending)
+SEALED_THEOREMS: 13 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -310,5 +310,7 @@ SEALED_THIS_TURN: 0
   (exponent #E−#F and face-type orientation checked against the PDF; firstBead = D). G3 launched (`briefs/G3-finite-geodesics.md`).
 - 2026-11-27: IN34 DONE (22247fe): KR/KL selectors at boundary vertices, conjuncts U3/R3/L3/B4/E3, provider (19 modules, 2107 lines;
   oracle 325k checks, 0 violations). **SEALED** `thm.lemma_2_13_boundaries.v1` (gate ALL CHECKS PASSED, EXTERNALS OK 13). AU-IN launched.
+- 2026-11-27: AU-IN (lemma_2_13_boundaries): DECLARATION_FIDELITY PASS, EXCESS 0, INHABITATION PASS, SEAL PASS, AXIOMS PASS,
+  **STATUS PROVED**. Flags (not defects): E3 positional strengthening (approved, R4/S-c); B3 ⇔ E2 redundant. IN56 launched.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
