@@ -221,5 +221,8 @@ SEALED_THIS_TURN: 0
   Open (for Lemma 3.14 / Prop 3.7): backward half and second statement of Lemma 3.8.
 - 2026-11-27: Spike E launched (`briefs/SE-maps-side-design.md` → `review/plans/maps-side-design.md`: Lemmas 2.13, 2.15, 2.19).
   LL-B23 running.
+- 2026-11-27: LL-B23 DONE 1–3 (c0f8e2c): `Internal/LocalLimit/Ball*` (5 modules, 1030 lines): window event, ball from interior,
+  Lemma DC (i)–(iii); exhaustion reduced to `VertexExh` (conditional helpers). LL-B3b launched (`briefs/LLB3b-oscillation-exhaustion.md`:
+  two-sided (2.10) + a.s. VertexExh).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
