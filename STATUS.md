@@ -251,5 +251,8 @@ SEALED_THIS_TURN: 0
   CG45 running.
 - 2026-11-27: CG45 DONE (3e4857b): `Internal/CutGlue/{Restrict,Pieces}*` (15 modules, 2632 lines): first-return restrictions,
   restriction_diso, bipolar cut pieces with lengths (ℓ,|P|), (|P|,r) via χ₁+χ₂ = 2+c₁+c₂. CG67 launched (`briefs/CG67-leftmost-glue.md`).
+- 2026-11-27: CG6 DONE (3ee2323): `Internal/CutGlue/{Leftmost,Parts}*` (10 modules, 1644 lines): `existsUnique_leftmostGeodesic`,
+  `IsMLRep`/`IsMRRep`, `cutLeft_isML`/`cutRight_isMR`, `parts_spec` (part functions are `some`). CG7 not started → CG7 launched alone
+  (`briefs/CG7-glue.md`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
