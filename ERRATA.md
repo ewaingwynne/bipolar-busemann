@@ -132,6 +132,13 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   non-reflection steps. It is a re-route and every statement stays the same. Q-D3: LL-T6 is split into T6a/T6b. Q-D5:
   `lemma_3_14` (packets G0–G2, G7, G8) is scheduled first. Q-D4: a read-only probe of whether Lemma 4.2 needs the
   merging of leftmost paths is scheduled later.
+- **AUTO-23 (R5 follow-up, 2026-11-27).** The R5a candidate (`review/plans/r5-candidate.md`) found that the face set of
+  `sliceH` (`LeftFacesHalf p ∩ RightFacesHalf q` from the interior vertices `y_{k−1}`, `y_k`) has the same interior-start
+  defect as F1. It matched the true enclosed region of Def 4.11 in 0/1079 finite cases and was non-empty in every
+  degenerate case. It is repaired within R5 as `BetweenFacesHalf (range p) (leftPathEdgesHalf y_{k−1}) true ∩
+  CutFacesHalf (range q) (leftPathEdgesHalf y_k) false`, which gives 1079/1079 and is empty in every degenerate case.
+  This is the more literal reading of Def 4.11 and follows R5. It is subject to the same two fresh reviews before the
+  re-freeze. `sliceG` and `qSideMap` keep their face sets: they start on the boundary.
 - **AUTO-19 (M3 publication, 2026-11-26).** The global review is recorded as a panel of three fresh agents:
   - `reviewer-global/sonnet`, the root-closure review;
   - `reviewer-verifier/sonnet`, which checked the global fixes;
