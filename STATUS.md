@@ -132,6 +132,10 @@ SEALED_THIS_TURN: 0
   `KState.Inv` preserved by every step, `wf_runSteps`, `wf_stage` (I1 for reachable states), no-default lemmas; Lemma 2.7(1)
   `lemma_2_7_lengths` (list and stage form), (2) `lemma_2_7_mono`, (4) `lemma_2_7_sources/sinks`; Lemma 2.8 `lemma_2_8` (per run).
   Verified (build, grep, no anchor imports, axioms).
-- 2026-11-26: M3 slices A, B extracted (`graph/packets/slice-{A,B}.md`: 79 + 147 nodes); slice C running.
+- 2026-11-26: K1K3 DONE: `Internal/KMSW/{Cycles,Walk,GeoEast,GeoFace,GeoAcyc,GeoConn,GeoConnFace,KMap,KMapPlanar,KMapStep}`
+  (1929 lines): `KState.Good` on all runs, `kmap`/`kiso`, `exists_kiso_runSteps`, `kmap_isPlanar` (χ = 2), `kmap_isAcyclic`,
+  `kmap_isOuter_iff`, `kmap_missing_iff` (missing = UR ∪ LL), `kmap_numInnerFaces`, local step data lemmas (I11 done).
+  Not done: `kmap (s.step t) ≅ glue (kmap s) t` (K4 object). Verified.
+- 2026-11-26: M3 slices A–D extracted (`graph/packets/slice-{A,B,C,D}.md`: 79 + 147 + 153 + 81 nodes); slice E running.
 - Queued: extraction B–E, slice reviews A–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
