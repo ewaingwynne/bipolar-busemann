@@ -291,5 +291,8 @@ SEALED_THIS_TURN: 0
   (chains read inside balls; `shiftRoot` not needed), LOC-meas (`measurable_PhiT`), WR (`ae_phi_ballOfPlane`), COUP (`Psi`,
   `coup_law`, `coup_iso`). Axioms standard. IN12 launched (`briefs/IN12-boundary-stage.md`, Lemma 2.13 stage + consumption
   conjuncts). Next for the LL chain: LL-T4 (iso-invariance II-1..II-4).
+- 2026-11-27: G78b PARTIAL (fd340a0): `BeadNoEarlierCut` proved (`beadNoEarlierCut`), `ksubDM_diso` (KSubDM uniqueness up to
+  DIso); 3 modules, 460 lines. Oracle: all of restriction / cut index / face set pass on 1333 cut walks; one-step first-return
+  restriction holds for every step (1.6M darts). Worker resumed on items 3–6 (restriction, cut index, face set, assembly).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
