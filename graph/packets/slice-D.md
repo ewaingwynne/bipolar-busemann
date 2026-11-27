@@ -2452,9 +2452,9 @@ EDGE: thm:1.6#choose-z | source/secondary/bg25-arxiv-2510.26123v2/bg25-v2.txt#th
 EDGE: thm:1.6#finite-distances | source/secondary/bg25-arxiv-2510.26123v2/bg25-v2.txt#thm1.4-proof@L2871-L2873 | z(K) is reachable from every x_k, k in [-K,K]
 EDGE: prop:2.11.limit_properties | source/secondary/bg25-arxiv-2510.26123v2/bg25-v2.txt#thm1.4-proof@L2883-L2888 | acyclic orientation without sink: infinite directed paths beyond z(K) exist
 EDGE: def:BusemannExists | source/secondary/bg25-arxiv-2510.26123v2/bg25-v2.txt#def-1.5-clause1@L360-L361 | clause (1) of the definition
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -

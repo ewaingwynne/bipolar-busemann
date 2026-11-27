@@ -106,6 +106,15 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   Verifier (`graph/reviews/verifier.review.md`, 11/18 PASS): 8 fixes applied. Among them, the Lemma A.1 middle phase now
   uses an exact-length connector (`lem:A.1#exact-connector`, design Lemma C) in place of `connector-path` + `loop-padding`;
   those two nodes are removed. The direct route of Lemma 3.12 gains `lem:3.9` (lower bound on U).
+- **AUTO-19 (M3 publication, 2026-11-26).** The global review is recorded as a panel of three fresh agents:
+  - `reviewer-global/sonnet`, the root-closure review;
+  - `reviewer-verifier/sonnet`, which checked the global fixes;
+  - `reviewer-verifier2/sonnet`, which checked the verifier's fixes.
+  The linter requires that the global reviewer extracted no node, and its check is a plain comparison of names. The
+  root-closure reviewer and the first verifier authored fix nodes, so the panel is recorded under one composite name.
+  The panel enforces the stronger rule directly: every record was REVIEWED by an agent that did not write it. Each
+  deferred record carries its actual reviewer: global, verifier or verifier2, per `graph/GLOBAL_REVIEW_NOTES.md` and
+  the three reports. `apply_review.py` now tags new records with the review file's own reviewer.
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 

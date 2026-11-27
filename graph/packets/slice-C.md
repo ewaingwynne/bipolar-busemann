@@ -4456,9 +4456,9 @@ EDGE: eq:1.9 | review/plans/fluctuation-design.md#lemma-F1@L48-L52 | zero mean a
 EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F1@L40-L41 | T is the first strict descent epoch T_1 of (3.1)
 EDGE: def:Weights.nu | review/plans/fluctuation-design.md#lemma-F1@L43-L47 | the step law (a <= 1, nu_1 = nu(1,-1) > 0): L_i > 0 iff L_i >= 1
 EDGE: ext:wald | review/plans/fluctuation-design.md#lemma-F1@L48-L52 | E L_{sigma_1 wedge n} = 0 and E L_{sigma_1 wedge n}^2 = sigma^2 E[sigma_1 wedge n] for the bounded stopping time
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-C/sonnet
-REVIEWER: -
+REVIEWER: reviewer-verifier/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -4487,9 +4487,9 @@ EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the 
 EDGE: eq:3.2#U-basic | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | U(abs(a)) <= abs(a) + 1
 EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder epochs are a.s. finite so that eta_x is a finite stopping index
 EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder increments after eta_x form a fresh renewal sequence
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-global/sonnet
-REVIEWER: -
+REVIEWER: reviewer-verifier/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -

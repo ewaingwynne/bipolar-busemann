@@ -2797,9 +2797,9 @@ EDGE: def:Weights.lawN | review/plans/fluctuation-design.md#lemma-F4@L65-L67 | t
 EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#lemma-F4@L71-L71 | P[T < infinity] = 1, so the law of H_1 sums to 1
 EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#lemma-F3-F4@L61-L69 | the ladder increments are i.i.d. (F3) and the strong Markov property at sigma_e gives g(e) = F0
 EDGE: ext:rw-oscillation | review/plans/fluctuation-design.md#lemma-F4@L68-L68 | by F2 the first hitting time sigma_e of the level e+1 is a.s. finite (limsup L = +infinity)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-verifier2/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -

@@ -2279,18 +2279,18 @@ KIND: display
 SOURCE: source/paper.txt#eq-2.14@L1183-L1198
 DISPOSITION: NODE def:Weights.lawMLR, def:2.17#finite-mass
 REASON: display (2.14), the Boltzmann law of Definition 2.17 with c and the normalizing constant C_{l,r}, split across lines in the transcript
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: reviewer-B/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 
 ITEM: cov:ext:doob-lp-maximal
 KIND: citation
 SOURCE: source/paper.txt#lem-3.12@L1839-L1845
 DISPOSITION: NODE ext:doob-lp-maximal
 REASON: standard result (Doob's maximal inequality, weak-type form lambda P[max M_j >= lambda] <= E[M_n] for a non-negative submartingale) invoked by the adopted route of Lemma 3.12 (Step 2); external leaf (AUTO-17: no longer used in Appendix A)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/merge
-REVIEWER: -
+REVIEWER: reviewer-verifier/sonnet
 
 ITEM: inv:heading:L1370
 KIND: heading

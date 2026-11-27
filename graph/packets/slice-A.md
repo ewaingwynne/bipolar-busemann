@@ -2287,9 +2287,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:xk | source/paper.txt#xk-directed-path@L374-L375 | the boundary vertices x_k (those with an outgoing edge)
 EDGE: def:M0inf | source/paper.txt#xk-directed-path@L374-L375 | directed paths in M_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: reviewer-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-global/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -

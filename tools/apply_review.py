@@ -115,7 +115,7 @@ def main() -> None:
                 if not m:
                     # a brand-new record is authored by the reviewer: never let it enter as REVIEWED or
                     # under the extractor's name (that would bypass the fresh-review rule)
-                    who = f"reviewer-{reviewer_slice.group(1)}/sonnet" if reviewer_slice else "reviewer-global/sonnet"
+                    who = f"reviewer-{reviewer_slice.group(1)}/sonnet" if reviewer_slice else f"reviewer-{Path(sys.argv[1]).name.split('.')[0]}/sonnet"
                     for fld, val in (("EXTRACTOR", who), ("TOPOLOGY_STATUS", "PROPOSED"),
                                      ("COVERAGE_STATUS", "PROPOSED"), ("REVIEWER", "-")):
                         if re.search(rf"(?m)^{fld}:", code):

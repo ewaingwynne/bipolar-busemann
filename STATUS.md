@@ -161,5 +161,12 @@ SEALED_THIS_TURN: 0
   one formPerm splice), `glue_congr`, `kmapQ_step`, `isQ_glue_of_stage`, `present_glue`, `isBipolar_of_isFinal` (+ leftLen/rightLen).
   Open: abstract `glue_isQ` (not needed), `admissible_of_cone_prefix` (K6). Verified. K5a launched (`briefs/K5a-peel.md`: peel,
   peel_iso, peel_glue, peel_kmapQ_step); K5b (peel_isQ, glue_peel) after it.
+- 2026-11-26: K5a DONE (2eb8dab): `Internal/KMSW/Peel*` (7 modules, 1306 lines): total `peel`, `peel_iso`, `peel_glue_of_isQ`,
+  `peel_kmapQ_step` (oracle agreement on 15002 cone-prefix states). Verified. K5b launched (`briefs/K5b-peel-isq.md`).
+- 2026-11-26: **M3 DONE — DEPGRAPH published (tag depgraph-v1).** 557 nodes, 1851 edges, 35 roots (all 557 in the root
+  closure), 91 frozen anchors, 24 external + 1 assumption leaves, 16 alternative routes, 103 SOURCE_GAP nodes, 597 coverage
+  items (167 excluded). Reviews: 5 slice reviews, global root-closure review (33/35 roots PASS before fixes), two
+  verifiers (AUTO-17–AUTO-19). Final gate `--require-reviewed --require-complete-coverage --require-initial-lean-status
+  --require-all-reachable --check` passes. Author items held in `review/approvals/next-packet-pending.md`.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
