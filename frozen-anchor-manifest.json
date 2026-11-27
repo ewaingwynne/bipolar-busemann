@@ -29252,7 +29252,7 @@
         "module": "BipolarBusemann.Internal.Anchors.exists_unique_quadrantLaw",
         "export": "BipolarBusemann.Internal.exists_unique_quadrantLaw"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "466e3196513c3b157a764146b0ab05e1b15e63ba883d5ba956fc339729e9497c",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {

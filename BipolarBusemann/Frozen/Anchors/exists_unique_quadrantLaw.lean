@@ -35,7 +35,7 @@ exactly one probability measure on the step sequences `ℕ → Step` that is the
 theorem exists_unique_quadrantLaw (W : Weights) (x : ℕ) :
     ∃! μ : Measure (ℕ → Step), IsProbabilityMeasure μ ∧ IsQuadrantLaw W x μ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.exists_unique_quadrantLaw W x
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
