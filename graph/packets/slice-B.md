@@ -127,14 +127,14 @@ TITLE: The stage m_{a,a+k} of the KMSW procedure for a two-sided step sequence (
 STATEMENT_SOURCE: source/paper.txt#def-2.9@L854-L861
 PROOF_SOURCE: source/paper.txt#def-2.9@L854-L861
 CONTRACT_ID: paper.stage
-CONTRACT_VERSION: 1
+CONTRACT_VERSION: 2
 SOURCE_HYPOTHESES: a in Z; k in Z>=0; a step sequence with increments in I
 SOURCE_QUANTIFIERS: a in Z; k in N
 SOURCE_CONCLUSION: m_{a,a+k} is the finite map with an active edge built from the first k steps after time a by the finite KMSW procedure applied to the initial edge lambda_a
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Infinite/stage.lean
 FROZEN_DECL: BipolarBusemann.stage
-FROZEN_ANCHOR_ID: def.stage.v1
+FROZEN_ANCHOR_ID: def.stage.v2
 FROZEN_ABI_SHA256: 3e15bb2f0593cf62c4a532b063470b7527fa132204445bcab1f06b355ea2d680
 DEPS: def:runSteps, def:KState.step
 ROUTES: -
@@ -1870,14 +1870,14 @@ TITLE: Proposition 2.11, second statement: Benjamini-Schramm local limit and its
 STATEMENT_SOURCE: source/paper.txt#prop-2.11@L925-L933
 PROOF_SOURCE: source/paper.txt#prop-2.11-second@L3311-L3345
 CONTRACT_ID: paper.prop_2_11_limit
-CONTRACT_VERSION: 1
+CONTRACT_VERSION: 2
 SOURCE_HYPOTHESES: asm:weights; l, r in Z>=1 and an increasing sequence {n_k} of distinct positive integers satisfying the bound of the first statement (AUTO-6/AUTO-9)
 SOURCE_QUANTIFIERS: there exists the law mu of (M_{-infinity,infinity}, lambda_0) such that, for all admissible l, r, {n_k}
 SOURCE_CONCLUSION: the random maps M_{n_k} of size n_k with left boundary length l and right boundary length r, rooted at a uniformly chosen edge, converge in the Benjamini-Schramm local topology to mu; mu is the law of the infinite KMSW image of Z (bi-infinite walk with i.i.d. nu steps) and does not depend on l, r, {n_k}
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/prop_2_11_limit.lean
 FROZEN_DECL: BipolarBusemann.prop_2_11_limit
-FROZEN_ANCHOR_ID: thm.prop_2_11_limit.v1
+FROZEN_ANCHOR_ID: thm.prop_2_11_limit.v2
 FROZEN_ABI_SHA256: 0cb4d200770477ec380c13d796ae883fb7b1df554540029c8cb2130989f5c540
 DEPS: asm:weights, prop:2.11#maps-local-limit, prop:2.11#limit-law, def:LocalMap, def:Weights.lawMnRooted, def:Weights.IsPlaneLaw, def:coneEvent
 ROUTES: -
@@ -2692,14 +2692,14 @@ TITLE: Lemma 2.18: law of the KMSW image of the walk conditioned on E(r)
 STATEMENT_SOURCE: source/paper.txt#lem-2.18@L1211-L1236
 PROOF_SOURCE: source/paper.txt#lem-2.18@L1241-L1265
 CONTRACT_ID: paper.lemma_2_18
-CONTRACT_VERSION: 1
+CONTRACT_VERSION: 2
 SOURCE_HYPOTHESES: asm:weights; r in Z>=1; Z = (L,R) i.i.d. nu increments with Z(0) = (0,0)
 SOURCE_QUANTIFIERS: for each r >= 1
 SOURCE_CONCLUSION: conditioned on E(r), the image M(r) of Z restricted to [0,tau_r-1] under the KMSW procedure has the law (2.16): P[M(r) = m | E(r)] = C_r^{-1} c^{s(m)} prod omega^{f(m)} for m in M_r (zero otherwise), c = (1+sum omega)^{-1}, and C_r = P[E(r)] in (0,1)
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_2_18.lean
 FROZEN_DECL: BipolarBusemann.lemma_2_18
-FROZEN_ANCHOR_ID: thm.lemma_2_18.v1
+FROZEN_ANCHOR_ID: thm.lemma_2_18.v2
 FROZEN_ABI_SHA256: a85ce8b70f9164ebb949aae2b1e79e261e57a4bf131e9ce31527f61f34f2caaa
 DEPS: asm:weights, def:tauR, def:eventR, def:Mnlr, def:KReps, def:runSteps, lem:2.18#tau-finite, lem:2.18#bijection-both-ways, eq:2.18, cor:2.6
 ROUTES: -
@@ -3139,14 +3139,14 @@ TITLE: Lemma 2.19, rightmost case: the same result with P the rightmost XDP geod
 STATEMENT_SOURCE: source/paper.txt#lem-2.19@L1272-L1279
 PROOF_SOURCE: source/paper.txt#lem-2.19-proof@L1360-L1367
 CONTRACT_ID: paper.lemma_2_19_rightmost
-CONTRACT_VERSION: 1
+CONTRACT_VERSION: 2
 SOURCE_HYPOTHESES: asm:weights; XDP in {LDP, SDP}; l, r >= 1; positive total weight of M_{l,r}
 SOURCE_QUANTIFIERS: for every h and sets A, B
 SOURCE_CONCLUSION: the same conditional independence of the left and right parts of the Boltzmann map given the XDP distance holds when P is the rightmost XDP geodesic from x to y
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_2_19_rightmost.lean
 FROZEN_DECL: BipolarBusemann.lemma_2_19_rightmost
-FROZEN_ANCHOR_ID: thm.lemma_2_19_rightmost.v1
+FROZEN_ANCHOR_ID: thm.lemma_2_19_rightmost.v2
 FROZEN_ABI_SHA256: a3e2ba5740d4c933e32affa2aacc7fa45bf0d3961d53bfc6cfe0325fe665a1c8
 DEPS: asm:weights, def:Weights.lawMLR, def:IsRightmostGeodesic, def:XDPKind.dist, lem:2.19#rightmost-mirror
 ROUTES: -

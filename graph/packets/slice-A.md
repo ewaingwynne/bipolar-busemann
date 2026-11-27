@@ -928,14 +928,14 @@ TITLE: Bounds on the increments of Y
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.iii@L456-L457
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
 CONTRACT_ID: paper.prop_1_8_iii
-CONTRACT_VERSION: 1
+CONTRACT_VERSION: 2
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y the Busemann function of M_{0,infinity} along {y_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
 SOURCE_CONCLUSION: in the LDP case Y(k) - Y(k-1) <= -1 for all k >= 1; in the SDP case Y(k) - Y(k-1) >= -1 for all k >= 1
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/prop_1_8_iii.lean
 FROZEN_DECL: BipolarBusemann.prop_1_8_iii
-FROZEN_ANCHOR_ID: thm.prop_1_8_iii.v1
+FROZEN_ANCHOR_ID: thm.prop_1_8_iii.v2
 FROZEN_ABI_SHA256: ba87d45798f8beccf021e7f993347a3e2472b49b343d785ef43c557dd80320d0
 DEPS: prop:1.8.iii#proof, asm:weights, def:yVtx, def:BusemannAlong, prop:1.8.exists_y
 ROUTES: -
@@ -959,14 +959,14 @@ TITLE: Non-trivial support of Y(1)
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.iv@L480-L480
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
 CONTRACT_ID: paper.prop_1_8_iv
-CONTRACT_VERSION: 1
+CONTRACT_VERSION: 2
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y the Busemann function of M_{0,infinity} along {y_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
 SOURCE_CONCLUSION: the support of Y(1) is not a singleton
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/prop_1_8_iv.lean
 FROZEN_DECL: BipolarBusemann.prop_1_8_iv
-FROZEN_ANCHOR_ID: thm.prop_1_8_iv.v1
+FROZEN_ANCHOR_ID: thm.prop_1_8_iv.v2
 FROZEN_ABI_SHA256: 0062880979d7a71210f0808d9baa3637ba6563211c4a9c16551e4db70b89eac7
 DEPS: prop:1.8.iv#proof, asm:weights, def:yVtx, def:BusemannAlong, prop:1.8.exists_y
 ROUTES: -
@@ -990,14 +990,14 @@ TITLE: Independence of Y and X restricted to [0,infinity)
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.v@L482-L482
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
 CONTRACT_ID: paper.prop_1_8_v
-CONTRACT_VERSION: 1
+CONTRACT_VERSION: 2
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y and X Busemann functions along {y_k} and {x_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
 SOURCE_CONCLUSION: the Busemann function Y is independent of the Busemann function X restricted to [0,infinity) of Theorem 1.6
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/prop_1_8_v.lean
 FROZEN_DECL: BipolarBusemann.prop_1_8_v
-FROZEN_ANCHOR_ID: thm.prop_1_8_v.v1
+FROZEN_ANCHOR_ID: thm.prop_1_8_v.v2
 FROZEN_ABI_SHA256: 163bce3d92df4dcd0547caf56eb00e320488bbc9a9f22511b0455337c986d5ee
 DEPS: prop:1.8.v#proof, asm:weights, def:yVtx, def:BusemannAlong, prop:1.8.exists_y, thm:1.6, def:xk
 ROUTES: -

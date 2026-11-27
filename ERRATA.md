@@ -139,6 +139,18 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   CutFacesHalf (range q) (leftPathEdgesHalf y_k) false`, which gives 1079/1079 and is empty in every degenerate case.
   This is the more literal reading of Def 4.11 and follows R5. It is subject to the same two fresh reviews before the
   re-freeze. `sliceG` and `qSideMap` keep their face sets: they start on the boundary.
+- **AUTO-24 (R5 re-freeze, 2026-11-27, tag `surface-v2`).** The dependency graph was re-anchored to the versioned
+  successors. Only the frozen identity fields of 16 nodes changed:
+  - definitions: `def:IsQMostGeodesic`, `def:sliceH`, `def:sliceG`, `def:thetaX`, `def:qSideMap`, `def:stage`;
+  - anchors: `lem:3.6`, `lem:4.7`, `lem:4.12`, `prop:3.7`, `prop:1.8.iii/iv/v`, `lem:2.19.rightmost`, `lem:2.18`,
+    `prop:2.11.limit`.
+  The fields are the anchor id (now `.v2`), ABI, file, declaration and contract version. They were regenerated from the
+  manifest by `tools/make_anchor_table.py`, and the header's `FROZEN_MANIFEST` hash was refreshed. No node id,
+  dependency or source field changed. The linter checks every identity field against the manifest, and the full gate
+  passes. Audit status:
+  - The sealed `lemma_2_18` and `prop_2_11_limit` changed only their docstring locators and kept their ABI, so AU-K8 and
+    AU-LB remain valid.
+  - The four DRAFT anchors whose closure changed had no audit yet.
 - **AUTO-19 (M3 publication, 2026-11-26).** The global review is recorded as a panel of three fresh agents:
   - `reviewer-global/sonnet`, the root-closure review;
   - `reviewer-verifier/sonnet`, which checked the global fixes;
