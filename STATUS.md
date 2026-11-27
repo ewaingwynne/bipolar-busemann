@@ -274,5 +274,8 @@ SEALED_THIS_TURN: 0
   19 entries .v1 → .v2 (supersedes), 4 new definitions, 29 closure refreshes; byte audit 4 new / 2 bodies / 7 locator-only /
   291 unchanged; manifest 304 entries; CHECK_TRACKED gate ALL CHECKS PASSED (ABI OK 304, EXTERNALS OK 9). Graph re-anchored
   (ebd45c3, AUTO-24; full graph gate passes). LL-T1 launched (`briefs/LLT1-recovery-rules.md`, start of the §4 critical path).
+- 2026-11-27: CG9b DONE (133070b, second Sonnet attempt; no Fable): `glue_cut_diso`, `glue_cut_class`, `parts_injective` (8 modules,
+  1072 lines). Cut-and-glue chain CG0–CG9 complete. CG1012 launched (`briefs/CG1012-lemma219.md`: Phi, weights, probability, mirror →
+  providers of `lemma_2_19_leftmost` and `lemma_2_19_rightmost`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
