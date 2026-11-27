@@ -14,12 +14,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "source/paper.txt"
-FIRST, LAST = 88, 4822  # §1 through §7.3; the references start at L4823
-SLICES = [("A", 88, 1215), ("B", 1216, 1961), ("C", 1962, 2273), ("D", 2274, 3093), ("E", 3094, 3587),
-          ("F", 3588, 4173), ("G", 4174, 4822)]
-EXCLUDED_RANGES = [(663, 716, "§1.4 Connection with LQG and Conjecture 1.13 (exposition; PLAN §2)"),
-                   (2076, 2085, "Remark 3.6 (continuum heuristics; PLAN §2)"),
-                   (3882, 3891, "Remark 6.3 (LQG comment; PLAN §2)")]
+FIRST, LAST = 80, 3479  # §1 through Appendix B; the references start at L3480
+# (slice, first line, last line); Appendix A belongs to slice B, Appendix B to slice C
+SLICES = [("A", 80, 841), ("B", 842, 1368), ("C", 1369, 2030), ("D", 2031, 2540), ("E", 2541, 3143),
+          ("B", 3144, 3345), ("C", 3346, 3479)]
+EXCLUDED_RANGES = [(80, 101, "§1.1 overview (exposition; ruling R2)"),
+                   (119, 172, "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"),
+                   (263, 287, "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"),
+                   (416, 436, "proof-idea paragraphs after Thm 1.7 (announcements; R2)"),
+                   (488, 507, "proof-idea paragraph after Prop 1.8 (announcement; R2)"),
+                   (686, 696, "Remark 2.4 second paragraph: omitted-proof claim (ruling R2)"),
+                   (943, 946, "Remark 2.12 (comparison with [BG25]; R2)"),
+                   (1534, 1539, "naming remark and unproved expectation after Def 3.1 (R2)"),
+                   (1571, 1581, "Remark 3.4 (continuum heuristics; R2)"),
+                   (2073, 2080, "Remark 4.0 (remark on assumptions; R2)"),
+                   (3292, 3301, "Remark A.2 (alternative approach; R2)")]
 
 
 def slice_of(n):
@@ -39,9 +48,9 @@ def excluded(n):
 lines = SRC.read_text(encoding="utf-8").split("\n")
 items = []
 HEAD = re.compile(r"^(\d(?:\.\d+)?)\s{2,}([A-Z].*)$")
-ENV = re.compile(r"^\s*(Theorem|Lemma|Proposition|Corollary|Definition|Remark|Conjecture)\s+(\d+\.\d+)\b")
+ENV = re.compile(r"^\s*(Theorem|Lemma|Proposition|Corollary|Definition|Remark|Conjecture|Argument)\s+([0-9AB]+\.\d+)\b")
 PROOF = re.compile(r"^\s*Proof(\.| of )")
-DISP = re.compile(r"^\s*\((\d+\.\d+)\)\s")
+DISP = re.compile(r"(?:^\s*\(([0-9AB]+\.\d+)\)\s|\s{3,}\(([0-9AB]+\.\d+)\)\s*$)")
 FIG = re.compile(r"^\s*Figure (\d+):")
 CITE = re.compile(r"\[([A-Z][A-Za-z+]*\d{2}[a-z]?)(?:,\s*([^\]]*))?\]")
 seen = set()
@@ -62,9 +71,10 @@ for i, raw in enumerate(lines, 1):
         add(f"inv:{m.group(1).lower()}:{m.group(2)}", m.group(1).lower(), l.strip()[:90])
     if PROOF.match(l):
         add(f"inv:proof:L{i}", "proof-region", l.strip()[:90])
-    m = DISP.match(l)
+    m = DISP.search(l)
     if m:
-        add(f"inv:eq:{m.group(1)}", "display", m.group(1))
+        lab = m.group(1) or m.group(2)
+        add(f"inv:eq:{lab}", "display", lab)
     m = FIG.match(l)
     if m:
         add(f"inv:figure:{m.group(1)}", "figure", l.strip()[:90])

@@ -1,0 +1,3530 @@
+[
+ {
+  "id": "inv:heading:L80",
+  "kind": "heading",
+  "start": 80,
+  "end": 80,
+  "note": "1 Introduction",
+  "slice": "A",
+  "excluded": "§1.1 overview (exposition; ruling R2)"
+ },
+ {
+  "id": "inv:heading:L81",
+  "kind": "heading",
+  "start": 81,
+  "end": 81,
+  "note": "1.1 Overview",
+  "slice": "A",
+  "excluded": "§1.1 overview (exposition; ruling R2)"
+ },
+ {
+  "id": "inv:cite:L90:LG13",
+  "kind": "citation",
+  "start": 90,
+  "end": 90,
+  "note": "[LG13, Mie13]",
+  "slice": "A",
+  "excluded": "§1.1 overview (exposition; ruling R2)"
+ },
+ {
+  "id": "inv:cite:L95:BG25",
+  "kind": "citation",
+  "start": 95,
+  "end": 95,
+  "note": "[BG25]",
+  "slice": "A",
+  "excluded": "§1.1 overview (exposition; ruling R2)"
+ },
+ {
+  "id": "inv:cite:L96:BGW26b",
+  "kind": "citation",
+  "start": 96,
+  "end": 96,
+  "note": "[BGW26b]",
+  "slice": "A",
+  "excluded": "§1.1 overview (exposition; ruling R2)"
+ },
+ {
+  "id": "inv:definition:1.1",
+  "kind": "definition",
+  "start": 102,
+  "end": 102,
+  "note": "Definition 1.1. A directed planar map is a planar map together with an orientation on its",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:1.2",
+  "kind": "definition",
+  "start": 112,
+  "end": 112,
+  "note": "Definition 1.2. For a directed planar map m and vertices x, y ∈ m, we write LDPm (x, y) (r",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L119:BG25",
+  "kind": "citation",
+  "start": 119,
+  "end": 119,
+  "note": "[BG25]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L122:BG25",
+  "kind": "citation",
+  "start": 122,
+  "end": 122,
+  "note": "[BG25]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L137:BG25",
+  "kind": "citation",
+  "start": 137,
+  "end": 137,
+  "note": "[BG25]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L137:BGW26a",
+  "kind": "citation",
+  "start": 137,
+  "end": 137,
+  "note": "[BGW26a]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L140:BGW26b",
+  "kind": "citation",
+  "start": 140,
+  "end": 140,
+  "note": "[BGW26b]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L150:BGW26b",
+  "kind": "citation",
+  "start": 150,
+  "end": 150,
+  "note": "[BGW26b]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L155:BGW26a",
+  "kind": "citation",
+  "start": 155,
+  "end": 155,
+  "note": "[BGW26a]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L156:BGW26a",
+  "kind": "citation",
+  "start": 156,
+  "end": 156,
+  "note": "[BGW26a, Definitions 1.2 and 2.9]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L161:BG25",
+  "kind": "citation",
+  "start": 161,
+  "end": 161,
+  "note": "[BG25]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L162:BG25",
+  "kind": "citation",
+  "start": 162,
+  "end": 162,
+  "note": "[BG25]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L165:BGW26b",
+  "kind": "citation",
+  "start": 165,
+  "end": 165,
+  "note": "[BGW26b]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L168:BG25",
+  "kind": "citation",
+  "start": 168,
+  "end": 168,
+  "note": "[BG25]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L168:BGW26b",
+  "kind": "citation",
+  "start": 168,
+  "end": 168,
+  "note": "[BGW26b, Section 2]",
+  "slice": "A",
+  "excluded": "§1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)"
+ },
+ {
+  "id": "inv:heading:L173",
+  "kind": "heading",
+  "start": 173,
+  "end": 173,
+  "note": "1.2 Weighted bipolar-oriented planar maps and Busemann functions",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:1.3",
+  "kind": "definition",
+  "start": 183,
+  "end": 183,
+  "note": "Definition 1.3. Fix any n, ℓ, r ∈ Z≥1 . Let Mn,ℓ,r denote the set of bipolar-oriented plan",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.1",
+  "kind": "display",
+  "start": 188,
+  "end": 188,
+  "note": "1.1",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.2",
+  "kind": "display",
+  "start": 201,
+  "end": 201,
+  "note": "1.2",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.3",
+  "kind": "display",
+  "start": 210,
+  "end": 210,
+  "note": "1.3",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.4",
+  "kind": "display",
+  "start": 211,
+  "end": 211,
+  "note": "1.4",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L217:KMSW19",
+  "kind": "citation",
+  "start": 217,
+  "end": 217,
+  "note": "[KMSW19, Theorem 6]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.5",
+  "kind": "display",
+  "start": 225,
+  "end": 225,
+  "note": "1.5",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L231:BGW26b",
+  "kind": "citation",
+  "start": 231,
+  "end": 231,
+  "note": "[BGW26b, Section 1.4]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.6",
+  "kind": "display",
+  "start": 234,
+  "end": 234,
+  "note": "1.6",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.7",
+  "kind": "display",
+  "start": 239,
+  "end": 239,
+  "note": "1.7",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.8",
+  "kind": "display",
+  "start": 250,
+  "end": 250,
+  "note": "1.8",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.9",
+  "kind": "display",
+  "start": 256,
+  "end": 256,
+  "note": "1.9",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.10",
+  "kind": "display",
+  "start": 261,
+  "end": 261,
+  "note": "1.10",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L264:KMSW19",
+  "kind": "citation",
+  "start": 264,
+  "end": 264,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L269:DMS21",
+  "kind": "citation",
+  "start": 269,
+  "end": 269,
+  "note": "[DMS21]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L271:DG20",
+  "kind": "citation",
+  "start": 271,
+  "end": 271,
+  "note": "[DG20, Theorem 1.6]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L274:DG20",
+  "kind": "citation",
+  "start": 274,
+  "end": 274,
+  "note": "[DG20, GP22]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L276:BG25",
+  "kind": "citation",
+  "start": 276,
+  "end": 276,
+  "note": "[BG25, Section 1.2]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L279:BS01",
+  "kind": "citation",
+  "start": 279,
+  "end": 279,
+  "note": "[BS01]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L281:GHS20",
+  "kind": "citation",
+  "start": 281,
+  "end": 281,
+  "note": "[GHS20, Proposition 3.16]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:cite:L284:GHS20",
+  "kind": "citation",
+  "start": 284,
+  "end": 284,
+  "note": "[GHS20, DG20]",
+  "slice": "A",
+  "excluded": "LQG universality heuristics, (1.10) and [DG20] (exposition; R2)"
+ },
+ {
+  "id": "inv:figure:1",
+  "kind": "figure",
+  "start": 308,
+  "end": 308,
+  "note": "Figure 1: Left: A bipolar-oriented planar map, drawn so that edges are directed from south",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L316:KMSW19",
+  "kind": "citation",
+  "start": 316,
+  "end": 316,
+  "note": "[KMSW19, Section 1.2]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L324:KMSW19",
+  "kind": "citation",
+  "start": 324,
+  "end": 324,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L326:KMSW19",
+  "kind": "citation",
+  "start": 326,
+  "end": 326,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:1.4",
+  "kind": "definition",
+  "start": 342,
+  "end": 342,
+  "note": "Definition 1.4. Let (M0,∞ , λ0 ) be the rooted (directed) submap of (M−∞,∞ , λ0 ) consisti",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:2.13",
+  "kind": "lemma",
+  "start": 353,
+  "end": 353,
+  "note": "Lemma 2.13.",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:1.5",
+  "kind": "definition",
+  "start": 356,
+  "end": 356,
+  "note": "Definition 1.5. Fix any XDP ∈ {LDP, SDP}. Let M be an infinite random planar map equipped",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.11",
+  "kind": "display",
+  "start": 364,
+  "end": 364,
+  "note": "1.11",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:1.12",
+  "kind": "display",
+  "start": 369,
+  "end": 369,
+  "note": "1.12",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L371",
+  "kind": "heading",
+  "start": 371,
+  "end": 371,
+  "note": "1.3 Main results",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:theorem:1.6",
+  "kind": "theorem",
+  "start": 379,
+  "end": 379,
+  "note": "Theorem 1.6. Let XDP ∈ {LDP, SDP}, and let {xk }k∈Z be the boundary vertices of M0,∞ as",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L382:BG25",
+  "kind": "citation",
+  "start": 382,
+  "end": 382,
+  "note": "[BG25, Theorem 1.4]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:theorem:1.7",
+  "kind": "theorem",
+  "start": 399,
+  "end": 399,
+  "note": "Theorem 1.7. Let XDP ∈ {LDP, SDP}, and let X be the Busemann function as in Theorem 1.6.",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L416:BG25",
+  "kind": "citation",
+  "start": 416,
+  "end": 416,
+  "note": "[BG25, Theorem 1.7(i)-(iii)]",
+  "slice": "A",
+  "excluded": "proof-idea paragraphs after Thm 1.7 (announcements; R2)"
+ },
+ {
+  "id": "inv:cite:L417:BGW26b",
+  "kind": "citation",
+  "start": 417,
+  "end": 417,
+  "note": "[BGW26b]",
+  "slice": "A",
+  "excluded": "proof-idea paragraphs after Thm 1.7 (announcements; R2)"
+ },
+ {
+  "id": "inv:cite:L418:BG25",
+  "kind": "citation",
+  "start": 418,
+  "end": 418,
+  "note": "[BG25, Theorem 1.7(iv)]",
+  "slice": "A",
+  "excluded": "proof-idea paragraphs after Thm 1.7 (announcements; R2)"
+ },
+ {
+  "id": "inv:cite:L435:BGW26b",
+  "kind": "citation",
+  "start": 435,
+  "end": 435,
+  "note": "[BGW26b]",
+  "slice": "A",
+  "excluded": "proof-idea paragraphs after Thm 1.7 (announcements; R2)"
+ },
+ {
+  "id": "inv:proposition:1.8",
+  "kind": "proposition",
+  "start": 445,
+  "end": 445,
+  "note": "Proposition 1.8. Let XDP ∈ {LDP, SDP}, and let {yk }k∈Z≥0 be as above. Then the Busemann",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:2",
+  "kind": "figure",
+  "start": 475,
+  "end": 475,
+  "note": "Figure 2: The light green (resp. dark green) path is the leftmost directed path β0V (resp.",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L508",
+  "kind": "heading",
+  "start": 508,
+  "end": 508,
+  "note": "1.4 Notation",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L516",
+  "kind": "heading",
+  "start": 516,
+  "end": 516,
+  "note": "2 Combinatorial and probabilistic preliminaries",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L522:BG25",
+  "kind": "citation",
+  "start": 522,
+  "end": 522,
+  "note": "[BG25, Section 3]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L528",
+  "kind": "heading",
+  "start": 528,
+  "end": 528,
+  "note": "2.1 The KMSW procedure for finite bipolar-oriented planar maps",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L530:KMSW19",
+  "kind": "citation",
+  "start": 530,
+  "end": 530,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.1",
+  "kind": "display",
+  "start": 533,
+  "end": 533,
+  "note": "2.1",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L540:KMSW19",
+  "kind": "citation",
+  "start": 540,
+  "end": 540,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:2.1",
+  "kind": "definition",
+  "start": 547,
+  "end": 547,
+  "note": "Definition 2.1. A planar map with missing edges is a planar map m with two types of edges:",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L560:KMSW19",
+  "kind": "citation",
+  "start": 560,
+  "end": 560,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L561:DMS21",
+  "kind": "citation",
+  "start": 561,
+  "end": 561,
+  "note": "[DMS21]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L563:KMSW19",
+  "kind": "citation",
+  "start": 563,
+  "end": 563,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:2.2",
+  "kind": "definition",
+  "start": 573,
+  "end": 573,
+  "note": "Definition 2.2. Given an arbitrary finite oriented planar map m with missing edges, make t",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:2.3",
+  "kind": "definition",
+  "start": 604,
+  "end": 604,
+  "note": "Definition 2.3 (KMSW procedure). Fix any n ∈ Z≥0 . Let Z : Z ∩[0, n] → Z2 be a two-dimensi",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.2",
+  "kind": "display",
+  "start": 606,
+  "end": 606,
+  "note": "2.2",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:3",
+  "kind": "figure",
+  "start": 645,
+  "end": 645,
+  "note": "Figure 3: Left: The directed maps with missing edges m0 , . . . , m13 built from the KMSW ",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:remark:2.4",
+  "kind": "remark",
+  "start": 680,
+  "end": 680,
+  "note": "Remark 2.4. Suppose that in Case (2)(b) of Definition 2.3, we have s ≤ x − 2. See, for ins",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L699:KMSW19",
+  "kind": "citation",
+  "start": 699,
+  "end": 699,
+  "note": "[KMSW19, Section 2.1]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L700:BG25",
+  "kind": "citation",
+  "start": 700,
+  "end": 700,
+  "note": "[BG25, Definition 3.7]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L701:KMSW19",
+  "kind": "citation",
+  "start": 701,
+  "end": 701,
+  "note": "[KMSW19]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:theorem:2.5",
+  "kind": "theorem",
+  "start": 702,
+  "end": 702,
+  "note": "Theorem 2.5 (KMSW bijection, [KMSW19, Theorem 2]). For every n, ℓ, r ∈ Z≥1 , the KMSW",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L702:KMSW19",
+  "kind": "citation",
+  "start": 702,
+  "end": 702,
+  "note": "[KMSW19, Theorem 2]",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.3",
+  "kind": "display",
+  "start": 715,
+  "end": 715,
+  "note": "2.3",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:corollary:2.6",
+  "kind": "corollary",
+  "start": 719,
+  "end": 719,
+  "note": "Corollary 2.6. Fix any n, ℓ, r ∈ Z≥1 . Let Ω = (ωa,b )a,b≥1 be the set of weights in Defin",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L738",
+  "kind": "proof-region",
+  "start": 738,
+  "end": 738,
+  "note": "Proof. Recall that Mn,ℓ,r denotes the set of bipolar-oriented planar maps having n total e",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.4",
+  "kind": "display",
+  "start": 749,
+  "end": 749,
+  "note": "2.4",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.6",
+  "kind": "display",
+  "start": 776,
+  "end": 776,
+  "note": "2.6",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:2.7",
+  "kind": "lemma",
+  "start": 786,
+  "end": 786,
+  "note": "Lemma 2.7. Fix any n ∈ Z≥0 . Let Z = (L, R) : Z ∩ [0, n] → Z2 be a two-dimensional walk wi",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.7",
+  "kind": "display",
+  "start": 794,
+  "end": 794,
+  "note": "2.7",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L810",
+  "kind": "proof-region",
+  "start": 810,
+  "end": 810,
+  "note": "Proof. Properties (1), (2) and (4) all follow from Definition 2.3 by fixing a and applying",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:2.8",
+  "kind": "lemma",
+  "start": 816,
+  "end": 816,
+  "note": "Lemma 2.8. Fix any n ∈ Z≥0 . Let Z = (L, R) : Z ∩ [0, n] → Z2 be a two-dimensional walk wi",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.8",
+  "kind": "display",
+  "start": 826,
+  "end": 826,
+  "note": "2.8",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L832",
+  "kind": "proof-region",
+  "start": 832,
+  "end": 832,
+  "note": "Proof. By considering the KMSW procedure associated with Z|[s,t] , we only need to deal wi",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.9",
+  "kind": "display",
+  "start": 838,
+  "end": 838,
+  "note": "2.9",
+  "slice": "A",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L842",
+  "kind": "heading",
+  "start": 842,
+  "end": 842,
+  "note": "2.2 Infinite KMSW procedure and the infinite Ω-weighted bipolar-oriented p",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:2.9",
+  "kind": "definition",
+  "start": 854,
+  "end": 854,
+  "note": "Definition 2.9 (Infinite KMSW procedure). For {︁every n }︁∈ Z{︁, the KMSW procedure       ",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:remark:2.10",
+  "kind": "remark",
+  "start": 878,
+  "end": 878,
+  "note": "Remark 2.10. To help the readers, we explain in more detail the construction in Definition",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.10",
+  "kind": "display",
+  "start": 886,
+  "end": 886,
+  "note": "2.10",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proposition:2.11",
+  "kind": "proposition",
+  "start": 918,
+  "end": 918,
+  "note": "Proposition 2.11. Suppose the set of weights Ω = (ωa,b )a,b≥1 satisfies the assumptions (1",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L928:BG25",
+  "kind": "citation",
+  "start": 928,
+  "end": 928,
+  "note": "[BG25, Definition 3.8]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L934:GHS20",
+  "kind": "citation",
+  "start": 934,
+  "end": 934,
+  "note": "[GHS20, Proposition 3.16]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L939:She16",
+  "kind": "citation",
+  "start": 939,
+  "end": 939,
+  "note": "[She16, Section 4.2]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:remark:2.12",
+  "kind": "remark",
+  "start": 943,
+  "end": 943,
+  "note": "Remark 2.12. We stress that [BG25, Lemma 3.10] contains the additional claim that every bo",
+  "slice": "B",
+  "excluded": "Remark 2.12 (comparison with [BG25]; R2)"
+ },
+ {
+  "id": "inv:cite:L943:BG25",
+  "kind": "citation",
+  "start": 943,
+  "end": 943,
+  "note": "[BG25, Lemma 3.10]",
+  "slice": "B",
+  "excluded": "Remark 2.12 (comparison with [BG25]; R2)"
+ },
+ {
+  "id": "inv:cite:L966:KMSW19",
+  "kind": "citation",
+  "start": 966,
+  "end": 966,
+  "note": "[KMSW19, Sections 2 and 4]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.11",
+  "kind": "display",
+  "start": 978,
+  "end": 978,
+  "note": "2.11",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L989",
+  "kind": "proof-region",
+  "start": 989,
+  "end": 989,
+  "note": "Proof. Fix an arbitrary n ∈ Z. Recall the definitions of the four boundaries associated wi",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.12",
+  "kind": "display",
+  "start": 1059,
+  "end": 1059,
+  "note": "2.12",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.13",
+  "kind": "display",
+  "start": 1062,
+  "end": 1062,
+  "note": "2.13",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:2.14",
+  "kind": "lemma",
+  "start": 1068,
+  "end": 1068,
+  "note": "Lemma 2.14. For any orientation-reversing homeomorphism ϕ from C to itself, applying ϕ to ",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1071",
+  "kind": "proof-region",
+  "start": 1071,
+  "end": 1071,
+  "note": "Proof. The idea is to use the reflection symmetry for finite maps, and then use Propositio",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:2.15",
+  "kind": "lemma",
+  "start": 1114,
+  "end": 1114,
+  "note": "Lemma 2.15. The following almost surely holds for the infinite Ω-weighted bipolar-oriented",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1120",
+  "kind": "proof-region",
+  "start": 1120,
+  "end": 1120,
+  "note": "Proof. Fix two arbitrary vertices x, y in M−∞,∞ . We first consider the rightmost setting.",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L1146",
+  "kind": "heading",
+  "start": 1146,
+  "end": 1146,
+  "note": "2.3 Conditional independence for finite Boltzmann maps",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1154:BG25",
+  "kind": "citation",
+  "start": 1154,
+  "end": 1154,
+  "note": "[BG25, Section 3.3]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1155:BG25",
+  "kind": "citation",
+  "start": 1155,
+  "end": 1155,
+  "note": "[BG25, Lemma 3.15]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:2.16",
+  "kind": "definition",
+  "start": 1159,
+  "end": 1159,
+  "note": "Definition 2.16. Let XDP ∈ {LDP, SDP}. Let m be a finite planar map equipped with an acycl",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:2.17",
+  "kind": "definition",
+  "start": 1179,
+  "end": 1179,
+  "note": "Definition 2.17. Fix any ℓ, r ∈ Z≥1 . Let M = Mℓ,r be the set of finite bipolar-oriented p",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1203:KMSW19",
+  "kind": "citation",
+  "start": 1203,
+  "end": 1203,
+  "note": "[KMSW19, Theorem 6]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:2.18",
+  "kind": "lemma",
+  "start": 1211,
+  "end": 1211,
+  "note": "Lemma 2.18. Fix any r ∈ Z≥1 , and write Mr = ∪ℓ≥1 Mℓ,r . Let Z = (L, R) : Z → Z2 be the",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.15",
+  "kind": "display",
+  "start": 1215,
+  "end": 1215,
+  "note": "2.15",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.16",
+  "kind": "display",
+  "start": 1235,
+  "end": 1235,
+  "note": "2.16",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1241",
+  "kind": "proof-region",
+  "start": 1241,
+  "end": 1241,
+  "note": "Proof of Lemma 2.18. We deduce the lemma using the proof of Corollary 2.6. Recall the even",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.17",
+  "kind": "display",
+  "start": 1249,
+  "end": 1249,
+  "note": "2.17",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.18",
+  "kind": "display",
+  "start": 1259,
+  "end": 1259,
+  "note": "2.18",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:2.19",
+  "kind": "lemma",
+  "start": 1272,
+  "end": 1272,
+  "note": "Lemma 2.19. Fix XDP ∈ {LDP, SDP} and any ℓ, r ∈ Z≥1 . Assume that the set M = Mℓ,r",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:4",
+  "kind": "figure",
+  "start": 1293,
+  "end": 1293,
+  "note": "Figure 4: A random Ω-weighted bipolar-oriented planar map M with left boundary length ℓ = ",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1303:BG25",
+  "kind": "citation",
+  "start": 1303,
+  "end": 1303,
+  "note": "[BG25, Lemma 3.15]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1304:BG25",
+  "kind": "citation",
+  "start": 1304,
+  "end": 1304,
+  "note": "[BG25, Lemma 3.15]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1308",
+  "kind": "proof-region",
+  "start": 1308,
+  "end": 1308,
+  "note": "Proof. We first consider the leftmost case. It suffices to prove that for any h such that ",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.19",
+  "kind": "display",
+  "start": 1332,
+  "end": 1332,
+  "note": "2.19",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.20",
+  "kind": "display",
+  "start": 1339,
+  "end": 1339,
+  "note": "2.20",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:2.21",
+  "kind": "display",
+  "start": 1349,
+  "end": 1349,
+  "note": "2.21",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L1370",
+  "kind": "heading",
+  "start": 1370,
+  "end": 1370,
+  "note": "3 Cut vertices, geodesics and independence in the quadrant map",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1380:BG25",
+  "kind": "citation",
+  "start": 1380,
+  "end": 1380,
+  "note": "[BG25, Section 4]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1382:BG25",
+  "kind": "citation",
+  "start": 1382,
+  "end": 1382,
+  "note": "[BG25]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1385:BG25",
+  "kind": "citation",
+  "start": 1385,
+  "end": 1385,
+  "note": "[BG25]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1387:BG25",
+  "kind": "citation",
+  "start": 1387,
+  "end": 1387,
+  "note": "[BG25, Definitions 4.1 and 4.2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L1391",
+  "kind": "heading",
+  "start": 1391,
+  "end": 1391,
+  "note": "3.1 Definitions and results",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1399:BD94",
+  "kind": "citation",
+  "start": 1399,
+  "end": 1399,
+  "note": "[BD94, Theorem 1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1400:BD94",
+  "kind": "citation",
+  "start": 1400,
+  "end": 1400,
+  "note": "[BD94, Section 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.1",
+  "kind": "display",
+  "start": 1406,
+  "end": 1406,
+  "note": "3.1",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1412:BD94",
+  "kind": "citation",
+  "start": 1412,
+  "end": 1412,
+  "note": "[BD94, Section 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.2",
+  "kind": "display",
+  "start": 1417,
+  "end": 1417,
+  "note": "3.2",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1422:BD94",
+  "kind": "citation",
+  "start": 1422,
+  "end": 1422,
+  "note": "[BD94, Section 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1424:BG25",
+  "kind": "citation",
+  "start": 1424,
+  "end": 1424,
+  "note": "[BG25, (4.1)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.3",
+  "kind": "display",
+  "start": 1434,
+  "end": 1434,
+  "note": "3.3",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.4",
+  "kind": "display",
+  "start": 1444,
+  "end": 1444,
+  "note": "3.4",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:3.1",
+  "kind": "definition",
+  "start": 1455,
+  "end": 1455,
+  "note": "Definition 3.1. Suppose Zˆ︁ is normalized to start from (0, 0) at time 0 and has law P    ",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1464:BD94",
+  "kind": "citation",
+  "start": 1464,
+  "end": 1464,
+  "note": "[BD94, Theorem 1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1466:BD94",
+  "kind": "citation",
+  "start": 1466,
+  "end": 1466,
+  "note": "[BD94, Theorem 1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1534:BG25",
+  "kind": "citation",
+  "start": 1534,
+  "end": 1534,
+  "note": "[BG25]",
+  "slice": "C",
+  "excluded": "naming remark and unproved expectation after Def 3.1 (R2)"
+ },
+ {
+  "id": "inv:definition:3.2",
+  "kind": "definition",
+  "start": 1548,
+  "end": 1548,
+  "note": "Definition 3.2. A vertex v of M",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proposition:3.3",
+  "kind": "proposition",
+  "start": 1559,
+  "end": 1559,
+  "note": "Proposition 3.3. Under the law P",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:remark:3.4",
+  "kind": "remark",
+  "start": 1571,
+  "end": 1571,
+  "note": "Remark 3.4. Proposition 3.3 may be surprising in light of known facts in the continuum. In",
+  "slice": "C",
+  "excluded": "Remark 3.4 (continuum heuristics; R2)"
+ },
+ {
+  "id": "inv:cite:L1572:AG21",
+  "kind": "citation",
+  "start": 1572,
+  "end": 1572,
+  "note": "[AG21, Theorems 1.3 and 3.5]",
+  "slice": "C",
+  "excluded": "Remark 3.4 (continuum heuristics; R2)"
+ },
+ {
+  "id": "inv:cite:L1578:DMS21",
+  "kind": "citation",
+  "start": 1578,
+  "end": 1578,
+  "note": "[DMS21, Sections 4.2 and 4.4]",
+  "slice": "C",
+  "excluded": "Remark 3.4 (continuum heuristics; R2)"
+ },
+ {
+  "id": "inv:definition:3.5",
+  "kind": "definition",
+  "start": 1586,
+  "end": 1586,
+  "note": "Definition 3.5. Let m be an infinite planar map equipped with an acyclic orientation, and ",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:3.6",
+  "kind": "lemma",
+  "start": 1599,
+  "end": 1599,
+  "note": "Lemma 3.6. Let (M       ˆ︁ 0 ) be the quadrant map as in Definition 3.1. Under the law P",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proposition:3.7",
+  "kind": "proposition",
+  "start": 1610,
+  "end": 1610,
+  "note": "Proposition 3.7. Let (M    ˆ︁ 0 ) be the quadrant map as in Definition 3.1. By Lemma 3.6, ",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1623:BG25",
+  "kind": "citation",
+  "start": 1623,
+  "end": 1623,
+  "note": "[BG25, Lemma 4.6 and Proposition 4.7]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1627:BBGW26",
+  "kind": "citation",
+  "start": 1627,
+  "end": 1627,
+  "note": "[BBGW26]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L1633",
+  "kind": "heading",
+  "start": 1633,
+  "end": 1633,
+  "note": "3.2 Existence of cut vertices in the quadrant map",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1635:BG25",
+  "kind": "citation",
+  "start": 1635,
+  "end": 1635,
+  "note": "[BG25, Proposition 4.3 and Lemma 4.6]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1637:BG25",
+  "kind": "citation",
+  "start": 1637,
+  "end": 1637,
+  "note": "[BG25, Section 4.2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:3.8",
+  "kind": "lemma",
+  "start": 1654,
+  "end": 1654,
+  "note": "Lemma 3.8. Under the law P    ˆ︁",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.5",
+  "kind": "display",
+  "start": 1668,
+  "end": 1668,
+  "note": "3.5",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1681:BG25",
+  "kind": "citation",
+  "start": 1681,
+  "end": 1681,
+  "note": "[BG25, Lemma 4.8]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1685",
+  "kind": "proof-region",
+  "start": 1685,
+  "end": 1685,
+  "note": "Proof. The case when n = 0 is trivial by definitions, and we fix n ∈ Z≥1 . We first prove ",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1748:BG25",
+  "kind": "citation",
+  "start": 1748,
+  "end": 1748,
+  "note": "[BG25, Lemma 4.9]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1750:BG25",
+  "kind": "citation",
+  "start": 1750,
+  "end": 1750,
+  "note": "[BG25, Lemma 4.12]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1755:BG25",
+  "kind": "citation",
+  "start": 1755,
+  "end": 1755,
+  "note": "[BG25, Proof of Proposition 4.3]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1757:BG25",
+  "kind": "citation",
+  "start": 1757,
+  "end": 1757,
+  "note": "[BG25, Lemma 4.9]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1758:BG25",
+  "kind": "citation",
+  "start": 1758,
+  "end": 1758,
+  "note": "[BG25, Lemmas 4.10 and 4.11]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1760:BG25",
+  "kind": "citation",
+  "start": 1760,
+  "end": 1760,
+  "note": "[BG25]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1763:BG25",
+  "kind": "citation",
+  "start": 1763,
+  "end": 1763,
+  "note": "[BG25, (4.1)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:3.9",
+  "kind": "lemma",
+  "start": 1768,
+  "end": 1768,
+  "note": "Lemma 3.9. Let U be as in (3.2). Under the assumption (1.9) for the i.i.d. step distributi",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1771",
+  "kind": "proof-region",
+  "start": 1771,
+  "end": 1771,
+  "note": "Proof. Recall in (3.1) the definition of the strict descending ladder process (H, T ) = (H",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1780:Fel71",
+  "kind": "citation",
+  "start": 1780,
+  "end": 1780,
+  "note": "[Fel71, p. 612 Section XVIII.5 Theorem 1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.6",
+  "kind": "display",
+  "start": 1785,
+  "end": 1785,
+  "note": "3.6",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1787:Fel71",
+  "kind": "citation",
+  "start": 1787,
+  "end": 1787,
+  "note": "[Fel71, p. 360 Section XI.1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.7",
+  "kind": "display",
+  "start": 1789,
+  "end": 1789,
+  "note": "3.7",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1791:BG25",
+  "kind": "citation",
+  "start": 1791,
+  "end": 1791,
+  "note": "[BG25, Lemma 4.10]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:3.10",
+  "kind": "lemma",
+  "start": 1793,
+  "end": 1793,
+  "note": "Lemma 3.10 ( [CC08, Lemma 4.1]). Let U be as in (3.2). For all (x, y) ∈ Z≥0 ×Z and s ∈ [0,",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1793:CC08",
+  "kind": "citation",
+  "start": 1793,
+  "end": 1793,
+  "note": "[CC08, Lemma 4.1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.8",
+  "kind": "display",
+  "start": 1800,
+  "end": 1800,
+  "note": "3.8",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.9",
+  "kind": "display",
+  "start": 1806,
+  "end": 1806,
+  "note": "3.9",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1809:BG25",
+  "kind": "citation",
+  "start": 1809,
+  "end": 1809,
+  "note": "[BG25, Lemma 4.11]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:3.11",
+  "kind": "lemma",
+  "start": 1812,
+  "end": 1812,
+  "note": "Lemma 3.11. Suppose the step distribution ν of Z satisfies (1.9). Then under P",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1829",
+  "kind": "proof-region",
+  "start": 1829,
+  "end": 1829,
+  "note": "Proof. {︁We want to apply [DW20,   Theorem 2] with the cone K being equal to the open righ",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1829:DW20",
+  "kind": "citation",
+  "start": 1829,
+  "end": 1829,
+  "note": "[DW20, Theorem 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1836:DW20",
+  "kind": "citation",
+  "start": 1836,
+  "end": 1836,
+  "note": "[DW20, below (2)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1838:BG25",
+  "kind": "citation",
+  "start": 1838,
+  "end": 1838,
+  "note": "[BG25, Lemma 4.12]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:3.12",
+  "kind": "lemma",
+  "start": 1839,
+  "end": 1839,
+  "note": "Lemma 3.12. With An and Bn as in (3.5), we have",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.10",
+  "kind": "display",
+  "start": 1841,
+  "end": 1841,
+  "note": "3.10",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1846",
+  "kind": "proof-region",
+  "start": 1846,
+  "end": 1846,
+  "note": "Proof. The proof is verbatim as the proof of [BG25, Lemma 4.12], except that we replace th",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1846:BG25",
+  "kind": "citation",
+  "start": 1846,
+  "end": 1846,
+  "note": "[BG25, Lemma 4.12]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1847:BG25",
+  "kind": "citation",
+  "start": 1847,
+  "end": 1847,
+  "note": "[BG25, Lemma 4.10]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1849:BG25",
+  "kind": "citation",
+  "start": 1849,
+  "end": 1849,
+  "note": "[BG25, (4.4)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1852",
+  "kind": "proof-region",
+  "start": 1852,
+  "end": 1852,
+  "note": "Proof of Proposition 3.3. The proof is verbatim as [BG25, Proof of Proposition 4.3], excep",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1852:BG25",
+  "kind": "citation",
+  "start": 1852,
+  "end": 1852,
+  "note": "[BG25, Proof of Proposition 4.3]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1853:BG25",
+  "kind": "citation",
+  "start": 1853,
+  "end": 1853,
+  "note": "[BG25, Lemma 4.8]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1854:BG25",
+  "kind": "citation",
+  "start": 1854,
+  "end": 1854,
+  "note": "[BG25, Lemma 4.9]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1856",
+  "kind": "proof-region",
+  "start": 1856,
+  "end": 1856,
+  "note": "Proof of Lemma 3.6. For the leftmost case, the proof is verbatim as the proof of [BG25, Le",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1856:BG25",
+  "kind": "citation",
+  "start": 1856,
+  "end": 1856,
+  "note": "[BG25, Lemma 4.6]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1857:BG25",
+  "kind": "citation",
+  "start": 1857,
+  "end": 1857,
+  "note": "[BG25, Proposition 4.3]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L1861",
+  "kind": "heading",
+  "start": 1861,
+  "end": 1861,
+  "note": "3.3 Independence in the quadrant map",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1864",
+  "kind": "proof-region",
+  "start": 1864,
+  "end": 1864,
+  "note": "Proof of Proposition 3.7. For the leftmost case, the proof is verbatim as that of [BG25, P",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1865:BG25",
+  "kind": "citation",
+  "start": 1865,
+  "end": 1865,
+  "note": "[BG25, Section 4.3]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1867:BG25",
+  "kind": "citation",
+  "start": 1867,
+  "end": 1867,
+  "note": "[BG25, Section 4.1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1872:BG25",
+  "kind": "citation",
+  "start": 1872,
+  "end": 1872,
+  "note": "[BG25, Lemma 4.9]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1873:BG25",
+  "kind": "citation",
+  "start": 1873,
+  "end": 1873,
+  "note": "[BG25, (4.7)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1884:BG25",
+  "kind": "citation",
+  "start": 1884,
+  "end": 1884,
+  "note": "[BG25, Lemma 4.13]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1885:BG25",
+  "kind": "citation",
+  "start": 1885,
+  "end": 1885,
+  "note": "[BG25, Definition 3.14]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1888:BG25",
+  "kind": "citation",
+  "start": 1888,
+  "end": 1888,
+  "note": "[BG25, Lemma 4.13]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1889:BG25",
+  "kind": "citation",
+  "start": 1889,
+  "end": 1889,
+  "note": "[BG25, Lemma 4.14]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L1891:BG25",
+  "kind": "citation",
+  "start": 1891,
+  "end": 1891,
+  "note": "[BG25, Lemma 4.15]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L1896",
+  "kind": "heading",
+  "start": 1896,
+  "end": 1896,
+  "note": "3.4 Law of the first bead",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:5",
+  "kind": "figure",
+  "start": 1911,
+  "end": 1911,
+  "note": "Figure 5: Illustration for the first bead D of (M   ˆ︁ 0 ) colored in green. The reader ca",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:3.13",
+  "kind": "definition",
+  "start": 1915,
+  "end": 1915,
+  "note": "Definition 3.13. A bead is a finite bipolar-oriented planar map m with at least one edge s",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:3.14",
+  "kind": "lemma",
+  "start": 1932,
+  "end": 1932,
+  "note": "Lemma 3.14. Let ν be the distribution in (1.8). Let (M     ˆ︁ 0 ) be the quadrant map in D",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.11",
+  "kind": "display",
+  "start": 1937,
+  "end": 1937,
+  "note": "3.11",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L1944",
+  "kind": "proof-region",
+  "start": 1944,
+  "end": 1944,
+  "note": "Proof. Fix an arbitrary finite bead d. Recall that for every n ≥ 1, λ",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.12",
+  "kind": "display",
+  "start": 1987,
+  "end": 1987,
+  "note": "3.12",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.13",
+  "kind": "display",
+  "start": 2001,
+  "end": 2001,
+  "note": "3.13",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:3.14",
+  "kind": "display",
+  "start": 2023,
+  "end": 2023,
+  "note": "3.14",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L2031",
+  "kind": "heading",
+  "start": 2031,
+  "end": 2031,
+  "note": "4 Proofs of main results",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L2082",
+  "kind": "heading",
+  "start": 2082,
+  "end": 2082,
+  "note": "4.1 Further setup",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.1",
+  "kind": "display",
+  "start": 2105,
+  "end": 2105,
+  "note": "4.1",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2108:BG25",
+  "kind": "citation",
+  "start": 2108,
+  "end": 2108,
+  "note": "[BG25, (5.1)]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:6",
+  "kind": "figure",
+  "start": 2126,
+  "end": 2126,
+  "note": "Figure 6: Illustration of the definitions of the maps M",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2152:BG25",
+  "kind": "citation",
+  "start": 2152,
+  "end": 2152,
+  "note": "[BG25, above Proposition 5.1]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2169:BG25",
+  "kind": "citation",
+  "start": 2169,
+  "end": 2169,
+  "note": "[BG25, Section 5.1]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proposition:4.1",
+  "kind": "proposition",
+  "start": 2172,
+  "end": 2172,
+  "note": "Proposition 4.1. For each n ∈ Z, the maps (M   ˆ︂n,∞ , λn ) and M",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2179:BG25",
+  "kind": "citation",
+  "start": 2179,
+  "end": 2179,
+  "note": "[BG25, Proposition 5.1]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:7",
+  "kind": "figure",
+  "start": 2183,
+  "end": 2183,
+  "note": "Figure 7: Illustration for the stopping times τk in the case when k ≥ 1 (left) and k ≤ −1 ",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.2",
+  "kind": "lemma",
+  "start": 2185,
+  "end": 2185,
+  "note": "Lemma 4.2. The following holds almost surely for all n ∈ Z. Fix any n ∈ Z. For any vertex ",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2191",
+  "kind": "proof-region",
+  "start": 2191,
+  "end": 2191,
+  "note": "Proof. Fix any n ∈ Z. We first prove the first claim. Fix an arbitrary x ∈ V(M            ",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.2",
+  "kind": "display",
+  "start": 2239,
+  "end": 2239,
+  "note": "4.2",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.3",
+  "kind": "lemma",
+  "start": 2247,
+  "end": 2247,
+  "note": "Lemma 4.3. Almost surely, we have",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.3",
+  "kind": "display",
+  "start": 2248,
+  "end": 2248,
+  "note": "4.3",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2264",
+  "kind": "proof-region",
+  "start": 2264,
+  "end": 2264,
+  "note": "Proof. The times Tk (resp. inf n ≥ 0 : R(n) = −k ), k ≥ 0 are almost surely all finite bec",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L2298",
+  "kind": "heading",
+  "start": 2298,
+  "end": 2298,
+  "note": "4.2 Existence of the first Busemann function",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2303",
+  "kind": "proof-region",
+  "start": 2303,
+  "end": 2303,
+  "note": "Proof of Theorem 1.6. The proof is verbatim as the proof of [BG25, Theorem 1.4] in [BG25, ",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2303:BG25",
+  "kind": "citation",
+  "start": 2303,
+  "end": 2303,
+  "note": "[BG25, Theorem 1.4]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2307:BG25",
+  "kind": "citation",
+  "start": 2307,
+  "end": 2307,
+  "note": "[BG25, Lemma 5.2]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2316:BG25",
+  "kind": "citation",
+  "start": 2316,
+  "end": 2316,
+  "note": "[BG25, Lemma 5.2]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2317:BG25",
+  "kind": "citation",
+  "start": 2317,
+  "end": 2317,
+  "note": "[BG25, Lemma 3.8]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2318:BG25",
+  "kind": "citation",
+  "start": 2318,
+  "end": 2318,
+  "note": "[BG25, (5.2)]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2320:BG25",
+  "kind": "citation",
+  "start": 2320,
+  "end": 2320,
+  "note": "[BG25, Lemma 5.3]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2321:BG25",
+  "kind": "citation",
+  "start": 2321,
+  "end": 2321,
+  "note": "[BG25, (5.2)]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2323:BG25",
+  "kind": "citation",
+  "start": 2323,
+  "end": 2323,
+  "note": "[BG25, Proof of Theorem 1.4]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L2325",
+  "kind": "heading",
+  "start": 2325,
+  "end": 2325,
+  "note": "4.3 Qualitative properties of the first Busemann function",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2326:BG25",
+  "kind": "citation",
+  "start": 2326,
+  "end": 2326,
+  "note": "[BG25, Section 5.3]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2327:BG25",
+  "kind": "citation",
+  "start": 2327,
+  "end": 2327,
+  "note": "[BG25, Section 5.3]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2334:BG25",
+  "kind": "citation",
+  "start": 2334,
+  "end": 2334,
+  "note": "[BG25, Section 5.3]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.4",
+  "kind": "lemma",
+  "start": 2342,
+  "end": 2342,
+  "note": "Lemma 4.4 ( [BG25, Lemma 5.4]). Almost surely, for each k ∈ Z, there exists a unique q-mos",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2342:BG25",
+  "kind": "citation",
+  "start": 2342,
+  "end": 2342,
+  "note": "[BG25, Lemma 5.4]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2350",
+  "kind": "proof-region",
+  "start": 2350,
+  "end": 2350,
+  "note": "Proof. The proof is verbatim as that of [BG25, Lemma 5.4] except for the following differe",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2350:BG25",
+  "kind": "citation",
+  "start": 2350,
+  "end": 2350,
+  "note": "[BG25, Lemma 5.4]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2353:BG25",
+  "kind": "citation",
+  "start": 2353,
+  "end": 2353,
+  "note": "[BG25, (5.2)]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2355:BG25",
+  "kind": "citation",
+  "start": 2355,
+  "end": 2355,
+  "note": "[BG25, UIQBOT]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2357:BG25",
+  "kind": "citation",
+  "start": 2357,
+  "end": 2357,
+  "note": "[BG25, Lemmas 5.2 and 5.3]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2360:BG25",
+  "kind": "citation",
+  "start": 2360,
+  "end": 2360,
+  "note": "[BG25, Lemma 4.6]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:8",
+  "kind": "figure",
+  "start": 2395,
+  "end": 2395,
+  "note": "Figure 8: Illustration for Lemma 4.5. In both figures, the yellow part denotes M0,τk ; the",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.5",
+  "kind": "lemma",
+  "start": 2409,
+  "end": 2409,
+  "note": "Lemma 4.5 ( [BG25, Lemma 5.5]). For k ∈ Z, let M̊xL,q        k ,∞",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2409:BG25",
+  "kind": "citation",
+  "start": 2409,
+  "end": 2409,
+  "note": "[BG25, Lemma 5.5]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2441",
+  "kind": "proof-region",
+  "start": 2441,
+  "end": 2441,
+  "note": "Proof. The proof is verbatim as that of [BG25, Lemma 5.5] except for the following differe",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2441:BG25",
+  "kind": "citation",
+  "start": 2441,
+  "end": 2441,
+  "note": "[BG25, Lemma 5.5]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2445:BG25",
+  "kind": "citation",
+  "start": 2445,
+  "end": 2445,
+  "note": "[BG25, Definition 3.3]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2447:BG25",
+  "kind": "citation",
+  "start": 2447,
+  "end": 2447,
+  "note": "[BG25, (5.3)]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2450:BG25",
+  "kind": "citation",
+  "start": 2450,
+  "end": 2450,
+  "note": "[BG25, just above Proposition 5.1]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2454:BG25",
+  "kind": "citation",
+  "start": 2454,
+  "end": 2454,
+  "note": "[BG25, Proposition 5.1]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2456:BG25",
+  "kind": "citation",
+  "start": 2456,
+  "end": 2456,
+  "note": "[BG25, Proposition 4.7]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.4",
+  "kind": "display",
+  "start": 2463,
+  "end": 2463,
+  "note": "4.4",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:9",
+  "kind": "figure",
+  "start": 2479,
+  "end": 2479,
+  "note": "Figure 9: Illustration for the q-most XDP geodesic slices Gqk , k ∈ Z defined in Definitio",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:4.6",
+  "kind": "definition",
+  "start": 2484,
+  "end": 2484,
+  "note": "Definition 4.6. For all k ∈ Z, let Gqk be the (directed) submap of M       consisting of t",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2493:BG25",
+  "kind": "citation",
+  "start": 2493,
+  "end": 2493,
+  "note": "[BG25, Lemma 5.6, Gk , k ∈ Z]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.7",
+  "kind": "lemma",
+  "start": 2495,
+  "end": 2495,
+  "note": "Lemma 4.7 ( [BG25, Lemma 5.6]). The maps Gqk , k ∈ Z are independent. Furthermore, the map",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2495:BG25",
+  "kind": "citation",
+  "start": 2495,
+  "end": 2495,
+  "note": "[BG25, Lemma 5.6]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2498",
+  "kind": "proof-region",
+  "start": 2498,
+  "end": 2498,
+  "note": "Proof. The proof is verbatim as that of [BG25, Lemma 5.6] except that [BG25, Lemma 5.5] sh",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2498:BG25",
+  "kind": "citation",
+  "start": 2498,
+  "end": 2498,
+  "note": "[BG25, Lemma 5.6]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.8",
+  "kind": "lemma",
+  "start": 2501,
+  "end": 2501,
+  "note": "Lemma 4.8 ( [BG25, Lemma 5.7]). Let θk , θk− , k ∈ Z be as in (4.4). Then the Busemann fun",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2501:BG25",
+  "kind": "citation",
+  "start": 2501,
+  "end": 2501,
+  "note": "[BG25, Lemma 5.7]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.5",
+  "kind": "display",
+  "start": 2504,
+  "end": 2504,
+  "note": "4.5",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2506",
+  "kind": "proof-region",
+  "start": 2506,
+  "end": 2506,
+  "note": "Proof. The proof is verbatim as that of [BG25, Lemma 5.7], except that the definition of t",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2506:BG25",
+  "kind": "citation",
+  "start": 2506,
+  "end": 2506,
+  "note": "[BG25, Lemma 5.7]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2507:BG25",
+  "kind": "citation",
+  "start": 2507,
+  "end": 2507,
+  "note": "[BG25, Theorem 1.4]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2509",
+  "kind": "proof-region",
+  "start": 2509,
+  "end": 2509,
+  "note": "Proof of Theorem 1.7(i)-(iii). The proof is verbatim as that in [BG25, after Lemma 5.7] ex",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2509:BG25",
+  "kind": "citation",
+  "start": 2509,
+  "end": 2509,
+  "note": "[BG25, after Lemma 5.7]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2512:BG25",
+  "kind": "citation",
+  "start": 2512,
+  "end": 2512,
+  "note": "[BG25, Lemma 5.7]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2514:BG25",
+  "kind": "citation",
+  "start": 2514,
+  "end": 2514,
+  "note": "[BG25, Theorem 1.4]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2515:BG25",
+  "kind": "citation",
+  "start": 2515,
+  "end": 2515,
+  "note": "[BG25, Theorem 1.4]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2517:BG25",
+  "kind": "citation",
+  "start": 2517,
+  "end": 2517,
+  "note": "[BG25, Lemma 5.6]",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2520",
+  "kind": "proof-region",
+  "start": 2520,
+  "end": 2520,
+  "note": "Proof of Theorem 1.7(iv). We know from Proposition 4.1 that (M            ˆ︂0,∞ , λ0 ) has",
+  "slice": "D",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L2541",
+  "kind": "heading",
+  "start": 2541,
+  "end": 2541,
+  "note": "4.4 Busemann function on another natural interface",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:10",
+  "kind": "figure",
+  "start": 2580,
+  "end": 2580,
+  "note": "Figure 10: Illustration for Definition 4.11. The q-most XDP geodesics in M0,∞ from xk , k ",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:argument:4.9",
+  "kind": "argument",
+  "start": 2597,
+  "end": 2597,
+  "note": "Argument 4.9. Thanks to Lemma 4.2, for every k ≥ 0, all the directed paths in M0,∞ startin",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.10",
+  "kind": "lemma",
+  "start": 2626,
+  "end": 2626,
+  "note": "Lemma 4.10. Almost surely, for each k ∈ Z, there exists a unique q-most XDP geodesic Pyqk ",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2634",
+  "kind": "proof-region",
+  "start": 2634,
+  "end": 2634,
+  "note": "Proof of Proposition 1.8. Combining Theorem 1.6 with Argument 4.9 gives the existence of t",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2658:BG25",
+  "kind": "citation",
+  "start": 2658,
+  "end": 2658,
+  "note": "[BG25, Lemma 5.2]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2664:BBGW26",
+  "kind": "citation",
+  "start": 2664,
+  "end": 2664,
+  "note": "[BBGW26]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.6",
+  "kind": "display",
+  "start": 2673,
+  "end": 2673,
+  "note": "4.6",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:definition:4.11",
+  "kind": "definition",
+  "start": 2676,
+  "end": 2676,
+  "note": "Definition 4.11. For all k ∈ Z≥1 , let Hkq be the (directed)   submap  of M       consisti",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.12",
+  "kind": "lemma",
+  "start": 2686,
+  "end": 2686,
+  "note": "Lemma 4.12. The maps Gqk , k ≥ 1 in Definition 4.6 are i.i.d. The maps Hkq , k ≥ 1 in Defi",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2688",
+  "kind": "proof-region",
+  "start": 2688,
+  "end": 2688,
+  "note": "Proof. The first claim follows from Lemma 4.7. The second claim follows from combining Lem",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:heading:L2697",
+  "kind": "heading",
+  "start": 2697,
+  "end": 2697,
+  "note": "4.5 Proof of Proposition 4.1: An independence property and the identificat",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2700:BG25",
+  "kind": "citation",
+  "start": 2700,
+  "end": 2700,
+  "note": "[BG25, Section 5.5]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:11",
+  "kind": "figure",
+  "start": 2705,
+  "end": 2705,
+  "note": "Figure 11: Illustration for the proof of the first statement in Proposition 4.1. The four ",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2725",
+  "kind": "proof-region",
+  "start": 2725,
+  "end": 2725,
+  "note": "Proof of the first statement in Proposition 4.1. We only need to prove the case (︁n = 0 by",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2825:GHS26",
+  "kind": "citation",
+  "start": 2825,
+  "end": 2825,
+  "note": "[GHS26, Lemma 2.1]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2825:BG25",
+  "kind": "citation",
+  "start": 2825,
+  "end": 2825,
+  "note": "[BG25, Section 5.5]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:4.13",
+  "kind": "lemma",
+  "start": 2832,
+  "end": 2832,
+  "note": "Lemma 4.13. By the definition of (M       ˆ︁ 0 ), it remains to show that the law of Zˆ︁ u",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L2836:Ber93",
+  "kind": "citation",
+  "start": 2836,
+  "end": 2836,
+  "note": "[Ber93, Theorems 2.3 and 2.4(i)]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.7",
+  "kind": "display",
+  "start": 2847,
+  "end": 2847,
+  "note": "4.7",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:figure:12",
+  "kind": "figure",
+  "start": 2858,
+  "end": 2858,
+  "note": "Figure 12: The times NkR , NkL , and Nk+1",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.8",
+  "kind": "display",
+  "start": 2870,
+  "end": 2870,
+  "note": "4.8",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.9",
+  "kind": "display",
+  "start": 2875,
+  "end": 2875,
+  "note": "4.9",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L2891",
+  "kind": "proof-region",
+  "start": 2891,
+  "end": 2891,
+  "note": "Proof. The stopping times NkL , NkR , k ≥ 1 are almost surely all finite because L and R b",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.10",
+  "kind": "display",
+  "start": 2916,
+  "end": 2916,
+  "note": "4.10",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.11",
+  "kind": "display",
+  "start": 2934,
+  "end": 2934,
+  "note": "4.11",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.12",
+  "kind": "display",
+  "start": 2944,
+  "end": 2944,
+  "note": "4.12",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L3064",
+  "kind": "proof-region",
+  "start": 3064,
+  "end": 3064,
+  "note": "Proof of the law statement of Proposition 4.1. We only need to prove the case when n = 0 t",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3080:Ber93",
+  "kind": "citation",
+  "start": 3080,
+  "end": 3080,
+  "note": "[Ber93, Theorem       2.4(i)]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3084:Ber93",
+  "kind": "citation",
+  "start": 3084,
+  "end": 3084,
+  "note": "[Ber93, Theorem 2.4(i)]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3085:Ber93",
+  "kind": "citation",
+  "start": 3085,
+  "end": 3085,
+  "note": "[Ber93, Theorem 2.4(i)]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3086:Ber93",
+  "kind": "citation",
+  "start": 3086,
+  "end": 3086,
+  "note": "[Ber93, Theorem 2.3]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.13",
+  "kind": "display",
+  "start": 3091,
+  "end": 3091,
+  "note": "4.13",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3100:Fel71",
+  "kind": "citation",
+  "start": 3100,
+  "end": 3100,
+  "note": "[Fel71, p. 395 Section XII.2]",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:4.14",
+  "kind": "display",
+  "start": 3116,
+  "end": 3116,
+  "note": "4.14",
+  "slice": "E",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.1",
+  "kind": "display",
+  "start": 3154,
+  "end": 3154,
+  "note": "A.1",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.2",
+  "kind": "display",
+  "start": 3160,
+  "end": 3160,
+  "note": "A.2",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.3",
+  "kind": "display",
+  "start": 3166,
+  "end": 3166,
+  "note": "A.3",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:lemma:A.1",
+  "kind": "lemma",
+  "start": 3170,
+  "end": 3170,
+  "note": "Lemma A.1. Let Ω be the set of weights in Definition 1.3 satisfying (1.3)-(1.5), and let ν",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.4",
+  "kind": "display",
+  "start": 3173,
+  "end": 3173,
+  "note": "A.4",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.5",
+  "kind": "display",
+  "start": 3181,
+  "end": 3181,
+  "note": "A.5",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L3183",
+  "kind": "proof-region",
+  "start": 3183,
+  "end": 3183,
+  "note": "Proof. By the non-triviality assumption (1.3) and the mean-zero assumption (1.4), there ex",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.6",
+  "kind": "display",
+  "start": 3193,
+  "end": 3193,
+  "note": "A.6",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.7",
+  "kind": "display",
+  "start": 3231,
+  "end": 3231,
+  "note": "A.7",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.8",
+  "kind": "display",
+  "start": 3235,
+  "end": 3235,
+  "note": "A.8",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.9",
+  "kind": "display",
+  "start": 3244,
+  "end": 3244,
+  "note": "A.9",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3251:Sto67",
+  "kind": "citation",
+  "start": 3251,
+  "end": 3251,
+  "note": "[Sto67, Corollary 1]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3258:Ros70",
+  "kind": "citation",
+  "start": 3258,
+  "end": 3258,
+  "note": "[Ros70, p. 279]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.10",
+  "kind": "display",
+  "start": 3260,
+  "end": 3260,
+  "note": "A.10",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.11",
+  "kind": "display",
+  "start": 3267,
+  "end": 3267,
+  "note": "A.11",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.12",
+  "kind": "display",
+  "start": 3276,
+  "end": 3276,
+  "note": "A.12",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.13",
+  "kind": "display",
+  "start": 3280,
+  "end": 3280,
+  "note": "A.13",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.14",
+  "kind": "display",
+  "start": 3285,
+  "end": 3285,
+  "note": "A.14",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:remark:A.2",
+  "kind": "remark",
+  "start": 3292,
+  "end": 3292,
+  "note": "Remark A.2. Another approach to proving (A.5), which is the one applied in the proof of [G",
+  "slice": "B",
+  "excluded": "Remark A.2 (alternative approach; R2)"
+ },
+ {
+  "id": "inv:cite:L3293:DW15",
+  "kind": "citation",
+  "start": 3293,
+  "end": 3293,
+  "note": "[DW15, Theorem 6]",
+  "slice": "B",
+  "excluded": "Remark A.2 (alternative approach; R2)"
+ },
+ {
+  "id": "inv:cite:L3294:DW15",
+  "kind": "citation",
+  "start": 3294,
+  "end": 3294,
+  "note": "[DW15, Theorem 6]",
+  "slice": "B",
+  "excluded": "Remark A.2 (alternative approach; R2)"
+ },
+ {
+  "id": "inv:cite:L3297:DW15",
+  "kind": "citation",
+  "start": 3297,
+  "end": 3297,
+  "note": "[DW15, Theorem 6]",
+  "slice": "B",
+  "excluded": "Remark A.2 (alternative approach; R2)"
+ },
+ {
+  "id": "inv:cite:L3299:DW19",
+  "kind": "citation",
+  "start": 3299,
+  "end": 3299,
+  "note": "[DW19, below Corollary 3]",
+  "slice": "B",
+  "excluded": "Remark A.2 (alternative approach; R2)"
+ },
+ {
+  "id": "inv:proof:L3302",
+  "kind": "proof-region",
+  "start": 3302,
+  "end": 3302,
+  "note": "Proof of Proposition 2.11. We first prove the first statement. Let ℓ, r, m, d ∈ Z≥1 be the",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:proposition:3.16",
+  "kind": "proposition",
+  "start": 3312,
+  "end": 3312,
+  "note": "Proposition 3.16]. Fix ℓ, r ∈ Z≥1 and the sequence {nk }k≥1 . For any k ≥ 1, make the foll",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:A.15",
+  "kind": "display",
+  "start": 3318,
+  "end": 3318,
+  "note": "A.15",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3329:She16",
+  "kind": "citation",
+  "start": 3329,
+  "end": 3329,
+  "note": "[She16, Section 4.2]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3331:DZ10",
+  "kind": "citation",
+  "start": 3331,
+  "end": 3331,
+  "note": "[DZ10, Corollary 6.5.10 and Theorem 6.5.12]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3334:DZ10",
+  "kind": "citation",
+  "start": 3334,
+  "end": 3334,
+  "note": "[DZ10, Corollary 6.5.10 and Theorem 6.5.12]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3336:GHS20",
+  "kind": "citation",
+  "start": 3336,
+  "end": 3336,
+  "note": "[GHS20, Lemma 3.13]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3338:GHS20",
+  "kind": "citation",
+  "start": 3338,
+  "end": 3338,
+  "note": "[GHS20, Section 3.3.1]",
+  "slice": "B",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3348:DW20",
+  "kind": "citation",
+  "start": 3348,
+  "end": 3348,
+  "note": "[DW20, below (2)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3349:DW20",
+  "kind": "citation",
+  "start": 3349,
+  "end": 3349,
+  "note": "[DW20, Theorem 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:proof:L3353",
+  "kind": "proof-region",
+  "start": 3353,
+  "end": 3353,
+  "note": "Proof of Lemma 3.11. Clearly K satisfies the two assumptions there in [DW20, below (2)].",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3353:DW20",
+  "kind": "citation",
+  "start": 3353,
+  "end": 3353,
+  "note": "[DW20, below (2)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.1",
+  "kind": "display",
+  "start": 3356,
+  "end": 3356,
+  "note": "B.1",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3365:DW20",
+  "kind": "citation",
+  "start": 3365,
+  "end": 3365,
+  "note": "[DW20, above (2)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3366:DW15",
+  "kind": "citation",
+  "start": 3366,
+  "end": 3366,
+  "note": "[DW15, (1)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3371:MP10",
+  "kind": "citation",
+  "start": 3371,
+  "end": 3371,
+  "note": "[MP10, Theorem 2.35]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3372:DW20",
+  "kind": "citation",
+  "start": 3372,
+  "end": 3372,
+  "note": "[DW20]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3374:DW20",
+  "kind": "citation",
+  "start": 3374,
+  "end": 3374,
+  "note": "[DW20, Theorem 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3375:DW20",
+  "kind": "citation",
+  "start": 3375,
+  "end": 3375,
+  "note": "[DW20, Theorem 1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3376:DW15",
+  "kind": "citation",
+  "start": 3376,
+  "end": 3376,
+  "note": "[DW15, above Theorem 1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3381:DW20",
+  "kind": "citation",
+  "start": 3381,
+  "end": 3381,
+  "note": "[DW20, Theorem 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3382:DW15",
+  "kind": "citation",
+  "start": 3382,
+  "end": 3382,
+  "note": "[DW15]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3383:DW15",
+  "kind": "citation",
+  "start": 3383,
+  "end": 3383,
+  "note": "[DW15, above Theorem 3]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3387:DW15",
+  "kind": "citation",
+  "start": 3387,
+  "end": 3387,
+  "note": "[DW15, (5)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3396:DW15",
+  "kind": "citation",
+  "start": 3396,
+  "end": 3396,
+  "note": "[DW15, above Theorem 3]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.2",
+  "kind": "display",
+  "start": 3403,
+  "end": 3403,
+  "note": "B.2",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.3",
+  "kind": "display",
+  "start": 3408,
+  "end": 3408,
+  "note": "B.3",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3411:DW15",
+  "kind": "citation",
+  "start": 3411,
+  "end": 3411,
+  "note": "[DW15, Section 2.4]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.4",
+  "kind": "display",
+  "start": 3417,
+  "end": 3417,
+  "note": "B.4",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.5",
+  "kind": "display",
+  "start": 3421,
+  "end": 3421,
+  "note": "B.5",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.6",
+  "kind": "display",
+  "start": 3428,
+  "end": 3428,
+  "note": "B.6",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.7",
+  "kind": "display",
+  "start": 3439,
+  "end": 3439,
+  "note": "B.7",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.8",
+  "kind": "display",
+  "start": 3445,
+  "end": 3445,
+  "note": "B.8",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3452:Fel71",
+  "kind": "citation",
+  "start": 3452,
+  "end": 3452,
+  "note": "[Fel71, p. 612 Section XVIII.5 Theorem 1]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.9",
+  "kind": "display",
+  "start": 3455,
+  "end": 3455,
+  "note": "B.9",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3458:DW20",
+  "kind": "citation",
+  "start": 3458,
+  "end": 3458,
+  "note": "[DW20, Theorem 2]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3463:DW20",
+  "kind": "citation",
+  "start": 3463,
+  "end": 3463,
+  "note": "[DW20, (3)]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:cite:L3468:RY99",
+  "kind": "citation",
+  "start": 3468,
+  "end": 3468,
+  "note": "[RY99, p. 252]",
+  "slice": "C",
+  "excluded": null
+ },
+ {
+  "id": "inv:eq:B.10",
+  "kind": "display",
+  "start": 3472,
+  "end": 3472,
+  "note": "B.10",
+  "slice": "C",
+  "excluded": null
+ }
+]
