@@ -38,7 +38,7 @@ theorem lemma_2_15_right (W : Weights) :
       (∀ n : ℕ, (rightPathPlane ξ n p).isSome) ∧ (∀ n : ℕ, (rightPathPlane ξ n q).isSome) ∧
       ∃ s t : ℕ, ∀ n : ℕ, rightPathPlane ξ (s + n) p = rightPathPlane ξ (t + n) q :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_2_15_right W
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

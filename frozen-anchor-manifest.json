@@ -28710,7 +28710,7 @@
         "module": "BipolarBusemann.Internal.Anchors.lemma_2_15_right",
         "export": "BipolarBusemann.Internal.lemma_2_15_right"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "c949a11220bd57e611d0c5c74cb3cd6d47e9782228ea84bf06892c8d0e3872b9",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
