@@ -2,11 +2,11 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 33 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
-  prop_1_8_law_z, thm_2_5, cor_2_6, prop_2_11_limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
+DRAFT_ANCHORS: 32 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+  prop_1_8_law_z, cor_2_6, prop_2_11_limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
   lemma_2_15_right/left, lemma_2_18, lemma_2_19_leftmost/rightmost, prop_3_3, lemma_3_6,
   prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 2 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED)
+SEALED_THEOREMS: 3 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K pending)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -196,5 +196,8 @@ SEALED_THIS_TURN: 0
   transfer. **SEALED** `thm.prop_2_11_exists.v1` (6d78a27; check.sh ALL CHECKS PASSED, EXTERNALS OK 2). Audit AU-LA: STATUS PROVED (EXCESS 0).
 - 2026-11-27: LL-B4 launched (`briefs/LLB4-window-concentration.md`: LOC-2 window concentration under the cone conditioning, TV).
   K67 running.
+- 2026-11-27: K67 DONE (dbf44c7): `Internal/KMSW/Thm25*` (5 modules): markRep + qiso_of_final (G2), KIso↔QIso, injectivity by
+  peeling, backward existence via surj_Q1. **SEALED** `thm.thm_2_5.v1` (737854f; check.sh ALL CHECKS PASSED, EXTERNALS OK 3).
+  **Thm 2.5 PROVED** (chain K0–K67, ≈ 17k lines). Audit AU-K running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
