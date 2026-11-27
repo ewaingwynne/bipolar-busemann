@@ -116,6 +116,12 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   from small lemmas to ported proof patterns. No frozen statement is affected.
 - **Spike E Q-4/Q-5 (orchestrator).** `lemma_2_15_left` waits for the reflection coupling (LL-T packets). LL-B3b exports the
   oscillation event and `VertexExh` as one a.s. statement.
+- **AUTO-22 (spike D Q-D2, 2026-11-27).** §4 transfers between the P̂-walk world and the `lawZ` world go through the
+  concatenated-walk coupling `Ẑ` of Lemma 4.13 together with the recovery of `Ẑ` from the map (packet W1 of
+  `review/plans/section34-design.md`). This replaces the class-level geodesic functionals on `LocalMap` (S4-Q2) for the
+  non-reflection steps. It is a re-route and every statement stays the same. Q-D3: LL-T6 is split into T6a/T6b. Q-D5:
+  `lemma_3_14` (packets G0–G2, G7, G8) is scheduled first. Q-D4: a read-only probe of whether Lemma 4.2 needs the
+  merging of leftmost paths is scheduled later.
 - **AUTO-19 (M3 publication, 2026-11-26).** The global review is recorded as a panel of three fresh agents:
   - `reviewer-global/sonnet`, the root-closure review;
   - `reviewer-verifier/sonnet`, which checked the global fixes;
