@@ -237,5 +237,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: LL-B5 DONE (c4cddc0): `Internal/LocalLimit/Limit*` (7 modules, 1140 lines): ball compatibility, plane law exists and
   is unique, `lawMnRooted_eq_cond`, cylinder estimate, convergence. **SEALED** `thm.prop_2_11_limit.v1` (6bc8a8b; check.sh ALL
   CHECKS PASSED, EXTERNALS OK 7). Audit AU-LB: STATUS PROVED (EXCESS 0).
+- 2026-11-27: LL-Q1 launched (`briefs/LLQ1-limit-properties.md`: no sink/no source via VertexExh + Q-map poles; acyclic via one finite stage).
+- 2026-11-27: CG23 DONE (a8ac4b4): `Internal/CutGlue/{Separation*,LConn*,SideSets}` (10 modules, 1692 lines): side colouring (face cycle
+  space + discrete Stokes), Lset/Rset cover/disjoint, frozen LeftFaces/RightFaces/SideDarts = colouring sets. Design risk 1 resolved by
+  Sonnet. PROVENANCE row (structural adaptation). CG45 launched (`briefs/CG45-restriction-pieces.md`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
