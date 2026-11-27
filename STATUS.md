@@ -297,5 +297,11 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: IN12 DONE (bb5fd8a): `Internal/Boundary/*` (6 modules, 544 lines): 11 of 16 conjuncts of `lemma_2_13_boundaries`
   (B1–B3, U1–U2, R1–R2, L1–L2, E1–E2), bundled as `lemma_2_13_boundaries_partial` (statement-match probe passed). Oracle 0
   mismatches. G2 launched (`briefs/G2-regeneration.md`). IN34 brief queued (KR/KL, remaining 5 conjuncts, provider).
+- 2026-11-27: G78b PARTIAL 2 (3a70b46): one-step first-return restriction `step_restrict`, `ksubDM_of_kiso`, cut index
+  `firstCutIdx_stage` (4 modules, 837 lines). G78c launched (`briefs/G78c-face-set.md`: face persistence, face set,
+  `beadStageLink`, provider of `lemma_3_14`).
+- 2026-11-27: G2 DONE (5b6d6b0): `Internal/Quadrant/Regen*` (5 modules, 967 lines): cut times `qCutTime`, characterisation,
+  regeneration at `T_m`, i.i.d. segments (`quad_iIndepFun`), additivity (`ae_ZwalkN_qCutTime`, `ae_xdp_add_qCutTime`),
+  `m_k` (`ae_qMk`). Enumeration 0 mismatches. IN34 launched (`briefs/IN34-beta-identification.md`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
