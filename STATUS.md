@@ -231,5 +231,8 @@ SEALED_THIS_TURN: 0
   `ae_oscZ` (2.10), `vertexExh_of_times` (extra strict past minimum H1, numerically necessary), `ae_vertexExh`, `tendsto_lawZ_GEv`,
   `ae_ballOfPlane_ne_none`; plane-law existence conditional on ball compatibility (→ LL-B5). LL-B5 launched
   (`briefs/LLB5-prop211-limit.md`: provider of `prop_2_11_limit`). Next: LL-Q1 (`prop_2_11_limit_properties`).
+- 2026-11-27: CG01 DONE (f2d8e3d): `Internal/CutGlue/*` (10 modules, 1659 lines): DIso invariance of all frozen side/part/geodesic
+  definitions + class-level characterization of the `?` functions; geodesic existence/length/prefix; one- and two-edge examples.
+  CG23 launched (`briefs/CG23-separation-lconn.md`: planar separation + L-conn; top risk, Fable candidate if Sonnet fails).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
