@@ -145,5 +145,6 @@ SEALED_THIS_TURN: 0
   (`--check --require-complete-coverage --require-initial-lean-status --require-all-reachable`); AUTO-16. Slice reviews A–E next
   (A running).
 - 2026-11-26: K4a launched (`briefs/K4a-qmap-layer.md`): QMap (completed map + marking), QIso, IsQ = oracle Q, kmapQ, I9.
-- Queued: slice reviews B–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
+- 2026-11-26: M3 slice A REVIEWED (5687890; 22 fixes; metadata erratum M-1 held for the author). Slice B review running.
+- Queued: slice reviews C–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
