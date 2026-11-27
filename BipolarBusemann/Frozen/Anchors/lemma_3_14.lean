@@ -51,7 +51,7 @@ theorem lemma_3_14 (W : Weights) (μ : Measure (ℕ → Step)) (hμ : IsQuadrant
       W.nu {Step.east} ^ (n - ∑ᶠ p : ℕ+ × ℕ+, faceCount M.1 M.2.1.noMissing p.1 p.2) *
         ∏ᶠ p : ℕ+ × ℕ+, W.nu {Step.face ((p.2 : ℕ) - 1) ((p.1 : ℕ) - 1)} ^ faceCount M.1 M.2.1.noMissing p.1 p.2 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_3_14 W μ hμ n ℓ r M hM
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
