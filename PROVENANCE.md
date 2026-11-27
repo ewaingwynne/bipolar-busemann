@@ -7,5 +7,5 @@
 | `BipolarBusemann/Internal/CutGlue/SeparationCover.lean` | structure follows DLQG1 (jacopoborga/DLQG1-bipolar-triangulations-Lean @ 5c4602b) `DirectedDistances/PlanarMap/PlanarPathCut*.lean`: `pathCutLeftStep`/`pathCutRightStep` closures and the `pathCut_darts_cover` argument | rewritten from scratch on the general-face carrier (no code copied); attribution in the module docstring (AUTO-21) | Apache-2.0 (DLQG1) |
 | `BipolarBusemann/Internal/CutGlue/SeamAcyclic.lean` (`seam_reach_lifts`) | DLQG1 (jacopoborga/DLQG1-bipolar-triangulations-Lean @ 5c4602b) `DirectedDistances/PlanarMap/PlanarPathGlueBasePackage.lean` | copied verbatim, made non-private; the face-permutation glue idea of `PlanarPathGlue` followed with new code (AUTO-21) | Apache-2.0 (DLQG1) |
 
-DLQG1 (Apache-2.0) is a Lake dependency; no code copied from it so far (one structural adaptation above). Any copied DLQG1 lemma gets an
+DLQG1 (Apache-2.0) is a Lake dependency; the rows above list what was copied or adapted from it. Any copied DLQG1 lemma gets an
 attribution header naming the source file and commit 5c4602b, and a row here.

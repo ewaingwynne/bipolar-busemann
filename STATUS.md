@@ -6,7 +6,7 @@ DRAFT_ANCHORS: 24 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv
   prop_1_8_law_z, lemma_2_13_boundaries/submap,
   lemma_2_15_right/left, lemma_3_6,
   prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 11 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG pending)
+SEALED_THEOREMS: 11 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -278,6 +278,6 @@ SEALED_THIS_TURN: 0
   1072 lines). Cut-and-glue chain CG0–CG9 complete. CG1012 launched (`briefs/CG1012-lemma219.md`: Phi, weights, probability, mirror →
   providers of `lemma_2_19_leftmost` and `lemma_2_19_rightmost`).
 - 2026-11-27: CG1012 DONE (9ba3034): Lemma 2.19 both cases. **SEALED** `thm.lemma_2_19_leftmost.v1`, `thm.lemma_2_19_rightmost.v2`
-  (1412040; CHECK_TRACKED gate ALL CHECKS PASSED, EXTERNALS OK 11). Audit AU-CG running.
+  (1412040; CHECK_TRACKED gate ALL CHECKS PASSED, EXTERNALS OK 11). Audit AU-CG: both STATUS PROVED (EXCESS 0).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
