@@ -22,9 +22,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: ASSUMED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -48,9 +48,9 @@ FROZEN_ABI_SHA256: 039b70ade4c5a75b052187ad8aecf3117704ca29531138404cb640fb5cabc
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -74,9 +74,9 @@ FROZEN_ABI_SHA256: 039b70ade4c5a75b052187ad8aecf3117704ca29531138404cb640fb5cabc
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -103,9 +103,9 @@ ROUTE_FOR: -
 EDGE: def:Weights | source/paper.txt#nu-1.7@L237-L243 | omega_{a,b} are the weights of (1.7)
 EDGE: def:Step | source/paper.txt#nu-1.8@L244-L251 | nu is a law on the step set I
 EDGE: asm:weights | source/paper.txt#nu-1.7@L237-L243 | assumption (1.5) implies sum omega < infinity so that c > 0 and nu is defined
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -131,9 +131,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Weights.nu | source/paper.txt#eq-1.9@L253-L254 | (L,R) is distributed according to nu
 EDGE: asm:weights | source/paper.txt#eq-1.9@L253-L254 | (1.4) gives zero means, (1.5) gives the moments (S1: E[L] = c(1 - sum (b-1) omega) = 0)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -142,8 +142,8 @@ NOTE: Routine algebra from (1.4)-(1.5) (verified in S1 "Verified without a findi
 NODE: eq:1.9#rho
 KIND: step
 TITLE: Correlation rho of (L,R) lies in (-1,0)
-STATEMENT_SOURCE: source/paper.txt#rho-range@L258-L258
-PROOF_SOURCE: source/paper.txt#rho-range@L258-L258
+STATEMENT_SOURCE: source/paper.txt#rho-range@L258-L259
+PROOF_SOURCE: source/paper.txt#rho-range@L258-L259
 CONTRACT_ID: A.eq.1.9.rho
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); (L,R) ~ nu; rho = correlation of L and R
@@ -157,15 +157,15 @@ FROZEN_ABI_SHA256: -
 DEPS: eq:1.9, asm:weights
 ROUTES: -
 ROUTE_FOR: -
-EDGE: eq:1.9 | source/paper.txt#rho-range@L258-L258 | finite variances are needed for the correlation to exist
-EDGE: asm:weights | source/paper.txt#rho-range@L258-L258 | rho > -1 is exactly assumption (1.3); rho < 0 from (1.4) and the (1,-1) step
-TOPOLOGY_STATUS: PROPOSED
+EDGE: eq:1.9 | source/paper.txt#rho-range@L258-L259 | finite variances are needed for the correlation of L and R to exist
+EDGE: asm:weights | source/paper.txt#rho-range@L258-L259 | "thanks to the assumption (1.3)" the correlation lies in (-1,0)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: S3-P7: Lemma 3.11 needs abs(rho) < 1, i.e. (1.3) and not only (1.9). The definition (1.10) of gamma is EXCLUDED (R2). Expected consumers in slice C (Lemma 3.11, Prop 3.3); none in slice A.
+NOTE: SOURCE_GAP: the source asserts rho in (-1,0) "thanks to (1.3)" without giving the argument for rho > -1 or rho < 0. S3-P7: Lemma 3.11 needs abs(rho) < 1, i.e. (1.3) and not only (1.9). The definition (1.10) of gamma is EXCLUDED (R2). Expected consumers in slice C (Lemma 3.11, Prop 3.3); none in slice A.
 
 NODE: def:IsBipolar
 KIND: definition
@@ -185,9 +185,9 @@ FROZEN_ABI_SHA256: af0483766cb3c04e1540ae002253a27ff4039803462c49006c3922553543a
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -211,9 +211,9 @@ FROZEN_ABI_SHA256: fa58b398c4a9effe55e5560bf44b70e3afdcec64cfc434d33b7d71e1fdd84
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -238,9 +238,9 @@ DEPS: def:IsBipolar
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:IsBipolar | source/paper.txt#facetype@L175-L176 | faces of a bipolar-oriented map have a unique source and sink
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -266,9 +266,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:IsBipolar | source/paper.txt#def-1.3-set@L183-L184 | M_{n,l,r} consists of bipolar-oriented planar maps
 EDGE: def:2.2 | source/paper.txt#def-2.2@L588-L589 | left and right boundary of a bipolar map without missing edges are the upper-left and lower-right boundaries of Definition 2.2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -295,9 +295,9 @@ ROUTE_FOR: -
 EDGE: def:Mnlr | source/paper.txt#eq-1.2@L190-L203 | support of the law
 EDGE: def:Weights | source/paper.txt#eq-1.1@L186-L189 | weights omega_{a,b} of (1.1)
 EDGE: def:1.2.facetype | source/paper.txt#eq-1.2@L190-L192 | f_{a,b}(m) counts faces of type (a,b)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -322,9 +322,9 @@ DEPS: ext:kmsw19-cyclic-order
 ROUTES: -
 ROUTE_FOR: -
 EDGE: ext:kmsw19-cyclic-order | source/paper.txt#cyclic-order@L316-L318 | cited from [KMSW19, Section 1.2]
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -345,14 +345,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:Vtx, def:1.2.lrpaths#cyclic-order
+DEPS: def:Vtx, def:1.2.lrpaths#cyclic-order, prop:2.11#no-sink-no-source
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:Vtx | source/paper.txt#minf@L277-L282 | M_{-infinity,infinity} is the infinite map constructed in Definition 2.9 (slice B)
+EDGE: def:Vtx | source/paper.txt#lr-paths@L316-L317 | M_{-infinity,infinity} is the infinite map constructed in Definition 2.9 (slice B)
 EDGE: def:1.2.lrpaths#cyclic-order | source/paper.txt#lr-paths@L316-L322 | existence of a unique leftmost outgoing edge at every vertex
-TOPOLOGY_STATUS: PROPOSED
+EDGE: prop:2.11#no-sink-no-source | source/paper.txt#lr-paths@L320-L333 | the leftmost (rightmost) path can be continued forever to infinity, and reversed from -infinity, because every vertex has an outgoing and an incoming edge
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -378,9 +379,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:HalfPlane | source/paper.txt#def-1.4@L351-L353 | M_{0,infinity} is exactly the submap explored by the infinite KMSW procedure after time 0
 EDGE: def:Weights.lawN | source/paper.txt#def-1.4@L351-L353 | the walk driving the procedure is the one-sided i.i.d. walk
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -406,9 +407,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Vtx | source/paper.txt#def-1.4-geometric@L342-L344 | ambient map M_{-infinity,infinity}
 EDGE: def:1.2.lrpaths | source/paper.txt#def-1.4-geometric@L342-L345 | boundary beta_0^R union lambda_0 union beta_0^L
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -433,9 +434,9 @@ DEPS: def:XDPKind.dist
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:XDPKind.dist | source/paper.txt#eq-1.12@L366-L369 | XDP_M appears in (1.12)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -460,9 +461,9 @@ DEPS: def:IsBusemann
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:IsBusemann | source/paper.txt#def-1.5@L362-L369 | U is the unique Busemann function (2)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -489,9 +490,9 @@ ROUTE_FOR: -
 EDGE: def:IsBusemann | source/paper.txt#def-1.5@L362-L369 | U has the Busemann property
 EDGE: def:HalfPlane | source/paper.txt#def-1.5@L356-L358 | M_{0,infinity} is the ambient infinite map (slice B)
 EDGE: def:Step | source/paper.txt#def-1.5@L356-L358 | walk steps zeta
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -517,9 +518,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:M0inf | source/paper.txt#xk@L372-L374 | the boundary vertices of M_{0,infinity}
 EDGE: def:1.2.lrpaths | source/paper.txt#xk@L372-L374 | boundary beta_0^R, lambda_0, beta_0^L
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -540,18 +541,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:M0inf, def:2.2
+DEPS: def:M0inf, def:1.2.lrpaths, lem:2.13.boundaries
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:M0inf | source/paper.txt#right-boundary@L375-L376 | statement about M_{0,infinity}
-EDGE: def:2.2 | source/paper.txt#def-2.2@L576-L579 | right (lower-right) boundary edges are non-missing and form a directed path
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:1.2.lrpaths | source/paper.txt#right-boundary@L374-L376 | the right boundary is {lambda_0} union beta_0^R
+EDGE: lem:2.13.boundaries | source/paper.txt#right-boundary@L374-L376 | lower-right boundaries of the stages increase to {lambda_0} union beta_0^R and consist of non-missing edges (2.11); forward dependence on Section 2.2
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: extractor-level: the sentence (L374-376) and its use at L430-431 are asserted without proof; it follows from the KMSW construction (lower-right boundary edges are non-missing) and the infinite union of Definition 2.9 (slice B), not argued in the paper. Not listed in S1.
+NOTE: SOURCE_GAP: the sentence (L374-L376) and its use at L430-L431 are asserted before Lemma 2.13 without proof; it rests on the KMSW construction (lower-right boundary edges are non-missing), the infinite union of Definition 2.9 and the identification (2.11) of Lemma 2.13 (slice B), none of which is argued at this place. Not listed in S1.
 
 NODE: def:beta0V
 KIND: definition
@@ -568,15 +570,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:M0inf, def:xk, def:1.2.lrpaths
+DEPS: def:M0inf, def:xk, def:1.2.lrpaths, def:1.2.lrpaths#cyclic-order
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:M0inf | source/paper.txt#beta-V@L437-L439 | the path lives in M_{0,infinity}
 EDGE: def:xk | source/paper.txt#beta-V@L437-L444 | starting vertices x_0 and x_{-1}
 EDGE: def:1.2.lrpaths | source/paper.txt#beta-V@L437-L439 | leftmost outgoing edge convention
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:1.2.lrpaths#cyclic-order | source/paper.txt#beta-V@L437-L439 | unique leftmost outgoing edge at the vertices of M_{0,infinity} (boundary vertices, S1-P11)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -602,9 +605,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:beta0V | source/paper.txt#yk@L437-L441 | y_k are the vertices of beta_0^V
 EDGE: def:xk | source/paper.txt#yk@L437-L439 | y_0 = x_0
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -630,9 +633,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:beta0V | source/paper.txt#zk@L441-L444 | z_k are the vertices of beta_{-1}^V
 EDGE: def:xk | source/paper.txt#zk@L441-L444 | z_0 = x_{-1}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -653,7 +656,7 @@ FROZEN_FILE: BipolarBusemann/Frozen/Anchors/thm_1_6.lean
 FROZEN_DECL: BipolarBusemann.thm_1_6
 FROZEN_ANCHOR_ID: thm.thm_1_6.v1
 FROZEN_ABI_SHA256: dee93ec6e4b02e030f366d50d23ee9d1e222fa23f52a1b0cc5094e8a7d141afa
-DEPS: thm:1.6#proof, asm:weights, def:BusemannExists, def:xk, def:BusemannAlong
+DEPS: thm:1.6#proof, asm:weights, def:BusemannExists, def:xk, def:BusemannAlong, claim:1.3.xk-directed-path
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:1.6#proof | source/paper.txt#thm-1.6-outline@L382-L390 | the proof (Section 4.2, slice D) goes through cut vertices (Prop 3.3) and coalescence (Lemma 4.4)
@@ -661,9 +664,10 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:BusemannExists | source/paper.txt#thm-1.6@L380-L381 | conclusion is existence in the sense of Definition 1.5
 EDGE: def:xk | source/paper.txt#thm-1.6@L379-L380 | x_k boundary vertices
 EDGE: def:BusemannAlong | source/paper.txt#thm-1.6@L380-L381 | Busemann function of M_{0,infinity} along {x_k}
-TOPOLOGY_STATUS: PROPOSED
+EDGE: claim:1.3.xk-directed-path | source/paper.txt#thm-1.6@L379-L381 | Definition 1.5(1) for u_k = x_k needs a directed path from each x_k
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -692,9 +696,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: thm:1.6 | source/paper.txt#thm-1.7@L399-L400 | X is the Busemann function of Theorem 1.6
 EDGE: def:BusemannAlong | source/paper.txt#thm-1.7@L399-L400 | X Busemann function along {x_k}
 EDGE: def:xk | source/paper.txt#thm-1.7@L399-L400 | x_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -723,9 +727,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: thm:1.6 | source/paper.txt#thm-1.7@L399-L400 | X is the Busemann function of Theorem 1.6
 EDGE: def:BusemannAlong | source/paper.txt#thm-1.7@L399-L400 | X Busemann function along {x_k}
 EDGE: def:xk | source/paper.txt#thm-1.7@L399-L400 | x_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -755,9 +759,9 @@ EDGE: thm:1.6 | source/paper.txt#thm-1.7@L399-L400 | X is the Busemann function 
 EDGE: def:BusemannAlong | source/paper.txt#thm-1.7@L399-L400 | X Busemann function along {x_k}
 EDGE: def:xk | source/paper.txt#thm-1.7@L399-L400 | x_k
 EDGE: claim:1.3.right-boundary | source/paper.txt#thm-1.7-ideas@L430-L431 | idea (3): the bounds are immediate since {lambda_0} union beta_0^R is an infinite directed path in M_{0,infinity}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -786,9 +790,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: thm:1.6 | source/paper.txt#thm-1.7@L399-L400 | X is the Busemann function of Theorem 1.6
 EDGE: def:BusemannAlong | source/paper.txt#thm-1.7@L399-L400 | X Busemann function along {x_k}
 EDGE: def:xk | source/paper.txt#thm-1.7@L399-L400 | x_k
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -817,9 +821,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:yVtx | source/paper.txt#prop-1.8@L445-L446 | vertices y_k
 EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann function Y along {y_k}
 EDGE: def:BusemannExists | source/paper.txt#prop-1.8@L445-L447 | existence in the sense of Definition 1.5
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -848,9 +852,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:zVtx | source/paper.txt#prop-1.8@L484-L486 | vertices z_k
 EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L484-L486 | Busemann function Y_{-1} along {z_k}
 EDGE: def:BusemannExists | source/paper.txt#prop-1.8@L484-L486 | existence in the sense of Definition 1.5
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -879,9 +883,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:yVtx | source/paper.txt#prop-1.8@L445-L446 | vertices y_k
 EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann function Y along {y_k}
 EDGE: prop:1.8.exists_y | source/paper.txt#prop-1.8@L445-L447 | the statement concerns the Busemann function Y whose existence is the first claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -910,9 +914,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:yVtx | source/paper.txt#prop-1.8@L445-L446 | vertices y_k
 EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann function Y along {y_k}
 EDGE: prop:1.8.exists_y | source/paper.txt#prop-1.8@L445-L447 | the statement concerns the Busemann function Y whose existence is the first claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -921,7 +925,7 @@ NOTE: Proof owned by slice E (prop:1.8.ii#proof); locator approximate.
 NODE: prop:1.8.iii
 KIND: theorem
 TITLE: Bounds on the increments of Y
-STATEMENT_SOURCE: source/paper.txt#prop-1.8.iii@L452-L452
+STATEMENT_SOURCE: source/paper.txt#prop-1.8.iii@L456-L457
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
 CONTRACT_ID: paper.prop_1_8_iii
 CONTRACT_VERSION: 1
@@ -941,9 +945,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:yVtx | source/paper.txt#prop-1.8@L445-L446 | vertices y_k
 EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann function Y along {y_k}
 EDGE: prop:1.8.exists_y | source/paper.txt#prop-1.8@L445-L447 | the statement concerns the Busemann function Y whose existence is the first claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -952,7 +956,7 @@ NOTE: Proof owned by slice E (prop:1.8.iii#proof); locator approximate.
 NODE: prop:1.8.iv
 KIND: theorem
 TITLE: Non-trivial support of Y(1)
-STATEMENT_SOURCE: source/paper.txt#prop-1.8.iv@L474-L474
+STATEMENT_SOURCE: source/paper.txt#prop-1.8.iv@L480-L480
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
 CONTRACT_ID: paper.prop_1_8_iv
 CONTRACT_VERSION: 1
@@ -972,9 +976,9 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:yVtx | source/paper.txt#prop-1.8@L445-L446 | vertices y_k
 EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann function Y along {y_k}
 EDGE: prop:1.8.exists_y | source/paper.txt#prop-1.8@L445-L447 | the statement concerns the Busemann function Y whose existence is the first claim
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -983,7 +987,7 @@ NOTE: Proof owned by slice E (prop:1.8.iv#proof); locator approximate.
 NODE: prop:1.8.v
 KIND: theorem
 TITLE: Independence of Y and X restricted to [0,infinity)
-STATEMENT_SOURCE: source/paper.txt#prop-1.8.v@L476-L476
+STATEMENT_SOURCE: source/paper.txt#prop-1.8.v@L482-L482
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
 CONTRACT_ID: paper.prop_1_8_v
 CONTRACT_VERSION: 1
@@ -1005,9 +1009,9 @@ EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann functio
 EDGE: prop:1.8.exists_y | source/paper.txt#prop-1.8@L445-L447 | Y exists
 EDGE: thm:1.6 | source/paper.txt#prop-1.8-v@L482-L482 | X from Theorem 1.6
 EDGE: def:xk | source/paper.txt#prop-1.8-v@L482-L482 | X is along {x_k}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1038,9 +1042,9 @@ EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann functio
 EDGE: def:zVtx | source/paper.txt#prop-1.8@L484-L486 | vertices z_k
 EDGE: prop:1.8.exists_y | source/paper.txt#prop-1.8@L484-L486 | Y exists
 EDGE: prop:1.8.exists_z | source/paper.txt#prop-1.8@L484-L486 | Y_{-1} exists
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1064,9 +1068,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1091,9 +1095,9 @@ DEPS: def:2.1
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.1 | source/paper.txt#def-2.2@L573-L574 | maps with missing edges
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1102,8 +1106,8 @@ NOTE: -
 NODE: def:2.2#boundary-structure
 KIND: step
 TITLE: Boundary structure of KMSW maps
-STATEMENT_SOURCE: source/paper.txt#four-segments@L568-L571
-PROOF_SOURCE: source/paper.txt#four-segments@L568-L571
+STATEMENT_SOURCE: source/paper.txt#four-segments@L568-L586
+PROOF_SOURCE: source/paper.txt#four-segments@L568-L586
 CONTRACT_ID: A.def.2.2.boundary-structure
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: m a finite planar map with missing edges produced by the KMSW procedure
@@ -1119,9 +1123,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.2 | source/paper.txt#def-2.2@L576-L586 | the boundaries being described
 EDGE: def:runSteps | source/paper.txt#four-segments@L568-L569 | the maps considered are those built by the KMSW procedure
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1146,9 +1150,9 @@ DEPS: def:2.2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.2 | source/paper.txt#def-2.3-init@L609-L611 | boundaries of m_0
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1173,9 +1177,9 @@ DEPS: def:2.2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.2 | source/paper.txt#def-2.3-1a@L652-L653 | upper-right boundary of m_{j-1}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1200,9 +1204,9 @@ DEPS: def:2.2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.2 | source/paper.txt#def-2.3-1b@L656-L657 | emptiness of the upper-right boundary
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1227,13 +1231,13 @@ DEPS: def:2.2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.2 | source/paper.txt#def-2.3-2a@L664-L665 | upper-left boundary of m_{j-1}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S1-P4: placement of the y new missing edges (prepended to the upper-right boundary, closest-to-source convention) and their reference orientation are implicit in the text; forced reading adopted (AUTO-2).
+NOTE: S1-P4 / AUTO-2 (definition convention, not an unproved bridge): the placement of the y new missing edges (prepended to the upper-right boundary, closest-to-source convention) and their reference orientation are implicit in the text; the forced reading is adopted.
 
 NODE: def:2.3#case-2b
 KIND: definition
@@ -1254,13 +1258,13 @@ DEPS: def:2.2
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.2 | source/paper.txt#def-2.3-2b@L670-L671 | upper-left boundary of m_{j-1}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S1-P4: the x-s new missing edges are prepended to the lower-left boundary (at the source end of the right boundary of f_j); implicit in the text; forced reading (AUTO-2). The chain of Remark 2.4 is excluded.
+NOTE: S1-P4 / AUTO-2 (definition convention, not an unproved bridge): the x-s new missing edges are prepended to the lower-left boundary (at the source end of the right boundary of f_j); implicit in the text; forced reading. The chain of Remark 2.4 is excluded.
 
 NODE: def:KState.step
 KIND: definition
@@ -1287,9 +1291,9 @@ EDGE: def:2.3#case-1a | source/paper.txt#def-2.3-1a@L652-L655 | case (1)(a)
 EDGE: def:2.3#case-1b | source/paper.txt#def-2.3-1b@L656-L659 | case (1)(b)
 EDGE: def:2.3#case-2a | source/paper.txt#def-2.3-2a@L661-L669 | case (2)(a)
 EDGE: def:2.3#case-2b | source/paper.txt#def-2.3-2b@L670-L675 | case (2)(b)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1298,7 +1302,7 @@ NOTE: AUTO-2: placement and reference orientation of new missing edges as in S1-
 NODE: def:runSteps
 KIND: definition
 TITLE: The KMSW procedure applied to a step sequence (Definition 2.3, m = m_n)
-STATEMENT_SOURCE: source/paper.txt#def-runSteps@L697-L698
+STATEMENT_SOURCE: source/paper.txt#def-runSteps@L604-L698
 PROOF_SOURCE: -
 CONTRACT_ID: paper.runSteps
 CONTRACT_VERSION: 1
@@ -1315,9 +1319,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:KState.step | source/paper.txt#def-2.3@L612-L616 | inductive step
 EDGE: def:2.3#init | source/paper.txt#def-2.3-init@L609-L611 | start from m_0
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1343,9 +1347,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:runSteps | source/paper.txt#thm-2.5@L702-L705 | the map produced from a cone walk
 EDGE: def:Mnlr | source/paper.txt#thm-2.5@L707-L708 | target class M_{n,l,r}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1370,9 +1374,9 @@ DEPS: def:Step
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Step | source/paper.txt#thm-2.5@L705-L706 | increments in I
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1397,9 +1401,9 @@ DEPS: def:Weights.lawZ
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Weights.lawZ | source/paper.txt#eq-2.3@L711-L715 | Z is the i.i.d. nu-walk with Z(0) = (0,0)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1408,7 +1412,7 @@ NOTE: -
 NODE: def:Weights.lawZ
 KIND: definition
 TITLE: Law of the bi-infinite i.i.d. walk Z
-STATEMENT_SOURCE: source/paper.txt#def-Weights.lawZ@L697-L698
+STATEMENT_SOURCE: source/paper.txt#def-Weights.lawZ@L711-L712
 PROOF_SOURCE: -
 CONTRACT_ID: paper.Weights.lawZ
 CONTRACT_VERSION: 1
@@ -1424,13 +1428,13 @@ DEPS: def:Weights.nu
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Weights.nu | source/paper.txt#lawZ@L711-L712 | increment law
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Table range L697-698; the defining sentence is L711-712 (Z : Z -> Z^2, i.i.d. nu, Z(0) = (0,0)).
+NOTE: The defining sentence is L711-L712 (Z : Z -> Z^2, i.i.d. nu, Z(0) = (0,0)); the anchor-table range L697-L698 is the shift-invariance remark.
 
 NODE: def:Weights.lawN
 KIND: definition
@@ -1451,9 +1455,9 @@ DEPS: def:Weights.nu
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Weights.nu | source/paper.txt#lawN@L689-L691 | increment law
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1477,9 +1481,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1503,9 +1507,9 @@ FROZEN_ABI_SHA256: -
 DEPS: -
 ROUTES: -
 ROUTE_FOR: -
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1531,9 +1535,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:runSteps | source/paper.txt#kmsw-remark@L697-L701 | the paper-side construction
 EDGE: def:Mnlr | source/paper.txt#thm-2.5@L702-L708 | target maps and boundary lengths
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1558,9 +1562,9 @@ DEPS: thm:2.5#dictionary
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1-proof@L337-L345 | argument is in the KMSW19 convention
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1586,9 +1590,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1-proof@L346-L349 | argument is in the KMSW19 convention
 EDGE: thm:2.5#marked-inj | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1-proof@L346-L347 | identification of the last move from the easternmost downward edge
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1612,11 +1616,11 @@ FROZEN_ABI_SHA256: -
 DEPS: lem:2.7, thm:2.5#dictionary
 ROUTES: -
 ROUTE_FOR: -
-EDGE: lem:2.7 | source/paper.txt#lemma-2.7@L790-L796 | paper-convention form (2.7) of the induction formulas
+EDGE: lem:2.7 | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L357-L363 | the inductive coordinate formulas are the KMSW19 form of (2.7) of Lemma 2.7(1)
 EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L357-L363 | translation of coordinates and boundaries
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1637,14 +1641,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:2.5#dictionary, thm:2.5#marked-inj
+DEPS: thm:2.5#dictionary
 ROUTES: -
 ROUTE_FOR: -
-EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L368-L376 | argument in the KMSW19 convention
-EDGE: thm:2.5#marked-inj | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L368-L376 | sewing map on arbitrary sequences (face move f followed by m_e)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L368-L376 | argument in the KMSW19 convention (moves f_{i,j}, m_e of the sewing construction)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1669,10 +1672,10 @@ DEPS: thm:2.5#coord-formulas, lem:2.7
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:2.5#coord-formulas | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L364-L367 | the counts are read off the coordinate formula
-EDGE: lem:2.7 | source/paper.txt#lemma-2.7-2@L799-L801 | lower-left boundary is increasing, so a missing edge stays missing and the equivalence holds
-TOPOLOGY_STATUS: PROPOSED
+EDGE: lem:2.7 | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L364-L367 | "precisely when": the lower-left boundary is increasing (Lemma 2.7(2)), so a missing edge stays missing
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1699,9 +1702,9 @@ ROUTE_FOR: -
 EDGE: thm:2.5#reversal-symmetry | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L377-L378 | reduces the second coordinate to the first by reversal
 EDGE: thm:2.5#forward-first | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L377-L380 | same statement applied to the reversed walk
 EDGE: thm:2.5#coord-formulas | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L377-L380 | boundary counts
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1728,9 +1731,9 @@ ROUTE_FOR: -
 EDGE: thm:2.5#forward-first | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L364-L367 | no missing edges on the lower-left boundary; boundary count
 EDGE: thm:2.5#forward-second | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L377-L380 | no missing edges on the upper-right boundary; boundary count
 EDGE: def:Mnlr | source/paper.txt#thm-2.5@L707-L708 | membership in M_{n,l,r}
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1751,14 +1754,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: thm:2.5#marked-inj, thm:2.5#dictionary
+DEPS: thm:2.5#marked-inj, thm:2.5#dictionary, thm:2.5#forward
 ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:2.5#marked-inj | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1-proof@L337-L345 | restriction of an injection
 EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1-proof@L337-L345 | translation to the paper convention
-TOPOLOGY_STATUS: PROPOSED
+EDGE: thm:2.5#forward | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1@L332-L334 | the image of a cone walk has no missing edges, so its start and active vertices are the poles and the unmarked map determines the marked one
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1786,9 +1790,9 @@ EDGE: thm:2.5#marked-surj | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2
 EDGE: thm:2.5#forward-first | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L364-L367 | no missing edges forces the first coordinate to stay nonnegative
 EDGE: thm:2.5#forward-second | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L377-L380 | no missing edges forces the second coordinate to end at its minimum, giving the endpoint (l-1,-r+1)
 EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2@L350-L356 | translation to the paper convention
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1813,9 +1817,9 @@ DEPS: ext:kmsw19-bijection
 ROUTES: -
 ROUTE_FOR: thm:2.5
 EDGE: ext:kmsw19-bijection | source/paper.txt#thm-2.5-cite@L702-L702 | cited statement
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1843,9 +1847,9 @@ EDGE: thm:2.5#dictionary | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.
 EDGE: thm:2.5#forward | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L357-L380 | image of a cone walk lies in M_{n,l,r}
 EDGE: thm:2.5#injective | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1-proof@L337-L345 | injectivity
 EDGE: thm:2.5#surjective | source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1-proof@L346-L349 | surjectivity
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1875,9 +1879,9 @@ EDGE: def:Mnlr | source/paper.txt#thm-2.5@L707-L708 | target set of the bijectio
 EDGE: def:KReps | source/paper.txt#thm-2.5@L702-L708 | map-class representation of the image
 EDGE: thm:2.5#route-cite | source/paper.txt#thm-2.5-cite@L699-L701 | the paper cites [KMSW19, Theorem 2] and omits the proof
 EDGE: thm:2.5#route-kmsw | source/paper.txt#thm-2.5-cite@L699-L701 | alternative: the proof of KMSW19 Section 2.2
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1903,9 +1907,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: thm:2.5 | source/paper.txt#cor-2.6-proof@L739-L740 | forward part of the bijection
 EDGE: def:coneEvent | source/paper.txt#cor-2.6-proof@L739-L740 | event E(n,l,r) characterises cone walks
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1933,9 +1937,9 @@ EDGE: thm:2.5 | source/paper.txt#eq-2.4@L742-L745 | the unique cone walk (biject
 EDGE: def:coneEvent | source/paper.txt#eq-2.4@L745-L748 | conditioning event
 EDGE: def:Weights.lawZ | source/paper.txt#eq-2.4@L746-L753 | i.i.d. increments give the product form
 EDGE: def:Weights.nu | source/paper.txt#eq-2.4@L750-L751 | step probabilities
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1961,9 +1965,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:2.4 | source/paper.txt#eq-2.5@L756-L760 | product being rewritten
 EDGE: def:Weights.nu | source/paper.txt#eq-2.5@L757-L760 | (1.7)-(1.8): nu(-x,y) = c omega_{y+1,x+1}, nu(1,-1) = c
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -1984,14 +1988,15 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:KState.step, thm:2.5
+DEPS: def:KState.step, thm:2.5, def:1.2.facetype
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:KState.step | source/paper.txt#face-count@L770-L773 | cases (2)(a),(2)(b) add exactly one face f_j of type (y+1,x+1) per step (-x,y); cases (1) add none
 EDGE: thm:2.5 | source/paper.txt#face-count@L770-L772 | the map m is the image of its walk
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:1.2.facetype | source/paper.txt#face-count@L770-L772 | type (a,b) of a face and the counts f_{a,b}(m)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2017,9 +2022,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:2.5 | source/paper.txt#eq-2.6@L774-L775 | combined with (2.4)
 EDGE: cor:2.6#face-count | source/paper.txt#eq-2.6@L774-L775 | replace #(-x,y) by f_{y+1,x+1}(m)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2046,9 +2051,9 @@ ROUTE_FOR: -
 EDGE: eq:2.6 | source/paper.txt#cor-2.6-conclusion@L781-L781 | the explicit conditional probabilities
 EDGE: def:Weights.lawMn | source/paper.txt#cor-2.6-conclusion@L781-L781 | comparison with (1.2)
 EDGE: cor:2.6#image-in-M | source/paper.txt#cor-2.6-proof@L739-L741 | support is M_{n,l,r}, so both are probability laws on the same set
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2069,7 +2074,7 @@ FROZEN_FILE: BipolarBusemann/Frozen/Anchors/cor_2_6.lean
 FROZEN_DECL: BipolarBusemann.cor_2_6
 FROZEN_ANCHOR_ID: thm.cor_2_6.v1
 FROZEN_ABI_SHA256: ba77f1a841eeb0bfd9013409e4b36233747ef0968cd2fe7f976fd1c7e25dcacf
-DEPS: cor:2.6#image-in-M, cor:2.6#compare-1.2, def:coneEvent, def:Weights.lawMn, asm:weights
+DEPS: cor:2.6#image-in-M, cor:2.6#compare-1.2, def:coneEvent, def:Weights.lawMn, asm:weights, def:runSteps, def:Weights.lawZ, def:Weights.nu
 ROUTES: -
 ROUTE_FOR: -
 EDGE: cor:2.6#image-in-M | source/paper.txt#cor-2.6-proof@L738-L741 | support of the image
@@ -2077,9 +2082,12 @@ EDGE: cor:2.6#compare-1.2 | source/paper.txt#cor-2.6-conclusion@L781-L781 | fina
 EDGE: def:coneEvent | source/paper.txt#cor-2.6@L719-L724 | conditioning event
 EDGE: def:Weights.lawMn | source/paper.txt#cor-2.6@L724-L726 | target law
 EDGE: asm:weights | source/paper.txt#cor-2.6@L719-L721 | weights satisfying (1.3)-(1.5)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:runSteps | source/paper.txt#cor-2.6@L724-L725 | the image M_n of Z restricted to [0,n-1] under the KMSW procedure
+EDGE: def:Weights.lawZ | source/paper.txt#cor-2.6@L720-L724 | the walk Z with i.i.d. nu increments being conditioned
+EDGE: def:Weights.nu | source/paper.txt#cor-2.6@L720-L721 | the step distribution nu of (1.8) and c of (1.7)
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2107,9 +2115,9 @@ EDGE: def:runSteps | source/paper.txt#lemma-2.7-proof@L810-L811 | m_{a,b} built 
 EDGE: def:KState.step | source/paper.txt#lemma-2.7-proof@L810-L811 | case analysis of the inductive step
 EDGE: def:2.2 | source/paper.txt#lemma-2.7-proof@L810-L811 | boundary counts
 EDGE: def:2.2#boundary-structure | source/paper.txt#lemma-2.7-proof@L810-L811 | boundaries are the described segments
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2136,9 +2144,9 @@ ROUTE_FOR: -
 EDGE: def:runSteps | source/paper.txt#lemma-2.7-proof@L811-L812 | m_{a,b} built from Z restricted to [a,b]
 EDGE: def:KState.step | source/paper.txt#lemma-2.7-proof@L811-L812 | case analysis of the inductive step in decreasing a
 EDGE: def:2.2#boundary-structure | source/paper.txt#lemma-2.7-proof@L811-L812 | boundaries are the described segments
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2164,9 +2172,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:2.7#induction-b | source/paper.txt#lemma-2.7-proof@L810-L811 | properties (1), (2), (4)
 EDGE: lem:2.7#induction-a | source/paper.txt#lemma-2.7-proof@L811-L812 | property (3)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2192,9 +2200,9 @@ ROUTES: -
 ROUTE_FOR: -
 EDGE: def:runSteps | source/paper.txt#lemma-2.8-proof@L832-L833 | procedure applied to Z restricted to [s,t]
 EDGE: def:KState.step | source/paper.txt#lemma-2.8-proof@L832-L833 | vertices are never merged by later steps (each step glues a face along a simple path)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2215,14 +2223,16 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:2.2, def:2.2#boundary-structure
+DEPS: def:2.2, def:2.2#boundary-structure, def:runSteps, def:KState.step
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:2.2 | source/paper.txt#eq-2.9@L834-L838 | the four boundaries
 EDGE: def:2.2#boundary-structure | source/paper.txt#eq-2.9@L834-L838 | boundaries as directed simple paths: upper-left path from lambda_0^- cannot return (acyclicity)
-TOPOLOGY_STATUS: PROPOSED
+EDGE: def:runSteps | source/paper.txt#eq-2.9@L833-L838 | the map m_n and its first and last active edges lambda_0, lambda_n
+EDGE: def:KState.step | source/paper.txt#eq-2.9@L833-L838 | position of the active edge on the upper-left boundary after each step
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
@@ -2249,13 +2259,42 @@ ROUTE_FOR: -
 EDGE: lem:2.8#reduction | source/paper.txt#lemma-2.8-proof@L832-L834 | reduce to s = 0, t = n
 EDGE: lem:2.8#criterion | source/paper.txt#eq-2.9@L834-L840 | translate coincidence into boundary sizes
 EDGE: lem:2.7 | source/paper.txt#lemma-2.8-proof@L838-L840 | conclusion follows from Lemma 2.7(1)
-TOPOLOGY_STATUS: PROPOSED
+TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Expected consumers outside slice A (slice B); none in slice A.
+
+NODE: claim:1.3.xk-directed-path
+KIND: step
+TITLE: There is a directed path starting from each boundary vertex x_k
+STATEMENT_SOURCE: source/paper.txt#xk-directed-path@L374-L375
+PROOF_SOURCE: source/paper.txt#xk-directed-path@L374-L375
+CONTRACT_ID: A.claim.1.3.xk-directed-path
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: as Definition 1.4; x_k, k in Z, the boundary vertices of M_{0,infinity} having an outgoing edge
+SOURCE_QUANTIFIERS: for every k in Z
+SOURCE_CONCLUSION: there is always a directed path in M_{0,infinity} starting from each boundary vertex x_k
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: def:xk, def:M0inf
+ROUTES: -
+ROUTE_FOR: -
+EDGE: def:xk | source/paper.txt#xk-directed-path@L374-L375 | the boundary vertices x_k (those with an outgoing edge)
+EDGE: def:M0inf | source/paper.txt#xk-directed-path@L374-L375 | directed paths in M_{0,infinity}
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-A/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: SOURCE_GAP: "In particular, there is always a directed path starting from each boundary vertex x_k" is asserted as a consequence of the definition of x_k (outgoing edge) with no argument; Definition 1.5(1) needs such paths (arbitrarily long or infinite, as the source reads it is not specified). Reviewer-A does not supply the argument.
+
 
 ## Coverage
 
@@ -2264,1269 +2303,1269 @@ KIND: heading
 SOURCE: source/paper.txt#x@L80-L80
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L81
 KIND: heading
 SOURCE: source/paper.txt#x@L81-L81
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L90:LG13
 KIND: citation
 SOURCE: source/paper.txt#x@L90-L90
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L95:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L95-L95
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L96:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L96-L96
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.1
 KIND: definition
 SOURCE: source/paper.txt#x@L102-L110
 DISPOSITION: NODE def:IsBipolar
 REASON: Definition 1.1 (with the external-face convention L107-110) is the frozen definition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.2
 KIND: definition
 SOURCE: source/paper.txt#x@L112-L117
 DISPOSITION: NODE def:XDPKind.dist
 REASON: Definition 1.2 is the frozen LDP/SDP definition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L119:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L119-L119
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L122:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L122-L122
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L137:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L137-L137
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L137:BGW26a
 KIND: citation
 SOURCE: source/paper.txt#x@L137-L137
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L140:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L140-L140
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L150:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L150-L150
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L155:BGW26a
 KIND: citation
 SOURCE: source/paper.txt#x@L155-L155
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L156:BGW26a
 KIND: citation
 SOURCE: source/paper.txt#x@L156-L156
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L161:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L161-L161
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L162:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L162-L162
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L165:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L165-L165
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L168:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L168-L168
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L168:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L168-L168
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L151:fn1
 KIND: claim
 SOURCE: source/paper.txt#x@L151-L153
 DISPOSITION: EXCLUDED
 REASON: footnote 1: finite acyclic maps have a source and a sink, infinite ones may have them at infinity; remark only (the infinite case is handled in def:IsBipolar / Definition 2.9), feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L155:fn2
 KIND: claim
 SOURCE: source/paper.txt#x@L154-L156
 DISPOSITION: EXCLUDED
 REASON: footnote 2: difference of [BGW26a] orientation convention; attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L173
 KIND: heading
 SOURCE: source/paper.txt#x@L173-L173
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L174:facetype
 KIND: definition
 SOURCE: source/paper.txt#x@L174-L181
 DISPOSITION: NODE def:1.2.facetype
 REASON: left/right boundary paths and type (a,b) of a face
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.3
 KIND: definition
 SOURCE: source/paper.txt#x@L183-L185
 DISPOSITION: NODE def:Mnlr, def:Weights.lawMn
 REASON: Definition 1.3: the set M_{n,l,r} and the Omega-weighted law
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.1
 KIND: display
 SOURCE: source/paper.txt#x@L188-L188
 DISPOSITION: NODE def:Weights
 REASON: (1.1) is the nonnegative weight family, carried by def:Weights
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.2
 KIND: display
 SOURCE: source/paper.txt#x@L201-L201
 DISPOSITION: NODE def:Weights.lawMn
 REASON: (1.2) is the law of M_n, the frozen definition def:Weights.lawMn
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.3
 KIND: display
 SOURCE: source/paper.txt#x@L210-L210
 DISPOSITION: NODE asm:weights, def:Weights
 REASON: (1.3) is one of the standing assumptions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.4
 KIND: display
 SOURCE: source/paper.txt#x@L211-L211
 DISPOSITION: NODE asm:weights, def:Weights
 REASON: (1.4) is one of the standing assumptions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L217:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L217-L217
 DISPOSITION: EXCLUDED
 REASON: footnote 3: conditions for non-emptiness of M_{n,l,r} cited from [KMSW19, Theorem 6]; the non-emptiness is a premise of Definition 1.3, feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L218:fn4
 KIND: claim
 SOURCE: source/paper.txt#x@L218-L220
 DISPOSITION: NODE def:Weights.lawMn
 REASON: footnote 4: positivity of the weight sum, a premise of the law (AUTO-12 analogue)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.5
 KIND: display
 SOURCE: source/paper.txt#x@L225-L225
 DISPOSITION: NODE asm:weights, def:Weights
 REASON: (1.5) is one of the standing assumptions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L208:assumptions
 KIND: assumption
 SOURCE: source/paper.txt#x@L208-L230
 DISPOSITION: NODE asm:weights
 REASON: the standing assumptions (1.3)-(1.5) and the fixed eta
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L231:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L231-L231
 DISPOSITION: EXCLUDED
 REASON: examples and discussion in [BGW26b]; attribution, feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.6
 KIND: display
 SOURCE: source/paper.txt#x@L234-L234
 DISPOSITION: NODE def:Step
 REASON: (1.6) is the step set I
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L237:c-positive
 KIND: claim
 SOURCE: source/paper.txt#x@L237-L243
 DISPOSITION: NODE def:Weights.nu
 REASON: (1.7) with c in (0,1] (S1-P1 reading)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.7
 KIND: display
 SOURCE: source/paper.txt#x@L239-L239
 DISPOSITION: NODE def:Weights.nu
 REASON: (1.7) defines c
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.8
 KIND: display
 SOURCE: source/paper.txt#x@L250-L250
 DISPOSITION: NODE def:Weights.nu
 REASON: (1.8) defines nu
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L253:moments
 KIND: claim
 SOURCE: source/paper.txt#x@L253-L256
 DISPOSITION: NODE eq:1.9
 REASON: consequences (1.4)-(1.5) of zero means and finite moments
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.9
 KIND: display
 SOURCE: source/paper.txt#x@L256-L256
 DISPOSITION: NODE eq:1.9
 REASON: (1.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L258:rho
 KIND: claim
 SOURCE: source/paper.txt#x@L258-L259
 DISPOSITION: NODE eq:1.9#rho
 REASON: the correlation rho lies in (-1,0) thanks to (1.3); used by Lemma 3.11 (S3-P7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.10
 KIND: display
 SOURCE: source/paper.txt#x@L261-L261
 DISPOSITION: EXCLUDED
 REASON: definition of gamma; no proof uses it (LQG universality heuristics, (1.10) and [DG20] (exposition; R2))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L263:encoding-overview
 KIND: claim
 SOURCE: source/paper.txt#x@L263-L270
 DISPOSITION: EXCLUDED
 REASON: overview of the KMSW encoding and mating-of-trees expectation (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L264:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L264-L264
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L269:DMS21
 KIND: citation
 SOURCE: source/paper.txt#x@L269-L269
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L271:DG20
 KIND: citation
 SOURCE: source/paper.txt#x@L271-L271
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L274:DG20
 KIND: citation
 SOURCE: source/paper.txt#x@L274-L274
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L276:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L276-L276
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L279:BS01
 KIND: citation
 SOURCE: source/paper.txt#x@L279-L279
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L281:GHS20
 KIND: citation
 SOURCE: source/paper.txt#x@L281-L281
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L284:GHS20
 KIND: citation
 SOURCE: source/paper.txt#x@L284-L284
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L283:fn5
 KIND: claim
 SOURCE: source/paper.txt#x@L283-L285
 DISPOSITION: EXCLUDED
 REASON: footnote 5: scope of [GHS20, DG20] (LQG heuristics; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L277:minf-intro
 KIND: claim
 SOURCE: source/paper.txt#x@L276-L282
 DISPOSITION: EXCLUDED
 REASON: forward reference introducing (M_{-infinity,infinity}, lambda_0) as the Benjamini-Schramm local limit; it is constructed in Definition 2.9 and Proposition 2.11 (slice B: def:Vtx, prop:2.11.*)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:1
 KIND: heading
 SOURCE: source/paper.txt#figure-1@L308-L314
 DISPOSITION: EXCLUDED
 REASON: Figure 1 caption and drawing illustrate the leftmost/rightmost paths and M_{0,infinity}; their content is in the text (L316-345)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L316:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#cyclic-order@L316-L319
 DISPOSITION: NODE ext:kmsw19-cyclic-order, def:1.2.lrpaths#cyclic-order
 REASON: cyclic-order property is cited from [KMSW19, Section 1.2]; modelled as an external with a SOURCE_GAP step for the infinite-map transfer
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L316:lrpaths
 KIND: definition
 SOURCE: source/paper.txt#x@L316-L333
 DISPOSITION: NODE def:1.2.lrpaths
 REASON: leftmost/rightmost directed paths and their reversals
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L324:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L324-L324
 DISPOSITION: EXCLUDED
 REASON: naming remark ("northwest path"); attribution only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L326:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L326-L327
 DISPOSITION: EXCLUDED
 REASON: naming/orientation remark; attribution only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L334:beta0LR
 KIND: definition
 SOURCE: source/paper.txt#x@L334-L340
 DISPOSITION: NODE def:1.2.lrpaths
 REASON: definition of beta_0^L and beta_0^R
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.4
 KIND: definition
 SOURCE: source/paper.txt#x@L342-L350
 DISPOSITION: NODE def:M0inf, def:1.4#geometric
 REASON: Definition 1.4: AUTO-3 splits it into the walk-built map and its geometric description (second part of Lemma 2.13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.13
 KIND: lemma
 SOURCE: source/paper.txt#x@L353-L353
 DISPOSITION: EXCLUDED
 REASON: forward reference to Lemma 2.13 (statement and proof owned by slice B: lem:2.13.boundaries, lem:2.13.submap)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.5
 KIND: definition
 SOURCE: source/paper.txt#x@L356-L369
 DISPOSITION: NODE def:IsBusemann, def:BusemannExists, def:BusemannAlong
 REASON: Definition 1.5: three frozen definitions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.11
 KIND: display
 SOURCE: source/paper.txt#x@L364-L364
 DISPOSITION: NODE def:IsBusemann
 REASON: (1.11) U : K -> Z
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.12
 KIND: display
 SOURCE: source/paper.txt#x@L369-L369
 DISPOSITION: NODE def:IsBusemann
 REASON: (1.12) increments of U
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L371
 KIND: heading
 SOURCE: source/paper.txt#x@L371-L371
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L372:xk
 KIND: definition
 SOURCE: source/paper.txt#x@L372-L374
 DISPOSITION: NODE def:xk
 REASON: definition of the boundary vertices x_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L374:right-boundary
 KIND: claim
 SOURCE: source/paper.txt#x@L374-L376
-DISPOSITION: NODE claim:1.3.right-boundary
-REASON: right boundary vertices all have outgoing edges along beta_0^R; used in the proof of Thm 1.7(iii) (L430-431)
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE claim:1.3.right-boundary, claim:1.3.xk-directed-path
+REASON: right boundary vertices all have outgoing edges along beta_0^R (used at L430-431) and the sentence that a directed path starts from each x_k (L374-L375, Definition 1.5(1))
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L375:left-boundary-aside
 KIND: claim
 SOURCE: source/paper.txt#x@L376-L378
 DISPOSITION: EXCLUDED
 REASON: aside that not all vertices of beta_0^L have outgoing edges; explanation via Remark 2.4 (excluded); def:xk is defined by the outgoing-edge predicate and no proof uses this aside
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.6
 KIND: theorem
 SOURCE: source/paper.txt#x@L379-L381
 DISPOSITION: NODE thm:1.6
 REASON: Theorem 1.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L382:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L382-L382
 DISPOSITION: EXCLUDED
 REASON: comparison with [BG25, Theorem 1.4]; attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L382:proof-outline
 KIND: claim
 SOURCE: source/paper.txt#x@L382-L390
 DISPOSITION: EXCLUDED
 REASON: outline of the proof of Theorem 1.6 (cut vertices, coalescence, remark on merging times); the proof is thm:1.6#proof (slice D); no obligation is created here
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.7
 KIND: theorem
 SOURCE: source/paper.txt#x@L399-L415
 DISPOSITION: NODE thm:1.7.i, thm:1.7.ii, thm:1.7.iii, thm:1.7.iv
 REASON: Theorem 1.7 splits into four frozen anchors
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L416:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L416-L416
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L417:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L417-L417
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L418:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L418-L418
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L435:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L435-L435
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L458:fn7
 KIND: claim
 SOURCE: source/paper.txt#x@L458-L459
 DISPOSITION: EXCLUDED
 REASON: footnote 7: the technical fact also holds for X(-1) but is not necessary
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L394:fn6
 KIND: claim
 SOURCE: source/paper.txt#x@L394-L395
 DISPOSITION: EXCLUDED
 REASON: footnote 6: pointer to Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L437:beta0V
 KIND: definition
 SOURCE: source/paper.txt#x@L437-L444
 DISPOSITION: NODE def:beta0V, def:yVtx, def:zVtx
 REASON: beta_0^V, beta_{-1}^V and the vertices y_k, z_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proposition:1.8
 KIND: proposition
 SOURCE: source/paper.txt#x@L445-L486
 DISPOSITION: NODE prop:1.8.exists_y, prop:1.8.exists_z, prop:1.8.i, prop:1.8.ii, prop:1.8.iii, prop:1.8.iv, prop:1.8.v, prop:1.8.law_z
 REASON: Proposition 1.8 splits into eight frozen anchors
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:2
 KIND: heading
 SOURCE: source/paper.txt#figure-2@L463-L478
 DISPOSITION: EXCLUDED
 REASON: Figure 2 caption: illustrates beta_0^V, beta_{-1}^V and geodesics; content is in the text (L437-444)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L488:reflection-announcement
 KIND: claim
 SOURCE: source/paper.txt#x@L488-L507
 DISPOSITION: EXCLUDED
 REASON: announcement paragraphs after Prop 1.8 (reflection symmetry, conditional independence, strong Markov); the proofs are in slices E/D (R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L508
 KIND: heading
 SOURCE: source/paper.txt#x@L508-L508
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L509:notation
 KIND: claim
 SOURCE: source/paper.txt#x@L509-L511
 DISPOSITION: EXCLUDED
 REASON: Section 1.4 notation (V, E, F, e^-, e^+, cardinality); conventions, no obligation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L516
 KIND: heading
 SOURCE: source/paper.txt#x@L516-L516
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L517:section-overview
 KIND: claim
 SOURCE: source/paper.txt#x@L517-L520
 DISPOSITION: EXCLUDED
 REASON: overview of Section 2 (exposition)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L522:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L522-L522
 DISPOSITION: EXCLUDED
 REASON: attribution: the exposition follows [BG25, Section 3]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L522:convention
 KIND: claim
 SOURCE: source/paper.txt#x@L522-L526
 DISPOSITION: NODE def:KState.step
 REASON: convention paragraph: maps drawn with orientation from south-west to north-east (reference orientation of Definition 2.3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L528
 KIND: heading
 SOURCE: source/paper.txt#x@L528-L528
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L530:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L530-L530
 DISPOSITION: EXCLUDED
 REASON: attribution of the KMSW bijection
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.1
 KIND: display
 SOURCE: source/paper.txt#x@L533-L533
 DISPOSITION: NODE def:Step
 REASON: (2.1) is the step set I
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L535:section-outline
 KIND: claim
 SOURCE: source/paper.txt#x@L535-L543
 DISPOSITION: EXCLUDED
 REASON: outline of Section 2.1 (exposition)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L540:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L540-L540
 DISPOSITION: EXCLUDED
 REASON: attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.1
 KIND: definition
 SOURCE: source/paper.txt#x@L547-L557
 DISPOSITION: NODE def:2.1
 REASON: Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L560:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L559-L561
 DISPOSITION: EXCLUDED
 REASON: footnote 8 attribution of the reflection convention (the content is node thm:2.5#dictionary)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L561:DMS21
 KIND: citation
 SOURCE: source/paper.txt#x@L561-L561
 DISPOSITION: EXCLUDED
 REASON: attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L563:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L562-L563
 DISPOSITION: EXCLUDED
 REASON: footnote 8 attribution (drawing conventions)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L558:fn8
 KIND: claim
 SOURCE: source/paper.txt#x@L558-L563
 DISPOSITION: NODE thm:2.5#dictionary
 REASON: footnote 8: reflected conventions relative to [KMSW19]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L568:four-segments
 KIND: claim
 SOURCE: source/paper.txt#x@L568-L571
 DISPOSITION: NODE def:2.2#boundary-structure
 REASON: boundary of the external face of KMSW maps has four alternating segments
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.2
 KIND: definition
 SOURCE: source/paper.txt#x@L573-L589
 DISPOSITION: NODE def:2.2
 REASON: Definition 2.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L591:def22-remark
 KIND: claim
 SOURCE: source/paper.txt#x@L591-L593
 DISPOSITION: EXCLUDED
 REASON: remark that Definition 2.2 considers finite maps only; no obligation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.3
 KIND: definition
 SOURCE: source/paper.txt#x@L604-L679
 DISPOSITION: NODE def:KState.step, def:2.3#init, def:2.3#case-1a, def:2.3#case-1b, def:2.3#case-2a, def:2.3#case-2b, def:runSteps
 REASON: Definition 2.3: initial state, four cases and the iteration
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L595:active-edge
 KIND: claim
 SOURCE: source/paper.txt#x@L595-L602
 DISPOSITION: NODE def:2.3#init, def:KState.step
 REASON: active edge and the correspondence between steps and edges/faces (type (y+1,x+1))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.2
 KIND: display
 SOURCE: source/paper.txt#x@L606-L606
 DISPOSITION: NODE def:KState.step
 REASON: (2.2) increments in I
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:3
 KIND: heading
 SOURCE: source/paper.txt#figure-3@L620-L650
 DISPOSITION: EXCLUDED
 REASON: Figure 3 illustrates Definition 2.3 (S1-Q1: the example m10 to m11 is case (1)(a); no proof relies on it)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:remark:2.4
 KIND: claim
 SOURCE: source/paper.txt#remark-2.4@L680-L696
 DISPOSITION: EXCLUDED
 REASON: Remark 2.4: first paragraph claims (chain vertices have no outgoing edge) only explain the aside L375-378 and no root uses them (def:xk is defined via the outgoing-edge predicate, S1-P8); second paragraph pre-excluded (unproved claim; R2); feeds no current root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L697:shift-invariance
 KIND: claim
 SOURCE: source/paper.txt#x@L697-L698
 DISPOSITION: NODE def:runSteps
 REASON: the map depends only on increments (carrier: step sequences)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L697:general-bijection
 KIND: claim
 SOURCE: source/paper.txt#x@L698-L701
 DISPOSITION: EXCLUDED
 REASON: general (cone-free) KMSW bijection remark, omitted details; not used (S1-Q3); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L699:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L699-L699
 DISPOSITION: EXCLUDED
 REASON: the inverse bijection of the general remark (see inv:L697:general-bijection)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L700:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L700-L700
 DISPOSITION: EXCLUDED
 REASON: the inverse bijection of the general remark
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L701:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#kmsw-cite@L701-L701
 DISPOSITION: NODE ext:kmsw19-bijection
 REASON: the cited bijection introduced in [KMSW19]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:2.5
 KIND: theorem
 SOURCE: source/paper.txt#x@L702-L708
 DISPOSITION: NODE thm:2.5, thm:2.5#route-cite, thm:2.5#route-kmsw, def:ConeWalk, def:KReps
 REASON: Theorem 2.5 (two routes: cited, and the KMSW19 Section 2 proof); the cone-walk set and the map-class representation are the frozen carriers
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L702:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#thm-2.5-cite@L702-L702
 DISPOSITION: NODE ext:kmsw19-bijection
 REASON: [KMSW19, Theorem 2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L727:fn9
 KIND: claim
 SOURCE: source/paper.txt#x@L727-L728
 DISPOSITION: NODE thm:2.5
 REASON: footnote 9: the maps of Theorem 2.5 have no missing edges (part of the statement)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L709:encoding-intro
 KIND: claim
 SOURCE: source/paper.txt#x@L709-L712
 DISPOSITION: EXCLUDED
 REASON: transition sentence introducing the walk Z and E(n,l,r) (the objects are def:Weights.lawZ and def:coneEvent)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L711:walk-Z
 KIND: definition
 SOURCE: source/paper.txt#x@L711-L712
 DISPOSITION: NODE def:Weights.lawZ, def:Weights.lawN
 REASON: the random walk Z with i.i.d. nu increments and Z(0) = (0,0)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.3
 KIND: display
 SOURCE: source/paper.txt#x@L715-L715
 DISPOSITION: NODE def:coneEvent
 REASON: (2.3) is the cone event
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:corollary:2.6
 KIND: corollary
 SOURCE: source/paper.txt#x@L719-L735
 DISPOSITION: NODE cor:2.6
 REASON: Corollary 2.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L738
 KIND: proof-region
 SOURCE: source/paper.txt#x@L738-L781
 DISPOSITION: NODE cor:2.6#image-in-M, eq:2.4, eq:2.5, cor:2.6#face-count, eq:2.6, cor:2.6#compare-1.2
 REASON: proof of Corollary 2.6 split into the image claim, (2.4), (2.5), the face count, (2.6), and the comparison with (1.2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.4
 KIND: display
 SOURCE: source/paper.txt#x@L749-L749
 DISPOSITION: NODE eq:2.4
 REASON: (2.4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.5
 KIND: display
 SOURCE: source/paper.txt#x@L760-L760
 DISPOSITION: NODE eq:2.5
 REASON: (2.5) (display split across lines; added; S1-T1 typo)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L735:c-bound
 KIND: claim
 SOURCE: source/paper.txt#x@L735-L735
 DISPOSITION: NODE def:Weights.nu, cor:2.6#compare-1.2
 REASON: "c < infinity" restated in Cor 2.6 (S1-P1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L770:face-correspondence
 KIND: claim
 SOURCE: source/paper.txt#x@L770-L774
 DISPOSITION: NODE cor:2.6#face-count
 REASON: steps (-x,y) correspond to faces of type (y+1,x+1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.6
 KIND: display
 SOURCE: source/paper.txt#x@L776-L776
 DISPOSITION: NODE eq:2.6
 REASON: (2.6)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L783:recall
 KIND: claim
 SOURCE: source/paper.txt#x@L783-L785
 DISPOSITION: EXCLUDED
 REASON: transition sentence recalling Definitions 2.1, 2.2 before Lemma 2.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.7
 KIND: lemma
 SOURCE: source/paper.txt#x@L786-L808
 DISPOSITION: NODE lem:2.7
 REASON: Lemma 2.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.7
 KIND: display
 SOURCE: source/paper.txt#x@L794-L794
 DISPOSITION: NODE lem:2.7
 REASON: (2.7) boundary sizes (property (1))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L810
 KIND: proof-region
 SOURCE: source/paper.txt#x@L810-L812
 DISPOSITION: NODE lem:2.7#induction-b, lem:2.7#induction-a
 REASON: proof of Lemma 2.7: two inductions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L814:lemma-2.8-intro
 KIND: claim
 SOURCE: source/paper.txt#x@L814-L814
 DISPOSITION: EXCLUDED
 REASON: transition sentence ("immediate from the finite KMSW procedure")
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.8
 KIND: lemma
 SOURCE: source/paper.txt#x@L816-L830
 DISPOSITION: NODE lem:2.8
 REASON: Lemma 2.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.8
 KIND: display
 SOURCE: source/paper.txt#x@L826-L826
 DISPOSITION: NODE lem:2.8
 REASON: (2.8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L832
 KIND: proof-region
 SOURCE: source/paper.txt#x@L832-L840
 DISPOSITION: NODE lem:2.8#reduction, lem:2.8#criterion
 REASON: proof of Lemma 2.8: reduction and criterion (2.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.9
 KIND: display
 SOURCE: source/paper.txt#x@L838-L838
 DISPOSITION: NODE lem:2.8#criterion
 REASON: (2.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L282:sec2.2-intro
 KIND: claim
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#sec2.2@L282-L334
 DISPOSITION: NODE thm:2.5#dictionary
 REASON: KMSW19 sewing construction of marked bipolar maps; carrier transport to Definition 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L335:thm1
 KIND: theorem
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1@L335-L349
 DISPOSITION: NODE thm:2.5#marked-inj, thm:2.5#marked-surj
 REASON: KMSW19 Theorem 1 (bijection on arbitrary move sequences): injective and surjective halves
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L352:thm2
 KIND: theorem
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2@L352-L356
 DISPOSITION: NODE thm:2.5#forward, thm:2.5#injective, thm:2.5#surjective
 REASON: KMSW19 Theorem 2: forward, injective and surjective parts
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L357:coordinates
 KIND: proof-region
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L357-L367
 DISPOSITION: NODE thm:2.5#coord-formulas, thm:2.5#forward-first
 REASON: inductive coordinate formulas and the first-coordinate half
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L368:reversal
 KIND: proof-region
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L368-L380
 DISPOSITION: NODE thm:2.5#reversal-symmetry, thm:2.5#forward-second
 REASON: reversal symmetry and the second-coordinate half
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L383:restrict-faces
 KIND: claim
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L383-L384
 DISPOSITION: EXCLUDED
 REASON: restriction of face degrees (extra remark); unused
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L385:thm3
 KIND: theorem
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm3@L385-L420
 DISPOSITION: EXCLUDED
 REASON: KMSW19 Theorem 3 (straight-line embedding); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L100:cyclic-order
 KIND: claim
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#sec1.2@L100-L125
 DISPOSITION: NODE ext:kmsw19-cyclic-order
 REASON: the statement cited at L316 of the paper (source of the external node)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 ## Report
 
 **Extractor:** extractor-A/sonnet. **Slice A.**

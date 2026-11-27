@@ -157,3 +157,11 @@ author may veto retroactively (they are listed in the M1-M2 packet).
     quadrant properties, right ↔ left boundary, q ↔ q̄). Graph nodes, not anchors.
   - Design Part IV (B-comb/B-law) is a valid replacement for [Ber93].
 
+
+## Metadata errata of the frozen surface (held for the next author packet; no statement change)
+
+- **M-1 (slice-A graph review, 2026-11-26).** The `paper.txt` locators in the docstrings and manifest `source.range` of
+  `prop_1_8_iii` (`L452`), `prop_1_8_iv` (`L474`) and `prop_1_8_v` (`L476`) are stale; the items are at L456–457, L480 and
+  L482. Statements, ABI hashes and the source items they transcribe are unaffected (checked against paper.txt). The graph
+  nodes use the correct lines. Correcting the frozen docstrings changes frozen-file bytes, so it waits for an author ruling,
+  batched with the next approval packet.

@@ -11,1269 +11,1269 @@ KIND: heading
 SOURCE: source/paper.txt#x@L80-L80
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L81
 KIND: heading
 SOURCE: source/paper.txt#x@L81-L81
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L90:LG13
 KIND: citation
 SOURCE: source/paper.txt#x@L90-L90
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L95:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L95-L95
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L96:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L96-L96
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview (exposition; ruling R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.1
 KIND: definition
 SOURCE: source/paper.txt#x@L102-L110
 DISPOSITION: NODE def:IsBipolar
 REASON: Definition 1.1 (with the external-face convention L107-110) is the frozen definition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.2
 KIND: definition
 SOURCE: source/paper.txt#x@L112-L117
 DISPOSITION: NODE def:XDPKind.dist
 REASON: Definition 1.2 is the frozen LDP/SDP definition
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L119:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L119-L119
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L122:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L122-L122
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L137:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L137-L137
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L137:BGW26a
 KIND: citation
 SOURCE: source/paper.txt#x@L137-L137
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L140:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L140-L140
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L150:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L150-L150
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L155:BGW26a
 KIND: citation
 SOURCE: source/paper.txt#x@L155-L155
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L156:BGW26a
 KIND: citation
 SOURCE: source/paper.txt#x@L156-L156
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L161:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L161-L161
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L162:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L162-L162
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L165:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L165-L165
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L168:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L168-L168
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L168:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L168-L168
 DISPOSITION: EXCLUDED
 REASON: section 1.1 overview, results of [BG25]/[BGW26a/b] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L151:fn1
 KIND: claim
 SOURCE: source/paper.txt#x@L151-L153
 DISPOSITION: EXCLUDED
 REASON: footnote 1: finite acyclic maps have a source and a sink, infinite ones may have them at infinity; remark only (the infinite case is handled in def:IsBipolar / Definition 2.9), feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L155:fn2
 KIND: claim
 SOURCE: source/paper.txt#x@L154-L156
 DISPOSITION: EXCLUDED
 REASON: footnote 2: difference of [BGW26a] orientation convention; attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L173
 KIND: heading
 SOURCE: source/paper.txt#x@L173-L173
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L174:facetype
 KIND: definition
 SOURCE: source/paper.txt#x@L174-L181
 DISPOSITION: NODE def:1.2.facetype
 REASON: left/right boundary paths and type (a,b) of a face
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.3
 KIND: definition
 SOURCE: source/paper.txt#x@L183-L185
 DISPOSITION: NODE def:Mnlr, def:Weights.lawMn
 REASON: Definition 1.3: the set M_{n,l,r} and the Omega-weighted law
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.1
 KIND: display
 SOURCE: source/paper.txt#x@L188-L188
 DISPOSITION: NODE def:Weights
 REASON: (1.1) is the nonnegative weight family, carried by def:Weights
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.2
 KIND: display
 SOURCE: source/paper.txt#x@L201-L201
 DISPOSITION: NODE def:Weights.lawMn
 REASON: (1.2) is the law of M_n, the frozen definition def:Weights.lawMn
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.3
 KIND: display
 SOURCE: source/paper.txt#x@L210-L210
 DISPOSITION: NODE asm:weights, def:Weights
 REASON: (1.3) is one of the standing assumptions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.4
 KIND: display
 SOURCE: source/paper.txt#x@L211-L211
 DISPOSITION: NODE asm:weights, def:Weights
 REASON: (1.4) is one of the standing assumptions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L217:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L217-L217
 DISPOSITION: EXCLUDED
 REASON: footnote 3: conditions for non-emptiness of M_{n,l,r} cited from [KMSW19, Theorem 6]; the non-emptiness is a premise of Definition 1.3, feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L218:fn4
 KIND: claim
 SOURCE: source/paper.txt#x@L218-L220
 DISPOSITION: NODE def:Weights.lawMn
 REASON: footnote 4: positivity of the weight sum, a premise of the law (AUTO-12 analogue)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.5
 KIND: display
 SOURCE: source/paper.txt#x@L225-L225
 DISPOSITION: NODE asm:weights, def:Weights
 REASON: (1.5) is one of the standing assumptions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L208:assumptions
 KIND: assumption
 SOURCE: source/paper.txt#x@L208-L230
 DISPOSITION: NODE asm:weights
 REASON: the standing assumptions (1.3)-(1.5) and the fixed eta
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L231:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L231-L231
 DISPOSITION: EXCLUDED
 REASON: examples and discussion in [BGW26b]; attribution, feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.6
 KIND: display
 SOURCE: source/paper.txt#x@L234-L234
 DISPOSITION: NODE def:Step
 REASON: (1.6) is the step set I
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L237:c-positive
 KIND: claim
 SOURCE: source/paper.txt#x@L237-L243
 DISPOSITION: NODE def:Weights.nu
 REASON: (1.7) with c in (0,1] (S1-P1 reading)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.7
 KIND: display
 SOURCE: source/paper.txt#x@L239-L239
 DISPOSITION: NODE def:Weights.nu
 REASON: (1.7) defines c
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.8
 KIND: display
 SOURCE: source/paper.txt#x@L250-L250
 DISPOSITION: NODE def:Weights.nu
 REASON: (1.8) defines nu
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L253:moments
 KIND: claim
 SOURCE: source/paper.txt#x@L253-L256
 DISPOSITION: NODE eq:1.9
 REASON: consequences (1.4)-(1.5) of zero means and finite moments
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.9
 KIND: display
 SOURCE: source/paper.txt#x@L256-L256
 DISPOSITION: NODE eq:1.9
 REASON: (1.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L258:rho
 KIND: claim
 SOURCE: source/paper.txt#x@L258-L259
 DISPOSITION: NODE eq:1.9#rho
 REASON: the correlation rho lies in (-1,0) thanks to (1.3); used by Lemma 3.11 (S3-P7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.10
 KIND: display
 SOURCE: source/paper.txt#x@L261-L261
 DISPOSITION: EXCLUDED
 REASON: definition of gamma; no proof uses it (LQG universality heuristics, (1.10) and [DG20] (exposition; R2))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L263:encoding-overview
 KIND: claim
 SOURCE: source/paper.txt#x@L263-L270
 DISPOSITION: EXCLUDED
 REASON: overview of the KMSW encoding and mating-of-trees expectation (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L264:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L264-L264
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L269:DMS21
 KIND: citation
 SOURCE: source/paper.txt#x@L269-L269
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L271:DG20
 KIND: citation
 SOURCE: source/paper.txt#x@L271-L271
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L274:DG20
 KIND: citation
 SOURCE: source/paper.txt#x@L274-L274
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L276:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L276-L276
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L279:BS01
 KIND: citation
 SOURCE: source/paper.txt#x@L279-L279
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L281:GHS20
 KIND: citation
 SOURCE: source/paper.txt#x@L281-L281
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L284:GHS20
 KIND: citation
 SOURCE: source/paper.txt#x@L284-L284
 DISPOSITION: EXCLUDED
 REASON: LQG universality heuristics, (1.10) and [DG20] (exposition; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L283:fn5
 KIND: claim
 SOURCE: source/paper.txt#x@L283-L285
 DISPOSITION: EXCLUDED
 REASON: footnote 5: scope of [GHS20, DG20] (LQG heuristics; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L277:minf-intro
 KIND: claim
 SOURCE: source/paper.txt#x@L276-L282
 DISPOSITION: EXCLUDED
 REASON: forward reference introducing (M_{-infinity,infinity}, lambda_0) as the Benjamini-Schramm local limit; it is constructed in Definition 2.9 and Proposition 2.11 (slice B: def:Vtx, prop:2.11.*)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:1
 KIND: heading
 SOURCE: source/paper.txt#figure-1@L308-L314
 DISPOSITION: EXCLUDED
 REASON: Figure 1 caption and drawing illustrate the leftmost/rightmost paths and M_{0,infinity}; their content is in the text (L316-345)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L316:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#cyclic-order@L316-L319
 DISPOSITION: NODE ext:kmsw19-cyclic-order, def:1.2.lrpaths#cyclic-order
 REASON: cyclic-order property is cited from [KMSW19, Section 1.2]; modelled as an external with a SOURCE_GAP step for the infinite-map transfer
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L316:lrpaths
 KIND: definition
 SOURCE: source/paper.txt#x@L316-L333
 DISPOSITION: NODE def:1.2.lrpaths
 REASON: leftmost/rightmost directed paths and their reversals
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L324:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L324-L324
 DISPOSITION: EXCLUDED
 REASON: naming remark ("northwest path"); attribution only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L326:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L326-L327
 DISPOSITION: EXCLUDED
 REASON: naming/orientation remark; attribution only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L334:beta0LR
 KIND: definition
 SOURCE: source/paper.txt#x@L334-L340
 DISPOSITION: NODE def:1.2.lrpaths
 REASON: definition of beta_0^L and beta_0^R
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.4
 KIND: definition
 SOURCE: source/paper.txt#x@L342-L350
 DISPOSITION: NODE def:M0inf, def:1.4#geometric
 REASON: Definition 1.4: AUTO-3 splits it into the walk-built map and its geometric description (second part of Lemma 2.13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.13
 KIND: lemma
 SOURCE: source/paper.txt#x@L353-L353
 DISPOSITION: EXCLUDED
 REASON: forward reference to Lemma 2.13 (statement and proof owned by slice B: lem:2.13.boundaries, lem:2.13.submap)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:1.5
 KIND: definition
 SOURCE: source/paper.txt#x@L356-L369
 DISPOSITION: NODE def:IsBusemann, def:BusemannExists, def:BusemannAlong
 REASON: Definition 1.5: three frozen definitions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.11
 KIND: display
 SOURCE: source/paper.txt#x@L364-L364
 DISPOSITION: NODE def:IsBusemann
 REASON: (1.11) U : K -> Z
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:1.12
 KIND: display
 SOURCE: source/paper.txt#x@L369-L369
 DISPOSITION: NODE def:IsBusemann
 REASON: (1.12) increments of U
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L371
 KIND: heading
 SOURCE: source/paper.txt#x@L371-L371
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L372:xk
 KIND: definition
 SOURCE: source/paper.txt#x@L372-L374
 DISPOSITION: NODE def:xk
 REASON: definition of the boundary vertices x_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L374:right-boundary
 KIND: claim
 SOURCE: source/paper.txt#x@L374-L376
-DISPOSITION: NODE claim:1.3.right-boundary
-REASON: right boundary vertices all have outgoing edges along beta_0^R; used in the proof of Thm 1.7(iii) (L430-431)
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE claim:1.3.right-boundary, claim:1.3.xk-directed-path
+REASON: right boundary vertices all have outgoing edges along beta_0^R (used at L430-431) and the sentence that a directed path starts from each x_k (L374-L375, Definition 1.5(1))
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L375:left-boundary-aside
 KIND: claim
 SOURCE: source/paper.txt#x@L376-L378
 DISPOSITION: EXCLUDED
 REASON: aside that not all vertices of beta_0^L have outgoing edges; explanation via Remark 2.4 (excluded); def:xk is defined by the outgoing-edge predicate and no proof uses this aside
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.6
 KIND: theorem
 SOURCE: source/paper.txt#x@L379-L381
 DISPOSITION: NODE thm:1.6
 REASON: Theorem 1.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L382:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L382-L382
 DISPOSITION: EXCLUDED
 REASON: comparison with [BG25, Theorem 1.4]; attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L382:proof-outline
 KIND: claim
 SOURCE: source/paper.txt#x@L382-L390
 DISPOSITION: EXCLUDED
 REASON: outline of the proof of Theorem 1.6 (cut vertices, coalescence, remark on merging times); the proof is thm:1.6#proof (slice D); no obligation is created here
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:1.7
 KIND: theorem
 SOURCE: source/paper.txt#x@L399-L415
 DISPOSITION: NODE thm:1.7.i, thm:1.7.ii, thm:1.7.iii, thm:1.7.iv
 REASON: Theorem 1.7 splits into four frozen anchors
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L416:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L416-L416
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L417:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L417-L417
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L418:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L418-L418
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L435:BGW26b
 KIND: citation
 SOURCE: source/paper.txt#x@L435-L435
 DISPOSITION: EXCLUDED
 REASON: proof-idea paragraphs after Thm 1.7 (announcements; R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L458:fn7
 KIND: claim
 SOURCE: source/paper.txt#x@L458-L459
 DISPOSITION: EXCLUDED
 REASON: footnote 7: the technical fact also holds for X(-1) but is not necessary
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L394:fn6
 KIND: claim
 SOURCE: source/paper.txt#x@L394-L395
 DISPOSITION: EXCLUDED
 REASON: footnote 6: pointer to Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L437:beta0V
 KIND: definition
 SOURCE: source/paper.txt#x@L437-L444
 DISPOSITION: NODE def:beta0V, def:yVtx, def:zVtx
 REASON: beta_0^V, beta_{-1}^V and the vertices y_k, z_k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proposition:1.8
 KIND: proposition
 SOURCE: source/paper.txt#x@L445-L486
 DISPOSITION: NODE prop:1.8.exists_y, prop:1.8.exists_z, prop:1.8.i, prop:1.8.ii, prop:1.8.iii, prop:1.8.iv, prop:1.8.v, prop:1.8.law_z
 REASON: Proposition 1.8 splits into eight frozen anchors
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:2
 KIND: heading
 SOURCE: source/paper.txt#figure-2@L463-L478
 DISPOSITION: EXCLUDED
 REASON: Figure 2 caption: illustrates beta_0^V, beta_{-1}^V and geodesics; content is in the text (L437-444)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L488:reflection-announcement
 KIND: claim
 SOURCE: source/paper.txt#x@L488-L507
 DISPOSITION: EXCLUDED
 REASON: announcement paragraphs after Prop 1.8 (reflection symmetry, conditional independence, strong Markov); the proofs are in slices E/D (R2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L508
 KIND: heading
 SOURCE: source/paper.txt#x@L508-L508
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L509:notation
 KIND: claim
 SOURCE: source/paper.txt#x@L509-L511
 DISPOSITION: EXCLUDED
 REASON: Section 1.4 notation (V, E, F, e^-, e^+, cardinality); conventions, no obligation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L516
 KIND: heading
 SOURCE: source/paper.txt#x@L516-L516
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L517:section-overview
 KIND: claim
 SOURCE: source/paper.txt#x@L517-L520
 DISPOSITION: EXCLUDED
 REASON: overview of Section 2 (exposition)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L522:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L522-L522
 DISPOSITION: EXCLUDED
 REASON: attribution: the exposition follows [BG25, Section 3]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L522:convention
 KIND: claim
 SOURCE: source/paper.txt#x@L522-L526
 DISPOSITION: NODE def:KState.step
 REASON: convention paragraph: maps drawn with orientation from south-west to north-east (reference orientation of Definition 2.3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L528
 KIND: heading
 SOURCE: source/paper.txt#x@L528-L528
 DISPOSITION: EXCLUDED
 REASON: heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L530:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L530-L530
 DISPOSITION: EXCLUDED
 REASON: attribution of the KMSW bijection
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.1
 KIND: display
 SOURCE: source/paper.txt#x@L533-L533
 DISPOSITION: NODE def:Step
 REASON: (2.1) is the step set I
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L535:section-outline
 KIND: claim
 SOURCE: source/paper.txt#x@L535-L543
 DISPOSITION: EXCLUDED
 REASON: outline of Section 2.1 (exposition)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L540:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L540-L540
 DISPOSITION: EXCLUDED
 REASON: attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.1
 KIND: definition
 SOURCE: source/paper.txt#x@L547-L557
 DISPOSITION: NODE def:2.1
 REASON: Definition 2.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L560:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L559-L561
 DISPOSITION: EXCLUDED
 REASON: footnote 8 attribution of the reflection convention (the content is node thm:2.5#dictionary)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L561:DMS21
 KIND: citation
 SOURCE: source/paper.txt#x@L561-L561
 DISPOSITION: EXCLUDED
 REASON: attribution
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L563:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L562-L563
 DISPOSITION: EXCLUDED
 REASON: footnote 8 attribution (drawing conventions)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L558:fn8
 KIND: claim
 SOURCE: source/paper.txt#x@L558-L563
 DISPOSITION: NODE thm:2.5#dictionary
 REASON: footnote 8: reflected conventions relative to [KMSW19]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L568:four-segments
 KIND: claim
 SOURCE: source/paper.txt#x@L568-L571
 DISPOSITION: NODE def:2.2#boundary-structure
 REASON: boundary of the external face of KMSW maps has four alternating segments
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.2
 KIND: definition
 SOURCE: source/paper.txt#x@L573-L589
 DISPOSITION: NODE def:2.2
 REASON: Definition 2.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L591:def22-remark
 KIND: claim
 SOURCE: source/paper.txt#x@L591-L593
 DISPOSITION: EXCLUDED
 REASON: remark that Definition 2.2 considers finite maps only; no obligation
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:definition:2.3
 KIND: definition
 SOURCE: source/paper.txt#x@L604-L679
 DISPOSITION: NODE def:KState.step, def:2.3#init, def:2.3#case-1a, def:2.3#case-1b, def:2.3#case-2a, def:2.3#case-2b, def:runSteps
 REASON: Definition 2.3: initial state, four cases and the iteration
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L595:active-edge
 KIND: claim
 SOURCE: source/paper.txt#x@L595-L602
 DISPOSITION: NODE def:2.3#init, def:KState.step
 REASON: active edge and the correspondence between steps and edges/faces (type (y+1,x+1))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.2
 KIND: display
 SOURCE: source/paper.txt#x@L606-L606
 DISPOSITION: NODE def:KState.step
 REASON: (2.2) increments in I
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:figure:3
 KIND: heading
 SOURCE: source/paper.txt#figure-3@L620-L650
 DISPOSITION: EXCLUDED
 REASON: Figure 3 illustrates Definition 2.3 (S1-Q1: the example m10 to m11 is case (1)(a); no proof relies on it)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:remark:2.4
 KIND: claim
 SOURCE: source/paper.txt#remark-2.4@L680-L696
 DISPOSITION: EXCLUDED
 REASON: Remark 2.4: first paragraph claims (chain vertices have no outgoing edge) only explain the aside L375-378 and no root uses them (def:xk is defined via the outgoing-edge predicate, S1-P8); second paragraph pre-excluded (unproved claim; R2); feeds no current root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L697:shift-invariance
 KIND: claim
 SOURCE: source/paper.txt#x@L697-L698
 DISPOSITION: NODE def:runSteps
 REASON: the map depends only on increments (carrier: step sequences)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L697:general-bijection
 KIND: claim
 SOURCE: source/paper.txt#x@L698-L701
 DISPOSITION: EXCLUDED
 REASON: general (cone-free) KMSW bijection remark, omitted details; not used (S1-Q3); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L699:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#x@L699-L699
 DISPOSITION: EXCLUDED
 REASON: the inverse bijection of the general remark (see inv:L697:general-bijection)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L700:BG25
 KIND: citation
 SOURCE: source/paper.txt#x@L700-L700
 DISPOSITION: EXCLUDED
 REASON: the inverse bijection of the general remark
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L701:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#kmsw-cite@L701-L701
 DISPOSITION: NODE ext:kmsw19-bijection
 REASON: the cited bijection introduced in [KMSW19]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:theorem:2.5
 KIND: theorem
 SOURCE: source/paper.txt#x@L702-L708
 DISPOSITION: NODE thm:2.5, thm:2.5#route-cite, thm:2.5#route-kmsw, def:ConeWalk, def:KReps
 REASON: Theorem 2.5 (two routes: cited, and the KMSW19 Section 2 proof); the cone-walk set and the map-class representation are the frozen carriers
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:cite:L702:KMSW19
 KIND: citation
 SOURCE: source/paper.txt#thm-2.5-cite@L702-L702
 DISPOSITION: NODE ext:kmsw19-bijection
 REASON: [KMSW19, Theorem 2]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L727:fn9
 KIND: claim
 SOURCE: source/paper.txt#x@L727-L728
 DISPOSITION: NODE thm:2.5
 REASON: footnote 9: the maps of Theorem 2.5 have no missing edges (part of the statement)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L709:encoding-intro
 KIND: claim
 SOURCE: source/paper.txt#x@L709-L712
 DISPOSITION: EXCLUDED
 REASON: transition sentence introducing the walk Z and E(n,l,r) (the objects are def:Weights.lawZ and def:coneEvent)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L711:walk-Z
 KIND: definition
 SOURCE: source/paper.txt#x@L711-L712
 DISPOSITION: NODE def:Weights.lawZ, def:Weights.lawN
 REASON: the random walk Z with i.i.d. nu increments and Z(0) = (0,0)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.3
 KIND: display
 SOURCE: source/paper.txt#x@L715-L715
 DISPOSITION: NODE def:coneEvent
 REASON: (2.3) is the cone event
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:corollary:2.6
 KIND: corollary
 SOURCE: source/paper.txt#x@L719-L735
 DISPOSITION: NODE cor:2.6
 REASON: Corollary 2.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L738
 KIND: proof-region
 SOURCE: source/paper.txt#x@L738-L781
 DISPOSITION: NODE cor:2.6#image-in-M, eq:2.4, eq:2.5, cor:2.6#face-count, eq:2.6, cor:2.6#compare-1.2
 REASON: proof of Corollary 2.6 split into the image claim, (2.4), (2.5), the face count, (2.6), and the comparison with (1.2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.4
 KIND: display
 SOURCE: source/paper.txt#x@L749-L749
 DISPOSITION: NODE eq:2.4
 REASON: (2.4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.5
 KIND: display
 SOURCE: source/paper.txt#x@L760-L760
 DISPOSITION: NODE eq:2.5
 REASON: (2.5) (display split across lines; added; S1-T1 typo)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L735:c-bound
 KIND: claim
 SOURCE: source/paper.txt#x@L735-L735
 DISPOSITION: NODE def:Weights.nu, cor:2.6#compare-1.2
 REASON: "c < infinity" restated in Cor 2.6 (S1-P1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L770:face-correspondence
 KIND: claim
 SOURCE: source/paper.txt#x@L770-L774
 DISPOSITION: NODE cor:2.6#face-count
 REASON: steps (-x,y) correspond to faces of type (y+1,x+1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.6
 KIND: display
 SOURCE: source/paper.txt#x@L776-L776
 DISPOSITION: NODE eq:2.6
 REASON: (2.6)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L783:recall
 KIND: claim
 SOURCE: source/paper.txt#x@L783-L785
 DISPOSITION: EXCLUDED
 REASON: transition sentence recalling Definitions 2.1, 2.2 before Lemma 2.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.7
 KIND: lemma
 SOURCE: source/paper.txt#x@L786-L808
 DISPOSITION: NODE lem:2.7
 REASON: Lemma 2.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.7
 KIND: display
 SOURCE: source/paper.txt#x@L794-L794
 DISPOSITION: NODE lem:2.7
 REASON: (2.7) boundary sizes (property (1))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L810
 KIND: proof-region
 SOURCE: source/paper.txt#x@L810-L812
 DISPOSITION: NODE lem:2.7#induction-b, lem:2.7#induction-a
 REASON: proof of Lemma 2.7: two inductions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:L814:lemma-2.8-intro
 KIND: claim
 SOURCE: source/paper.txt#x@L814-L814
 DISPOSITION: EXCLUDED
 REASON: transition sentence ("immediate from the finite KMSW procedure")
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:lemma:2.8
 KIND: lemma
 SOURCE: source/paper.txt#x@L816-L830
 DISPOSITION: NODE lem:2.8
 REASON: Lemma 2.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.8
 KIND: display
 SOURCE: source/paper.txt#x@L826-L826
 DISPOSITION: NODE lem:2.8
 REASON: (2.8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:proof:L832
 KIND: proof-region
 SOURCE: source/paper.txt#x@L832-L840
 DISPOSITION: NODE lem:2.8#reduction, lem:2.8#criterion
 REASON: proof of Lemma 2.8: reduction and criterion (2.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:eq:2.9
 KIND: display
 SOURCE: source/paper.txt#x@L838-L838
 DISPOSITION: NODE lem:2.8#criterion
 REASON: (2.9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L282:sec2.2-intro
 KIND: claim
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#sec2.2@L282-L334
 DISPOSITION: NODE thm:2.5#dictionary
 REASON: KMSW19 sewing construction of marked bipolar maps; carrier transport to Definition 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L335:thm1
 KIND: theorem
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm1@L335-L349
 DISPOSITION: NODE thm:2.5#marked-inj, thm:2.5#marked-surj
 REASON: KMSW19 Theorem 1 (bijection on arbitrary move sequences): injective and surjective halves
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L352:thm2
 KIND: theorem
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2@L352-L356
 DISPOSITION: NODE thm:2.5#forward, thm:2.5#injective, thm:2.5#surjective
 REASON: KMSW19 Theorem 2: forward, injective and surjective parts
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L357:coordinates
 KIND: proof-region
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L357-L367
 DISPOSITION: NODE thm:2.5#coord-formulas, thm:2.5#forward-first
 REASON: inductive coordinate formulas and the first-coordinate half
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L368:reversal
 KIND: proof-region
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L368-L380
 DISPOSITION: NODE thm:2.5#reversal-symmetry, thm:2.5#forward-second
 REASON: reversal symmetry and the second-coordinate half
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L383:restrict-faces
 KIND: claim
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm2-proof@L383-L384
 DISPOSITION: EXCLUDED
 REASON: restriction of face degrees (extra remark); unused
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L385:thm3
 KIND: theorem
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#thm3@L385-L420
 DISPOSITION: EXCLUDED
 REASON: KMSW19 Theorem 3 (straight-line embedding); feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:kmsw:L100:cyclic-order
 KIND: claim
 SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#sec1.2@L100-L125
 DISPOSITION: NODE ext:kmsw19-cyclic-order
 REASON: the statement cited at L316 of the paper (source of the external node)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-A/sonnet
-REVIEWER: -
+REVIEWER: reviewer-A/sonnet
 
 ITEM: inv:heading:L842
 KIND: heading
