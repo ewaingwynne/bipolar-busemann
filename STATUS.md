@@ -177,5 +177,8 @@ SEALED_THIS_TURN: 0
   DRAFT_ANCHORS: 34.
 - 2026-11-27: AU-W1 STATUS PROVED (3b98e46). LL-A1 launched (`briefs/LLA1-connector.md`: period, residue ρ, multi-generator Schur,
   exact-length connector Lemma C — front C, M7). K5b running.
+- 2026-11-27: K5b PARTIAL (7e285d7): `Internal/KMSW/PeelQ*` (10 modules, 1528 lines): `plan_ok` (all cases), `peel_adm`,
+  `KState.base_case`, missingize case complete (IsQ1, present - 1, glue_peel). Open: pendant/face `peel_isQ1` + `glue_peel`,
+  `surj_Q1` → K5c launched (`briefs/K5c-peel-pendant-face.md`). If K5c's face case fails, it is the Fable candidate.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
