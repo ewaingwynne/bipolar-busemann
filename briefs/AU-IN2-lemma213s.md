@@ -82,4 +82,6 @@ Write `P/review/audits/AU-IN2-lemma213s.md` with the skill's verdict lines, plus
 
 Add any findings. Do not edit any other file and do not commit. The hard rules in `P/briefs/_hard_rules.md` apply.
 
-Final message: the verdict lines and any findings.
+When AU-IN2 is done, audit the second anchor in `P/briefs/AU-IN7-lemma215r.md` in the same way.
+
+Final message: the verdict lines for both anchors and any findings.
