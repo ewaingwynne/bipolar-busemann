@@ -26237,7 +26237,7 @@
         "module": "BipolarBusemann.Internal.Anchors.thm_2_5",
         "export": "BipolarBusemann.Internal.thm_2_5"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "7184a9172bb305f2373ff73b32f5c765e2fd6fc20f208d63366530d69cc08efd",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
