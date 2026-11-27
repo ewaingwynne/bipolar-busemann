@@ -89,6 +89,15 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   statement as STATEMENT_SOURCE and the pinned design record `review/plans/fluctuation-design.md` (sha256 dbb70aa6…016a,
   listed in the graph CORPUS for route PROOF_SOURCEs only) as PROOF_SOURCE; (d) 29 nodes without a coverage item (26
   [BG25 v2] passages, 4 standard externals, `prop:4.1#proof`) get `cov:<node>` items at their statement/use-site.
+- **AUTO-17 (slice-B graph review, 2026-11-26).** The Appendix A re-route of AUTO-11, as realized in spike C
+  (`review/plans/local-limit-design.md` §1.3: truncation, Chebyshev pigeonhole, Hoeffding no-excursion, exact-length
+  connector), replaces the whole middle phase of Lemma A.1, not one display: the reviewer showed that the graph's
+  `eq:A.10#route-mz-doob` and `lem:A.1#route-pigeonhole` proved weaker statements than their owners. The graph now models it
+  as `lem:A.1#A5-route-truncation`, a route of `lem:A.1#A5-assembly` beside the paper's `lem:A.1#A5-route-paper`, with two
+  re-route-only steps (`lem:A.1#truncation-drift`, `lem:A.1#no-excursion`); the two misplaced routes and
+  `ext:marcinkiewicz-zygmund` are removed (Rosenthal/MZ/Doob are not used in Appendix A). The design record is added to the
+  graph CORPUS (sha256 3f552812…732e) for route PROOF_SOURCEs only. Statement of Lemma A.1 unchanged; the AUTO-11 text
+  "Marcinkiewicz–Zygmund + Doob for Rosenthal" is superseded by this route.
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 
@@ -165,3 +174,8 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   L482. Statements, ABI hashes and the source items they transcribe are unaffected (checked against paper.txt). The graph
   nodes use the correct lines. Correcting the frozen docstrings changes frozen-file bytes, so it waits for an author ruling,
   batched with the next approval packet.
+- **M-2 (slice-B graph review, 2026-11-26).** Docstring/manifest locators that are too narrow or point at the wrong lines
+  (same status as M-1): `stage` (L847–856; the defining sentence is L859–861), `lemma_2_18` (L1211–1226; the conclusion
+  (2.16) and `C_r ∈ (0,1)` run to L1236), `lemma_2_19_rightmost` (L1283–1285 is the Figure 4 graphic; the statement is
+  L1272–1279), `prop_2_11_limit` (L927–933; the premises start at L925). Statements unaffected; the graph uses the
+  corrected lines.
