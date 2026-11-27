@@ -31,7 +31,7 @@ MANIFEST = ROOT / "frozen-anchor-manifest.json"
 sys.path.insert(0, str(ROOT / "tools"))
 import leanprobe  # noqa: E402
 
-REVISION = "paper.txt sha256:128fd448ff138491d507dcfc73f2fdb574deb18e1c75f8abecfcd2192f606cc8"
+REVISION = "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0"
 
 
 def sha(path: str) -> str:

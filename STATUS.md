@@ -1,8 +1,11 @@
 # Status ledger
 
-Phase: M1 (source audit + design). M0 closed 2026-11-26.
+Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 0
+DRAFT_ANCHORS: 35 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+  prop_1_8_law_z, thm_2_5, cor_2_6, prop_2_11_exists/limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
+  lemma_2_15_right/left, lemma_2_18, lemma_2_19_leftmost/rightmost, exists_unique_quadrantLaw, prop_3_3, lemma_3_6,
+  prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -117,6 +120,11 @@ SEALED_THIS_TURN: 0
   `tsum_Phat_zero_A_inter_B` (Σ P̂₀(A_n ∩ B_n) = ⊤) and Prop 3.3 walk side `ae_infinite_cutTimes` (a.s. infinitely many
   n ≥ 1 with A_n ∩ B_n), via coordinate-filtration Markov property, L̂ submartingale + Doob, K4, TB4, regeneration +
   `ae_infinite_of_geometric_count`; non-vacuity for the triangulation law. Verified.
-- 2026-11-26: **author approved the statement surface (R4)**; freeze running.
+- 2026-11-26: **author approved the statement surface (R4)**. **M2 freeze DONE**: 300 one-declaration files in
+  `BipolarBusemann/Frozen/{Walk,Maps,KMSW,Geodesic,Infinite,Local,Quadrant,Diffusive,Busemann,Anchors}` + 35 empty provider
+  stubs `Internal/Anchors/`; manifest 300 entries (265 definitions SEALED-by-definition, 35 theorems DRAFT_SORRY); orchestrator
+  byte check 300/300 identical to the approved probe; tools adapted (freeze_from_probe per-declaration opens + textual deps +
+  --overwrite; check_frozen_anchors accepts `?`/`!` in names; manifest_add REVISION; tools/packet/make_manifest_spec.py);
+  `tools/check.sh` ALL CHECKS PASSED (ABI OK 300). Tag `surface-v1`.
 - Queued: (lean-statement-audit), packet `review/approvals/M1-M2.md`;
   spike D (§4 BG25-pattern proofs: Thm 1.6, Lemmas 4.4–4.8, Thm 1.7, Prop 1.8) during M3.

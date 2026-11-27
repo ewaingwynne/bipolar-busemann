@@ -16,7 +16,7 @@ from typing import Any
 
 HEX = re.compile(r"^[0-9a-f]{64}$")
 # Lean identifiers may contain Unicode letters and subscripts (`φ`, `σ₂`): use `\w`.
-FQ = re.compile(r"^[^\W\d][\w']*(?:\.[^\W\d][\w']*)+$")
+FQ = re.compile(r"^[^\W\d][\w'?!]*(?:\.[^\W\d][\w'?!]*)+$")
 MARKERS = ("FROZEN_ANCHOR_PREFIX_BEGIN", "FROZEN_ANCHOR_PROOF_BEGIN",
            "FROZEN_ANCHOR_PROOF_END", "FROZEN_ANCHOR_SUFFIX_BEGIN",
            "FROZEN_ANCHOR_SUFFIX_END")
@@ -26,9 +26,9 @@ DECL = re.compile(
     r"(?m)^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*"
     r"((?:(?:private|protected|public|noncomputable|unsafe|partial|nonrec|meta)\s+)*)"
     r"(theorem|lemma|def|abbrev|opaque|structure|class|inductive|axiom|constant|instance|example)\b"
-    r"(?:\s+([^\W\d][\w']*(?:\.[^\W\d][\w']*)*))?"
+    r"(?:\s+([^\W\d][\w'?!]*(?:\.[^\W\d][\w'?!]*)*))?"
 )
-NAMESPACE = re.compile(r"^[ \t]*namespace\s+([^\W\d][\w']*(?:\.[^\W\d][\w']*)*)\b")
+NAMESPACE = re.compile(r"^[ \t]*namespace\s+([^\W\d][\w'?!]*(?:\.[^\W\d][\w'?!]*)*)\b")
 SECTION = re.compile(
     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*((?:(?:public|private|noncomputable)\s+)*)"
     r"section(?:\s+[A-Za-z_][A-Za-z0-9_']*(?:\.[A-Za-z_][A-Za-z0-9_']*)*)?[ \t]*$")

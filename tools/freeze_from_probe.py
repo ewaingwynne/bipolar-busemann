@@ -9,12 +9,12 @@ DEPS.txt: lines `DEP <const> :: [<const>, …]` printed by the dependency probe 
   declaration's type and value; theorem values are `sorry`, so only their types count).
 SPEC.json: {"header": [public Mathlib import lines], "opens": [lines after `noncomputable section`],
   "decls": [{"name", "kind": "definition"|"theorem", "file" (module path under BipolarBusemann.Frozen),
-  "title"}]} in dependency order.
+  "title", optional "opens" (per-declaration override of the global "opens")}]} in dependency order.
 
 Definitions: `@[expose] public section`, whole file frozen. Theorems: FROZEN_ANCHOR prefix/proof/suffix
 markers, body `by sorry`, and a private `import` of an empty provider module under
 BipolarBusemann.Internal (quarantined while the anchor is DRAFT_SORRY). Imports between frozen files
-are the owners of the used project constants (`public import`). Refuses to overwrite files.
+are the owners of the used project constants (`public import`). Refuses to overwrite files unless `--overwrite` is given.
 Run only by the orchestrator, after recorded author approval of the exact probe bytes.
 """
 from __future__ import annotations
@@ -75,11 +75,29 @@ def _owner(const: str, full: list[str]) -> str | None:
     return best
 
 
+def textual_deps(body: str, names: list[str], own: str, order: dict[str, int]) -> set[str]:
+    """Earlier declarations whose name occurs as an identifier (or dotted prefix of one) in the source text of
+    `body` (docstring and comments stripped). Needed because the kernel term forgets definitions that the
+    elaborator unfolds (e.g. type ascriptions `(u : HalfPlane ζ)`); a superset of imports is harmless."""
+    code = re.sub(r"/-.*?-/", " ", body, flags=re.S)
+    code = re.sub(r"--[^\n]*", " ", code)
+    known = set(names)
+    found: set[str] = set()
+    for tok in re.findall(r"[A-Za-z_][A-Za-z0-9_.?'!]*", code):
+        parts = tok.split(".")
+        for k in range(len(parts), 0, -1):
+            cand = ".".join(parts[:k])
+            if cand in known and cand != own and order[cand] < order[own]:
+                found.add(cand)
+    return found
+
+
 def main() -> None:
     probe = Path(sys.argv[1]).read_text(encoding="utf-8")
     deps_path = Path(sys.argv[2])
     spec = json.loads(Path(sys.argv[3]).read_text(encoding="utf-8"))
     dry = "--dry-run" in sys.argv
+    force = "--overwrite" in sys.argv  # regenerate files this tool wrote earlier (same SPEC), before any seal
     found = blocks(probe)
     names = [d["name"] for d in spec["decls"]]
     missing = [n for n in names if n not in found]
@@ -93,6 +111,7 @@ def main() -> None:
     order = {n: k for k, n in enumerate(names)}
     for d in spec["decls"]:
         name, body = d["name"], found[d["name"]]
+        dep[name] |= textual_deps(body, names, name, order)
         for u in dep[name]:
             if order[u] > order[name]:
                 raise SystemExit(f"{name} depends on later declaration {u}")
@@ -102,7 +121,7 @@ def main() -> None:
             if k != 1:
                 raise SystemExit(f"{name}: expected a `:= by\\n  sorry` body")
         path = ROOT / (d["file"].replace(".", "/") + ".lean")
-        if path.exists():
+        if path.exists() and not force:
             raise SystemExit(f"refusing to overwrite {path}")
         imports = list(spec["header"]) + [f"public import {file_of[u]}" for u in sorted(dep[name], key=order.get)]
         impl = d["file"].replace(".Frozen.", ".Internal.") if d["kind"] == "theorem" else None
@@ -114,7 +133,7 @@ def main() -> None:
             text += f"import {impl}\n"
         text += f"\n/-!\n# {d['title']}\n-/\n\n"
         text += ("@[expose] public section\n\n" if not impl else "public section\n\n")
-        text += "noncomputable section\n\n" + "\n".join(spec["opens"]) + f"\n\nnamespace {NS}\n\n" + body
+        text += "noncomputable section\n\n" + "\n".join(d.get("opens", spec["opens"])) + f"\n\nnamespace {NS}\n\n" + body
         if impl:
             text += f"-- FROZEN_ANCHOR_SUFFIX_BEGIN\n\nend {NS}\n\nend\n\nend\n-- FROZEN_ANCHOR_SUFFIX_END\n"
         else:
@@ -126,7 +145,7 @@ def main() -> None:
         path.write_text(text, encoding="utf-8")
         if impl:
             ipath = ROOT / (impl.replace(".", "/") + ".lean")
-            if ipath.exists():
+            if ipath.exists() and not force:
                 raise SystemExit(f"refusing to overwrite {ipath}")
             ipath.parent.mkdir(parents=True, exist_ok=True)
             anchor = d["file"].replace(".", "/") + ".lean"
