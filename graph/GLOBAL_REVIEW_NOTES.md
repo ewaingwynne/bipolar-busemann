@@ -20,3 +20,7 @@ PROPOSED and included here.
 ## Slice C
 - `lem:3.12#persistence-bound` (new node from fix F33 of reviewer C). This is the persistence bound the AUTO-10 direct route
   needs. Its PROOF_SOURCE is the CORPUS record review/plans/fluctuation-design.md, L121–L152.
+
+## Slice D
+- `thm:1.6#common-sequence` (new SOURCE_GAP node from fix F22 of reviewer D). Def 1.5(1) asks for one sequence `{w_j}`
+  reached from every `x_k`, and BG25 (1.2) has no such clause.

@@ -4079,765 +4079,765 @@ KIND: heading
 SOURCE: source/paper.txt#heading-L2031@L2031-L2031
 DISPOSITION: EXCLUDED
 REASON: section heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L2082
 KIND: heading
 SOURCE: source/paper.txt#heading-L2082@L2082-L2082
 DISPOSITION: EXCLUDED
 REASON: subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.1
 KIND: display
 SOURCE: source/paper.txt#eq-4.1@L2105-L2105
 DISPOSITION: NODE def:betaV
 REASON: display (4.1) is the defining statement of the frozen definition anchor def:betaV
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2108:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2108-BG25@L2108-L2108
 DISPOSITION: NODE def:betaV
 REASON: notation identification with [BG25, (5.1)]; used at change (3) (bg25:lem5.3#cut-in-all-l)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:6
 KIND: heading
 SOURCE: source/paper.txt#figure-6@L2126-L2126
 DISPOSITION: EXCLUDED
 REASON: figure; its content (M-hat, M-hat' relative to beta_n) is in the text of Section 4.1 and mapped to def:hatMap, def:hatMap_prime, def:4.1#*
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2152:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2152-BG25@L2152-L2152
 DISPOSITION: NODE def:hatMap_prime
 REASON: convention difference with BG25: beta_n is included in M-hat' here (AUTO-13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2169:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2169-BG25@L2169-L2169
 DISPOSITION: NODE lem:4.2#bg25-equivalence
 REASON: BG25 definition of M-hat as the induced submap of reachable vertices; equivalence via Lemma 4.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proposition:4.1
 KIND: proposition
 SOURCE: source/paper.txt#proposition-4.1@L2172-L2172
 DISPOSITION: NODE prop:4.1
 REASON: statement of the frozen root; proof prop:4.1#proof is slice E
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2179:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2179-BG25@L2179-L2179
 DISPOSITION: NODE prop:4.1
 REASON: Prop 4.1 generalizes [BG25, Prop 5.1]; the replacement is recorded at the consumers (bg25:lem5.2#law-hat, lem:4.5#pair-independence)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:7
 KIND: heading
 SOURCE: source/paper.txt#figure-7@L2183-L2183
 DISPOSITION: EXCLUDED
 REASON: figure; the stopping-time picture is the content of Lemma 4.3 (lem:4.3 and its steps)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.2
 KIND: lemma
 SOURCE: source/paper.txt#lemma-4.2@L2185-L2185
 DISPOSITION: NODE lem:4.2
 REASON: statement of Lemma 4.2; vertex-level claims (edge-level gap is lem:4.2#edge-level)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2191
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2191@L2191-L2191
 DISPOSITION: NODE lem:4.2, lem:4.2#bg25-equivalence, lem:4.2#concatenate, lem:4.2#edge-level, lem:4.2#left-boundary-segment, lem:4.2#meets-beta, lem:4.2#second-claim, lem:4.2#vertex-is-tail
 REASON: proof split into the first claim (steps vertex-is-tail, left-boundary-segment, meets-beta, concatenate) and the second claim; edge-level gap S4-P1(i) and the BG25-equivalence bridge as separate nodes
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.2
 KIND: display
 SOURCE: source/paper.txt#eq-4.2@L2239-L2239
 DISPOSITION: NODE def:tauK
 REASON: display (4.2) is the frozen definition anchor def:tauK
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.3
 KIND: lemma
 SOURCE: source/paper.txt#lemma-4.3@L2247-L2247
 DISPOSITION: NODE lem:4.3
 REASON: statement of Lemma 4.3 with (4.3)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.3
 KIND: display
 SOURCE: source/paper.txt#eq-4.3@L2248-L2248
 DISPOSITION: NODE lem:4.3
 REASON: display (4.3) is the conclusion of Lemma 4.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2264
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2264@L2264-L2264
 DISPOSITION: NODE lem:4.3#finite, lem:4.3#left-case-2b, lem:4.3#left-induction, lem:4.3#left-not-yet, lem:4.3#right-case-1b, lem:4.3#right-induction, lem:4.3#right-sink, lem:4.3#stopping-time
 REASON: proof split into finiteness, the left induction (not-yet and case (2)(b), S4-P2 gap) and the right induction (sink and case (1)(b))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L2298
 KIND: heading
 SOURCE: source/paper.txt#heading-L2298@L2298-L2298
 DISPOSITION: EXCLUDED
 REASON: subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2303
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2303@L2303-L2303
-DISPOSITION: NODE bg25:lem5.2, bg25:lem5.2#law-Mtau, bg25:lem5.2#law-hat, bg25:lem5.2#paths-k-ge-1, bg25:lem5.2#paths-k-le-neg1, bg25:lem5.2#reachable-hat, bg25:lem5.2#stopping-time, bg25:lem5.3, bg25:lem5.3#common-right-boundary, bg25:lem5.3#cut-in-all-l, bg25:lem5.3#cut-vertices-on-common-path, bg25:lem5.3#finite-complement, thm:1.6#all-K, thm:1.6#choose-z, thm:1.6#define-X, thm:1.6#finite-distances, thm:1.6#proof, thm:1.6#property, thm:1.6#uniqueness
-REASON: proof of Theorem 1.6: assembly thm:1.6#proof plus the BG25 Lemma 5.2, Lemma 5.3 and Thm 1.4-proof steps with changes (1)-(4)
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE bg25:lem5.2, bg25:lem5.2#law-Mtau, bg25:lem5.2#law-hat, bg25:lem5.2#paths-k-ge-1, bg25:lem5.2#paths-k-le-neg1, bg25:lem5.2#reachable-hat, bg25:lem5.2#stopping-time, bg25:lem5.3, bg25:lem5.3#common-right-boundary, bg25:lem5.3#cut-in-all-l, bg25:lem5.3#cut-vertices-on-common-path, bg25:lem5.3#finite-complement, thm:1.6#all-K, thm:1.6#choose-z, thm:1.6#common-sequence, thm:1.6#define-X, thm:1.6#finite-distances, thm:1.6#proof, thm:1.6#property, thm:1.6#uniqueness
+REASON: proof of Theorem 1.6: assembly thm:1.6#proof plus the BG25 Lemma 5.2, Lemma 5.3 and Thm 1.4-proof steps with changes (1)-(4); thm:1.6#common-sequence is the SOURCE_GAP for Definition 1.5(1)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2303:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2303-BG25@L2303-L2303
 DISPOSITION: NODE thm:1.6#proof
 REASON: the proof is verbatim as BG25 Thm 1.4 in Section 5.2: assembly node
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2307:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2307-BG25@L2307-L2307
 DISPOSITION: NODE bg25:lem5.2
 REASON: change (1): statement of BG25 Lemma 5.2 (tau_k per (4.2), quadrant map)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2316:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2316-BG25@L2316-L2316
 DISPOSITION: NODE bg25:lem5.2#stopping-time, bg25:lem5.2#law-hat, bg25:lem5.2#paths-k-ge-1
 REASON: change (2): replacements in the proof of BG25 Lemma 5.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2317:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2317-BG25@L2317-L2317
 DISPOSITION: NODE bg25:lem5.2#paths-k-ge-1, bg25:lem5.2#paths-k-le-neg1
 REASON: [BG25, Lemma 3.8] is v1 numbering = v2 Lemma 3.10 (E-cand-1); replaced by Lemma 2.13
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2318:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2318-BG25@L2318-L2318
 DISPOSITION: NODE def:tauK
 REASON: [BG25, (5.2)] replaced by (4.2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2320:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2320-BG25@L2320-L2320
 DISPOSITION: NODE bg25:lem5.3#cut-vertices-on-common-path
 REASON: change (3): [BG25, Lemma 5.3] with Prop 4.3 replaced by Prop 3.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2321:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2321-BG25@L2321-L2321
 DISPOSITION: NODE bg25:lem5.3#cut-in-all-l, bg25:lem5.3#common-right-boundary
 REASON: change (3): (5.2) -> (4.2), (5.1) -> (4.1)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2323:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2323-BG25@L2323-L2323
 DISPOSITION: NODE thm:1.6#property
 REASON: change (4): (1.2) -> (1.12) in the BG25 proof of Thm 1.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L2325
 KIND: heading
 SOURCE: source/paper.txt#heading-L2325@L2325-L2325
 DISPOSITION: EXCLUDED
 REASON: subsection heading
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2326:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2326-BG25@L2326-L2326
 DISPOSITION: EXCLUDED
 REASON: attribution/roadmap: the parallel to [BG25, Section 5] is recorded at each proof (bg25:* and lem:4.x#* step nodes); no mathematical content here
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2327:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2327-BG25@L2327-L2327
 DISPOSITION: EXCLUDED
 REASON: attribution/roadmap: the parallel to [BG25, Section 5] is recorded at each proof (bg25:* and lem:4.x#* step nodes); no mathematical content here
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2334:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2334-BG25@L2334-L2334
 DISPOSITION: EXCLUDED
 REASON: attribution/roadmap: the parallel to [BG25, Section 5] is recorded at each proof (bg25:* and lem:4.x#* step nodes); no mathematical content here
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.4
 KIND: lemma
 SOURCE: source/paper.txt#lemma-4.4@L2342-L2342
 DISPOSITION: NODE lem:4.4
 REASON: statement of Lemma 4.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2342:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2342-BG25@L2342-L2342
 DISPOSITION: NODE lem:4.4
 REASON: Lemma 4.4 is [BG25, Lemma 5.4] with changes
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2350
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2350@L2350-L2350
 DISPOSITION: NODE lem:4.4, lem:4.4#coalescence, lem:4.4#suffix-property, lem:4.4#unique-in-M0inf, lem:4.4#unique-in-hat, lem:4.4#visit-cut-vertices
 REASON: proof of Lemma 4.4 split into unique-in-hat, unique-in-M0inf (tacit region comparison), visit-cut-vertices, suffix-property (S4-P9), coalescence
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2350:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2350-BG25@L2350-L2350
 DISPOSITION: NODE lem:4.4
 REASON: proof verbatim as BG25 Lemma 5.4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2353:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2353-BG25@L2353-L2353
 DISPOSITION: NODE lem:4.4#unique-in-hat
 REASON: change (1): (5.2) -> (4.2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2355:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2355-BG25@L2355-L2355
 DISPOSITION: NODE lem:4.4#unique-in-hat
 REASON: change (2): UIQBOT -> quadrant map
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2357:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2357-BG25@L2357-L2357
 DISPOSITION: NODE lem:4.4#unique-in-hat, bg25:lem5.2
 REASON: change (3): Lemmas 5.2, 5.3 unchanged except the adaptation of Lemma 5.2
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2360:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2360-BG25@L2360-L2360
 DISPOSITION: NODE lem:4.4#unique-in-hat
 REASON: change (4): Lemma 4.6 -> q-most case of Lemma 3.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:8
 KIND: heading
 SOURCE: source/paper.txt#figure-8@L2395-L2395
 DISPOSITION: EXCLUDED
 REASON: figure; its decomposition content is stated in the proof of Lemma 4.5 and mapped to lem:4.5#case-k-ge-0 and lem:4.5#case-k-le-0
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.5
 KIND: lemma
 SOURCE: source/paper.txt#lemma-4.5@L2409-L2409
 DISPOSITION: NODE lem:4.5, def:4.5#maps
 REASON: statement of Lemma 4.5 and the maps M-ring^{L,q}, M-ring^{R,q}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2409:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2409-BG25@L2409-L2409
 DISPOSITION: NODE lem:4.5
 REASON: Lemma 4.5 is [BG25, Lemma 5.5]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2441
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2441@L2441-L2441
 DISPOSITION: NODE lem:4.5#case-k-ge-0, lem:4.5#case-k-le-0, lem:4.5#four-tuple, lem:4.5#pair-independence, lem:4.5#past-future-independence, lem:4.5#triple-independence
 REASON: proof of Lemma 4.5: past-future independence, pair, triple, four-tuple, cases k >= 0 and k <= 0
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2441:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2441-BG25@L2441-L2441
 DISPOSITION: NODE lem:4.5
 REASON: proof verbatim as BG25 Lemma 5.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2445:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2445-BG25@L2445-L2445
 DISPOSITION: NODE lem:4.5#past-future-independence
 REASON: change (1): Definition 3.3 -> Definition 2.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2447:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2447-BG25@L2447-L2447
 DISPOSITION: NODE lem:4.5#case-k-ge-0, lem:4.5#case-k-le-0
 REASON: change (2): (5.3) -> Lemma 4.3
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2450:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2450-BG25@L2450-L2450
 DISPOSITION: NODE lem:4.5#pair-independence
 REASON: change (3): M-hat and M-hat' now defined in Section 4.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2454:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2454-BG25@L2454-L2454
 DISPOSITION: NODE lem:4.5#pair-independence
 REASON: change (4): Prop 5.1 -> Prop 4.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2456:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2456-BG25@L2456-L2456
 DISPOSITION: NODE lem:4.5#four-tuple
 REASON: change (5): Prop 4.7 -> q-most case of Prop 3.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.4
 KIND: display
 SOURCE: source/paper.txt#eq-4.4@L2463-L2463
 DISPOSITION: NODE def:thetaX, eq:4.4#smallest-numbers
 REASON: display (4.4) is the frozen definition def:thetaX; existence of the smallest pair is a SOURCE_GAP step (S4-P9)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:figure:9
 KIND: heading
 SOURCE: source/paper.txt#figure-9@L2479-L2479
 DISPOSITION: EXCLUDED
 REASON: figure; its content is Definition 4.6 (def:sliceG)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:definition:4.6
 KIND: definition
 SOURCE: source/paper.txt#definition-4.6@L2484-L2484
 DISPOSITION: NODE def:sliceG
 REASON: Definition 4.6 is the frozen definition anchor def:sliceG
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2493:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2493-BG25@L2493-L2493
 DISPOSITION: NODE def:sliceG
 REASON: notation identification with [BG25, Lemma 5.6, G_k]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.7
 KIND: lemma
 SOURCE: source/paper.txt#lemma-4.7@L2495-L2495
 DISPOSITION: NODE lem:4.7
 REASON: statement of the frozen root Lemma 4.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2495:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2495-BG25@L2495-L2495
 DISPOSITION: NODE lem:4.7
 REASON: Lemma 4.7 is [BG25, Lemma 5.6]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2498
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2498@L2498-L2498
 DISPOSITION: NODE lem:4.7, lem:4.7#determined-by-sides, lem:4.7#independence, lem:4.7#slices-defined, lem:4.7#stationarity
 REASON: proof of Lemma 4.7: slices defined (anchor conjunct), determined-by-sides (S4-P8), independence, stationarity
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2498:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2498-BG25@L2498-L2498
 DISPOSITION: NODE lem:4.7
 REASON: proof verbatim as BG25 Lemma 5.6 with Lemma 5.5 -> Lemma 4.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:lemma:4.8
 KIND: lemma
 SOURCE: source/paper.txt#lemma-4.8@L2501-L2501
 DISPOSITION: NODE lem:4.8
 REASON: statement of Lemma 4.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2501:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2501-BG25@L2501-L2501
 DISPOSITION: NODE lem:4.8
 REASON: Lemma 4.8 is [BG25, Lemma 5.7]
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:eq:4.5
 KIND: display
 SOURCE: source/paper.txt#eq-4.5@L2504-L2504
 DISPOSITION: NODE lem:4.8
 REASON: display (4.5) is the conclusion of Lemma 4.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2506
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2506@L2506-L2506
 DISPOSITION: NODE lem:4.8#additivity, lem:4.8#common-vertex, lem:4.8#difference
 REASON: proof of Lemma 4.8 (BG25 Lemma 5.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2506:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2506-BG25@L2506-L2506
 DISPOSITION: NODE lem:4.8
 REASON: proof verbatim as BG25 Lemma 5.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2507:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2507-BG25@L2507-L2507
 DISPOSITION: NODE lem:4.8, thm:1.6
 REASON: definition of X in BG25 Thm 1.4 replaced by Definition 1.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2509
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2509@L2509-L2509
 DISPOSITION: NODE thm:1.7#increment-function-of-slice, thm:1.7.i#proof, thm:1.7.ii#proof, thm:1.7.iii#edge, thm:1.7.iii#proof
 REASON: proof of Theorem 1.7(i)-(iii): increment-function step, assemblies thm:1.7.i#proof, thm:1.7.ii#proof, thm:1.7.iii#proof with edge step
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2509:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2509-BG25@L2509-L2509
 DISPOSITION: NODE thm:1.7.i#proof, thm:1.7.ii#proof, thm:1.7.iii#proof
 REASON: proof verbatim as in BG25 after Lemma 5.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2512:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2512-BG25@L2512-L2512
 DISPOSITION: NODE thm:1.7#increment-function-of-slice
 REASON: change (1): Lemma 5.7 -> Lemma 4.8
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2514:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2514-BG25@L2514-L2514
-DISPOSITION: NODE thm:1.7.i#proof, thm:1.7.iii#proof
+DISPOSITION: NODE thm:1.7.i#proof, thm:1.7.ii#proof, thm:1.7.iii#proof
 REASON: change (2): Theorem 1.4 -> Theorem 1.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2515:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2515-BG25@L2515-L2515
-DISPOSITION: NODE thm:1.7.i#proof, thm:1.7.iii#proof
+DISPOSITION: NODE thm:1.7.i#proof, thm:1.7.ii#proof, thm:1.7.iii#proof
 REASON: change (2): Theorem 1.4 -> Theorem 1.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:cite:L2517:BG25
 KIND: citation
 SOURCE: source/paper.txt#cite-L2517-BG25@L2517-L2517
 DISPOSITION: NODE thm:1.7.i#proof, thm:1.7.ii#proof
 REASON: change (3): Lemma 5.6 -> Lemma 4.7
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:proof:L2520
 KIND: proof-region
 SOURCE: source/paper.txt#proof-L2520@L2520-L2520
 DISPOSITION: NODE thm:1.7.iv#X1-bead-values, thm:1.7.iv#X1-single-edge, thm:1.7.iv#bead-positive, thm:1.7.iv#proof, thm:1.7.iv#weights-witness
 REASON: proof of Theorem 1.7(iv): weights witnesses, positive-probability bead events, X(1) = -1 on the single-edge bead, bead values for d_1 (LDP) and d_2 (SDP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2039:coupling-setup
 KIND: proof-region
 SOURCE: source/paper.txt#L2039-coupling-setup@L2037-L2072
 DISPOSITION: EXCLUDED
 REASON: section-wide setup (coupling through Z, notation recalled from Sections 1-2); recorded in each consuming node's SOURCE_HYPOTHESES (spec section 4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2073:remark-4.0
 KIND: proof-region
 SOURCE: source/paper.txt#L2073-remark-4.0@L2073-L2081
 DISPOSITION: EXCLUDED
 REASON: Remark 4.0 (R2 pre-marked exclusion); its content that only Thm 1.7(iv) uses (1.3)-(1.5) is noted in thm:1.7.iv#proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2084:section-roadmap
 KIND: proof-region
 SOURCE: source/paper.txt#L2084-section-roadmap@L2084-L2102
-DISPOSITION: EXCLUDED
-REASON: roadmap of Section 4.1 (exposition); the strong-Markov remark L2098-2102 is used at lem:4.3#stopping-time
-COVERAGE_STATUS: PROPOSED
+DISPOSITION: NODE lem:4.3#stopping-time
+REASON: roadmap of Section 4.1 (exposition) except the strong-Markov remark L2098-L2102, which is the source of lem:4.3#stopping-time (the Prop 4.1, Lemma 4.2 and Lemma 4.3 summaries are mapped at their own items)
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2096:beta-definition
 KIND: definition
 SOURCE: source/paper.txt#L2096-beta-definition@L2103-L2108
 DISPOSITION: NODE def:betaV
 REASON: the sentence introducing beta_n (the lead-in of (4.1))
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2135:beta-in-Mn
 KIND: claim
 SOURCE: source/paper.txt#L2135-beta-in-Mn@L2135-L2143
 DISPOSITION: NODE def:4.1#beta-in-Mn
 REASON: unlabeled claim: beta_n is contained in M_{n,inf}
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2144:simple-path
 KIND: claim
 SOURCE: source/paper.txt#L2144-simple-path@L2144-L2147
 DISPOSITION: NODE def:4.1#simple-boundary
 REASON: unlabeled claim: beta_n^L u beta_n is a simple path
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2148:hat-maps-definition
 KIND: definition
 SOURCE: source/paper.txt#L2148-hat-maps-definition@L2148-L2154
 DISPOSITION: NODE def:hatMap, def:hatMap_prime
 REASON: definition of M-hat_{n,inf} and M-hat'_{n,inf} (frozen anchors)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2154:flags-and-boundaries
 KIND: claim
 SOURCE: source/paper.txt#L2154-flags-and-boundaries@L2154-L2168
 DISPOSITION: NODE def:4.1#flags-and-boundaries
 REASON: unlabeled claims: no missing edges in M-hat, missing edges remain missing in M-hat', boundaries (S4-Q1 gap)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2243:tau-exists
 KIND: claim
 SOURCE: source/paper.txt#L2243-tau-exists@L2241-L2243
 DISPOSITION: NODE eq:4.2#tau-exists
 REASON: unlabeled claim: tau_k exists because every x_k has an outgoing edge
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2254:lemma-4.3-remark
 KIND: claim
 SOURCE: source/paper.txt#L2254-lemma-4.3-remark@L2254-L2260
 DISPOSITION: NODE lem:4.3#finite, lem:4.3#stopping-time
 REASON: remark after Lemma 4.3: characterization by ladder processes of L and R, R downward skip-free
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2336:q-convention
 KIND: proof-region
 SOURCE: source/paper.txt#L2336-q-convention@L2326-L2341
 DISPOSITION: EXCLUDED
 REASON: discussion of the q-most generalization (exposition); the q-most case is built into lem:4.4 onward and the Lemma 3.6, Prop 3.7 inputs
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2346:q-geodesics-in-place
 KIND: proof-region
 SOURCE: source/paper.txt#L2346-q-geodesics-in-place@L2346-L2349
 DISPOSITION: EXCLUDED
 REASON: notational remark after Lemma 4.4 (geodesics P^q used in place of BG25 P_{x_k})
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2370:lemma-4.5-intro
 KIND: proof-region
 SOURCE: source/paper.txt#L2370-lemma-4.5-intro@L2361-L2370
 DISPOSITION: EXCLUDED
 REASON: roadmap sentence ("main input in the proofs of Thm 1.7(i),(ii)")
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2414:ring-maps-notation
 KIND: proof-region
 SOURCE: source/paper.txt#L2414-ring-maps-notation@L2414-L2416
 DISPOSITION: EXCLUDED
 REASON: notational remark after Lemma 4.5
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2457:theta-definition
 KIND: definition
 SOURCE: source/paper.txt#L2457-theta-definition@L2457-L2468
 DISPOSITION: NODE def:thetaX, eq:4.4#smallest-numbers
 REASON: paragraph introducing theta_k^-, theta_k as the smallest numbers (4.4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:L2491:slices-notation
 KIND: proof-region
 SOURCE: source/paper.txt#L2491-slices-notation@L2491-L2494
 DISPOSITION: EXCLUDED
 REASON: notational remark after Definition 4.6
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-D/sonnet
-REVIEWER: -
+REVIEWER: reviewer-D/sonnet
 
 ITEM: inv:heading:L2541
 KIND: heading
