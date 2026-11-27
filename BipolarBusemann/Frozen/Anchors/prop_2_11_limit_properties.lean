@@ -44,7 +44,7 @@ theorem prop_2_11_limit_properties (W : Weights) :
       (∀ v : Vtx ξ, (∃ w : Vtx ξ, Nonempty (w ⟶ v)) ∧ (∃ w : Vtx ξ, Nonempty (v ⟶ w))) ∧
       (∀ (v : Vtx ξ) (p : Quiver.Path v v), p.length = 0) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.prop_2_11_limit_properties W
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

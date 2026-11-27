@@ -27213,7 +27213,7 @@
         "module": "BipolarBusemann.Internal.Anchors.prop_2_11_limit_properties",
         "export": "BipolarBusemann.Internal.prop_2_11_limit_properties"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "f793a79cc2583ae9f6a60e406bbbe28095bb10feb06cc37bc97da601016ba766",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {

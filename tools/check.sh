@@ -2,13 +2,20 @@
 # Project gate. Run from anywhere; exits non-zero on the first failing check.
 #   tools/check.sh          full gate (build + all checkers)
 #   tools/check.sh --quick  checkers only, no lake build
+#   CHECK_TRACKED=1 tools/check.sh  build only git-tracked modules (use while workers have untracked files)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.elan/bin:$HOME/.local/bin:$PATH"
 
 if [[ "${1:-}" != "--quick" ]]; then
-  echo "== lake build"
-  lake build 2>&1 | grep -v 'could not canonicalize path\|getpwuid_r' | tail -n 20
+  if [[ "${CHECK_TRACKED:-0}" == "1" ]]; then
+    # build only git-tracked modules (workers' untracked in-progress files are skipped)
+    echo "== lake build (tracked modules only)"
+    lake build $(git ls-files 'BipolarBusemann/*.lean' | sed 's/\.lean$//; s#/#.#g') 2>&1 | grep -v 'could not canonicalize path\|getpwuid_r' | tail -n 20
+  else
+    echo "== lake build"
+    lake build 2>&1 | grep -v 'could not canonicalize path\|getpwuid_r' | tail -n 20
+  fi
   test "${PIPESTATUS[0]}" -eq 0
   echo "== joint import (no duplicate declarations across modules)"
   mkdir -p .lake/probes/gate
