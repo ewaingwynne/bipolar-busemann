@@ -50,7 +50,7 @@ theorem prop_2_11_limit (W : Weights) :
         ∃ ν : ℕ → ProbabilityMeasure LocalMap,
           (∀ k, (ν k : Measure LocalMap) = W.lawMnRooted (n k) ℓ r) ∧ Tendsto ν atTop (𝓝 μ) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.prop_2_11_limit W
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

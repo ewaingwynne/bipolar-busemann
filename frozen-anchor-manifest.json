@@ -26918,7 +26918,7 @@
         "module": "BipolarBusemann.Internal.Anchors.prop_2_11_limit",
         "export": "BipolarBusemann.Internal.prop_2_11_limit"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "f4ab28574a8576e5a18f97e00a72ff13952b668b79ccf5fc68aeda58d6d4d6b2",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
