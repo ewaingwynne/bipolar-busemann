@@ -254,5 +254,11 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: CG6 DONE (3ee2323): `Internal/CutGlue/{Leftmost,Parts}*` (10 modules, 1644 lines): `existsUnique_leftmostGeodesic`,
   `IsMLRep`/`IsMRRep`, `cutLeft_isML`/`cutRight_isMR`, `parts_spec` (part functions are `some`). CG7 not started → CG7 launched alone
   (`briefs/CG7-glue.md`).
+- 2026-11-27: Spike D DONE (0d4fdc5): `review/plans/section34-design.md` (25 packets ≈ 38k lines); finding F1 (frozen
+  `IsQMostGeodesic` degenerate at interior starts → `lemma_3_6`, `lemma_4_12` H-part not provable as frozen); AUTO-22 (Ẑ coupling).
+  Packet M5 asked; **author ruling R5**: R-a (restore Def 3.5 barrier) + fix M-1/M-2 locators in the same re-freeze.
+- 2026-11-27: G01 DONE + CG7 DONE (210779d): quadrant structure + full Lemma 3.8 (13 modules, 2707 lines); seam glue (21 modules,
+  3915 lines; `seam_reach_lifts` ported with attribution, PROVENANCE row). R5a launched (`briefs/R5a-qmost-candidate.md`: candidate
+  repaired definition + finite validation → two fresh reviews → re-freeze). CG89 launched (`briefs/CG89-glue-geodesic-inverse.md`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
