@@ -5465,21 +5465,22 @@
       "full_file_sha256": "978a546b7ef6d153b0dddf07509e8c93f7a71e5dba84d6a79e6126673818d3f1"
     },
     {
-      "id": "def.stage.v1",
+      "id": "def.stage.v2",
       "kind": "definition",
+      "supersedes": "def.stage.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L847-856"
+        "range": "paper.txt:L847-861"
       },
       "contract": {
         "id": "paper.stage",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
       "export": "BipolarBusemann.stage",
@@ -5540,7 +5541,7 @@
         }
       ],
       "state": "SEALED",
-      "full_file_sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+      "full_file_sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
     },
     {
       "id": "def.lamId.v1",
@@ -9324,7 +9325,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -9430,7 +9431,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -9580,7 +9581,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -9742,7 +9743,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -9912,7 +9913,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -10082,7 +10083,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -10244,7 +10245,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -10418,7 +10419,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -10604,7 +10605,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -10790,7 +10791,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -10960,7 +10961,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -11160,7 +11161,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -11282,7 +11283,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -11404,7 +11405,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -11534,7 +11535,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -11668,7 +11669,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -11802,7 +11803,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -16137,7 +16138,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -17944,21 +17945,22 @@
       "full_file_sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
     },
     {
-      "id": "def.IsQMostGeodesic.v1",
+      "id": "def.IsQMostGeodesic.v2",
       "kind": "definition",
+      "supersedes": "def.IsQMostGeodesic.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L1586-1593"
+        "range": "paper.txt:L1586-1598"
       },
       "contract": {
         "id": "paper.IsQMostGeodesic",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
       "export": "BipolarBusemann.IsQMostGeodesic",
@@ -17967,7 +17969,7 @@
         "mode": "NOT_SPLIT",
         "ruling_ref": "ERRATA.md R1–R4, AUTO-1…AUTO-14"
       },
-      "abi_sha256": "f390d0dc488286258bd98674fbd98d529f40048e5441b288a4a42d4efd0971a7",
+      "abi_sha256": "1b259cb4c9f7ac8bde344a36fa3c688eb43196ddc95e461bbc8555cf799d9c48",
       "definition_closure": [
         {
           "path": "BipolarBusemann/Frozen/Geodesic/XDPKind.lean",
@@ -18084,19 +18086,92 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftOutHalf.lean",
+          "sha256": "86bc1bee95bd2b85efea258cff447605e0dec73cd5cbd9dae18e3382c951ffcf"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_dartVtx.lean",
+          "sha256": "7ce0112a2f6c92d7de45886be352709eff726305556d32cf42c639f8fe06b61f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isLeftOut.lean",
+          "sha256": "4edf90fd5c6503ae65343e6e8d4b0d87dce8b28ab7eee72d9b089b49dfcc29d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftNb.lean",
+          "sha256": "63a6fc6e697a31cc8b39820db7193d3e3c921c964ca8da3fe769d9f9593163b1"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftOut.lean",
+          "sha256": "7c698effcc271f3d9be4b6b4fb4f1894dc8bd6985be74527a33996eb2bd96286"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outDarts.lean",
+          "sha256": "433d882ac52d15cecbb578132c1aee13474b1643aae5f7a444266056d1ead0dd"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phiInv_opt.lean",
+          "sha256": "e75d78cd0d01f7c70cdab8e66025bb720bd6a45a3df296725ebe8f03699743cc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_presentFwd.lean",
+          "sha256": "014f4ddcda4d1e4d7600aeb00bc88e42465691c2a213543ccb03534aabb2cf9e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
-      "full_file_sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+      "full_file_sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
     },
     {
-      "id": "def.qGeodFrom.v1",
+      "id": "def.qGeodFrom.v2",
       "kind": "definition",
+      "supersedes": "def.qGeodFrom.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -18104,7 +18179,7 @@
       },
       "contract": {
         "id": "paper.qGeodFrom",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qGeodFrom.lean",
       "export": "BipolarBusemann.qGeodFrom",
@@ -18225,7 +18300,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Walk/Step.lean",
@@ -18234,19 +18309,92 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftOutHalf.lean",
+          "sha256": "86bc1bee95bd2b85efea258cff447605e0dec73cd5cbd9dae18e3382c951ffcf"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_dartVtx.lean",
+          "sha256": "7ce0112a2f6c92d7de45886be352709eff726305556d32cf42c639f8fe06b61f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isLeftOut.lean",
+          "sha256": "4edf90fd5c6503ae65343e6e8d4b0d87dce8b28ab7eee72d9b089b49dfcc29d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftNb.lean",
+          "sha256": "63a6fc6e697a31cc8b39820db7193d3e3c921c964ca8da3fe769d9f9593163b1"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftOut.lean",
+          "sha256": "7c698effcc271f3d9be4b6b4fb4f1894dc8bd6985be74527a33996eb2bd96286"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outDarts.lean",
+          "sha256": "433d882ac52d15cecbb578132c1aee13474b1643aae5f7a444266056d1ead0dd"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phiInv_opt.lean",
+          "sha256": "e75d78cd0d01f7c70cdab8e66025bb720bd6a45a3df296725ebe8f03699743cc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_presentFwd.lean",
+          "sha256": "014f4ddcda4d1e4d7600aeb00bc88e42465691c2a213543ccb03534aabb2cf9e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "8fa2dbba777951f598473d189488d0067f311a2725af0863ad5f095b9885b8d1"
     },
     {
-      "id": "def.qGeod.v1",
+      "id": "def.qGeod.v2",
       "kind": "definition",
+      "supersedes": "def.qGeod.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -18254,7 +18402,7 @@
       },
       "contract": {
         "id": "paper.qGeod",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qGeod.lean",
       "export": "BipolarBusemann.qGeod",
@@ -18419,7 +18567,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/qGeodFrom.lean",
@@ -18432,6 +18580,78 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftOutHalf.lean",
+          "sha256": "86bc1bee95bd2b85efea258cff447605e0dec73cd5cbd9dae18e3382c951ffcf"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_dartVtx.lean",
+          "sha256": "7ce0112a2f6c92d7de45886be352709eff726305556d32cf42c639f8fe06b61f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isLeftOut.lean",
+          "sha256": "4edf90fd5c6503ae65343e6e8d4b0d87dce8b28ab7eee72d9b089b49dfcc29d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftNb.lean",
+          "sha256": "63a6fc6e697a31cc8b39820db7193d3e3c921c964ca8da3fe769d9f9593163b1"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftOut.lean",
+          "sha256": "7c698effcc271f3d9be4b6b4fb4f1894dc8bd6985be74527a33996eb2bd96286"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outDarts.lean",
+          "sha256": "433d882ac52d15cecbb578132c1aee13474b1643aae5f7a444266056d1ead0dd"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phiInv_opt.lean",
+          "sha256": "e75d78cd0d01f7c70cdab8e66025bb720bd6a45a3df296725ebe8f03699743cc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_presentFwd.lean",
+          "sha256": "014f4ddcda4d1e4d7600aeb00bc88e42465691c2a213543ccb03534aabb2cf9e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
@@ -18467,13 +18687,14 @@
       "full_file_sha256": "3b13eeb28be9f0cb428ce6606bb4d7aed800a88a3b8c562abed4762d8a03e959"
     },
     {
-      "id": "def.thetaX.v1",
+      "id": "def.thetaX.v2",
       "kind": "definition",
+      "supersedes": "def.thetaX.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -18481,7 +18702,7 @@
       },
       "contract": {
         "id": "paper.thetaX",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/thetaX.lean",
       "export": "BipolarBusemann.thetaX",
@@ -18646,7 +18867,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/coalescence_opt.lean",
@@ -18667,6 +18888,78 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftOutHalf.lean",
+          "sha256": "86bc1bee95bd2b85efea258cff447605e0dec73cd5cbd9dae18e3382c951ffcf"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_dartVtx.lean",
+          "sha256": "7ce0112a2f6c92d7de45886be352709eff726305556d32cf42c639f8fe06b61f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isLeftOut.lean",
+          "sha256": "4edf90fd5c6503ae65343e6e8d4b0d87dce8b28ab7eee72d9b089b49dfcc29d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftNb.lean",
+          "sha256": "63a6fc6e697a31cc8b39820db7193d3e3c921c964ca8da3fe769d9f9593163b1"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftOut.lean",
+          "sha256": "7c698effcc271f3d9be4b6b4fb4f1894dc8bd6985be74527a33996eb2bd96286"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outDarts.lean",
+          "sha256": "433d882ac52d15cecbb578132c1aee13474b1643aae5f7a444266056d1ead0dd"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phiInv_opt.lean",
+          "sha256": "e75d78cd0d01f7c70cdab8e66025bb720bd6a45a3df296725ebe8f03699743cc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_presentFwd.lean",
+          "sha256": "014f4ddcda4d1e4d7600aeb00bc88e42465691c2a213543ccb03534aabb2cf9e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
@@ -18843,13 +19136,14 @@
       "full_file_sha256": "f444f8351bf5ebc1bd4e84a2da1f83b453a75f454f6195bd676973978aac3a28"
     },
     {
-      "id": "def.sliceG.v1",
+      "id": "def.sliceG.v2",
       "kind": "definition",
+      "supersedes": "def.sliceG.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -18857,7 +19151,7 @@
       },
       "contract": {
         "id": "paper.sliceG",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/sliceG.lean",
       "export": "BipolarBusemann.sliceG",
@@ -19086,7 +19380,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/coalescence_opt.lean",
@@ -19111,19 +19405,56 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "d20486020d9437ebbea4c92762a41f488ad01dbcce57d39d67f6324716f131e8"
     },
     {
-      "id": "def.qGeodY.v1",
+      "id": "def.qGeodY.v2",
       "kind": "definition",
+      "supersedes": "def.qGeodY.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -19131,7 +19462,7 @@
       },
       "contract": {
         "id": "paper.qGeodY",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qGeodY.lean",
       "export": "BipolarBusemann.qGeodY",
@@ -19296,7 +19627,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/qGeodFrom.lean",
@@ -19309,19 +19640,60 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "61a2c5a5e2f93c9992078b0f6c5031880ee99858c5b3a1d273e1dbfb365ef255"
     },
     {
-      "id": "def.sliceH.v1",
+      "id": "def.sliceH.v2",
       "kind": "definition",
+      "supersedes": "def.sliceH.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -19329,7 +19701,7 @@
       },
       "contract": {
         "id": "paper.sliceH",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/sliceH.lean",
       "export": "BipolarBusemann.sliceH",
@@ -19338,7 +19710,7 @@
         "mode": "NOT_SPLIT",
         "ruling_ref": "ERRATA.md R1–R4, AUTO-1…AUTO-14"
       },
-      "abi_sha256": "b6c0b92a5b2b547da15eddc2eb402b48635af2ec9e7947ac3875279030334d18",
+      "abi_sha256": "ed2cea3de4ad4e2472fbf7d2e2994b83de8338300490ed9a6217a7119b55eb9e",
       "definition_closure": [
         {
           "path": "BipolarBusemann/Frozen/Geodesic/XDPKind.lean",
@@ -19526,7 +19898,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/coalescence_opt.lean",
@@ -19551,19 +19923,56 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
-      "full_file_sha256": "fec1f2207406be432cdc717845f011274f55a8c9959b077387d8ac697d7e5742"
+      "full_file_sha256": "537cdd9d3d01cacab4c6614b0a4fe302dd5ea28390aa41a34e3205d3135917f4"
     },
     {
-      "id": "def.qSideMap.v1",
+      "id": "def.qSideMap.v2",
       "kind": "definition",
+      "supersedes": "def.qSideMap.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -19571,7 +19980,7 @@
       },
       "contract": {
         "id": "paper.qSideMap",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qSideMap.lean",
       "export": "BipolarBusemann.qSideMap",
@@ -19856,7 +20265,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/qGeod.lean",
@@ -19873,6 +20282,42 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "state": "SEALED",
@@ -20979,7 +21424,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -22431,7 +22876,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -22529,7 +22974,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -22623,7 +23068,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -22761,7 +23206,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -25135,21 +25580,22 @@
       }
     },
     {
-      "id": "thm.prop_1_8_iii.v1",
+      "id": "thm.prop_1_8_iii.v2",
       "kind": "theorem",
+      "supersedes": "thm.prop_1_8_iii.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L452"
+        "range": "paper.txt:L456-457"
       },
       "contract": {
         "id": "paper.prop_1_8_iii",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/prop_1_8_iii.lean",
       "export": "BipolarBusemann.prop_1_8_iii",
@@ -25346,7 +25792,7 @@
         "export": "BipolarBusemann.Internal.prop_1_8_iii"
       },
       "state": "DRAFT_SORRY",
-      "prefix_sha256": "3510aa23857b0d51d1f83fd6985c62129edfeb6c1110cf900a1f5987b8794250",
+      "prefix_sha256": "733fa1e9eceb846a4feb33250e659bed54aef2be45224e55355e44fe9a2719c6",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -25354,21 +25800,22 @@
       }
     },
     {
-      "id": "thm.prop_1_8_iv.v1",
+      "id": "thm.prop_1_8_iv.v2",
       "kind": "theorem",
+      "supersedes": "thm.prop_1_8_iv.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L474"
+        "range": "paper.txt:L480"
       },
       "contract": {
         "id": "paper.prop_1_8_iv",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/prop_1_8_iv.lean",
       "export": "BipolarBusemann.prop_1_8_iv",
@@ -25565,7 +26012,7 @@
         "export": "BipolarBusemann.Internal.prop_1_8_iv"
       },
       "state": "DRAFT_SORRY",
-      "prefix_sha256": "3d0bb1d510a82cc762a41ac306c07d9784fa6a24c3ff6fe4082179081ab9ce7b",
+      "prefix_sha256": "79fbf9764bbb15f2bbd5219660e45af9220e42409f233adcc7f746a0d490011e",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -25573,21 +26020,22 @@
       }
     },
     {
-      "id": "thm.prop_1_8_v.v1",
+      "id": "thm.prop_1_8_v.v2",
       "kind": "theorem",
+      "supersedes": "thm.prop_1_8_v.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L476"
+        "range": "paper.txt:L482"
       },
       "contract": {
         "id": "paper.prop_1_8_v",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/prop_1_8_v.lean",
       "export": "BipolarBusemann.prop_1_8_v",
@@ -25824,7 +26272,7 @@
         "export": "BipolarBusemann.Internal.prop_1_8_v"
       },
       "state": "DRAFT_SORRY",
-      "prefix_sha256": "0af93f24991386acea7f55966740805ef38d87ec70da3e7e94c9c89302511544",
+      "prefix_sha256": "44fbd10c18da45637f9c8913729024ee54478a6567d22ef478ce1a7c5090d328",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -26556,21 +27004,22 @@
       }
     },
     {
-      "id": "thm.prop_2_11_limit.v1",
+      "id": "thm.prop_2_11_limit.v2",
       "kind": "theorem",
+      "supersedes": "thm.prop_2_11_limit.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L927-933"
+        "range": "paper.txt:L925-933"
       },
       "contract": {
         "id": "paper.prop_2_11_limit",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/prop_2_11_limit.lean",
       "export": "BipolarBusemann.prop_2_11_limit",
@@ -26607,7 +27056,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -26919,7 +27368,7 @@
         "export": "BipolarBusemann.Internal.prop_2_11_limit"
       },
       "state": "SEALED",
-      "prefix_sha256": "f4ab28574a8576e5a18f97e00a72ff13952b668b79ccf5fc68aeda58d6d4d6b2",
+      "prefix_sha256": "cd156d731393270f8ca9538bbe59e8f8f2063f4fe8f7d81396629782e863a955",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -26994,7 +27443,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -27317,7 +27766,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -27600,7 +28049,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -27807,7 +28256,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -28130,7 +28579,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -28333,7 +28782,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stage.lean",
-          "sha256": "e217c17b11813ee920e67430a98af57573d650652305a7ca59e3ce034e39b06b"
+          "sha256": "a53ea9583a80b53292aa6b37a7bcfd3d8280d6e4f7c6a850783086fa31ec9849"
         },
         {
           "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
@@ -28461,21 +28910,22 @@
       }
     },
     {
-      "id": "thm.lemma_2_18.v1",
+      "id": "thm.lemma_2_18.v2",
       "kind": "theorem",
+      "supersedes": "thm.lemma_2_18.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L1211-1226"
+        "range": "paper.txt:L1211-1236"
       },
       "contract": {
         "id": "paper.lemma_2_18",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_2_18.lean",
       "export": "BipolarBusemann.lemma_2_18",
@@ -28672,7 +29122,7 @@
         "export": "BipolarBusemann.Internal.lemma_2_18"
       },
       "state": "SEALED",
-      "prefix_sha256": "6e0ce17ae6765c02eaf5667eb786eaf7a78fb67fd5f3963dbc997fd868811e52",
+      "prefix_sha256": "a0067f2913d947da73676c688c2e3aeeaec2dd8099d0ddd786e1fcfd73389537",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -28903,21 +29353,22 @@
       }
     },
     {
-      "id": "thm.lemma_2_19_rightmost.v1",
+      "id": "thm.lemma_2_19_rightmost.v2",
       "kind": "theorem",
+      "supersedes": "thm.lemma_2_19_rightmost.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
-        "range": "paper.txt:L1283-1285"
+        "range": "paper.txt:L1272-1279"
       },
       "contract": {
         "id": "paper.lemma_2_19_rightmost",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_2_19_rightmost.lean",
       "export": "BipolarBusemann.lemma_2_19_rightmost",
@@ -29118,7 +29569,7 @@
         "export": "BipolarBusemann.Internal.lemma_2_19_rightmost"
       },
       "state": "DRAFT_SORRY",
-      "prefix_sha256": "3a2dfa8ff02bb93618edeeb4d71cdc865c294ef0b6d770b8bc842911b1965393",
+      "prefix_sha256": "4412129221062a0920c4dad01ea89b1ae61f40de5728e9ff4ba62ee956332ddd",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
         "frozen_paths": [],
@@ -29428,13 +29879,14 @@
       }
     },
     {
-      "id": "thm.lemma_3_6.v1",
+      "id": "thm.lemma_3_6.v2",
       "kind": "theorem",
+      "supersedes": "thm.lemma_3_6.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -29442,7 +29894,7 @@
       },
       "contract": {
         "id": "paper.lemma_3_6",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_3_6.lean",
       "export": "BipolarBusemann.lemma_3_6",
@@ -29579,7 +30031,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQuadrantLaw.lean",
@@ -29624,6 +30076,78 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/partSum.lean",
           "sha256": "baf11f4d3f11ad32c66916d3141e93867372348b6ab238e91907350790d39144"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftOutHalf.lean",
+          "sha256": "86bc1bee95bd2b85efea258cff447605e0dec73cd5cbd9dae18e3382c951ffcf"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_dartVtx.lean",
+          "sha256": "7ce0112a2f6c92d7de45886be352709eff726305556d32cf42c639f8fe06b61f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isLeftOut.lean",
+          "sha256": "4edf90fd5c6503ae65343e6e8d4b0d87dce8b28ab7eee72d9b089b49dfcc29d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftNb.lean",
+          "sha256": "63a6fc6e697a31cc8b39820db7193d3e3c921c964ca8da3fe769d9f9593163b1"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftOut.lean",
+          "sha256": "7c698effcc271f3d9be4b6b4fb4f1894dc8bd6985be74527a33996eb2bd96286"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outDarts.lean",
+          "sha256": "433d882ac52d15cecbb578132c1aee13474b1643aae5f7a444266056d1ead0dd"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phiInv_opt.lean",
+          "sha256": "e75d78cd0d01f7c70cdab8e66025bb720bd6a45a3df296725ebe8f03699743cc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_presentFwd.lean",
+          "sha256": "014f4ddcda4d1e4d7600aeb00bc88e42465691c2a213543ccb03534aabb2cf9e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "implementation": {
@@ -29639,13 +30163,14 @@
       }
     },
     {
-      "id": "thm.prop_3_7.v1",
+      "id": "thm.prop_3_7.v2",
       "kind": "theorem",
+      "supersedes": "thm.prop_3_7.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -29653,7 +30178,7 @@
       },
       "contract": {
         "id": "paper.prop_3_7",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/prop_3_7.lean",
       "export": "BipolarBusemann.prop_3_7",
@@ -29970,7 +30495,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQuadrantLaw.lean",
@@ -30027,6 +30552,42 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/partSum.lean",
           "sha256": "baf11f4d3f11ad32c66916d3141e93867372348b6ab238e91907350790d39144"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "implementation": {
@@ -30887,13 +31448,14 @@
       }
     },
     {
-      "id": "thm.lemma_4_7.v1",
+      "id": "thm.lemma_4_7.v2",
       "kind": "theorem",
+      "supersedes": "thm.lemma_4_7.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -30901,7 +31463,7 @@
       },
       "contract": {
         "id": "paper.lemma_4_7",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_4_7.lean",
       "export": "BipolarBusemann.lemma_4_7",
@@ -31138,7 +31700,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/coalescence_opt.lean",
@@ -31191,6 +31753,42 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/instMeasurableSpaceStep.lean",
           "sha256": "f62098fce17626598eb755e0ded5293704e7f7a3d63982a857dc01850d8aaeb4"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "implementation": {
@@ -31206,13 +31804,14 @@
       }
     },
     {
-      "id": "thm.lemma_4_12.v1",
+      "id": "thm.lemma_4_12.v2",
       "kind": "theorem",
+      "supersedes": "thm.lemma_4_12.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -31220,7 +31819,7 @@
       },
       "contract": {
         "id": "paper.lemma_4_12",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_4_12.lean",
       "export": "BipolarBusemann.lemma_4_12",
@@ -31465,7 +32064,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
-          "sha256": "9edb6be58e300f0d97b3de59454715ca2c43ec659e2b6d212e66462a38ff7507"
+          "sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/coalescence_opt.lean",
@@ -31489,7 +32088,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/sliceH.lean",
-          "sha256": "fec1f2207406be432cdc717845f011274f55a8c9959b077387d8ac697d7e5742"
+          "sha256": "537cdd9d3d01cacab4c6614b0a4fe302dd5ea28390aa41a34e3205d3135917f4"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/sliceMap.lean",
@@ -31526,6 +32125,42 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/instMeasurableSpaceStep.lean",
           "sha256": "f62098fce17626598eb755e0ded5293704e7f7a3d63982a857dc01850d8aaeb4"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+          "sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+          "sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+          "sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
         }
       ],
       "implementation": {
@@ -31539,6 +32174,510 @@
         "frozen_paths": [],
         "audit_paths": []
       }
+    },
+    {
+      "id": "def.rightPathEdgesHalf.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Ewain Gwynne",
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
+        "range": "paper.txt:L1586-1598"
+      },
+      "contract": {
+        "id": "paper.rightPathEdgesHalf",
+        "version": "1"
+      },
+      "path": "BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean",
+      "export": "BipolarBusemann.rightPathEdgesHalf",
+      "split_policy": {
+        "source_group": "paper.rightPathEdgesHalf",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "ERRATA.md R5, AUTO-23"
+      },
+      "abi_sha256": "65ec599be5a53b37d1675d5915bec22ae70e7b18a53849126fa32496d6ab8bc5",
+      "definition_closure": [
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/edgeEnd.lean",
+          "sha256": "46753c1db9ab7e69325368fb54032993d65cb17b800780e00f34d03846c6ff2e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/evLim.lean",
+          "sha256": "8719fe8c990a422361f2353988579d7eed2a2f18b5ec3fef838da8ea3709728c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftOutHalf.lean",
+          "sha256": "86bc1bee95bd2b85efea258cff447605e0dec73cd5cbd9dae18e3382c951ffcf"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightOutHalf.lean",
+          "sha256": "e942bb8b146b782e2bc8d9a3b6e71d6d9cb18ba8d579e872f774628a4629c269"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/rightPathHalf.lean",
+          "sha256": "8279797ee4fa0e856136b6bf9dfd0b4e942d24a17e6a8b0b9bb71b68009362d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
+          "sha256": "9e7234276e253cf03a06a54d9c1462a4450cc3d241e0200071a4eea810034d67"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/ERec.lean",
+          "sha256": "8fc6e022085503ba1c6228ba19f709a7ae3b3366bbbec82a12af3d90f446f634"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState.lean",
+          "sha256": "dd09c0e9a75b7736253e96391f9ccd3928cf1813422b0a47f7cb51aa3fd5f6a8"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_active.lean",
+          "sha256": "c7dc91e17ad57080d64f19cefa1f7dc6325a514ca3cfeefdf8742f3953f84d41"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_cycles.lean",
+          "sha256": "fa21fbbd186d48d980a7aac296272d0e2ea520e6e03d0f9fc8fde9d1df1e57ee"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_dartVtx.lean",
+          "sha256": "7ce0112a2f6c92d7de45886be352709eff726305556d32cf42c639f8fe06b61f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_edge.lean",
+          "sha256": "6124d2ff59b7ee6365a8cf6e80ca7769b5291a6272bf6810d37baa9ce5dbd268"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_faceCycle.lean",
+          "sha256": "78ceb6d8dcfda00990a813c8893a5b91773d42a88d131e4203bf0c447c98fb66"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_init.lean",
+          "sha256": "a28b1b2f6a162f2c09e949993419b83f8feecb80ea829e7ed123e99ee4056157"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isLeftOut.lean",
+          "sha256": "4edf90fd5c6503ae65343e6e8d4b0d87dce8b28ab7eee72d9b089b49dfcc29d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isRightOut.lean",
+          "sha256": "28d542ba14d45921e3dbe0c4c2fa4dce9b6649b04f30576ac30647d2c9a7d557"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftNb.lean",
+          "sha256": "63a6fc6e697a31cc8b39820db7193d3e3c921c964ca8da3fe769d9f9593163b1"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftOut.lean",
+          "sha256": "7c698effcc271f3d9be4b6b4fb4f1894dc8bd6985be74527a33996eb2bd96286"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outDarts.lean",
+          "sha256": "433d882ac52d15cecbb578132c1aee13474b1643aae5f7a444266056d1ead0dd"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outerCycle.lean",
+          "sha256": "e84512e5c43457f45766cb11f2c4d1e5a3b7d5176e9535159958ce8ba794c0dc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phiInv_opt.lean",
+          "sha256": "e75d78cd0d01f7c70cdab8e66025bb720bd6a45a3df296725ebe8f03699743cc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phi_opt.lean",
+          "sha256": "26a85942edec2de8cef63d35b30fd5335e7b8a59c7d01262a31f8879ffba5b3f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_presentFwd.lean",
+          "sha256": "014f4ddcda4d1e4d7600aeb00bc88e42465691c2a213543ccb03534aabb2cf9e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightNb.lean",
+          "sha256": "60910e15e9d9fdf51fdf14a2e5220c6bc5e4adc2fc54df8898323a28e689d96c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
+          "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_step.lean",
+          "sha256": "e753dc1f52b0fad8dc0272873c9f938061c85e8bc517b9833fc930e88626c996"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepEast.lean",
+          "sha256": "e861c15ecda6fc1d92a6c60ff01533c27556b73754e309bd8088edbce1a8686a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepFace.lean",
+          "sha256": "e45a74b1f25f3c66c415a974720d6dfe43af10de33bc9dbaa48e73afa9b9dc7a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step.lean",
+          "sha256": "f79c9126cc6d484ca4977136866b5362f83052b2a0ebfa47a0cae6442bc62fa2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
+          "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "2ad1f647f57e9a4fc64f27681abc4085655880caad0da924a64a0fb4ff4b8449"
+    },
+    {
+      "id": "def.leftPathEdgesHalf.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Ewain Gwynne",
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
+        "range": "paper.txt:L1586-1598"
+      },
+      "contract": {
+        "id": "paper.leftPathEdgesHalf",
+        "version": "1"
+      },
+      "path": "BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean",
+      "export": "BipolarBusemann.leftPathEdgesHalf",
+      "split_policy": {
+        "source_group": "paper.leftPathEdgesHalf",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "ERRATA.md R5, AUTO-23"
+      },
+      "abi_sha256": "1c7520bd2ec82027ffc03da23ba3c0f7f8d05eaae232969a8f834c8357a1e01a",
+      "definition_closure": [
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/edgeEnd.lean",
+          "sha256": "46753c1db9ab7e69325368fb54032993d65cb17b800780e00f34d03846c6ff2e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/evLim.lean",
+          "sha256": "8719fe8c990a422361f2353988579d7eed2a2f18b5ec3fef838da8ea3709728c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftOutHalf.lean",
+          "sha256": "86bc1bee95bd2b85efea258cff447605e0dec73cd5cbd9dae18e3382c951ffcf"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/leftPathHalf.lean",
+          "sha256": "cdb9e7a9a40e18065103d2521722c134faf29ddec2e9d00c187295b04fc19b74"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
+          "sha256": "9e7234276e253cf03a06a54d9c1462a4450cc3d241e0200071a4eea810034d67"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/ERec.lean",
+          "sha256": "8fc6e022085503ba1c6228ba19f709a7ae3b3366bbbec82a12af3d90f446f634"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState.lean",
+          "sha256": "dd09c0e9a75b7736253e96391f9ccd3928cf1813422b0a47f7cb51aa3fd5f6a8"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_active.lean",
+          "sha256": "c7dc91e17ad57080d64f19cefa1f7dc6325a514ca3cfeefdf8742f3953f84d41"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_cycles.lean",
+          "sha256": "fa21fbbd186d48d980a7aac296272d0e2ea520e6e03d0f9fc8fde9d1df1e57ee"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_dartVtx.lean",
+          "sha256": "7ce0112a2f6c92d7de45886be352709eff726305556d32cf42c639f8fe06b61f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_edge.lean",
+          "sha256": "6124d2ff59b7ee6365a8cf6e80ca7769b5291a6272bf6810d37baa9ce5dbd268"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_faceCycle.lean",
+          "sha256": "78ceb6d8dcfda00990a813c8893a5b91773d42a88d131e4203bf0c447c98fb66"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_init.lean",
+          "sha256": "a28b1b2f6a162f2c09e949993419b83f8feecb80ea829e7ed123e99ee4056157"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_isLeftOut.lean",
+          "sha256": "4edf90fd5c6503ae65343e6e8d4b0d87dce8b28ab7eee72d9b089b49dfcc29d3"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftNb.lean",
+          "sha256": "63a6fc6e697a31cc8b39820db7193d3e3c921c964ca8da3fe769d9f9593163b1"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_leftOut.lean",
+          "sha256": "7c698effcc271f3d9be4b6b4fb4f1894dc8bd6985be74527a33996eb2bd96286"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outDarts.lean",
+          "sha256": "433d882ac52d15cecbb578132c1aee13474b1643aae5f7a444266056d1ead0dd"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outerCycle.lean",
+          "sha256": "e84512e5c43457f45766cb11f2c4d1e5a3b7d5176e9535159958ce8ba794c0dc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phiInv_opt.lean",
+          "sha256": "e75d78cd0d01f7c70cdab8e66025bb720bd6a45a3df296725ebe8f03699743cc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phi_opt.lean",
+          "sha256": "26a85942edec2de8cef63d35b30fd5335e7b8a59c7d01262a31f8879ffba5b3f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_presentFwd.lean",
+          "sha256": "014f4ddcda4d1e4d7600aeb00bc88e42465691c2a213543ccb03534aabb2cf9e"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_step.lean",
+          "sha256": "e753dc1f52b0fad8dc0272873c9f938061c85e8bc517b9833fc930e88626c996"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepEast.lean",
+          "sha256": "e861c15ecda6fc1d92a6c60ff01533c27556b73754e309bd8088edbce1a8686a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepFace.lean",
+          "sha256": "e45a74b1f25f3c66c415a974720d6dfe43af10de33bc9dbaa48e73afa9b9dc7a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step.lean",
+          "sha256": "f79c9126cc6d484ca4977136866b5362f83052b2a0ebfa47a0cae6442bc62fa2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
+          "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "4d0173560be75ac52dda925f20462a00f4932e7af13edff07b77d49565c4ea1b"
+    },
+    {
+      "id": "def.BetweenFacesHalf.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Ewain Gwynne",
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
+        "range": "paper.txt:L1586-1598"
+      },
+      "contract": {
+        "id": "paper.BetweenFacesHalf",
+        "version": "1"
+      },
+      "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+      "export": "BipolarBusemann.BetweenFacesHalf",
+      "split_policy": {
+        "source_group": "paper.BetweenFacesHalf",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "ERRATA.md R5, AUTO-23"
+      },
+      "abi_sha256": "9574df3f315ca57b60a71e7bdb1d3f02524c899e4d5cc95a96487c322445b2e0",
+      "definition_closure": [
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/FaceAdjHalf.lean",
+          "sha256": "b5142b0c4289db05a34ccacce4dfb381b30ad0674aa675e9d5811b1fd888e4ff"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/evLim.lean",
+          "sha256": "8719fe8c990a422361f2353988579d7eed2a2f18b5ec3fef838da8ea3709728c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/faceIdOfDart.lean",
+          "sha256": "fd7bdd811366012562dff296dfe4e3bd787a2b3ce5d81f4b7e171ec938159c17"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/faceSideHalf.lean",
+          "sha256": "4deefa613abb8b102e1b85eb339c3abf0def27a1bbe767d404780268949d0af9"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
+          "sha256": "9e7234276e253cf03a06a54d9c1462a4450cc3d241e0200071a4eea810034d67"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/ERec.lean",
+          "sha256": "8fc6e022085503ba1c6228ba19f709a7ae3b3366bbbec82a12af3d90f446f634"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState.lean",
+          "sha256": "dd09c0e9a75b7736253e96391f9ccd3928cf1813422b0a47f7cb51aa3fd5f6a8"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_active.lean",
+          "sha256": "c7dc91e17ad57080d64f19cefa1f7dc6325a514ca3cfeefdf8742f3953f84d41"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_cycles.lean",
+          "sha256": "fa21fbbd186d48d980a7aac296272d0e2ea520e6e03d0f9fc8fde9d1df1e57ee"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_edge.lean",
+          "sha256": "6124d2ff59b7ee6365a8cf6e80ca7769b5291a6272bf6810d37baa9ce5dbd268"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_faceCycle.lean",
+          "sha256": "78ceb6d8dcfda00990a813c8893a5b91773d42a88d131e4203bf0c447c98fb66"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_init.lean",
+          "sha256": "a28b1b2f6a162f2c09e949993419b83f8feecb80ea829e7ed123e99ee4056157"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outerCycle.lean",
+          "sha256": "e84512e5c43457f45766cb11f2c4d1e5a3b7d5176e9535159958ce8ba794c0dc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phi_opt.lean",
+          "sha256": "26a85942edec2de8cef63d35b30fd5335e7b8a59c7d01262a31f8879ffba5b3f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_step.lean",
+          "sha256": "e753dc1f52b0fad8dc0272873c9f938061c85e8bc517b9833fc930e88626c996"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepEast.lean",
+          "sha256": "e861c15ecda6fc1d92a6c60ff01533c27556b73754e309bd8088edbce1a8686a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepFace.lean",
+          "sha256": "e45a74b1f25f3c66c415a974720d6dfe43af10de33bc9dbaa48e73afa9b9dc7a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step.lean",
+          "sha256": "f79c9126cc6d484ca4977136866b5362f83052b2a0ebfa47a0cae6442bc62fa2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
+          "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+    },
+    {
+      "id": "def.BetweenEdgesHalf.v1",
+      "kind": "definition",
+      "author_approval": {
+        "approved_by": "Ewain Gwynne",
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+        "approval_version": "1"
+      },
+      "source": {
+        "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
+        "range": "paper.txt:L1586-1598"
+      },
+      "contract": {
+        "id": "paper.BetweenEdgesHalf",
+        "version": "1"
+      },
+      "path": "BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean",
+      "export": "BipolarBusemann.BetweenEdgesHalf",
+      "split_policy": {
+        "source_group": "paper.BetweenEdgesHalf",
+        "mode": "NOT_SPLIT",
+        "ruling_ref": "ERRATA.md R5, AUTO-23"
+      },
+      "abi_sha256": "31e52cd6eab62232061e9495867b6c81a200572b2635650bdf63dcb6eb4eb2cc",
+      "definition_closure": [
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean",
+          "sha256": "12ebc2445f606555df531a7e2a0866917fd913a49331aede294812dd916899c6"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/FaceAdjHalf.lean",
+          "sha256": "b5142b0c4289db05a34ccacce4dfb381b30ad0674aa675e9d5811b1fd888e4ff"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/evLim.lean",
+          "sha256": "8719fe8c990a422361f2353988579d7eed2a2f18b5ec3fef838da8ea3709728c"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/faceIdOfDart.lean",
+          "sha256": "fd7bdd811366012562dff296dfe4e3bd787a2b3ce5d81f4b7e171ec938159c17"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/faceSideHalf.lean",
+          "sha256": "4deefa613abb8b102e1b85eb339c3abf0def27a1bbe767d404780268949d0af9"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/stageN.lean",
+          "sha256": "9e7234276e253cf03a06a54d9c1462a4450cc3d241e0200071a4eea810034d67"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/ERec.lean",
+          "sha256": "8fc6e022085503ba1c6228ba19f709a7ae3b3366bbbec82a12af3d90f446f634"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState.lean",
+          "sha256": "dd09c0e9a75b7736253e96391f9ccd3928cf1813422b0a47f7cb51aa3fd5f6a8"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_active.lean",
+          "sha256": "c7dc91e17ad57080d64f19cefa1f7dc6325a514ca3cfeefdf8742f3953f84d41"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_cycles.lean",
+          "sha256": "fa21fbbd186d48d980a7aac296272d0e2ea520e6e03d0f9fc8fde9d1df1e57ee"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_edge.lean",
+          "sha256": "6124d2ff59b7ee6365a8cf6e80ca7769b5291a6272bf6810d37baa9ce5dbd268"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_faceCycle.lean",
+          "sha256": "78ceb6d8dcfda00990a813c8893a5b91773d42a88d131e4203bf0c447c98fb66"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_init.lean",
+          "sha256": "a28b1b2f6a162f2c09e949993419b83f8feecb80ea829e7ed123e99ee4056157"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_outerCycle.lean",
+          "sha256": "e84512e5c43457f45766cb11f2c4d1e5a3b7d5176e9535159958ce8ba794c0dc"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_phi_opt.lean",
+          "sha256": "26a85942edec2de8cef63d35b30fd5335e7b8a59c7d01262a31f8879ffba5b3f"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_step.lean",
+          "sha256": "e753dc1f52b0fad8dc0272873c9f938061c85e8bc517b9833fc930e88626c996"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepEast.lean",
+          "sha256": "e861c15ecda6fc1d92a6c60ff01533c27556b73754e309bd8088edbce1a8686a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/KMSW/KState_stepFace.lean",
+          "sha256": "e45a74b1f25f3c66c415a974720d6dfe43af10de33bc9dbaa48e73afa9b9dc7a"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step.lean",
+          "sha256": "f79c9126cc6d484ca4977136866b5362f83052b2a0ebfa47a0cae6442bc62fa2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
+          "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        }
+      ],
+      "state": "SEALED",
+      "full_file_sha256": "9cc89d75f0fa8a4dfff79ba90e8e200639158b2435fc17e5fa5cb7a10b984554"
     }
   ]
 }

@@ -33,7 +33,7 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 
 namespace BipolarBusemann
 
-/-- Proposition 1.8(iv) (`paper.txt:L474`; AUTO-5): the support of the law of `Y(1)` is not a singleton. -/
+/-- Proposition 1.8(iv) (`paper.txt:L480`; AUTO-5): the support of the law of `Y(1)` is not a singleton. -/
 theorem prop_1_8_iv (W : Weights) (xdp : XDPKind) (Y : (ℤ → Step) → ℕ → ℤ) (hY : Measurable Y)
     (hB : ∀ᵐ ξ ∂W.lawZ, BusemannAlong xdp (Set.Ici 0) (Set.mem_Ici.2 le_rfl) (shiftSeq ξ 0)
       (fun k => yVtx (shiftSeq ξ 0) k.toNat) (fun k => Y ξ k.1.toNat)) :

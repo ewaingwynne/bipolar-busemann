@@ -33,7 +33,7 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 
 namespace BipolarBusemann
 
-/-- Proposition 1.8(iii) (`paper.txt:L452`; AUTO-5): almost surely, for all `k ≥ 1`: in the LDP case
+/-- Proposition 1.8(iii) (`paper.txt:L456-457`; AUTO-5): almost surely, for all `k ≥ 1`: in the LDP case
 `Y(k) - Y(k-1) ≤ -1`, in the SDP case `Y(k) - Y(k-1) ≥ -1`. -/
 theorem prop_1_8_iii (W : Weights) (xdp : XDPKind) (Y : (ℤ → Step) → ℕ → ℤ) (hY : Measurable Y)
     (hB : ∀ᵐ ξ ∂W.lawZ, BusemannAlong xdp (Set.Ici 0) (Set.mem_Ici.2 le_rfl) (shiftSeq ξ 0)

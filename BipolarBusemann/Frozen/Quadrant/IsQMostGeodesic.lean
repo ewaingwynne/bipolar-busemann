@@ -10,7 +10,9 @@ public import DirectedDistances.DirectedPath.LongestDistance
 public import DirectedDistances.Probability.BSLocalCylinderMeasurable
 public import BipolarBusemann.Frozen.Walk.Step
 public import BipolarBusemann.Frozen.Geodesic.XDPKind
-public import BipolarBusemann.Frozen.Infinite.SideEdgesHalf
+public import BipolarBusemann.Frozen.Infinite.rightPathEdgesHalf
+public import BipolarBusemann.Frozen.Infinite.leftPathEdgesHalf
+public import BipolarBusemann.Frozen.Infinite.BetweenEdgesHalf
 public import BipolarBusemann.Frozen.Quadrant.IsInfGeodesic
 
 /-!
@@ -28,12 +30,14 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 namespace BipolarBusemann
 
 /-- `p` is the leftmost (`left = true`) or rightmost (`left = false`) XDP geodesic in `M_{0,∞}` from `x` to `∞`
-(Definition 3.5, `paper.txt:L1586-1593`): an XDP geodesic such that every other XDP geodesic from `x` to `∞` lies
-weakly to the right (resp. left) of `p`, i.e. all its edges lie in the closed right (resp. left) side of `p`
-(`SideEdgesHalf`; every directed path from `x` is automatically to the left of the rightmost directed path from
-`x`, so that clause of the definition is implied). -/
+(Definition 3.5, `paper.txt:L1586-1598`), literally: an XDP geodesic such that every other XDP geodesic from `x` to `∞`
+lies in the closed region to the right (resp. left) of `p` **and** to the left (resp. right) of the rightmost (resp.
+leftmost) directed path from `x` to `∞` (`BetweenEdgesHalf`; both bounding paths included).  The barrier clause is
+now explicit: it is not implied when `x` is off the external face (it is for starts on the external face), contrary to
+the claim of the earlier version of this docstring. -/
 def IsQMostGeodesic (left : Bool) (X : XDPKind) (ζ : ℕ → Step) (x : ℕ) (p : ℕ → ℕ) : Prop :=
-  IsInfGeodesic X ζ x p ∧ ∀ p', IsInfGeodesic X ζ x p' → ∀ i, p' i ∈ SideEdgesHalf ζ (Set.range p) (!left)
+  IsInfGeodesic X ζ x p ∧ ∀ p', IsInfGeodesic X ζ x p' → ∀ i, p' i ∈
+    BetweenEdgesHalf ζ (Set.range p) (if left then rightPathEdgesHalf ζ x else leftPathEdgesHalf ζ x) (!left)
 
 end BipolarBusemann
 

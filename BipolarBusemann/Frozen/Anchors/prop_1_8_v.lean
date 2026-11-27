@@ -34,7 +34,7 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 
 namespace BipolarBusemann
 
-/-- Proposition 1.8(v) (`paper.txt:L476`; AUTO-5): for every measurable `Y` (almost surely the Busemann function along
+/-- Proposition 1.8(v) (`paper.txt:L482`; AUTO-5): for every measurable `Y` (almost surely the Busemann function along
 `{y_k}_{k ≥ 0}`) and every measurable `X` (almost surely the Busemann function along `{x_k}_{k ∈ ℤ}`), the Busemann
 function `Y` is independent of `X|[0,∞)`. -/
 theorem prop_1_8_v (W : Weights) (xdp : XDPKind) (X : (ℤ → Step) → ℤ → ℤ) (hX : Measurable X)

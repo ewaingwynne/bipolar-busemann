@@ -1,0 +1,31 @@
+{
+ "approved_at": "2026-11-27",
+ "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
+ "supersede": [
+  {"old":"def.IsQMostGeodesic.v1","new":"def.IsQMostGeodesic.v2","source_range":"paper.txt:L1586-1598","closure_changed":true},
+  {"old":"def.sliceH.v1","new":"def.sliceH.v2","closure_changed":true},
+  {"old":"def.qGeodFrom.v1","new":"def.qGeodFrom.v2"},
+  {"old":"def.qGeod.v1","new":"def.qGeod.v2"},
+  {"old":"def.qGeodY.v1","new":"def.qGeodY.v2"},
+  {"old":"def.thetaX.v1","new":"def.thetaX.v2"},
+  {"old":"def.sliceG.v1","new":"def.sliceG.v2"},
+  {"old":"def.qSideMap.v1","new":"def.qSideMap.v2"},
+  {"old":"thm.lemma_3_6.v1","new":"thm.lemma_3_6.v2"},
+  {"old":"thm.lemma_4_7.v1","new":"thm.lemma_4_7.v2"},
+  {"old":"thm.lemma_4_12.v1","new":"thm.lemma_4_12.v2"},
+  {"old":"thm.prop_3_7.v1","new":"thm.prop_3_7.v2"},
+  {"old":"thm.prop_1_8_iii.v1","new":"thm.prop_1_8_iii.v2","source_range":"paper.txt:L456-457"},
+  {"old":"thm.prop_1_8_iv.v1","new":"thm.prop_1_8_iv.v2","source_range":"paper.txt:L480"},
+  {"old":"thm.prop_1_8_v.v1","new":"thm.prop_1_8_v.v2","source_range":"paper.txt:L482"},
+  {"old":"def.stage.v1","new":"def.stage.v2","source_range":"paper.txt:L847-861"},
+  {"old":"thm.lemma_2_18.v1","new":"thm.lemma_2_18.v2","source_range":"paper.txt:L1211-1236"},
+  {"old":"thm.lemma_2_19_rightmost.v1","new":"thm.lemma_2_19_rightmost.v2","source_range":"paper.txt:L1272-1279"},
+  {"old":"thm.prop_2_11_limit.v1","new":"thm.prop_2_11_limit.v2","source_range":"paper.txt:L925-933"}
+ ],
+ "add": [
+  {"id":"def.rightPathEdgesHalf.v1","kind":"definition","export":"BipolarBusemann.rightPathEdgesHalf","path":"BipolarBusemann/Frozen/Infinite/rightPathEdgesHalf.lean","source_range":"paper.txt:L1586-1598","contract_id":"paper.rightPathEdgesHalf","ruling_ref":"ERRATA.md R5, AUTO-23"},
+  {"id":"def.leftPathEdgesHalf.v1","kind":"definition","export":"BipolarBusemann.leftPathEdgesHalf","path":"BipolarBusemann/Frozen/Infinite/leftPathEdgesHalf.lean","source_range":"paper.txt:L1586-1598","contract_id":"paper.leftPathEdgesHalf","ruling_ref":"ERRATA.md R5, AUTO-23"},
+  {"id":"def.BetweenFacesHalf.v1","kind":"definition","export":"BipolarBusemann.BetweenFacesHalf","path":"BipolarBusemann/Frozen/Infinite/BetweenFacesHalf.lean","source_range":"paper.txt:L1586-1598","contract_id":"paper.BetweenFacesHalf","ruling_ref":"ERRATA.md R5, AUTO-23"},
+  {"id":"def.BetweenEdgesHalf.v1","kind":"definition","export":"BipolarBusemann.BetweenEdgesHalf","path":"BipolarBusemann/Frozen/Infinite/BetweenEdgesHalf.lean","source_range":"paper.txt:L1586-1598","contract_id":"paper.BetweenEdgesHalf","ruling_ref":"ERRATA.md R5, AUTO-23"}
+ ]
+}

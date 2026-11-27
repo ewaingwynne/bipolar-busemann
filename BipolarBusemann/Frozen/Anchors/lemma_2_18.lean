@@ -37,7 +37,7 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 
 namespace BipolarBusemann
 
-/-- Lemma 2.18 (`paper.txt:L1211-1226`): for `r ≥ 1`, conditionally on `E(r)` the image `M(r)` of `Z|[0,τ_r - 1]` under the KMSW
+/-- Lemma 2.18 (`paper.txt:L1211-1236`): for `r ≥ 1`, conditionally on `E(r)` the image `M(r)` of `Z|[0,τ_r - 1]` under the KMSW
 procedure lies in `M_r = ∪_ℓ M_{ℓ,r}` and has the law (2.16): the class `c ∈ M_{n,ℓ,r}` has probability
 `c^{s(c)} ∏_{a,b} ω_{a,b}^{f_{a,b}(c)} / C_r` with `s(c) = n`, and `C_r = P[E(r)] ∈ (0, 1)`. -/
 theorem lemma_2_18 (W : Weights) (r : ℕ) (hr : 1 ≤ r) :

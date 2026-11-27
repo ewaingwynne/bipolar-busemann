@@ -36,7 +36,7 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 
 namespace BipolarBusemann
 
-/-- Lemma 2.19, rightmost case (`paper.txt:L1283-1285`: "the same result holds verbatim if `P` is the rightmost XDP geodesic"). (Same a.s. `isSome` conjunct as in the leftmost case, for the rightmost parts.) -/
+/-- Lemma 2.19, rightmost case (`paper.txt:L1272-1279`: "the same result holds verbatim if `P` is the rightmost XDP geodesic"). (Same a.s. `isSome` conjunct as in the leftmost case, for the rightmost parts.) -/
 theorem lemma_2_19_rightmost (W : Weights) (xdp : XDPKind) (ℓ r : ℕ) (hℓ : 1 ≤ ℓ) (hr : 1 ≤ r)
     (hC : 0 < W.massMLR ℓ r) :
     (∀ᵐ ω ∂(W.lawMLR ℓ r), (leftPartOfRightmost? xdp ω.2).isSome ∧ (rightPartOfRightmost? xdp ω.2).isSome ∧ (geodLen? xdp ω.2).isSome) ∧

@@ -11,8 +11,9 @@ public import DirectedDistances.Probability.BSLocalCylinderMeasurable
 public import BipolarBusemann.Frozen.Walk.Step
 public import BipolarBusemann.Frozen.Maps.MapWM
 public import BipolarBusemann.Frozen.Geodesic.XDPKind
-public import BipolarBusemann.Frozen.Infinite.LeftFacesHalf
-public import BipolarBusemann.Frozen.Infinite.RightFacesHalf
+public import BipolarBusemann.Frozen.Infinite.edgeEnd
+public import BipolarBusemann.Frozen.Infinite.BetweenFacesHalf
+public import BipolarBusemann.Frozen.Infinite.leftPathEdgesHalf
 public import BipolarBusemann.Frozen.Quadrant.coalescence_opt
 public import BipolarBusemann.Frozen.Quadrant.sliceMap
 public import BipolarBusemann.Frozen.Quadrant.qGeodY
@@ -31,15 +32,20 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 
 namespace BipolarBusemann
 
-/-- The q-most XDP geodesic slice `H^q_k`, `k ≥ 1` (Definition 4.11, `paper.txt:L2676-2680`): the faces of `M_{0,∞}` lying
-between `P^q_{y_{k-1}}[1, θ_k^-]` and `P^q_{y_k}[1, θ_k]` (on the left of the first and on the right of the second
-geodesic; (4.6): `θ_k^-`, `θ_k` the smallest numbers with `P_{y_{k-1}}(t + θ^-) = P_{y_k}(t + θ)`), with the vertices
-and edges of the two segments; the external face is the face on the right of the first edge of `P^q_{y_{k-1}}`.
-Unrooted class; `none` for `k = 0` (the paper defines `H_k` for `k ≥ 1`). -/
+/-- `sliceH` for `qGeodY`, **with a repaired face set** (`paper.txt:L2676-2680`, Definition 4.11).  The start vertices
+`y_{k-1}, y_k` of `β_0^V` may be off the external face of `M_{0,∞}`, so the earlier face set `LeftFacesHalf ∩ RightFacesHalf`
+(the interior-start defect of F1 again) is replaced by a difference of two barrier regions (fix F1 of review 1): the
+faces left of `P^q_{y_{k-1}}` and strictly right of the leftmost directed path from `y_{k-1}`, with the faces left of
+`P^q_{y_k}` and strictly right of the leftmost directed path from `y_k` removed (`BetweenFacesHalf ... true` for both).
+After the coalescence the two regions have the same tail and cancel.  Start vertices are recovered from
+`edgeEnd ζ (p 0) false`. -/
 def sliceH (left : Bool) (X : XDPKind) (ζ : ℕ → Step) (k : ℕ) : Option MapWM :=
   if 1 ≤ k then
     (qGeodY left X ζ (k - 1)).bind fun p => (qGeodY left X ζ k).bind fun q => (coalescence? p q).bind fun θ =>
-      sliceMap ζ p q θ (LeftFacesHalf ζ (Set.range p) ∩ RightFacesHalf ζ (Set.range q)) (2 * p 0 + 1)
+      sliceMap ζ p q θ
+        ({f | ∃ x, edgeEnd ζ (p 0) false = some x ∧ f ∈ BetweenFacesHalf ζ (Set.range p) (leftPathEdgesHalf ζ x) true} ∩
+         {f | ∃ x, edgeEnd ζ (q 0) false = some x ∧ f ∉ BetweenFacesHalf ζ (Set.range q) (leftPathEdgesHalf ζ x) true})
+        (2 * p 0 + 1)
   else none
 
 end BipolarBusemann

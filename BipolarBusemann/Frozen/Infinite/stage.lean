@@ -28,7 +28,7 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 namespace BipolarBusemann
 
 /-- The stage `m_{a,a+k}` of the KMSW procedure for the two-sided step sequence `ξ` started at time
-`a ∈ ℤ` (Definition 2.9, `paper.txt:L847-856`): the first `k` steps `ξ (a+1), …, ξ (a+k)` applied to the
+`a ∈ ℤ` (Definition 2.9, `paper.txt:L847-861`): the first `k` steps `ξ (a+1), …, ξ (a+k)` applied to the
 initial edge `λ_a`. -/
 def stage (ξ : ℤ → Step) (a : ℤ) (k : ℕ) : KState := stageN (shiftSeq ξ a) k
 

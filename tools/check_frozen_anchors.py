@@ -312,6 +312,11 @@ class Guard:
             expected = common | {"implementation", "prefix_sha256", "suffix_sha256", "draft_allowlist"}
         else:
             expected = common | {"full_file_sha256"}
+        if "supersedes" in anchor:
+            # Versioned successor (R5c): records the id of the replaced predecessor.
+            if not isinstance(anchor["supersedes"], str) or not anchor["supersedes"]:
+                self.fail(f"{label}.supersedes: expected nonempty predecessor id")
+            expected = expected | {"supersedes"}
         if set(anchor) != expected:
             self.fail(f"{label}: schema has missing or unauthorized fields")
         if kind == "definition" and state != "SEALED":

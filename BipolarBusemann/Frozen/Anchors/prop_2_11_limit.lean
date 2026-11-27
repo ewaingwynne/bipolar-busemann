@@ -36,7 +36,7 @@ open DirectedDistances.PlanarMap (CombinatorialMap DirectedMapWithMissing MapVer
 
 namespace BipolarBusemann
 
-/-- Proposition 2.11, second statement (`paper.txt:L927-933`; AUTO-6, AUTO-9): there is one probability measure `μ` on
+/-- Proposition 2.11, second statement (`paper.txt:L925-933`; AUTO-6, AUTO-9): there is one probability measure `μ` on
 `LocalMap`, the law of the walk-built rooted map `(M_{-∞,∞}, λ_0)` (cylinder-characterized by `IsPlaneLaw`), such that for any
 `ℓ, r ≥ 1` and any strictly increasing sequence `{n_k}` of positive integers satisfying the bound of the first statement
 for some `c₁, c₂ > 0`, `α ∈ (0, 1)`, the laws `lawMnRooted (n_k) ℓ r` of the random map `M_{n_k}` rooted at a uniformly
