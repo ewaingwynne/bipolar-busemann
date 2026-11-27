@@ -24,3 +24,8 @@ PROPOSED and included here.
 ## Slice D
 - `thm:1.6#common-sequence` (new SOURCE_GAP node from fix F22 of reviewer D). Def 1.5(1) asks for one sequence `{w_j}`
   reached from every `x_k`, and BG25 (1.2) has no such clause.
+
+## Slice E
+- `prop:4.1#bcomb-ladder-law` (new re-route-only step from fix F19 of reviewer E): the exact ladder-height law used by
+  B-comb. The orchestrator pinned its STATEMENT_SOURCE and PROOF_SOURCE to Lemma F4 of the CORPUS record
+  review/plans/fluctuation-design.md (L65–L66 and L65–L72).

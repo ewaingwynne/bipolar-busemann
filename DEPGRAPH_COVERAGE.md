@@ -4844,537 +4844,537 @@ KIND: heading
 SOURCE: source/paper.txt#sec-4.4@L2541-L2541
 DISPOSITION: EXCLUDED
 REASON: section heading (4.4)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:figure:10
 KIND: heading
 SOURCE: source/paper.txt#fig-10@L2580-L2583
 DISPOSITION: EXCLUDED
 REASON: Figure 10 illustrates Definition 4.11 / the geodesics P_{x_k}, P_{y_k}; its content is in the text (Def 4.11, Lemma 4.10, proof of Prop 1.8(v)) and no proof relies on content only shown there
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:argument:4.9
 KIND: claim
 SOURCE: source/paper.txt#arg-4.9@L2597-L2622
 DISPOSITION: NODE arg:4.9, arg:4.9#paths-from-x-in-hat, arg:4.9#properties-of-hat, arg:4.9#strong-markov-forward, arg:4.9#dual-weights-version, arg:4.9#reflection-identity, arg:4.9#IS-4, arg:4.9#reflect-dictionary, arg:4.9#strong-markov-back, arg:4.9#IS-5, arg:4.9#paths-from-y-in-hat, arg:4.9#q-flip
 REASON: Argument 4.9 as step nodes: the eight transport steps (S4-P6), the reflection identity (S4-P5) and the clean statements IS-4/IS-5; final paragraph = q-flip
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:4.10
 KIND: lemma
 SOURCE: source/paper.txt#lem-4.10@L2626-L2630
 DISPOSITION: NODE lem:4.10, lem:4.10#unique-from-y, lem:4.10#coalescence-from-y
 REASON: statement (k in Z read Z>=0, S4-T2) and the two claims as steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L2634
 KIND: proof-region
 SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2661
 DISPOSITION: NODE prop:1.8.exists_y#proof, prop:1.8.i#proof, prop:1.8.ii#proof, prop:1.8.iii#proof, prop:1.8.iv#proof, prop:1.8.v#geodesics-in-hat, prop:1.8.v#sides-of-P0, prop:1.8.v#X-determined, prop:1.8.v#Y-determined, prop:1.8.v#apply-prop-3.7, prop:1.8.v#proof, prop:1.8.z#hat-tau-minus-1, prop:1.8.z#paths-from-z, prop:1.8.exists_z#proof, prop:1.8.law_z#identify, prop:1.8.law_z#proof
 REASON: proof of Proposition 1.8: assembly nodes for exists_y, i-iv, v, exists_z, law_z with the steps of (v) and of the last statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L2658:BG25
 KIND: citation
 SOURCE: source/paper.txt#proof-prop-1.8-last@L2658-L2660
 DISPOSITION: NODE prop:1.8.z#paths-from-z
 REASON: the adapted [BG25, Lemma 5.2] is used (adaptation (1) of Thm 1.6's proof); consumed as bg25:lem5.2#reachable-hat (slice D)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L2664:BBGW26
 KIND: citation
 SOURCE: source/paper.txt#sec-4.4-bbgw@L2664-L2665
 DISPOSITION: EXCLUDED
 REASON: announcement of a future use in [BBGW26]; attribution only, feeds no root
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.6
 KIND: display
 SOURCE: source/paper.txt#eq-4.6@L2666-L2675
 DISPOSITION: NODE eq:4.6, eq:4.6#smallest-numbers
 REASON: (4.6) and the existence of the smallest pair (S4-P9(iii) SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:definition:4.11
 KIND: definition
 SOURCE: source/paper.txt#def-4.11@L2676-L2680
 DISPOSITION: NODE def:sliceH
 REASON: frozen definition anchor def:sliceH
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:4.12
 KIND: lemma
 SOURCE: source/paper.txt#lem-4.12@L2686-L2687
 DISPOSITION: NODE lem:4.12
 REASON: frozen root lem:4.12
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L2688
 KIND: proof-region
 SOURCE: source/paper.txt#lem-4.12-proof@L2688-L2692
 DISPOSITION: NODE lem:4.12#slices-defined, lem:4.12#G-iid, lem:4.12#H-iid, lem:4.12#slices-on-sides, lem:4.12#independence-sides
 REASON: three claims of the proof as steps (S4-P6, P8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:heading:L2697
 KIND: heading
 SOURCE: source/paper.txt#sec-4.5@L2697-L2698
 DISPOSITION: EXCLUDED
 REASON: section heading (4.5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L2700:BG25
 KIND: citation
 SOURCE: source/paper.txt#sec-4.5-intro@L2699-L2701
 DISPOSITION: EXCLUDED
 REASON: the proof adapts [BG25, Prop 5.1] and [BG25, Section 5.5]; attribution only (no step of those proofs is cited; Lemma 4.13 is proved in full in the paper and the paper says the BG25 characterisations do not carry over)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:figure:11
 KIND: heading
 SOURCE: source/paper.txt#fig-11@L2705-L2712
 DISPOSITION: EXCLUDED
 REASON: Figure 11 illustrates the four paths and the maps M_0^L, M_0^R; their positions are stated in the text (L2749-2757, L2770-2810) and modelled by prop:4.1#IS-3-equivariance and its consumers
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L2725
 KIND: proof-region
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2725-L2816
 DISPOSITION: NODE prop:4.1#independence-statement, prop:4.1#stationarity-reduction, prop:4.1#halves-independent, prop:4.1#IS-1, prop:4.1#IS-2, prop:4.1#IS-3-equivariance, prop:4.1#reflect-independence, prop:4.1#hatprime-left-boundary, prop:4.1#hatprime-measurable, prop:4.1#hat-right-boundary, prop:4.1#hat-measurable, prop:4.1#IS-3-factorisation, prop:4.1#independence-at-tau1, prop:4.1#independence-from-tau1-to-0, prop:4.1#IS-3prime-shift
 REASON: first statement of Prop 4.1 with IS-1, IS-2, IS-3 (equivariance and factorisation), IS-3' as steps (S4-P4, P10, Q1, Q2)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L2825:GHS26
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-idea@L2825-L2825
 DISPOSITION: EXCLUDED
 REASON: [GHS26, Lemma 2.1]: 'this idea has already appeared'; attribution only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L2825:BG25
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-idea@L2825-L2825
 DISPOSITION: EXCLUDED
 REASON: [BG25, Section 5.5]: 'this idea has already appeared'; attribution only
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:lemma:4.13
 KIND: lemma
 SOURCE: source/paper.txt#lem-4.13@L2844-L2880
 DISPOSITION: NODE lem:4.13, lem:4.13#first-statement, lem:4.13#second-statement, lem:4.13#built-from-Zhat
 REASON: Lemma 4.13: three statements as steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L2836:Ber93
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-idea@L2836-L2837
 DISPOSITION: NODE ext:ber93
 REASON: [Ber93, Theorems 2.3 and 2.4(i)] named as the tool for the law of Z-hat; external leaf of the paper's route
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.7
 KIND: display
 SOURCE: source/paper.txt#lem-4.13@L2845-L2851
 DISPOSITION: NODE eq:4.7
 REASON: definition of the stopping times (4.7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:figure:12
 KIND: heading
 SOURCE: source/paper.txt#fig-12@L2858-L2864
 DISPOSITION: EXCLUDED
 REASON: Figure 12 illustrates the times N_k^R, N_k^L, N_{k+1}^R and the face F_k; the content is in the statement and the proof of Lemma 4.13
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.8
 KIND: display
 SOURCE: source/paper.txt#lem-4.13@L2868-L2872
 DISPOSITION: NODE eq:4.8
 REASON: (4.8)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.9
 KIND: display
 SOURCE: source/paper.txt#lem-4.13@L2873-L2880
 DISPOSITION: NODE eq:4.9
 REASON: (4.9) the concatenated walk
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L2891
 KIND: proof-region
 SOURCE: source/paper.txt#lem-4.13-proof@L2891-L3063
 DISPOSITION: NODE lem:4.13#finite, lem:4.13#induction, lem:4.13#P1-step, lem:4.13#P2-step, lem:4.13#P4-step, lem:4.13#P3-no-crossing, lem:4.13#P3-step, lem:4.13#partition-of-times, lem:4.13#first-statement, lem:4.13#second-statement, lem:4.13#built-from-Zhat
 REASON: proof of Lemma 4.13: finiteness, the four inductive properties (S4-P3), the partition argument and the three conclusions
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.10
 KIND: display
 SOURCE: source/paper.txt#lem-4.13-proof@L2916-L2921
 DISPOSITION: NODE eq:4.10
 REASON: (4.10) in Property 4
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.11
 KIND: display
 SOURCE: source/paper.txt#lem-4.13-proof@L2929-L2936
 DISPOSITION: NODE eq:4.11
 REASON: (4.11)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.12
 KIND: display
 SOURCE: source/paper.txt#lem-4.13-proof@L2937-L2946
 DISPOSITION: NODE eq:4.12
 REASON: (4.12)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:proof:L3064
 KIND: proof-region
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3064-L3143
-DISPOSITION: NODE prop:4.1#law-statement, prop:4.1#law-reduction, prop:4.1#law-pieces-iid, prop:4.1#law-R-coordinate, prop:4.1#law-route-ber93, prop:4.1#law-route-bcomb, prop:4.1#ber93-flip-description, prop:4.1#ber93-thm24, prop:4.1#ber93-thm23, prop:4.1#bcomb-weights, prop:4.1#bcomb-identity
+DISPOSITION: NODE prop:4.1#law-statement, prop:4.1#law-reduction, prop:4.1#law-pieces-iid, prop:4.1#law-R-coordinate, prop:4.1#law-route-ber93, prop:4.1#law-route-bcomb, prop:4.1#ber93-flip-description, prop:4.1#ber93-thm24, prop:4.1#ber93-thm23, prop:4.1#bcomb-weights, prop:4.1#bcomb-ladder-law, prop:4.1#bcomb-identity
 REASON: law statement: reduction, pieces, R-coordinate, and the two routes for the first-coordinate law (paper's [Ber93] route and the adopted B-comb route, AUTO-10)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3080:Ber93
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3079-L3080
 DISPOSITION: NODE ext:ber93, prop:4.1#ber93-flip-description
 REASON: [Ber93, Thm 2.4(i)] setting after reversing signs
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3084:Ber93
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3084-L3085
 DISPOSITION: NODE ext:ber93, prop:4.1#ber93-thm24
 REASON: [Ber93, Thm 2.4(i)] application: law of L-hat = P^up
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3085:Ber93
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3085-L3086
 DISPOSITION: NODE ext:ber93, prop:4.1#ber93-thm24
 REASON: [Ber93, Thm 2.4(i)] (same application)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3086:Ber93
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3086-L3087
 DISPOSITION: NODE ext:ber93, prop:4.1#ber93-thm23
 REASON: [Ber93, Thm 2.3] application: P^up is the h-transform
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.13
 KIND: display
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3087-L3095
 DISPOSITION: NODE eq:4.13
 REASON: definition of h (4.13)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:cite:L3100:Fel71
 KIND: citation
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3099-L3101
 DISPOSITION: NODE ext:fel71-duality
 REASON: duality lemma [Fel71, p. 395, XII.2] used in (4.14)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:eq:4.14
 KIND: display
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3101-L3137
 DISPOSITION: NODE eq:4.14
 REASON: U = h by duality (4.14)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2546:barred-objects
 KIND: definition
 SOURCE: source/paper.txt#sec-4.4-intro@L2546-L2572
 DISPOSITION: NODE def:4.4#barred-objects
 REASON: the reflected objects: Omega*, phi(M_{-inf,inf}) and the barred counterparts (1)-(4) (also recalled at L2720-2724)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2554:fix-q
 KIND: proof-region
 SOURCE: source/paper.txt#sec-4.4-intro@L2554-L2559
 DISPOSITION: EXCLUDED
 REASON: convention: the same q in {L,R} is fixed throughout Section 4.4 and its exact choice does not matter; carried by the q hypothesis of each node and by arg:4.9#q-flip
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2573:beta-V-identities
 KIND: claim
 SOURCE: source/paper.txt#sec-4.4-betaV@L2573-L2592
 DISPOSITION: NODE def:4.4#beta-V-identities, arg:4.9#reflection-identity
 REASON: beta_{-1}^V = beta_{tau_{-1}}, beta_0^V = beta_0, beta_1^V := beta_{tau_1} and the reflection identities phi(x_1) = x-bar_1, phi(beta_1^V) = beta-bar_0^R, phi(beta_0^R) = beta-bar_1^V, phi(M-hat_{tau_1,inf}) = M-hat-bar_{tau-bar_1,inf} (S4-P5)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2619:q-flip
 KIND: claim
 SOURCE: source/paper.txt#arg-4.9@L2619-L2622
 DISPOSITION: NODE arg:4.9#q-flip
 REASON: q <-> q-bar after reflection; all results of Section 4.4 hold for arbitrary q
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2640:prop-1.8-v
 KIND: proof-region
 SOURCE: source/paper.txt#proof-prop-1.8-v@L2640-L2649
 DISPOSITION: NODE prop:1.8.v#proof, prop:1.8.v#geodesics-in-hat, prop:1.8.v#sides-of-P0, prop:1.8.v#X-determined, prop:1.8.v#Y-determined, prop:1.8.v#apply-prop-3.7
 REASON: proof of Property (v)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2650:prop-1.8-last
 KIND: proof-region
 SOURCE: source/paper.txt#proof-prop-1.8-last@L2650-L2661
 DISPOSITION: NODE prop:1.8.z#hat-tau-minus-1, prop:1.8.z#paths-from-z, prop:1.8.exists_z#proof, prop:1.8.law_z#identify, prop:1.8.law_z#proof
 REASON: proof of the last statement (Y_{-1} exists, Y_{-1} =d Y)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2699:section-4.5-intro
 KIND: proof-region
 SOURCE: source/paper.txt#sec-4.5-intro@L2699-L2701
 DISPOSITION: EXCLUDED
 REASON: introductory sentences of 4.5 (what is proved, adaptation of BG25); no mathematical claim beyond the two statements of Prop 4.1
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2720:reflection-recall
 KIND: claim
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2720-L2724
 DISPOSITION: NODE prop:4.1#IS-1, def:4.4#barred-objects
 REASON: recall of the dual weights Omega* and of the reflection symmetry of Lemma 2.14 for the first statement
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2737:interpretation
 KIND: claim
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2737-L2748
 DISPOSITION: NODE prop:4.1#IS-2
 REASON: geometric reading of the independence under the Omega*-map via Lemma 2.13
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2749:apply-reflection
 KIND: claim
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2749-L2757
 DISPOSITION: NODE prop:4.1#IS-3-equivariance, prop:4.1#reflect-independence
 REASON: translation of the independence back to M_{-inf,inf} through the reflection
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2758:measurable-claim
 KIND: claim
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2758-L2769
 DISPOSITION: NODE prop:4.1#IS-3-factorisation
 REASON: claim: M-hat'_{tau_1,inf} measurable w.r.t. M_0^L and (M-hat_{tau_1,inf}, lambda_{tau_1}) w.r.t. M_0^R
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2770:hatprime-boundary
 KIND: proof-region
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2770-L2789
 DISPOSITION: NODE prop:4.1#hatprime-left-boundary, prop:4.1#hatprime-measurable
 REASON: paragraph 'First, the left boundary of M-hat'_{tau_1,inf} ...'
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2790:hat-boundary
 KIND: proof-region
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2790-L2810
 DISPOSITION: NODE prop:4.1#hat-right-boundary, prop:4.1#hat-measurable
 REASON: paragraph 'Meanwhile, note that lambda_{tau_1} = beta_0^R(1) ...'
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2811:independence-conclusion
 KIND: proof-region
 SOURCE: source/paper.txt#prop-4.1-first-proof@L2811-L2816
 DISPOSITION: NODE prop:4.1#independence-at-tau1, prop:4.1#independence-from-tau1-to-0, prop:4.1#IS-3prime-shift
 REASON: conclusion of the first statement via Lemma 4.3 and the strong Markov property (S4-P10)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2817:second-statement-idea
 KIND: proof-region
 SOURCE: source/paper.txt#prop-4.1-law-idea@L2817-L2837
 DISPOSITION: NODE lem:4.13, prop:4.1#law-reduction, prop:4.1#stationarity-reduction
 REASON: strategy paragraph for the law statement: decomposition into left/right KMSW excursions, concatenation Z-hat, comparison with the law of Def 3.1; its claims are proved in Lemma 4.13 and the law proof
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2882:lem413-remarks
 KIND: claim
 SOURCE: source/paper.txt#lem-4.13@L2882-L2889
 DISPOSITION: NODE eq:4.7, lem:4.13
 REASON: remarks: relation to [BG25, Lemmas 5.12, 5.13] and the asymmetry of (4.7) (<= for N^L, = for N^R, downward skip-free R essential)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2894:four-properties
 KIND: claim
 SOURCE: source/paper.txt#lem-4.13-proof@L2894-L2927
 DISPOSITION: NODE lem:4.13#induction
 REASON: the four properties 1-4 proved by induction in k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2929:properties-imply-lemma
 KIND: proof-region
 SOURCE: source/paper.txt#lem-4.13-proof@L2929-L2957
 DISPOSITION: NODE lem:4.13#partition-of-times, lem:4.13#first-statement, lem:4.13#second-statement, lem:4.13#built-from-Zhat
 REASON: how the properties prove the three statements of the lemma
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2958:property-1
 KIND: proof-region
 SOURCE: source/paper.txt#lem-4.13-proof@L2958-L2971
 DISPOSITION: NODE lem:4.13#P1-step
 REASON: Property 1, case k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2972:property-2
 KIND: proof-region
 SOURCE: source/paper.txt#lem-4.13-proof@L2972-L2987
 DISPOSITION: NODE lem:4.13#P2-step
 REASON: Property 2, case k (S4-P3 SOURCE_GAP)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L2988:property-4
 KIND: proof-region
 SOURCE: source/paper.txt#lem-4.13-proof@L2988-L3006
 DISPOSITION: NODE lem:4.13#P4-step
 REASON: Property 4, case k
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3007:property-3
 KIND: proof-region
 SOURCE: source/paper.txt#lem-4.13-proof@L3007-L3063
 DISPOSITION: NODE lem:4.13#P3-no-crossing, lem:4.13#P3-step
 REASON: Property 3, case k, with the no-crossing claim L3025-3052
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3075:Lhat-description
 KIND: claim
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3075-L3080
 DISPOSITION: NODE prop:4.1#law-pieces-iid, prop:4.1#ber93-flip-description, prop:4.1#bcomb-weights
 REASON: description of L-hat as a flipped nu_L walk (S4-P7)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: inv:L3138:law-conclusion
 KIND: proof-region
 SOURCE: source/paper.txt#prop-4.1-law-proof@L3138-L3143
 DISPOSITION: NODE prop:4.1#law-R-coordinate, prop:4.1#law-statement
 REASON: conclusion: first-coordinate law and conditional law of R-hat steps
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
 
 ITEM: cov:prop:4.1#proof
 KIND: proof-region
-SOURCE: source/paper.txt#prop-4.1-proof@L2541-L3143
+SOURCE: source/paper.txt#prop-4.1-proof@L2697-L3143
 DISPOSITION: NODE prop:4.1#proof
 REASON: proof region of Prop 4.1 (both statements)
-COVERAGE_STATUS: PROPOSED
+COVERAGE_STATUS: REVIEWED
 EXTRACTOR: orchestrator/merge
-REVIEWER: -
+REVIEWER: reviewer-E/sonnet
