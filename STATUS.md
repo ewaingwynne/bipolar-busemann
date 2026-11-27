@@ -6,7 +6,7 @@ DRAFT_ANCHORS: 30 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv
   prop_1_8_law_z, prop_2_11_limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
   lemma_2_15_right/left, lemma_2_19_leftmost/rightmost, prop_3_3, lemma_3_6,
   prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 5 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 pending)
+SEALED_THEOREMS: 5 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -205,6 +205,6 @@ SEALED_THIS_TURN: 0
   (`briefs/LLB1-stage-embedding.md`: glue_mono, stage embedding, M1, M2 — Fable candidate if Sonnet fails).
 - 2026-11-27: K8 DONE (1fc7c6d): `Internal/KMSW/{Cor26,Lemma218}*` (10 modules): face census, product formula, cylinder
   decomposition, τ_r decomposition + recurrence of −R. **SEALED** `cor_2_6`, `lemma_2_18` (a88016a; check.sh ALL CHECKS PASSED,
-  EXTERNALS OK 5). Audit AU-K8 running.
+  EXTERNALS OK 5). Audit AU-K8: both STATUS PROVED (EXCESS 0).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
