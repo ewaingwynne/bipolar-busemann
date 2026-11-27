@@ -267,5 +267,8 @@ SEALED_THIS_TURN: 0
   difference) → applied (07a545d; all classes match). R5b-2 (PDF-based) running.
 - 2026-11-27: CG89 DONE (eb6a307): CG8 (seam = leftmost geodesic of the glue) + CG9(a) (cut ∘ glue = id); CG9(b) open → CG9b
   launched (`briefs/CG9b-glue-cut.md`, second Sonnet attempt; Fable fallback).
+- 2026-11-27: R5b-2 (e24e80d, PDF-based): ACCEPT all (with F1). Both reviews accept → R5c re-freeze launched
+  (`briefs/R5c-refreeze.md`: versioned successors .v2 under the same names, new manifest_supersede tool, M-1/M-2 locators,
+  byte audit). Afterwards: graph AMEND (frozen fields of lem:3.6, lem:4.7, lem:4.12, prop:3.7, and the two sealed docstring re-hashes).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
