@@ -227,5 +227,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: Spike E DONE (b5aee41): `review/plans/maps-side-design.md`: Lemmas 2.13/2.15/2.19 in 21 packets (CG0–CG12 cut/glue
   15.4k, IN1–IN8 infinite 9.9k); no frozen statement unprovable; oracle checks pass (maps ≤ 8 edges). AUTO-20 (PlanarFaceCycleSpace),
   AUTO-21 (port DLQG1 cut/glue with attribution). CG01 launched (`briefs/CG01-iso-geodesic.md`).
+- 2026-11-27: LL-B3b DONE (a19b68c): `Internal/LocalLimit/Exhaust*` + `Infrastructure/Walk/Fluct/Oscillation` (7 modules, 1503 lines):
+  `ae_oscZ` (2.10), `vertexExh_of_times` (extra strict past minimum H1, numerically necessary), `ae_vertexExh`, `tendsto_lawZ_GEv`,
+  `ae_ballOfPlane_ne_none`; plane-law existence conditional on ball compatibility (→ LL-B5). LL-B5 launched
+  (`briefs/LLB5-prop211-limit.md`: provider of `prop_2_11_limit`). Next: LL-Q1 (`prop_2_11_limit_properties`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
