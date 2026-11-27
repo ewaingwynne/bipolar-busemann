@@ -186,5 +186,11 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: LL-A2 DONE (d3adadb): `Internal/LocalLimit/Paths*` + `Infrastructure/Walk/FixedPath` (5 modules, 1222 lines):
   constants (A.6), (A.4) `list4_prob` (≥ q₀ⁿ), closed loop `stepPeriod_dvd_d`, phases 1,2,4,5 of (A.5) with z (A.8),
   `phases_gap_prob`, `ball_zpt_subset`. Verified. LL-A3 launched (`briefs/LLA3-middle-phase.md`, M1–M6).
+- 2026-11-27: LL-A3 DONE (0730796): `Internal/LocalLimit/Middle*` + `Infrastructure/Probability/{Truncation,HoeffdingMax,Pigeonhole}`
+  (9 modules, 1821 lines): M1–M6, `middle_phase_exp` (≥ e^{−C''√n}/(40K₁²n)). LL-A4 launched (`briefs/LLA4-assembly-prop211.md`:
+  (A.5) assembly + provider of `prop_2_11_exists`, a walk-only anchor).
+- 2026-11-27: K5c DONE (968fd43): `Internal/KMSW/PeelR*` (23 modules, 3405 lines): pendant + face peeling, `peel_result`,
+  **`surj_Q1`** (every Q1 marked map comes from an admissible run). Full gate passes. K67 launched (`briefs/K67-thm25-assembly.md`:
+  markRep, KIso↔QIso, injectivity, backward existence, provider of `thm_2_5`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
