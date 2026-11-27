@@ -150,5 +150,7 @@ SEALED_THIS_TURN: 0
   `QIso`, `IsQ` (= oracle `q_markings`; UL/LR may share edges, as in the oracle), `kmapQ`, `isQ_kmapQ_runSteps` (I9),
   `isQ_kmapQ_init`, `isFinal_kmapQ_cone`, `fsHyp_of_isQ`, `acycAll` (completed map acyclic). Verified (build, gate, grep).
   K4b launched (`briefs/K4b-glue.md`: QIso transport, glue (1a/1b/2a), kmapQ_step, glue_isQ, isBipolar_of_isFinal).
-- Queued: slice reviews C–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
+- 2026-11-26: M3 slice B REVIEWED (cfc4e0d; 40 fixes; AUTO-17 Lemma A.1 re-route placement; M-2). Slice C review running;
+  records deferred to the global review in `graph/GLOBAL_REVIEW_NOTES.md`.
+- Queued: slice reviews D–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
