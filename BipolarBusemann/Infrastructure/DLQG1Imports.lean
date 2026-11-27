@@ -9,6 +9,7 @@ public import DirectedDistances.DirectedPath.Acyclic
 public import DirectedDistances.PlanarMap.CombinatorialMap
 public import DirectedDistances.PlanarMap.CombinatorialMapEulerBound
 public import DirectedDistances.PlanarMap.BipolarBoundaryData
+public import DirectedDistances.PlanarMap.PlanarFaceCycleSpace
 public import DirectedDistances.PlanarMap.MirrorMap
 public import DirectedDistances.PlanarMap.GeneralEndpointGeodesic
 public import DirectedDistances.PlanarMap.FiniteBipolarBoundary

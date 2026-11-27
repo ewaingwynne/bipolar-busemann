@@ -106,6 +106,16 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   Verifier (`graph/reviews/verifier.review.md`, 11/18 PASS): 8 fixes applied. Among them, the Lemma A.1 middle phase now
   uses an exact-length connector (`lem:A.1#exact-connector`, design Lemma C) in place of `connector-path` + `loop-padding`;
   those two nodes are removed. The direct route of Lemma 3.12 gains `lem:3.9` (lower bound on U).
+- **AUTO-20 (spike E Q-1, 2026-11-27).** `DirectedDistances.PlanarMap.PlanarFaceCycleSpace` is added to the allowed DLQG1
+  imports. Its closure is 2 modules and 1350 lines, within the M0 bound. It supplies planar separation by the face cycle space
+  for the cut-and-glue of Lemma 2.19 (packet CG2).
+- **AUTO-21 (spike E Q-2, 2026-11-27).** DLQG1's `PlanarPathCut*`/`PlanarPathGlue*` modules cannot be imported: their closures
+  are 20–440 modules and they carry the triangulation degree-3 field. Workers may instead port lemmas from them into new
+  files under `BipolarBusemann/Internal/CutGlue/`, generalized to arbitrary face degrees. Each ported file carries the
+  Apache-2.0 attribution header, and the orchestrator logs it in `PROVENANCE.md`. This extends the CLAUDE.md copy rule
+  from small lemmas to ported proof patterns. No frozen statement is affected.
+- **Spike E Q-4/Q-5 (orchestrator).** `lemma_2_15_left` waits for the reflection coupling (LL-T packets). LL-B3b exports the
+  oscillation event and `VertexExh` as one a.s. statement.
 - **AUTO-19 (M3 publication, 2026-11-26).** The global review is recorded as a panel of three fresh agents:
   - `reviewer-global/sonnet`, the root-closure review;
   - `reviewer-verifier/sonnet`, which checked the global fixes;
