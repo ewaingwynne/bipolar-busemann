@@ -2,11 +2,11 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 28 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
-  prop_1_8_law_z, prop_2_11_limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
+DRAFT_ANCHORS: 27 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+  prop_1_8_law_z, lemma_2_13_boundaries/submap, lemma_2_14,
   lemma_2_15_right/left, lemma_2_19_leftmost/rightmost, lemma_3_6,
   prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 7 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED)
+SEALED_THEOREMS: 8 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC pending)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -241,5 +241,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: CG23 DONE (a8ac4b4): `Internal/CutGlue/{Separation*,LConn*,SideSets}` (10 modules, 1692 lines): side colouring (face cycle
   space + discrete Stokes), Lset/Rset cover/disjoint, frozen LeftFaces/RightFaces/SideDarts = colouring sets. Design risk 1 resolved by
   Sonnet. PROVENANCE row (structural adaptation). CG45 launched (`briefs/CG45-restriction-pieces.md`).
+- 2026-11-27: LL-Q1 DONE (ea69b14): `Internal/LocalLimit/Props*` (4 modules, 862 lines): `ball_isPlanar` (stub balls of planar maps),
+  `vtx_in_out`, `vtx_no_cycle`. **SEALED** `thm.prop_2_11_limit_properties.v1` (68a5fa9; `CHECK_TRACKED=1 tools/check.sh` ALL CHECKS
+  PASSED, EXTERNALS OK 8). Audit AU-LC running. **Prop 2.11 complete (all three statements sealed).** New gate mode
+  `CHECK_TRACKED=1` builds only tracked modules (workers' untracked files skipped).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
