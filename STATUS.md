@@ -319,5 +319,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: AU-IN2 (lemma_2_13_submap) and AU-IN7 (lemma_2_15_right): both DECLARATION_FIDELITY PASS, EXCESS 0, SEAL/AXIOMS PASS,
   **STATUS PROVED**. Minor: no explicit vertex clause in the submap anchor (determined by the edge clause; R4). All 15 sealed theorems
   audited PROVED. B1 (Lemma 4.3) launched.
+- 2026-11-27: G3 DONE (d90aeae): finite barrier-leftmost/rightmost geodesics, greedy, `RestrictLink` (non-vacuity
+  `restrictLink_refl`, real objects `beadRestrictLink`), bead-chain consistency (16 modules, 3245 lines; oracle 14266/14266).
+  G4 launched (`briefs/G4-lemma36.md`: gluing, sides_localise, provider of `lemma_3_6`). Disk 3.9 GB; worker threshold 2 GB.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
