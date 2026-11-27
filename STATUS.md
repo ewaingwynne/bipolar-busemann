@@ -287,5 +287,9 @@ SEALED_THIS_TURN: 0
   (`BeadStageLink`, `BeadNoEarlierCut`; conditional helpers, not exported). Oracles: bead 541/541, renewal ≤ 2.2e-15.
   G78b launched (`briefs/G78b-bead-links.md`: uniqueness, no-earlier-cut, restriction, cut index, face set → provider).
   Disk note: ~6 GB free on the shared disk (other users); workers stop below 3 GB.
+- 2026-11-27: LL-T23 DONE (86ef1ca): `Internal/Transport/{Shift,Phi,Recover*,Coupling*}` (8 modules, 1430 lines): Φ on `LocalMap`
+  (chains read inside balls; `shiftRoot` not needed), LOC-meas (`measurable_PhiT`), WR (`ae_phi_ballOfPlane`), COUP (`Psi`,
+  `coup_law`, `coup_iso`). Axioms standard. IN12 launched (`briefs/IN12-boundary-stage.md`, Lemma 2.13 stage + consumption
+  conjuncts). Next for the LL chain: LL-T4 (iso-invariance II-1..II-4).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
