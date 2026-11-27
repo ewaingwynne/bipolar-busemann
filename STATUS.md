@@ -206,5 +206,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: K8 DONE (1fc7c6d): `Internal/KMSW/{Cor26,Lemma218}*` (10 modules): face census, product formula, cylinder
   decomposition, τ_r decomposition + recurrence of −R. **SEALED** `cor_2_6`, `lemma_2_18` (a88016a; check.sh ALL CHECKS PASSED,
   EXTERNALS OK 5). Audit AU-K8: both STATUS PROVED (EXCESS 0).
+- 2026-11-27: LL-C12 launched (`briefs/LLC12-mirror.md`: mirror of bipolar maps/classes, weights, cone probabilities,
+  `LocalMap.mirror` homeomorphism — inputs of Lemma 2.14). LL-B1 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
