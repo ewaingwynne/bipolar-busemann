@@ -82,6 +82,13 @@ author may veto retroactively (they are listed in the M1-M2 packet).
 - **AUTO-15 (K2, 2026-11-26).** `DirectedDistances.PlanarMap.BipolarBoundaryData` added to the allowed DLQG1 import set
   (`Infrastructure/DLQG1Imports.lean`): generic boundary data for finite directed maps, closure 4 DLQG1 modules / 1067
   lines (`tools/closure/clos.py`), within the M0 bound of 10 modules; used by `Internal/Maps/FaceShape.lean`.
+- **AUTO-16 (M3 merge, 2026-11-26).** Graph conventions fixed by the single writer: (a) the clauses of Def 2.3
+  (`def:2.3#init`, `#case-1a/1b/2a/2b`) are `KIND: definition` (definition clauses, not proof steps); (b) every SOURCE_GAP
+  step/claim takes as PROOF_SOURCE the prose where the bridge is asserted or invoked (skill Phase 4); (c) the three adopted
+  re-routes of AUTO-10 (`lem:3.9#route-ladder-law`, `lem:3.12#route-direct`, `prop:4.1#law-route-bcomb`) take the target's
+  statement as STATEMENT_SOURCE and the pinned design record `review/plans/fluctuation-design.md` (sha256 dbb70aa6…016a,
+  listed in the graph CORPUS for route PROOF_SOURCEs only) as PROOF_SOURCE; (d) 29 nodes without a coverage item (26
+  [BG25 v2] passages, 4 standard externals, `prop:4.1#proof`) get `cov:<node>` items at their statement/use-site.
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 

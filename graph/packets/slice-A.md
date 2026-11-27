@@ -35,7 +35,7 @@ KIND: definition
 TITLE: Weights Omega with (1.3)-(1.5)
 STATEMENT_SOURCE: source/paper.txt#weights-1.1-1.5@L185-L229
 PROOF_SOURCE: -
-CONTRACT_ID: paper.Weights`
+CONTRACT_ID: paper.Weights
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
@@ -61,7 +61,7 @@ KIND: definition
 TITLE: Step set I of the encoding walk, (1.6) and (2.1)
 STATEMENT_SOURCE: source/paper.txt#step-set-1.6@L233-L234
 PROOF_SOURCE: -
-CONTRACT_ID: paper.Step`
+CONTRACT_ID: paper.Step
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
@@ -87,7 +87,7 @@ KIND: definition
 TITLE: Step distribution nu (1.7)-(1.8)
 STATEMENT_SOURCE: source/paper.txt#nu-1.7-1.8@L248-L251
 PROOF_SOURCE: -
-CONTRACT_ID: paper.Weights.nu`
+CONTRACT_ID: paper.Weights.nu
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229)
 SOURCE_QUANTIFIERS: x,y in Z>=0 or x = y = -1
@@ -172,7 +172,7 @@ KIND: definition
 TITLE: Directed, acyclic, bipolar orientation (Definition 1.1)
 STATEMENT_SOURCE: source/paper.txt#def-1.1@L102-L110
 PROOF_SOURCE: -
-CONTRACT_ID: paper.IsBipolar`
+CONTRACT_ID: paper.IsBipolar
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
@@ -198,7 +198,7 @@ KIND: definition
 TITLE: Longest and shortest directed path lengths LDP, SDP (Definition 1.2)
 STATEMENT_SOURCE: source/paper.txt#def-1.2@L112-L117
 PROOF_SOURCE: -
-CONTRACT_ID: paper.XDPKind.dist`
+CONTRACT_ID: paper.XDPKind.dist
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: m directed planar map; x, y vertices of m
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -251,7 +251,7 @@ KIND: definition
 TITLE: The set M_{n,l,r} of bipolar maps (Definition 1.3)
 STATEMENT_SOURCE: source/paper.txt#def-1.3-set@L183-L185
 PROOF_SOURCE: -
-CONTRACT_ID: paper.Mnlr`
+CONTRACT_ID: paper.Mnlr
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n, l, r in Z>=1
 SOURCE_QUANTIFIERS: none
@@ -279,7 +279,7 @@ KIND: definition
 TITLE: Random Omega-weighted map M_n and its law (1.2)
 STATEMENT_SOURCE: source/paper.txt#def-1.3-law@L183-L203
 PROOF_SOURCE: -
-CONTRACT_ID: paper.Weights.lawMn`
+CONTRACT_ID: paper.Weights.lawMn
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Omega = (omega_{a,b}) weights; n, l, r in Z>=1; M_{n,l,r} non-empty; prod_{a,b} omega_{a,b}^{f_{a,b}(m)} > 0 for at least one m in M_{n,l,r} (footnote 4)
 SOURCE_QUANTIFIERS: n, l, r; then m in M_{n,l,r}
@@ -419,7 +419,7 @@ KIND: definition
 TITLE: Busemann function predicate for U : K -> Z (Definition 1.5(2), (1.11)-(1.12))
 STATEMENT_SOURCE: source/paper.txt#def-1.5@L356-L371
 PROOF_SOURCE: -
-CONTRACT_ID: paper.IsBusemann`
+CONTRACT_ID: paper.IsBusemann
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: M infinite planar map with acyclic orientation; {u_k}_{k in K} vertices with K a sub-interval of Z containing 0; U : K -> Z
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}; for all admissible sequences (w_j) and all k, k' in K, for all sufficiently large j
@@ -446,7 +446,7 @@ KIND: definition
 TITLE: The Busemann function exists (Definition 1.5)
 STATEMENT_SOURCE: source/paper.txt#def-1.5@L356-L371
 PROOF_SOURCE: -
-CONTRACT_ID: paper.BusemannExists`
+CONTRACT_ID: paper.BusemannExists
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: as def:IsBusemann
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -473,7 +473,7 @@ KIND: definition
 TITLE: Busemann function of M_{0,infinity} along a vertex sequence
 STATEMENT_SOURCE: source/paper.txt#def-1.5@L356-L371
 PROOF_SOURCE: -
-CONTRACT_ID: paper.BusemannAlong`
+CONTRACT_ID: paper.BusemannAlong
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: zeta = encoding walk steps of M_{0,infinity}; K sub-interval containing 0; v : Z -> option vertex; U : K -> Z
 SOURCE_QUANTIFIERS: none
@@ -502,7 +502,7 @@ KIND: definition
 TITLE: Boundary vertices x_k, k in Z, of M_{0,infinity}
 STATEMENT_SOURCE: source/paper.txt#xk@L372-L381
 PROOF_SOURCE: -
-CONTRACT_ID: paper.xk`
+CONTRACT_ID: paper.xk
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: (M_{0,infinity}, lambda_0) with boundary beta_0^R union {lambda_0} union beta_0^L
 SOURCE_QUANTIFIERS: none
@@ -529,7 +529,7 @@ NODE: claim:1.3.right-boundary
 KIND: step
 TITLE: Right boundary {lambda_0} union beta_0^R is an infinite directed path in M_{0,infinity}
 STATEMENT_SOURCE: source/paper.txt#right-boundary@L374-L376
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#right-boundary@L374-L376
 CONTRACT_ID: A.claim.1.3.right-boundary
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: as Definition 1.4
@@ -587,7 +587,7 @@ KIND: definition
 TITLE: Vertices y_k, k >= 0, of beta_0^V
 STATEMENT_SOURCE: source/paper.txt#yk@L437-L441
 PROOF_SOURCE: -
-CONTRACT_ID: paper.yVtx`
+CONTRACT_ID: paper.yVtx
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
@@ -615,7 +615,7 @@ KIND: definition
 TITLE: Vertices z_k, k >= 0, of beta_{-1}^V
 STATEMENT_SOURCE: source/paper.txt#zk@L441-L444
 PROOF_SOURCE: -
-CONTRACT_ID: paper.zVtx`
+CONTRACT_ID: paper.zVtx
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
@@ -643,7 +643,7 @@ KIND: theorem
 TITLE: Existence of the Busemann function X along {x_k}
 STATEMENT_SOURCE: source/paper.txt#thm-1.6@L379-L382
 PROOF_SOURCE: source/paper.txt#proof-thm-1.6@L2303-L2323
-CONTRACT_ID: paper.thm_1_6`
+CONTRACT_ID: paper.thm_1_6
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); x_k boundary vertices of M_{0,infinity}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}; almost surely
@@ -674,7 +674,7 @@ KIND: theorem
 TITLE: Independent increments of X
 STATEMENT_SOURCE: source/paper.txt#thm-1.7.i@L399-L415
 PROOF_SOURCE: source/paper.txt#proof-thm-1.7-i-iii@L2509-L2519
-CONTRACT_ID: paper.thm_1_7_i`
+CONTRACT_ID: paper.thm_1_7_i
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); X the Busemann function of Theorem 1.6
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -705,7 +705,7 @@ KIND: theorem
 TITLE: Stationary increments of X
 STATEMENT_SOURCE: source/paper.txt#thm-1.7.ii@L399-L415
 PROOF_SOURCE: source/paper.txt#proof-thm-1.7-i-iii@L2509-L2519
-CONTRACT_ID: paper.thm_1_7_ii`
+CONTRACT_ID: paper.thm_1_7_ii
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); X the Busemann function of Theorem 1.6
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -736,7 +736,7 @@ KIND: theorem
 TITLE: Bounds on the increments of X for k >= 1
 STATEMENT_SOURCE: source/paper.txt#thm-1.7.iii@L399-L415
 PROOF_SOURCE: source/paper.txt#proof-thm-1.7-i-iii@L2509-L2519
-CONTRACT_ID: paper.thm_1_7_iii`
+CONTRACT_ID: paper.thm_1_7_iii
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); X the Busemann function of Theorem 1.6
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -768,7 +768,7 @@ KIND: theorem
 TITLE: Non-trivial support of X(1)
 STATEMENT_SOURCE: source/paper.txt#thm-1.7.iv@L399-L415
 PROOF_SOURCE: source/paper.txt#proof-thm-1.7-iv@L2520-L2535
-CONTRACT_ID: paper.thm_1_7_iv`
+CONTRACT_ID: paper.thm_1_7_iv
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); X the Busemann function of Theorem 1.6
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -799,7 +799,7 @@ KIND: theorem
 TITLE: Existence of the Busemann function Y along {y_k}
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.exists_y@L445-L452
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_exists_y`
+CONTRACT_ID: paper.prop_1_8_exists_y
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); y_k vertices of beta_0^V
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -830,7 +830,7 @@ KIND: theorem
 TITLE: Existence of the Busemann function Y_{-1} along {z_k}
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.exists_z@L484-L486
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_exists_z`
+CONTRACT_ID: paper.prop_1_8_exists_z
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); z_k vertices of beta_{-1}^V
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -861,7 +861,7 @@ KIND: theorem
 TITLE: Independent increments of Y
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.i@L445-L452
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_i`
+CONTRACT_ID: paper.prop_1_8_i
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y the Busemann function of M_{0,infinity} along {y_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -892,7 +892,7 @@ KIND: theorem
 TITLE: Stationary increments of Y
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.ii@L452-L452
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_ii`
+CONTRACT_ID: paper.prop_1_8_ii
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y the Busemann function of M_{0,infinity} along {y_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -923,7 +923,7 @@ KIND: theorem
 TITLE: Bounds on the increments of Y
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.iii@L452-L452
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_iii`
+CONTRACT_ID: paper.prop_1_8_iii
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y the Busemann function of M_{0,infinity} along {y_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -954,7 +954,7 @@ KIND: theorem
 TITLE: Non-trivial support of Y(1)
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.iv@L474-L474
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_iv`
+CONTRACT_ID: paper.prop_1_8_iv
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y the Busemann function of M_{0,infinity} along {y_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -985,7 +985,7 @@ KIND: theorem
 TITLE: Independence of Y and X restricted to [0,infinity)
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.v@L476-L476
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_v`
+CONTRACT_ID: paper.prop_1_8_v
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y and X Busemann functions along {y_k} and {x_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -1018,7 +1018,7 @@ KIND: theorem
 TITLE: Y_{-1} has the law of Y
 STATEMENT_SOURCE: source/paper.txt#prop-1.8.law_z@L484-L486
 PROOF_SOURCE: source/paper.txt#proof-prop-1.8@L2634-L2660
-CONTRACT_ID: paper.prop_1_8_law_z`
+CONTRACT_ID: paper.prop_1_8_law_z
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); Y and Y_{-1} Busemann functions along {y_k}, {z_k}
 SOURCE_QUANTIFIERS: XDP in {LDP, SDP}
@@ -1028,7 +1028,7 @@ FROZEN_FILE: BipolarBusemann/Frozen/Anchors/prop_1_8_law_z.lean
 FROZEN_DECL: BipolarBusemann.prop_1_8_law_z
 FROZEN_ANCHOR_ID: thm.prop_1_8_law_z.v1
 FROZEN_ABI_SHA256: 54ca531748bc67b9f84384ec5da21edadeb7bd392b6d1de2c4d176f714714029
-DEPS: prop:1.8.law_z#proof, asm:weights, def:yVtx, def:BusemannAlong, def:zVtx, def:BusemannAlong, prop:1.8.exists_y, prop:1.8.exists_z
+DEPS: prop:1.8.law_z#proof, asm:weights, def:yVtx, def:BusemannAlong, def:zVtx, prop:1.8.exists_y, prop:1.8.exists_z
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:1.8.law_z#proof | source/paper.txt#prop-1.8-ideas@L488-L507 | proof of Proposition 1.8 (Section 4.4, slice E)
@@ -1036,7 +1036,6 @@ EDGE: asm:weights | source/paper.txt#assumptions@L208-L209 | standing assumption
 EDGE: def:yVtx | source/paper.txt#prop-1.8@L445-L446 | vertices y_k
 EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L445-L447 | Busemann function Y along {y_k}
 EDGE: def:zVtx | source/paper.txt#prop-1.8@L484-L486 | vertices z_k
-EDGE: def:BusemannAlong | source/paper.txt#prop-1.8@L484-L486 | Busemann function Y_{-1} along {z_k}
 EDGE: prop:1.8.exists_y | source/paper.txt#prop-1.8@L484-L486 | Y exists
 EDGE: prop:1.8.exists_z | source/paper.txt#prop-1.8@L484-L486 | Y_{-1} exists
 TOPOLOGY_STATUS: PROPOSED
@@ -1104,7 +1103,7 @@ NODE: def:2.2#boundary-structure
 KIND: step
 TITLE: Boundary structure of KMSW maps
 STATEMENT_SOURCE: source/paper.txt#four-segments@L568-L571
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#four-segments@L568-L571
 CONTRACT_ID: A.def.2.2.boundary-structure
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: m a finite planar map with missing edges produced by the KMSW procedure
@@ -1129,7 +1128,7 @@ LEAN_NOTE: -
 NOTE: SOURCE_GAP: asserted for "all the maps we consider" (L568-571, L578-580, L584-586) without proof; an invariant of the construction (S1 Lean-relevant convention 3).
 
 NODE: def:2.3#init
-KIND: step
+KIND: definition
 TITLE: Initial state of the KMSW procedure
 STATEMENT_SOURCE: source/paper.txt#def-2.3-init@L609-L611
 PROOF_SOURCE: -
@@ -1156,7 +1155,7 @@ LEAN_NOTE: -
 NOTE: -
 
 NODE: def:2.3#case-1a
-KIND: step
+KIND: definition
 TITLE: KMSW step (1)(a): step (1,-1) with non-empty upper-right boundary
 STATEMENT_SOURCE: source/paper.txt#def-2.3-1a@L652-L655
 PROOF_SOURCE: -
@@ -1183,7 +1182,7 @@ LEAN_NOTE: -
 NOTE: S1-P4: the first (next to lambda_{j-1}^+) upper-right edge is forced.
 
 NODE: def:2.3#case-1b
-KIND: step
+KIND: definition
 TITLE: KMSW step (1)(b): step (1,-1) with empty upper-right boundary
 STATEMENT_SOURCE: source/paper.txt#def-2.3-1b@L656-L659
 PROOF_SOURCE: -
@@ -1210,7 +1209,7 @@ LEAN_NOTE: -
 NOTE: S1-Q1: the example "m_11 from m_10" in the text is case (1)(a), not (1)(b); only m_0 to m_1 is (1)(b). Figure/caption issue, no effect on statements.
 
 NODE: def:2.3#case-2a
-KIND: step
+KIND: definition
 TITLE: KMSW step (2)(a): step (-x,y) with at least x upper-left edges
 STATEMENT_SOURCE: source/paper.txt#def-2.3-2a@L661-L669
 PROOF_SOURCE: -
@@ -1237,7 +1236,7 @@ LEAN_NOTE: -
 NOTE: SOURCE_GAP: S1-P4: placement of the y new missing edges (prepended to the upper-right boundary, closest-to-source convention) and their reference orientation are implicit in the text; forced reading adopted (AUTO-2).
 
 NODE: def:2.3#case-2b
-KIND: step
+KIND: definition
 TITLE: KMSW step (2)(b): step (-x,y) with s < x upper-left edges
 STATEMENT_SOURCE: source/paper.txt#def-2.3-2b@L670-L675
 PROOF_SOURCE: -
@@ -1268,7 +1267,7 @@ KIND: definition
 TITLE: One step of the KMSW procedure (Definition 2.3)
 STATEMENT_SOURCE: source/paper.txt#def-KState.step@L604-L679
 PROOF_SOURCE: -
-CONTRACT_ID: paper.KState.step`
+CONTRACT_ID: paper.KState.step
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: (m_{j-1}, lambda_{j-1}) a finite directed planar map with missing edges and active edge on the upper-left boundary; Z(j) - Z(j-1) in I
 SOURCE_QUANTIFIERS: none
@@ -1301,7 +1300,7 @@ KIND: definition
 TITLE: The KMSW procedure applied to a step sequence (Definition 2.3, m = m_n)
 STATEMENT_SOURCE: source/paper.txt#def-runSteps@L697-L698
 PROOF_SOURCE: -
-CONTRACT_ID: paper.runSteps`
+CONTRACT_ID: paper.runSteps
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n in Z>=0; Z : Z cap [0,n] -> Z^2 with increments in I
 SOURCE_QUANTIFIERS: none
@@ -1329,7 +1328,7 @@ KIND: definition
 TITLE: KMSW state represents a map class
 STATEMENT_SOURCE: source/paper.txt#def-KReps@L702-L708
 PROOF_SOURCE: -
-CONTRACT_ID: paper.KReps`
+CONTRACT_ID: paper.KReps
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n, l, r in Z>=1
 SOURCE_QUANTIFIERS: none
@@ -1357,7 +1356,7 @@ KIND: definition
 TITLE: Cone walks of Theorem 2.5
 STATEMENT_SOURCE: source/paper.txt#def-ConeWalk@L702-L706
 PROOF_SOURCE: -
-CONTRACT_ID: paper.ConeWalk`
+CONTRACT_ID: paper.ConeWalk
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n, l, r in Z>=1
 SOURCE_QUANTIFIERS: none
@@ -1384,7 +1383,7 @@ KIND: definition
 TITLE: The cone event E(n,l,r), (2.3)
 STATEMENT_SOURCE: source/paper.txt#def-coneEvent@L713-L715
 PROOF_SOURCE: -
-CONTRACT_ID: paper.coneEvent`
+CONTRACT_ID: paper.coneEvent
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n, l, r in Z>=1
 SOURCE_QUANTIFIERS: none
@@ -1411,7 +1410,7 @@ KIND: definition
 TITLE: Law of the bi-infinite i.i.d. walk Z
 STATEMENT_SOURCE: source/paper.txt#def-Weights.lawZ@L697-L698
 PROOF_SOURCE: -
-CONTRACT_ID: paper.Weights.lawZ`
+CONTRACT_ID: paper.Weights.lawZ
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229)
 SOURCE_QUANTIFIERS: none
@@ -1438,7 +1437,7 @@ KIND: definition
 TITLE: Law of the one-sided i.i.d. walk
 STATEMENT_SOURCE: source/paper.txt#def-Weights.lawN@L711-L712
 PROOF_SOURCE: -
-CONTRACT_ID: paper.Weights.lawN`
+CONTRACT_ID: paper.Weights.lawN
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229)
 SOURCE_QUANTIFIERS: none
@@ -1857,7 +1856,7 @@ KIND: theorem
 TITLE: KMSW bijection
 STATEMENT_SOURCE: source/paper.txt#thm-2.5@L702-L708
 PROOF_SOURCE: source/secondary/kmsw19-arxiv-1511.04068v2/kmsw19-v2.txt#sec2.2@L282-L380
-CONTRACT_ID: paper.thm_2_5`
+CONTRACT_ID: paper.thm_2_5
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: n, l, r in Z>=1
 SOURCE_QUANTIFIERS: n, l, r in Z>=1; then walks
@@ -2060,7 +2059,7 @@ KIND: corollary
 TITLE: KMSW encoding of the Omega-weighted map of fixed size
 STATEMENT_SOURCE: source/paper.txt#cor-2.6@L719-L735
 PROOF_SOURCE: source/paper.txt#cor-2.6-proof@L738-L781
-CONTRACT_ID: paper.cor_2_6`
+CONTRACT_ID: paper.cor_2_6
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); n, l, r in Z>=1; nu the step law (1.8); P[E(n,l,r)] > 0
 SOURCE_QUANTIFIERS: n, l, r in Z>=1; then Omega

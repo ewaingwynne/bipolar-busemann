@@ -1308,13 +1308,13 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:Weights.lawZ, prop:4.1#IS-3prime-shift, def:hatMap, def:hatMap'
+DEPS: def:Weights.lawZ, prop:4.1#IS-3prime-shift, def:hatMap, def:hatMap_prime
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Weights.lawZ | source/paper.txt#prop-4.1-first-proof@L2725-L2727 | stationarity of the i.i.d. walk Z
 EDGE: prop:4.1#IS-3prime-shift | source/paper.txt#prop-4.1-first-proof@L2725-L2727 | M-hat_{n,inf}, M-hat'_{n,inf} are functionals of the shifted walk only
 EDGE: def:hatMap | source/paper.txt#prop-4.1-first-proof@L2725-L2727 | M-hat_{n,inf}
-EDGE: def:hatMap' | source/paper.txt#prop-4.1-first-proof@L2725-L2727 | M-hat'_{n,inf}
+EDGE: def:hatMap_prime | source/paper.txt#prop-4.1-first-proof@L2725-L2727 | M-hat'_{n,inf}
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
@@ -1338,11 +1338,11 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:hatMap, def:hatMap', def:4.1#beta-in-Mn, lem:4.3#stopping-time, lem:4.3, def:Weights.lawZ
+DEPS: def:hatMap, def:hatMap_prime, def:4.1#beta-in-Mn, lem:4.3#stopping-time, lem:4.3, def:Weights.lawZ
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:hatMap | source/paper.txt#prop-4.1-first-proof@L2814-L2816 | M-hat_{n,inf}
-EDGE: def:hatMap' | source/paper.txt#prop-4.1-first-proof@L2814-L2816 | M-hat'_{n,inf}
+EDGE: def:hatMap_prime | source/paper.txt#prop-4.1-first-proof@L2814-L2816 | M-hat'_{n,inf}
 EDGE: def:4.1#beta-in-Mn | source/paper.txt#prop-4.1-first-proof@L2814-L2816 | beta_n is the leftmost path in M_{n,inf} itself (paragraph below (4.1))
 EDGE: lem:4.3#stopping-time | source/paper.txt#prop-4.1-first-proof@L2814-L2816 | tau_1 stopping time of Z on [0,inf)
 EDGE: lem:4.3 | source/paper.txt#prop-4.1-first-proof@L2814-L2816 | tau_1 = inf{n : R(n) = -1} a.s. finite
@@ -1522,14 +1522,14 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:4.1#simple-boundary, lem:2.13#no-crossing, prop:4.1#IS-3-equivariance, def:betaV, def:hatMap'
+DEPS: def:4.1#simple-boundary, lem:2.13#no-crossing, prop:4.1#IS-3-equivariance, def:betaV, def:hatMap_prime
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:4.1#simple-boundary | source/paper.txt#prop-4.1-first-proof@L2772-L2774 | 'by a similar argument as the one below (4.1)': beta^L_n u beta_n simple, beta^L_n does not touch beta_n in the interior
 EDGE: lem:2.13#no-crossing | source/paper.txt#prop-4.1-first-proof@L2772-L2776 | non-crossing of boundary paths
 EDGE: prop:4.1#IS-3-equivariance | source/paper.txt#prop-4.1-first-proof@L2770-L2778 | positions of phi(beta-bar_0^L), lambda_0, phi(beta-bar_0^R)
 EDGE: def:betaV | source/paper.txt#prop-4.1-first-proof@L2770-L2772 | beta_{tau_1}
-EDGE: def:hatMap' | source/paper.txt#prop-4.1-first-proof@L2770-L2772 | M-hat'_{tau_1,inf}
+EDGE: def:hatMap_prime | source/paper.txt#prop-4.1-first-proof@L2770-L2772 | M-hat'_{tau_1,inf}
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
@@ -1553,11 +1553,11 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:4.1#hatprime-left-boundary, def:hatMap', def:4.1#flags-and-boundaries
+DEPS: prop:4.1#hatprime-left-boundary, def:hatMap_prime, def:4.1#flags-and-boundaries
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:4.1#hatprime-left-boundary | source/paper.txt#prop-4.1-first-proof@L2770-L2778 | beta^L_{tau_1} and beta_{tau_1} measurable with respect to M_0^L
-EDGE: def:hatMap' | source/paper.txt#prop-4.1-first-proof@L2778-L2789 | M-hat'_{tau_1,inf}
+EDGE: def:hatMap_prime | source/paper.txt#prop-4.1-first-proof@L2778-L2789 | M-hat'_{tau_1,inf}
 EDGE: def:4.1#flags-and-boundaries | source/paper.txt#prop-4.1-first-proof@L2778-L2789 | flags (AUTO-13) and boundaries of M-hat'
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-E/sonnet
@@ -2117,11 +2117,11 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.13#induction, def:hatMap', eq:4.7
+DEPS: lem:4.13#induction, def:hatMap_prime, eq:4.7
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.13#induction | source/paper.txt#lem-4.13-proof@L2937-L2944 | Property 3
-EDGE: def:hatMap' | source/paper.txt#lem-4.13-proof@L2937-L2944 | 'and the definition of M-hat'_{0,inf}': the submap weakly left of beta_0^L u beta_0
+EDGE: def:hatMap_prime | source/paper.txt#lem-4.13-proof@L2937-L2944 | 'and the definition of M-hat'_{0,inf}': the submap weakly left of beta_0^L u beta_0
 EDGE: eq:4.7 | source/paper.txt#lem-4.13-proof@L2937-L2944 | the index sets
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-E/sonnet
@@ -2146,7 +2146,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:4.13#finite, eq:4.11, eq:4.12, def:2.9, def:2.11#edge-enumeration, def:hatMap, def:hatMap', def:4.1#flags-and-boundaries
+DEPS: lem:4.13#finite, eq:4.11, eq:4.12, def:2.9, def:2.11#edge-enumeration, def:hatMap, def:hatMap_prime, def:4.1#flags-and-boundaries
 ROUTES: -
 ROUTE_FOR: -
 EDGE: lem:4.13#finite | source/paper.txt#lem-4.13-proof@L2946-L2948 | N_k -> infinity so that the time intervals cover Z>=0
@@ -2155,7 +2155,7 @@ EDGE: eq:4.12 | source/paper.txt#lem-4.13-proof@L2946-L2955 | S_2 in E(M-hat' mi
 EDGE: def:2.9 | source/paper.txt#lem-4.13-proof@L2946-L2948 | S_1 u S_2 = E(M_{0,inf}) by the infinite KMSW procedure
 EDGE: def:2.11#edge-enumeration | source/paper.txt#lem-4.13-proof@L2946-L2948 | {lambda_j} enumerates the non-missing edges
 EDGE: def:hatMap | source/paper.txt#lem-4.13-proof@L2948-L2950 | definition of M-hat_{0,inf}
-EDGE: def:hatMap' | source/paper.txt#lem-4.13-proof@L2948-L2950 | definition of M-hat'_{0,inf}
+EDGE: def:hatMap_prime | source/paper.txt#lem-4.13-proof@L2948-L2950 | definition of M-hat'_{0,inf}
 EDGE: def:4.1#flags-and-boundaries | source/paper.txt#lem-4.13-proof@L2948-L2955 | E(M-hat) and E(M-hat' minus beta_0) are disjoint (shared boundary beta_0 only)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-E/sonnet
@@ -2269,7 +2269,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:4.7, lem:4.13#finite, lem:4.13#first-statement, lem:4.13#second-statement, eq:4.9, lem:4.13#built-from-Zhat, def:hatMap, def:hatMap'
+DEPS: eq:4.7, lem:4.13#finite, lem:4.13#first-statement, lem:4.13#second-statement, eq:4.9, lem:4.13#built-from-Zhat, def:hatMap, def:hatMap_prime
 ROUTES: -
 ROUTE_FOR: -
 EDGE: eq:4.7 | source/paper.txt#lem-4.13@L2844-L2851 | the stopping times
@@ -2279,7 +2279,7 @@ EDGE: lem:4.13#second-statement | source/paper.txt#lem-4.13@L2954-L2955 | second
 EDGE: eq:4.9 | source/paper.txt#lem-4.13@L2873-L2880 | the concatenated walk
 EDGE: lem:4.13#built-from-Zhat | source/paper.txt#lem-4.13@L2954-L2957 | last statement
 EDGE: def:hatMap | source/paper.txt#lem-4.13@L2844-L2880 | M-hat_{0,inf}
-EDGE: def:hatMap' | source/paper.txt#lem-4.13@L2844-L2880 | M-hat'_{0,inf}
+EDGE: def:hatMap_prime | source/paper.txt#lem-4.13@L2844-L2880 | M-hat'_{0,inf}
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
@@ -2500,7 +2500,7 @@ NODE: prop:4.1#law-route-ber93
 KIND: route
 TITLE: Law statement, the paper's route: [Ber93, Theorems 2.3, 2.4(i)] after sign reversal plus the duality computation (4.13)-(4.14): the law of L-hat is the first-coordinate law of P-hat_{(0,0)}
 STATEMENT_SOURCE: source/paper.txt#prop-4.1-law-proof@L3075-L3140
-PROOF_SOURCE: -
+PROOF_SOURCE: source/paper.txt#prop-4.1-law-proof@L3075-L3140
 CONTRACT_ID: E.route.prop4_1.ber93
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (asm:weights); all maps coupled through the bi-infinite walk Z=(L,R) with i.i.d. increments of law nu (1.8) via the finite/infinite KMSW procedure (Defs 2.3, 2.9) (L2039-2071)
@@ -2592,7 +2592,7 @@ NODE: prop:4.1#law-route-bcomb
 KIND: route
 TITLE: Law statement, adopted re-route (AUTO-10): the B-comb identity gives the path law nu_L(p) U(l_n) of L-hat, with no use of [Ber93]
 STATEMENT_SOURCE: source/paper.txt#prop-4.1-law-proof@L3075-L3140
-PROOF_SOURCE: -
+PROOF_SOURCE: review/plans/fluctuation-design.md#part-IV-b-comb@L153-L165
 CONTRACT_ID: E.route.prop4_1.bcomb
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (asm:weights); all maps coupled through the bi-infinite walk Z=(L,R) with i.i.d. increments of law nu (1.8) via the finite/infinite KMSW procedure (Defs 2.3, 2.9) (L2039-2071)
@@ -2614,7 +2614,7 @@ REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: ERRATA AUTO-10 / S4-Q4: re-route keeping the statement; review/plans is not a source, and the route is modelled only by its top-level inputs via S4 section 5.
+NOTE: ERRATA AUTO-10 / S4-Q4: re-route keeping the statement; the route is modelled only by its top-level inputs via S4 section 5. PROOF_SOURCE is the pinned re-route record (CORPUS, AUTO-16).
 
 NODE: prop:4.1#law-R-coordinate
 KIND: step
@@ -2703,7 +2703,7 @@ REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Assembly node (owned by E); prop:4.1 (root, slice D) has DEPS prop:4.1#proof. The proof adapts [BG25, Prop 5.1] and [BG25, Section 5.5] (attribution only, EXCLUDED; the paper says it adapts them 'to fit our much more general setting'). The a.s.-defined conjuncts of the frozen anchor (AUTO-14) are those of def:hatMap/def:hatMap'.
+NOTE: Assembly node (owned by E); prop:4.1 (root, slice D) has DEPS prop:4.1#proof. The proof adapts [BG25, Prop 5.1] and [BG25, Section 5.5] (attribution only, EXCLUDED; the paper says it adapts them 'to fit our much more general setting'). The a.s.-defined conjuncts of the frozen anchor (AUTO-14) are those of def:hatMap/def:hatMap_prime.
 
 NODE: ext:ber93
 KIND: external
@@ -2769,7 +2769,7 @@ EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:10
-KIND: figure
+KIND: heading
 SOURCE: source/paper.txt#fig-10@L2580-L2583
 DISPOSITION: EXCLUDED
 REASON: Figure 10 illustrates Definition 4.11 / the geodesics P_{x_k}, P_{y_k}; its content is in the text (Def 4.11, Lemma 4.10, proof of Prop 1.8(v)) and no proof relies on content only shown there
@@ -2877,7 +2877,7 @@ EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:11
-KIND: figure
+KIND: heading
 SOURCE: source/paper.txt#fig-11@L2705-L2712
 DISPOSITION: EXCLUDED
 REASON: Figure 11 illustrates the four paths and the maps M_0^L, M_0^R; their positions are stated in the text (L2749-2757, L2770-2810) and modelled by prop:4.1#IS-3-equivariance and its consumers
@@ -2940,7 +2940,7 @@ EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
 
 ITEM: inv:figure:12
-KIND: figure
+KIND: heading
 SOURCE: source/paper.txt#fig-12@L2858-L2864
 DISPOSITION: EXCLUDED
 REASON: Figure 12 illustrates the times N_k^R, N_k^L, N_{k+1}^R and the face F_k; the content is in the statement and the proof of Lemma 4.13
@@ -3290,6 +3290,15 @@ COVERAGE_STATUS: PROPOSED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: -
 
+ITEM: cov:prop:4.1#proof
+KIND: proof-region
+SOURCE: source/paper.txt#prop-4.1-proof@L2541-L3143
+DISPOSITION: NODE prop:4.1#proof
+REASON: proof region of Prop 4.1 (both statements)
+COVERAGE_STATUS: PROPOSED
+EXTRACTOR: orchestrator/merge
+REVIEWER: -
+
 ## Report
 
 **Source ranges read.** paper.txt L2541-L3143 in full (also L437-L490 Prop 1.8 statement, L2295-L2330 Thm 1.6 proof changes for the adapted [BG25, Lemma 5.2]); PDF pp. 41-49 for hats/bars, (4.6)-(4.14) and Figures 10-12; `review/source-audit/S4.md` (P1-P10, Q1-Q4, T1-T3, sections 3-6, 8); `ERRATA.md` (AUTO-1..14, E-cand-1/4); `graph/INVENTORY.md` (E rows); `graph/anchor-table.md` and the two frozen statements (`Frozen/Anchors/lemma_4_12.lean`, `Frozen/Quadrant/sliceH.lean`, statements only); slices A-D packets (IDs and titles/blocks for cross-slice edges). No secondary source was read (none assigned to E; [BG25, Section 5.5] is attribution only).
@@ -3298,7 +3307,7 @@ REVIEWER: -
 
 **Structure.** `prop:1.8.<part>#proof` assembly nodes for exists_y, i, ii, iii, iv, v, exists_z, law_z (steps for (v) and for the last statement); `arg:4.9` with 11 step nodes (S4-P5/P6, IS-4, IS-5, q-flip); `lem:4.10`, `eq:4.6`, `def:sliceH`, `lem:4.12` (+5 steps); `prop:4.1#proof` -> `prop:4.1#independence-statement` (IS-1, IS-2, IS-3 equivariance/factorisation, IS-3' shift) and `prop:4.1#law-statement`; `lem:4.13` with (4.7)-(4.12) and the four inductive-step nodes (P1, P2, P4, P3 in dependency order, joined by `lem:4.13#induction`).
 
-**Cross-slice edges (to IDs not owned; 65).** A: `asm:weights`, `def:1.2.lrpaths`, `def:2.1`, `def:2.2`, `def:2.3#case-1b`, `def:2.3#case-2b`, `lem:2.7`, `def:IsBipolar`, `def:M0inf`, `def:xk`, `def:beta0V`, `def:yVtx`, `def:zVtx`, `def:Weights.nu`, `def:Weights.lawZ`, `def:Weights.lawN`, `eq:1.9`, `def:IsBusemann`-family (`def:BusemannAlong`, `def:BusemannExists`); B: `def:2.9`, `def:2.9#biinfinite-union`, `def:2.11#edge-enumeration`, `def:betaL`, `def:betaR`, `lem:2.13.boundaries`, `lem:2.13.submap`, `lem:2.13#no-crossing`, `lem:2.14`, `def:Weights.dual`, `def:LocalMap`, `def:LocalMap.mirror`, `def:Weights.IsPlaneLaw`, `claim:2.13#dual-properties`; C: `def:3.1`, `def:IsQuadrantLaw`, `eq:3.3-3.4.wd`, `def:Weights.U`, `def:ladderH`, `def:IsQMostGeodesic`, `prop:3.7`, `ext:strong-markov-walk`; D: `prop:4.1` (root, from `arg:4.9#IS-4`), `def:betaV`, `def:hatMap`, `def:hatMap'`, `def:tauK`, `def:4.1#beta-in-Mn`, `def:4.1#simple-boundary`, `def:4.1#flags-and-boundaries`, `lem:4.2`, `lem:4.2#edge-level`, `lem:4.3`, `lem:4.3#stopping-time`, `lem:4.4`, `lem:4.4#suffix-property`, `lem:4.7`, `lem:4.7#slices-defined`, `lem:4.8`, `def:sliceG`, `thm:1.6`, `thm:1.7.i`-`thm:1.7.iv`, `bg25:lem5.2#reachable-hat`. Reverse edges expected from other slices: `prop:4.1` -> `prop:4.1#proof`, `prop:1.8.*` -> `prop:1.8.*#proof`.
+**Cross-slice edges (to IDs not owned; 65).** A: `asm:weights`, `def:1.2.lrpaths`, `def:2.1`, `def:2.2`, `def:2.3#case-1b`, `def:2.3#case-2b`, `lem:2.7`, `def:IsBipolar`, `def:M0inf`, `def:xk`, `def:beta0V`, `def:yVtx`, `def:zVtx`, `def:Weights.nu`, `def:Weights.lawZ`, `def:Weights.lawN`, `eq:1.9`, `def:IsBusemann`-family (`def:BusemannAlong`, `def:BusemannExists`); B: `def:2.9`, `def:2.9#biinfinite-union`, `def:2.11#edge-enumeration`, `def:betaL`, `def:betaR`, `lem:2.13.boundaries`, `lem:2.13.submap`, `lem:2.13#no-crossing`, `lem:2.14`, `def:Weights.dual`, `def:LocalMap`, `def:LocalMap.mirror`, `def:Weights.IsPlaneLaw`, `claim:2.13#dual-properties`; C: `def:3.1`, `def:IsQuadrantLaw`, `eq:3.3-3.4.wd`, `def:Weights.U`, `def:ladderH`, `def:IsQMostGeodesic`, `prop:3.7`, `ext:strong-markov-walk`; D: `prop:4.1` (root, from `arg:4.9#IS-4`), `def:betaV`, `def:hatMap`, `def:hatMap_prime`, `def:tauK`, `def:4.1#beta-in-Mn`, `def:4.1#simple-boundary`, `def:4.1#flags-and-boundaries`, `lem:4.2`, `lem:4.2#edge-level`, `lem:4.3`, `lem:4.3#stopping-time`, `lem:4.4`, `lem:4.4#suffix-property`, `lem:4.7`, `lem:4.7#slices-defined`, `lem:4.8`, `def:sliceG`, `thm:1.6`, `thm:1.7.i`-`thm:1.7.iv`, `bg25:lem5.2#reachable-hat`. Reverse edges expected from other slices: `prop:4.1` -> `prop:4.1#proof`, `prop:1.8.*` -> `prop:1.8.*#proof`.
 
 **Alternate routes.** The law statement of Prop 4.1: `prop:4.1#law-statement` has ROUTES `prop:4.1#law-route-ber93` (paper: [Ber93, Thms 2.3, 2.4(i)] after sign reversal + (4.13)-(4.14) duality, with `ext:ber93`, `ext:fel71-duality`) and `prop:4.1#law-route-bcomb` (AUTO-10: B-comb identity, steps `bcomb-weights`, `bcomb-identity`, modelled from S4 section 5, a source audit, not from `review/plans`). The routes cover only the first-coordinate law; reduction (`law-reduction`), `law-pieces-iid` and `law-R-coordinate` are common DEPS.
 

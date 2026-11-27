@@ -2994,11 +2994,11 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:leftPart?, def:rightPart?, def:2.16#unique-extreme, lem:2.19#Phi
+DEPS: def:leftPart_opt, def:rightPart_opt, def:2.16#unique-extreme, lem:2.19#Phi
 ROUTES: -
 ROUTE_FOR: -
-EDGE: def:leftPart? | source/paper.txt#lem-2.19@L1272-L1285 | M^L as a function of the class
-EDGE: def:rightPart? | source/paper.txt#lem-2.19@L1272-L1285 | M^R as a function of the class
+EDGE: def:leftPart_opt | source/paper.txt#lem-2.19@L1272-L1285 | M^L as a function of the class
+EDGE: def:rightPart_opt | source/paper.txt#lem-2.19@L1272-L1285 | M^R as a function of the class
 EDGE: def:2.16#unique-extreme | source/paper.txt#lem-2.19@L1272-L1280 | unique leftmost XDP geodesic
 EDGE: lem:2.19#Phi | source/paper.txt#lem-2.19-proof@L1318-L1327 | the parts are the components of Phi^{-1}, hence unique
 TOPOLOGY_STATUS: PROPOSED
@@ -3009,7 +3009,7 @@ LEAN_REF: -
 LEAN_NOTE: -
 NOTE: AUTO-14 (a.s. isSome conjunct): strengthening of the printed statement.
 
-NODE: def:leftPart?
+NODE: def:leftPart_opt
 KIND: definition
 TITLE: M^L as a function of the map class (leftmost geodesic, Lemma 2.19)
 STATEMENT_SOURCE: source/paper.txt#lem-2.19@L1272-L1285
@@ -3037,7 +3037,7 @@ LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Frozen definition anchor.
 
-NODE: def:rightPart?
+NODE: def:rightPart_opt
 KIND: definition
 TITLE: M^R as a function of the map class (leftmost geodesic, Lemma 2.19)
 STATEMENT_SOURCE: source/paper.txt#lem-2.19@L1272-L1285
@@ -3109,14 +3109,14 @@ FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_2_19_leftmost.lean
 FROZEN_DECL: BipolarBusemann.lemma_2_19_leftmost
 FROZEN_ANCHOR_ID: thm.lemma_2_19_leftmost.v1
 FROZEN_ABI_SHA256: 8c40b61bf0b88e2210d54c9b03ed76868ff5efcc3471f4cf72e69d4ebbd77832
-DEPS: asm:weights, def:Weights.lawMLR, def:IsLeftmostGeodesic, def:leftPart?, def:rightPart?, def:XDPKind.dist, lem:2.19#parts-defined, lem:2.19#factorization
+DEPS: asm:weights, def:Weights.lawMLR, def:IsLeftmostGeodesic, def:leftPart_opt, def:rightPart_opt, def:XDPKind.dist, lem:2.19#parts-defined, lem:2.19#factorization
 ROUTES: -
 ROUTE_FOR: -
 EDGE: asm:weights | source/paper.txt#lem-2.19@L1272-L1272 | standing assumption
 EDGE: def:Weights.lawMLR | source/paper.txt#lem-2.19@L1274-L1276 | the Boltzmann law
 EDGE: def:IsLeftmostGeodesic | source/paper.txt#lem-2.19@L1275-L1277 | the leftmost XDP geodesic P
-EDGE: def:leftPart? | source/paper.txt#lem-2.19@L1277-L1280 | M^L
-EDGE: def:rightPart? | source/paper.txt#lem-2.19@L1277-L1280 | M^R
+EDGE: def:leftPart_opt | source/paper.txt#lem-2.19@L1277-L1280 | M^L
+EDGE: def:rightPart_opt | source/paper.txt#lem-2.19@L1277-L1280 | M^R
 EDGE: def:XDPKind.dist | source/paper.txt#lem-2.19@L1281-L1282 | abs(P) = XDP distance
 EDGE: lem:2.19#parts-defined | source/paper.txt#lem-2.19@L1272-L1285 | a.s. defined conjunct
 EDGE: lem:2.19#factorization | source/paper.txt#lem-2.19-proof@L1358-L1359 | conditional independence from the factorization
@@ -3219,7 +3219,7 @@ NOTE: Owner: slice B (first citing, L3251). Re-routed by AUTO-11 to a pigeonhole
 NODE: ext:ros70
 KIND: external
 TITLE: [Ros70, p. 279]: Rosenthal (maximal) inequality
-STATEMENT_SOURCE: external:Ros70
+STATEMENT_SOURCE: external:Ros70#p279-maximal-inequality
 PROOF_SOURCE: -
 CONTRACT_ID: B.ext-ros70
 CONTRACT_VERSION: 1
@@ -4539,7 +4539,7 @@ REVIEWER: -
 ITEM: inv:lemma:2.19
 KIND: lemma
 SOURCE: source/paper.txt#lem-2.19@L1272-L1285
-DISPOSITION: NODE lem:2.19.leftmost, lem:2.19.rightmost, def:leftPart?, def:rightPart?, lem:2.19#parts-defined
+DISPOSITION: NODE lem:2.19.leftmost, lem:2.19.rightmost, def:leftPart_opt, def:rightPart_opt, lem:2.19#parts-defined
 REASON: frozen roots (leftmost and rightmost) and part anchors
 COVERAGE_STATUS: PROPOSED
 EXTRACTOR: extractor-B/sonnet

@@ -51,8 +51,8 @@ TOPOLOGY_STATUSES = frozenset({"PROPOSED", "REVIEWED", "DISPUTED"})
 MANIFEST_KINDS = frozenset({"theorem", "proposition", "lemma", "corollary", "claim", "definition", "display", "assumption", "external", "heading", "citation", "proof-region"})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 # Lean declaration names may contain Unicode letters and subscripts (e.g. `DecoratedMap.φ`).
-LEAN_DECL_RE = re.compile(r"^[^\W\d][\w'.]*$")
-MANIFEST_ID_RE = re.compile(r"^[^\W_][\w.:#/-]*$")
+LEAN_DECL_RE = re.compile(r"^[^\W\d][\w'.?!]*$")  # project: Lean names may end in ? or !
+MANIFEST_ID_RE = re.compile(r"^[^\W_][\w.:#/'?!-]*$")  # project: Lean names may contain ' ? !
 FROZEN_MANIFEST_RE = re.compile(r"^(?P<path>[^|\s][^|]*?)\s*\|\s*sha256:(?P<hash>[0-9a-f]{64})$")
 
 
