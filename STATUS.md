@@ -199,5 +199,6 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: K67 DONE (dbf44c7): `Internal/KMSW/Thm25*` (5 modules): markRep + qiso_of_final (G2), KIso↔QIso, injectivity by
   peeling, backward existence via surj_Q1. **SEALED** `thm.thm_2_5.v1` (737854f; check.sh ALL CHECKS PASSED, EXTERNALS OK 3).
   **Thm 2.5 PROVED** (chain K0–K67, ≈ 17k lines). Audit AU-K: STATUS PROVED (EXCESS 0).
+- 2026-11-27: K8 launched (`briefs/K8-cor26-lemma218.md`: face census I10, product formula, providers of `cor_2_6` and `lemma_2_18`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
