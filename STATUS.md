@@ -137,5 +137,13 @@ SEALED_THIS_TURN: 0
   `kmap_isOuter_iff`, `kmap_missing_iff` (missing = UR ∪ LL), `kmap_numInnerFaces`, local step data lemmas (I11 done).
   Not done: `kmap (s.step t) ≅ glue (kmap s) t` (K4 object). Verified.
 - 2026-11-26: M3 slices A–D extracted (`graph/packets/slice-{A,B,C,D}.md`: 79 + 147 + 153 + 81 nodes); slice E running.
-- Queued: extraction B–E, slice reviews A–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
+- 2026-11-26: K2 DONE (67a7b80): `Internal/Maps/{CycleChanges,FaceShape,FaceShapeRep,FaceShapeCor}` (1147 lines): FS (i)–(iii)
+  generic over the dart type (`FSHyp`, `face_shape`, `vertex_shape`, `pole_no_switch`, `outer_shape(_gen)`, `face_type_shape`),
+  `rep_outer_shape`/`rep_faceType` (start of the surjectivity induction), corollaries (1)–(3) for `FSHyp` maps. Not stated for
+  `kmap s h` (needs the Q layer, K4a). AUTO-15 (BipolarBoundaryData import). Verified (build, grep, axioms).
+- 2026-11-26: M3 merged (87bfad3): DEPGRAPH.md 551 nodes / 1761 edges, DEPGRAPH_COVERAGE.md 595 items; structural gates pass
+  (`--check --require-complete-coverage --require-initial-lean-status --require-all-reachable`); AUTO-16. Slice reviews A–E next
+  (A running).
+- 2026-11-26: K4a launched (`briefs/K4a-qmap-layer.md`): QMap (completed map + marking), QIso, IsQ = oracle Q, kmapQ, I9.
+- Queued: slice reviews B–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
