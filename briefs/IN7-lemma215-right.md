@@ -24,6 +24,9 @@ The statement: a.s., for all `p q : ℤ × Bool`, the rightmost directed paths `
   Use them if they are committed; do not depend on uncommitted files.
 - **LL-B1** (`Internal/Infinite/*`): `Emb`, `Loc`, `Loc.rightOut_eq` (`LocalOut.lean`), `selTime_*`, `lamId`, and
   `rightOutPlane_eq_of_interior` if present (grep for it).
+- **Prop 2.11 limit properties** (sealed `prop_2_11_limit_properties`; chain `Internal/LocalLimit/Props*`):
+  `PropsInOut.lean` already handles out/in edges at interior vertices (`IntV.present`). Read it before writing RO;
+  RO may be mostly there.
 - **LL-B3b**: `VertexExh`, `ae_vertexExh`, `OscZ`, `ae_oscZ`.
 - **Face shape** (`Internal/Maps/FaceShape*`): `vertex_shape`, `FaceShape.card_changes`; IN34's `FaceShape.two_ft_eq`
   (`Boundary/SelLShape.lean`) is the in-block analogue of what RO needs for out-blocks.
