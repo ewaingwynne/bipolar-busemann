@@ -134,7 +134,7 @@ def main() -> None:
                     texts[home] = t[:j].rstrip("\n") + "\n\n" + rec + t[j:]
                 applied.append(f"{tag}: {key} {rid} {'replaced' if m else 'added'}")
                 continue
-            key = "ITEM" if tgt.startswith("inv:") else "NODE"
+            key = "ITEM" if tgt.startswith(("inv:", "cov:")) else "NODE"
             name, m = find(texts, key, tgt)
             if not m:
                 skipped.append(f"{tag}: target {tgt} not found"); continue

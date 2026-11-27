@@ -16,3 +16,7 @@ PROPOSED and included here.
   review/plans/local-limit-design.md §1.3, L51–L71.
 - `cov:ext:doob-lp-maximal` (new item). The external is now consumed only by `lem:3.12#route-direct`.
 - `rem:2.10#half-plane-backward`, `inv:eq:2.14` (new records from reviewer B's fixes).
+
+## Slice C
+- `lem:3.12#persistence-bound` (new node from fix F33 of reviewer C). This is the persistence bound the AUTO-10 direct route
+  needs. Its PROOF_SOURCE is the CORPUS record review/plans/fluctuation-design.md, L121–L152.
