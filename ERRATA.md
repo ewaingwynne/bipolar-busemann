@@ -79,6 +79,9 @@ author may veto retroactively (they are listed in the M1-M2 packet).
 - **AUTO-14 (AU-M1-anchors).** Anchors about map-valued random variables (Lemma 2.19, Prop 3.7, Prop 4.1, Lemmas 4.7, 4.12)
   carry an a.s.-defined (`isSome`) conjunct; Lemma 2.13's positional identification of the missing lower-left edges with
   β_n^L (S2-P2) is stated as explicit conjuncts. Strengthenings of the printed statements.
+- **AUTO-15 (K2, 2026-11-26).** `DirectedDistances.PlanarMap.BipolarBoundaryData` added to the allowed DLQG1 import set
+  (`Infrastructure/DLQG1Imports.lean`): generic boundary data for finite directed maps, closure 4 DLQG1 modules / 1067
+  lines (`tools/closure/clos.py`), within the M0 bound of 10 modules; used by `Internal/Maps/FaceShape.lean`.
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 
