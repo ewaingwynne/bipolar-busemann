@@ -270,5 +270,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: R5b-2 (e24e80d, PDF-based): ACCEPT all (with F1). Both reviews accept → R5c re-freeze launched
   (`briefs/R5c-refreeze.md`: versioned successors .v2 under the same names, new manifest_supersede tool, M-1/M-2 locators,
   byte audit). Afterwards: graph AMEND (frozen fields of lem:3.6, lem:4.7, lem:4.12, prop:3.7, and the two sealed docstring re-hashes).
+- 2026-11-27: **R5 re-freeze DONE** (0f3ea9f, tag `surface-v2`): repaired `IsQMostGeodesic` (Def 3.5 barrier) and `sliceH` (Def 4.11);
+  19 entries .v1 → .v2 (supersedes), 4 new definitions, 29 closure refreshes; byte audit 4 new / 2 bodies / 7 locator-only /
+  291 unchanged; manifest 304 entries; CHECK_TRACKED gate ALL CHECKS PASSED (ABI OK 304, EXTERNALS OK 9). Graph re-anchored
+  (ebd45c3, AUTO-24; full graph gate passes). LL-T1 launched (`briefs/LLT1-recovery-rules.md`, start of the §4 critical path).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
