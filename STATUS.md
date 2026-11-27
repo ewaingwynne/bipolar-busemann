@@ -168,5 +168,7 @@ SEALED_THIS_TURN: 0
   items (167 excluded). Reviews: 5 slice reviews, global root-closure review (33/35 roots PASS before fixes), two
   verifiers (AUTO-17–AUTO-19). Final gate `--require-reviewed --require-complete-coverage --require-initial-lean-status
   --require-all-reachable --check` passes. Author items held in `review/approvals/next-packet-pending.md`.
+- 2026-11-26: W1 launched (`briefs/W1-walk-instantiation.md`: generic walk theory for frozen Step/Weights; provider of
+  `exists_unique_quadrantLaw`, the first anchor to seal). K5b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
