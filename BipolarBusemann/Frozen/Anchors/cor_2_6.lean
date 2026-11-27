@@ -48,7 +48,7 @@ theorem cor_2_6 (W : Weights) (n ℓ r : ℕ) (hn : 1 ≤ n) (hℓ : 1 ≤ ℓ) 
         W.lawMn n ℓ r {c}) ∧
     0 < W.massMn n ℓ r ∧ W.massMn n ℓ r = W.lawZ (coneEvent n ℓ r) / W.c ^ (n - 1) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.cor_2_6 W n ℓ r hn hℓ hr hP
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

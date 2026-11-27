@@ -49,7 +49,7 @@ theorem lemma_2_18 (W : Weights) (r : ℕ) (hr : 1 ≤ r) :
     ProbabilityTheory.cond W.lawZ (eventR r)
       {ξ | ¬ ∃ (ℓ n : ℕ) (c : Mnlr n ℓ r) (k : ℕ), tauR r ξ = (k : ℕ∞) ∧ KReps (runSteps (walkPrefix ξ (k - 1))) c} = 0 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_2_18 W r hr
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
