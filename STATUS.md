@@ -324,5 +324,10 @@ SEALED_THIS_TURN: 0
   G4 launched (`briefs/G4-lemma36.md`: gluing, sides_localise, provider of `lemma_3_6`). Disk 3.9 GB; worker threshold 2 GB.
 - 2026-11-27: B1 DONE (ef2e459): Lemma 4.3 (`lemma_4_3_exists/left/right/stopping`; 8 modules, 1245 lines; oracle port 180k checks,
   0 mismatches). IP1 launched (`briefs/IP1-donsker.md`: free Donsker fdd + oscillation, first of six Lemma 3.11 packets, M10).
+- 2026-11-27: **Frozen defect F7** (G4 worker; reproduced): `IsInfGeodesic` resolves `X.dist` at `V := ℕ` (order-category quiver;
+  `instQuiverHalfPlane` not imported, ascription a no-op) ⇒ unsatisfiable, `lemma_3_6` false as frozen (machine-checked,
+  `review/evidence/R6-lemma_3_6_false.lean`). Quiver scan of all frozen constants: only occurrence. Dependants = the R5 twelve; no sealed
+  theorem affected. Packet `review/approvals/M6-isinfgeodesic.md` (ruling R6 requested). G4 partial (71191e8: gluing for the corrected
+  reading). G4b launched on the corrected internal `IsInfGeodesicHP` (no frozen dependency).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
