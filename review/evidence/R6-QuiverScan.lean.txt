@@ -1,0 +1,350 @@
+import Mathlib
+import BipolarBusemann.Frozen.Anchors.cor_2_6
+import BipolarBusemann.Frozen.Anchors.exists_unique_quadrantLaw
+import BipolarBusemann.Frozen.Anchors.lemma_2_13_boundaries
+import BipolarBusemann.Frozen.Anchors.lemma_2_13_submap
+import BipolarBusemann.Frozen.Anchors.lemma_2_14
+import BipolarBusemann.Frozen.Anchors.lemma_2_15_left
+import BipolarBusemann.Frozen.Anchors.lemma_2_15_right
+import BipolarBusemann.Frozen.Anchors.lemma_2_18
+import BipolarBusemann.Frozen.Anchors.lemma_2_19_leftmost
+import BipolarBusemann.Frozen.Anchors.lemma_2_19_rightmost
+import BipolarBusemann.Frozen.Anchors.lemma_3_11
+import BipolarBusemann.Frozen.Anchors.lemma_3_14
+import BipolarBusemann.Frozen.Anchors.lemma_3_6
+import BipolarBusemann.Frozen.Anchors.lemma_4_12
+import BipolarBusemann.Frozen.Anchors.lemma_4_7
+import BipolarBusemann.Frozen.Anchors.prop_1_8_exists_y
+import BipolarBusemann.Frozen.Anchors.prop_1_8_exists_z
+import BipolarBusemann.Frozen.Anchors.prop_1_8_iii
+import BipolarBusemann.Frozen.Anchors.prop_1_8_ii
+import BipolarBusemann.Frozen.Anchors.prop_1_8_i
+import BipolarBusemann.Frozen.Anchors.prop_1_8_iv
+import BipolarBusemann.Frozen.Anchors.prop_1_8_law_z
+import BipolarBusemann.Frozen.Anchors.prop_1_8_v
+import BipolarBusemann.Frozen.Anchors.prop_2_11_exists
+import BipolarBusemann.Frozen.Anchors.prop_2_11_limit
+import BipolarBusemann.Frozen.Anchors.prop_2_11_limit_properties
+import BipolarBusemann.Frozen.Anchors.prop_3_3
+import BipolarBusemann.Frozen.Anchors.prop_3_7
+import BipolarBusemann.Frozen.Anchors.prop_4_1
+import BipolarBusemann.Frozen.Anchors.thm_1_6
+import BipolarBusemann.Frozen.Anchors.thm_1_7_iii
+import BipolarBusemann.Frozen.Anchors.thm_1_7_ii
+import BipolarBusemann.Frozen.Anchors.thm_1_7_i
+import BipolarBusemann.Frozen.Anchors.thm_1_7_iv
+import BipolarBusemann.Frozen.Anchors.thm_2_5
+import BipolarBusemann.Frozen.Busemann.Admissible
+import BipolarBusemann.Frozen.Busemann.BusemannAlong
+import BipolarBusemann.Frozen.Busemann.BusemannExistsAlong
+import BipolarBusemann.Frozen.Busemann.BusemannExists
+import BipolarBusemann.Frozen.Busemann.IsBusemann
+import BipolarBusemann.Frozen.Busemann.XDPKind_fin_opt
+import BipolarBusemann.Frozen.Diffusive.conditionedLimitPath
+import BipolarBusemann.Frozen.Diffusive.diffusiveWalk
+import BipolarBusemann.Frozen.Diffusive.instBorelSpaceUniformOnFunCompact
+import BipolarBusemann.Frozen.Diffusive.instMeasurableSpaceUniformOnFunCompact
+import BipolarBusemann.Frozen.Diffusive.Weights_rho
+import BipolarBusemann.Frozen.Diffusive.Weights_sigmaL
+import BipolarBusemann.Frozen.Diffusive.Weights_sigmaR
+import BipolarBusemann.Frozen.Geodesic.FaceAdj
+import BipolarBusemann.Frozen.Geodesic.faceOf
+import BipolarBusemann.Frozen.Geodesic.geodLen_opt
+import BipolarBusemann.Frozen.Geodesic.IsBead
+import BipolarBusemann.Frozen.Geodesic.IsDartPathFromTo
+import BipolarBusemann.Frozen.Geodesic.IsDartPath
+import BipolarBusemann.Frozen.Geodesic.IsLeftmostGeodesic
+import BipolarBusemann.Frozen.Geodesic.IsLeftPart
+import BipolarBusemann.Frozen.Geodesic.IsLeftPartOfRightmost
+import BipolarBusemann.Frozen.Geodesic.IsOuterFace
+import BipolarBusemann.Frozen.Geodesic.IsRestriction
+import BipolarBusemann.Frozen.Geodesic.IsRightmostGeodesic
+import BipolarBusemann.Frozen.Geodesic.IsRightPart
+import BipolarBusemann.Frozen.Geodesic.IsRightPartOfRightmost
+import BipolarBusemann.Frozen.Geodesic.IsSimplePath
+import BipolarBusemann.Frozen.Geodesic.IsXDPGeodesic
+import BipolarBusemann.Frozen.Geodesic.LeftFaces
+import BipolarBusemann.Frozen.Geodesic.leftPartOfRightmost_opt
+import BipolarBusemann.Frozen.Geodesic.leftPart_opt
+import BipolarBusemann.Frozen.Geodesic.MapFace
+import BipolarBusemann.Frozen.Geodesic.RightFaces
+import BipolarBusemann.Frozen.Geodesic.rightPartOfRightmost_opt
+import BipolarBusemann.Frozen.Geodesic.rightPart_opt
+import BipolarBusemann.Frozen.Geodesic.SideDarts
+import BipolarBusemann.Frozen.Geodesic.XDPKind_dist
+import BipolarBusemann.Frozen.Geodesic.XDPKind
+import BipolarBusemann.Frozen.Infinite.betaL
+import BipolarBusemann.Frozen.Infinite.betaR
+import BipolarBusemann.Frozen.Infinite.betaV
+import BipolarBusemann.Frozen.Infinite.BetweenEdgesHalf
+import BipolarBusemann.Frozen.Infinite.BetweenFacesHalf
+import BipolarBusemann.Frozen.Infinite.CutVertex
+import BipolarBusemann.Frozen.Infinite.descTime
+import BipolarBusemann.Frozen.Infinite.EastOut
+import BipolarBusemann.Frozen.Infinite.eastVtx
+import BipolarBusemann.Frozen.Infinite.edgeEnd
+import BipolarBusemann.Frozen.Infinite.edgeTime
+import BipolarBusemann.Frozen.Infinite.endId
+import BipolarBusemann.Frozen.Infinite.evLimBot
+import BipolarBusemann.Frozen.Infinite.evLim
+import BipolarBusemann.Frozen.Infinite.FaceAdjHalf
+import BipolarBusemann.Frozen.Infinite.FaceAdjPlane
+import BipolarBusemann.Frozen.Infinite.faceIdOfDart
+import BipolarBusemann.Frozen.Infinite.faceLeftOf
+import BipolarBusemann.Frozen.Infinite.faceRightOf
+import BipolarBusemann.Frozen.Infinite.faceSideHalf
+import BipolarBusemann.Frozen.Infinite.faceSidePlane
+import BipolarBusemann.Frozen.Infinite.firstBead
+import BipolarBusemann.Frozen.Infinite.firstCutIdx
+import BipolarBusemann.Frozen.Infinite.Glue
+import BipolarBusemann.Frozen.Infinite.HalfPlane
+import BipolarBusemann.Frozen.Infinite.HasOut
+import BipolarBusemann.Frozen.Infinite.instQuiverHalfPlane
+import BipolarBusemann.Frozen.Infinite.instQuiverVtx
+import BipolarBusemann.Frozen.Infinite.IsActiveEdge
+import BipolarBusemann.Frozen.Infinite.ladderH
+import BipolarBusemann.Frozen.Infinite.ladderT
+import BipolarBusemann.Frozen.Infinite.lamId
+import BipolarBusemann.Frozen.Infinite.leftBdyEdges
+import BipolarBusemann.Frozen.Infinite.leftBdyVtx
+import BipolarBusemann.Frozen.Infinite.LeftFacesHalf
+import BipolarBusemann.Frozen.Infinite.LeftFacesPlane
+import BipolarBusemann.Frozen.Infinite.leftInPathPlane
+import BipolarBusemann.Frozen.Infinite.leftInPlane
+import BipolarBusemann.Frozen.Infinite.leftOutHalf
+import BipolarBusemann.Frozen.Infinite.leftOutPlane
+import BipolarBusemann.Frozen.Infinite.leftPathEdgesHalf
+import BipolarBusemann.Frozen.Infinite.leftPathHalf
+import BipolarBusemann.Frozen.Infinite.leftPathPlane
+import BipolarBusemann.Frozen.Infinite.leftVtxHalf
+import BipolarBusemann.Frozen.Infinite.llEntry
+import BipolarBusemann.Frozen.Infinite.lrEntry
+import BipolarBusemann.Frozen.Infinite.lrTimes
+import BipolarBusemann.Frozen.Infinite.pathTimes
+import BipolarBusemann.Frozen.Infinite.planeEdgeTime
+import BipolarBusemann.Frozen.Infinite.planeLim
+import BipolarBusemann.Frozen.Infinite.rightBdyEdges
+import BipolarBusemann.Frozen.Infinite.RightFacesHalf
+import BipolarBusemann.Frozen.Infinite.RightFacesPlane
+import BipolarBusemann.Frozen.Infinite.rightInPlane
+import BipolarBusemann.Frozen.Infinite.rightOutHalf
+import BipolarBusemann.Frozen.Infinite.rightOutPlane
+import BipolarBusemann.Frozen.Infinite.rightPathEdgesHalf
+import BipolarBusemann.Frozen.Infinite.rightPathHalf
+import BipolarBusemann.Frozen.Infinite.rightPathPlane
+import BipolarBusemann.Frozen.Infinite.shiftSeq
+import BipolarBusemann.Frozen.Infinite.SideEdgesHalf
+import BipolarBusemann.Frozen.Infinite.stage
+import BipolarBusemann.Frozen.Infinite.stageN
+import BipolarBusemann.Frozen.Infinite.ulEntry
+import BipolarBusemann.Frozen.Infinite.ulTimes
+import BipolarBusemann.Frozen.Infinite.urTimes
+import BipolarBusemann.Frozen.Infinite.Vtx
+import BipolarBusemann.Frozen.Infinite.Weights_U
+import BipolarBusemann.Frozen.Infinite.WestOut
+import BipolarBusemann.Frozen.Infinite.westVtx
+import BipolarBusemann.Frozen.Infinite.xEast
+import BipolarBusemann.Frozen.Infinite.xk
+import BipolarBusemann.Frozen.Infinite.xWest
+import BipolarBusemann.Frozen.Infinite.yVtx
+import BipolarBusemann.Frozen.Infinite.zVtx
+import BipolarBusemann.Frozen.KMSW.coneEvent
+import BipolarBusemann.Frozen.KMSW.ConeWalk
+import BipolarBusemann.Frozen.KMSW.ERec
+import BipolarBusemann.Frozen.KMSW.eventR
+import BipolarBusemann.Frozen.KMSW.IsConeWalk
+import BipolarBusemann.Frozen.KMSW.KIso
+import BipolarBusemann.Frozen.KMSW.KReps
+import BipolarBusemann.Frozen.KMSW.KState_active
+import BipolarBusemann.Frozen.KMSW.KState_cycles
+import BipolarBusemann.Frozen.KMSW.KState_Dart
+import BipolarBusemann.Frozen.KMSW.KState_dartVtx
+import BipolarBusemann.Frozen.KMSW.KState_edge
+import BipolarBusemann.Frozen.KMSW.KState_faceCycle
+import BipolarBusemann.Frozen.KMSW.KState_faceTypes
+import BipolarBusemann.Frozen.KMSW.KState_inDarts
+import BipolarBusemann.Frozen.KMSW.KState_init
+import BipolarBusemann.Frozen.KMSW.KState_isLeftIn
+import BipolarBusemann.Frozen.KMSW.KState_isLeftOut
+import BipolarBusemann.Frozen.KMSW.KState_isRightIn
+import BipolarBusemann.Frozen.KMSW.KState_isRightOut
+import BipolarBusemann.Frozen.KMSW.KState
+import BipolarBusemann.Frozen.KMSW.KState_leftIn
+import BipolarBusemann.Frozen.KMSW.KState_leftNb
+import BipolarBusemann.Frozen.KMSW.KState_leftOut
+import BipolarBusemann.Frozen.KMSW.KState_outDarts
+import BipolarBusemann.Frozen.KMSW.KState_outerCycle
+import BipolarBusemann.Frozen.KMSW.KState_phiInv_opt
+import BipolarBusemann.Frozen.KMSW.KState_phi_opt
+import BipolarBusemann.Frozen.KMSW.KState_presentBwd
+import BipolarBusemann.Frozen.KMSW.KState_presentFwd
+import BipolarBusemann.Frozen.KMSW.KState_rightIn
+import BipolarBusemann.Frozen.KMSW.KState_rightNb
+import BipolarBusemann.Frozen.KMSW.KState_rightOut
+import BipolarBusemann.Frozen.KMSW.KState_rotIter_opt
+import BipolarBusemann.Frozen.KMSW.KState_stepEast
+import BipolarBusemann.Frozen.KMSW.KState_stepFace
+import BipolarBusemann.Frozen.KMSW.KState_step
+import BipolarBusemann.Frozen.KMSW.KState_wf
+import BipolarBusemann.Frozen.KMSW.KSubDM
+import BipolarBusemann.Frozen.KMSW.KSub
+import BipolarBusemann.Frozen.KMSW.runSteps
+import BipolarBusemann.Frozen.KMSW.tauR
+import BipolarBusemann.Frozen.KMSW.Weights_massRep
+import BipolarBusemann.Frozen.Local.BallClass
+import BipolarBusemann.Frozen.Local.BallClass_mirror
+import BipolarBusemann.Frozen.Local.ballCls
+import BipolarBusemann.Frozen.Local.ballOfHalf
+import BipolarBusemann.Frozen.Local.ballOfPlane
+import BipolarBusemann.Frozen.Local.ballOfSub
+import BipolarBusemann.Frozen.Local.instBorelSpaceLocalMap
+import BipolarBusemann.Frozen.Local.instCountableBallClass
+import BipolarBusemann.Frozen.Local.instMeasurableSpaceBallClass
+import BipolarBusemann.Frozen.Local.instMeasurableSpaceLocalMap
+import BipolarBusemann.Frozen.Local.instMeasurableSpaceOptionLocalMap
+import BipolarBusemann.Frozen.Local.instTopologicalSpaceLocalMap
+import BipolarBusemann.Frozen.Local.IsBallAtSub
+import BipolarBusemann.Frozen.Local.LocalMap_ball
+import BipolarBusemann.Frozen.Local.LocalMap_IsInfinite
+import BipolarBusemann.Frozen.Local.LocalMap_IsLocallyPlanar
+import BipolarBusemann.Frozen.Local.LocalMap
+import BipolarBusemann.Frozen.Local.LocalMap_mirror
+import BipolarBusemann.Frozen.Local.LocalMap_ofRooted
+import BipolarBusemann.Frozen.Local.localOfRel
+import BipolarBusemann.Frozen.Local.RestrictRel
+import BipolarBusemann.Frozen.Local.RFIso
+import BipolarBusemann.Frozen.Local.RFIso_mirror
+import BipolarBusemann.Frozen.Local.RFIso_refl
+import BipolarBusemann.Frozen.Local.RFIso_symm
+import BipolarBusemann.Frozen.Local.RFIso_trans
+import BipolarBusemann.Frozen.Local.RFMap
+import BipolarBusemann.Frozen.Local.RFMapOn_ball
+import BipolarBusemann.Frozen.Local.RFMapOn_cls
+import BipolarBusemann.Frozen.Local.RFMapOn_Keep
+import BipolarBusemann.Frozen.Local.RFMapOn
+import BipolarBusemann.Frozen.Local.RFMapOn_mapIso
+import BipolarBusemann.Frozen.Local.RFMapOn_map
+import BipolarBusemann.Frozen.Local.RFMapOn_mirror
+import BipolarBusemann.Frozen.Local.RFMapOn_Reach
+import BipolarBusemann.Frozen.Local.RFMapOn_toCombinatorialMap
+import BipolarBusemann.Frozen.Local.rfRootedAt
+import BipolarBusemann.Frozen.Local.rfSetoid
+import BipolarBusemann.Frozen.Local.Weights_IsPlaneLaw
+import BipolarBusemann.Frozen.Local.Weights_lawMnRooted
+import BipolarBusemann.Frozen.Maps.DIso
+import BipolarBusemann.Frozen.Maps.dmapSetoid
+import BipolarBusemann.Frozen.Maps.faceCount
+import BipolarBusemann.Frozen.Maps.faceType
+import BipolarBusemann.Frozen.Maps.instCountableMAll
+import BipolarBusemann.Frozen.Maps.instCountableMapWM
+import BipolarBusemann.Frozen.Maps.instCountableMLR
+import BipolarBusemann.Frozen.Maps.instFiniteDMap
+import BipolarBusemann.Frozen.Maps.instFiniteMnlr
+import BipolarBusemann.Frozen.Maps.instMeasurableSpaceMAll
+import BipolarBusemann.Frozen.Maps.instMeasurableSpaceMapWM
+import BipolarBusemann.Frozen.Maps.instMeasurableSpaceMLR
+import BipolarBusemann.Frozen.Maps.instMeasurableSpaceMnlr
+import BipolarBusemann.Frozen.Maps.instMeasurableSpaceOptionMAll
+import BipolarBusemann.Frozen.Maps.instMeasurableSpaceOptionMapWM
+import BipolarBusemann.Frozen.Maps.IsBipolar
+import BipolarBusemann.Frozen.Maps.IsMnLR
+import BipolarBusemann.Frozen.Maps.isoSetoid
+import BipolarBusemann.Frozen.Maps.IsSinkV
+import BipolarBusemann.Frozen.Maps.IsSourceV
+import BipolarBusemann.Frozen.Maps.leftLen
+import BipolarBusemann.Frozen.Maps.MAll
+import BipolarBusemann.Frozen.Maps.MAll_ofRel
+import BipolarBusemann.Frozen.Maps.MapWM
+import BipolarBusemann.Frozen.Maps.MapWM_mk
+import BipolarBusemann.Frozen.Maps.MapWM_ofRel
+import BipolarBusemann.Frozen.Maps.MLR
+import BipolarBusemann.Frozen.Maps.Mnlr
+import BipolarBusemann.Frozen.Maps.Rep
+import BipolarBusemann.Frozen.Maps.rightLen
+import BipolarBusemann.Frozen.Maps.weight
+import BipolarBusemann.Frozen.Maps.weightRep
+import BipolarBusemann.Frozen.Maps.Weights_lawMLR
+import BipolarBusemann.Frozen.Maps.Weights_lawMn
+import BipolarBusemann.Frozen.Maps.Weights_massMLR
+import BipolarBusemann.Frozen.Maps.Weights_massMn
+import BipolarBusemann.Frozen.Quadrant.betaEdgesHalf
+import BipolarBusemann.Frozen.Quadrant.coalescence_opt
+import BipolarBusemann.Frozen.Quadrant.hatMap
+import BipolarBusemann.Frozen.Quadrant.hatMap_prime
+import BipolarBusemann.Frozen.Quadrant.IsInfGeodesic
+import BipolarBusemann.Frozen.Quadrant.IsQMostGeodesic
+import BipolarBusemann.Frozen.Quadrant.IsQuadrantLaw
+import BipolarBusemann.Frozen.Quadrant.qGeodFrom
+import BipolarBusemann.Frozen.Quadrant.qGeod
+import BipolarBusemann.Frozen.Quadrant.qGeodY
+import BipolarBusemann.Frozen.Quadrant.qSideMap
+import BipolarBusemann.Frozen.Quadrant.quadA
+import BipolarBusemann.Frozen.Quadrant.quadB
+import BipolarBusemann.Frozen.Quadrant.sliceG
+import BipolarBusemann.Frozen.Quadrant.sliceH
+import BipolarBusemann.Frozen.Quadrant.sliceMap
+import BipolarBusemann.Frozen.Quadrant.tauK
+import BipolarBusemann.Frozen.Quadrant.thetaX
+import BipolarBusemann.Frozen.Walk.incr
+import BipolarBusemann.Frozen.Walk.instIsProbabilityMeasureNu
+import BipolarBusemann.Frozen.Walk.instMeasurableSpaceStep
+import BipolarBusemann.Frozen.Walk.nuDual
+import BipolarBusemann.Frozen.Walk.partSum
+import BipolarBusemann.Frozen.Walk.Step
+import BipolarBusemann.Frozen.Walk.Step_swap
+import BipolarBusemann.Frozen.Walk.Step_vec
+import BipolarBusemann.Frozen.Walk.walkPrefix
+import BipolarBusemann.Frozen.Walk.Weights_c
+import BipolarBusemann.Frozen.Walk.Weights_dual
+import BipolarBusemann.Frozen.Walk.Weights_lawN
+import BipolarBusemann.Frozen.Walk.Weights_lawZ
+import BipolarBusemann.Frozen.Walk.Weights
+import BipolarBusemann.Frozen.Walk.Weights_nu
+import BipolarBusemann.Frozen.Walk.Weights_nuMass
+import BipolarBusemann.Frozen.Walk.Zwalk
+import BipolarBusemann.Frozen.Walk.ZwalkN
+open Lean Meta Elab Command
+
+def targets : List Name := [``BipolarBusemann.XDPKind.dist, ``BipolarBusemann.XDPKind.fin?,
+  ``BipolarBusemann.IsBusemann, ``BipolarBusemann.Admissible, ``Quiver.Path, ``Quiver.Reachable,
+  ``DirectedDistances.ldp, ``DirectedDistances.sdp, ``Quiver.Hom]
+
+/-- Collect, for every application of a target constant, the instance arguments that are closed terms. -/
+partial def scan (e : Expr) : StateT (Array (Name × Expr)) MetaM Unit := do
+  let f := e.getAppFn
+  if let .const n _ := f then
+    if targets.contains n then
+      let args := e.getAppArgs
+      for a in args.toList.take 3 do
+        modify (·.push (n, a))
+  match e with
+  | .app a b => do scan a; scan b
+  | .lam _ t b _ => do scan t; scan b
+  | .forallE _ t b _ => do scan t; scan b
+  | .letE _ t v b _ => do scan t; scan v; scan b
+  | .mdata _ b => scan b
+  | .proj _ _ b => scan b
+  | _ => pure ()
+
+run_cmd do
+  let env ← getEnv
+  let mut bad : Array String := #[]
+  let mut total : Nat := 0
+  let mut heads : Std.HashMap String Nat := {}
+  for (n, ci) in env.constants.toList do
+    let some mod := env.getModuleIdxFor? n | continue
+    let modName := env.header.moduleNames[mod.toNat]!
+    unless (`BipolarBusemann.Frozen).isPrefixOf modName do continue
+    if n.isInternal then continue
+    let exprs := [ci.type] ++ (match ci.value? with | some v => if ci.isThm then [] else [v] | none => [])
+    for e in exprs do
+      let ((), hits) ← liftTermElabM <| (scan e).run #[]
+      for (t, inst) in hits do
+        total := total + 1
+        let s := (match inst.getAppFn with | .const c _ => toString c | .bvar _ => "bvar" | .fvar _ => "fvar" | _ => "other")
+        heads := heads.insert s (heads.getD s 0 + 1)
+        if s.contains "ReflQuiver" || s.contains "smallCategory" || s.contains "Preorder" || s == "Nat" then
+          bad := bad.push s!"{n}: {t} inst={s}"
+  logInfo m!"closed Quiver-instance occurrences: {total}; suspicious: {bad.size}"
+  for (h, c) in heads.toList do logInfo m!"instance head {h}: {c}"
+  for b in bad do logInfo m!"{b}"
