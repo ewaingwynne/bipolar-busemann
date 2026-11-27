@@ -247,5 +247,7 @@ SEALED_THIS_TURN: 0
   `CHECK_TRACKED=1` builds only tracked modules (workers' untracked files skipped).
 - 2026-11-27: LL-C3 DONE (be35a69): `Internal/LocalLimit/Reflect` (cylinder uniqueness; no T2 instance needed). **SEALED**
   `thm.lemma_2_14.v1` (77af79d; CHECK_TRACKED gate ALL CHECKS PASSED, EXTERNALS OK 9). Audit AU-LR: STATUS PROVED (EXCESS 0).
+- 2026-11-27: Spike D launched (`briefs/SD-section34-design.md` → `review/plans/section34-design.md`: §3 geodesics + §4, 16 anchors).
+  CG45 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
