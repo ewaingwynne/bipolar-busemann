@@ -2,11 +2,11 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 24 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+DRAFT_ANCHORS: 23 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
   prop_1_8_law_z, lemma_2_13_boundaries/submap,
   lemma_2_15_right/left, lemma_3_6,
-  prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 11 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED)
+  prop_3_7, lemma_3_11, prop_4_1, lemma_4_7, lemma_4_12)
+SEALED_THEOREMS: 12 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B pending)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -303,5 +303,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: G2 DONE (5b6d6b0): `Internal/Quadrant/Regen*` (5 modules, 967 lines): cut times `qCutTime`, characterisation,
   regeneration at `T_m`, i.i.d. segments (`quad_iIndepFun`), additivity (`ae_ZwalkN_qCutTime`, `ae_xdp_add_qCutTime`),
   `m_k` (`ae_qMk`). Enumeration 0 mismatches. IN34 launched (`briefs/IN34-beta-identification.md`).
+- 2026-11-27: G78c DONE (c42d5f9): face persistence, face set, `beadStageLink`; provider of `lemma_3_14` (8 modules, 973 lines;
+  oracle 5366 cut walks, 0 failures). **SEALED** `thm.lemma_3_14.v1` (d88b3d2; CHECK_TRACKED gate ALL CHECKS PASSED, ABI OK 304,
+  EXTERNALS OK 12). Fresh audit AU-B launched (`briefs/AU-B-lemma314.md`). IN34 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
