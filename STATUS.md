@@ -175,5 +175,7 @@ SEALED_THIS_TURN: 0
   `isQuadrantLaw_Phat`, Lemma 3.10 `Phat_forever_ge_frozen`, Lemma 3.12 `tsum_Phat_quadA_inter_quadB`. **SEALED**
   `thm.exists_unique_quadrantLaw.v1` (b0f4ef4; check.sh ALL CHECKS PASSED, EXTERNALS OK). Audit AU-W1: STATUS PROVED (EXCESS 0).
   DRAFT_ANCHORS: 34.
+- 2026-11-27: AU-W1 STATUS PROVED (3b98e46). LL-A1 launched (`briefs/LLA1-connector.md`: period, residue ρ, multi-generator Schur,
+  exact-length connector Lemma C — front C, M7). K5b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
