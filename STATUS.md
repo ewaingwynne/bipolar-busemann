@@ -2,11 +2,11 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 34 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
-  prop_1_8_law_z, thm_2_5, cor_2_6, prop_2_11_exists/limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
+DRAFT_ANCHORS: 33 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+  prop_1_8_law_z, thm_2_5, cor_2_6, prop_2_11_limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
   lemma_2_15_right/left, lemma_2_18, lemma_2_19_leftmost/rightmost, prop_3_3, lemma_3_6,
   prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 1 (exists_unique_quadrantLaw, b0f4ef4; audit AU-W1 PROVED)
+SEALED_THEOREMS: 2 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA pending)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -192,5 +192,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: K5c DONE (968fd43): `Internal/KMSW/PeelR*` (23 modules, 3405 lines): pendant + face peeling, `peel_result`,
   **`surj_Q1`** (every Q1 marked map comes from an admissible run). Full gate passes. K67 launched (`briefs/K67-thm25-assembly.md`:
   markRep, KIso↔QIso, injectivity, backward existence, provider of `thm_2_5`).
+- 2026-11-27: LL-A4 DONE (ca2a6cd): `Internal/LocalLimit/Assembly*`: Lemma A.1 (A.5) for all k (`lemmaA1_A5`), lawZ→lawN
+  transfer. **SEALED** `thm.prop_2_11_exists.v1` (6d78a27; check.sh ALL CHECKS PASSED, EXTERNALS OK 2). Audit AU-LA running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
