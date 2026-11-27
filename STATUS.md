@@ -194,5 +194,7 @@ SEALED_THIS_TURN: 0
   markRep, KIso↔QIso, injectivity, backward existence, provider of `thm_2_5`).
 - 2026-11-27: LL-A4 DONE (ca2a6cd): `Internal/LocalLimit/Assembly*`: Lemma A.1 (A.5) for all k (`lemmaA1_A5`), lawZ→lawN
   transfer. **SEALED** `thm.prop_2_11_exists.v1` (6d78a27; check.sh ALL CHECKS PASSED, EXTERNALS OK 2). Audit AU-LA: STATUS PROVED (EXCESS 0).
+- 2026-11-27: LL-B4 launched (`briefs/LLB4-window-concentration.md`: LOC-2 window concentration under the cone conditioning, TV).
+  K67 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
