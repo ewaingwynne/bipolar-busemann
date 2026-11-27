@@ -1660,7 +1660,7 @@ NODE: lem:3.9#route-ladder-law
 KIND: route
 TITLE: Lemma 3.9 via the exact ladder law and Wald (adopted re-route, ERRATA AUTO-10)
 STATEMENT_SOURCE: source/paper.txt#lem-3.9@L1768-L1770
-PROOF_SOURCE: review/plans/fluctuation-design.md#D3-lemma-3.9@L25-L27
+PROOF_SOURCE: review/plans/fluctuation-design.md#lemmas-F3-F5@L61-L90
 CONTRACT_ID: C.lem.3.9.route-ladder-law
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: (1.9); W: (1.3)-(1.5)
@@ -1671,15 +1671,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: ext:wald, eq:1.9, def:ladderH, def:Weights.U, eq:3.2#U-basic, def:Weights.nu
+DEPS: ext:wald, eq:1.9, def:ladderH, def:Weights.U, eq:3.2#U-basic, def:Weights.nu, eq:3.1#Tk-finite, ext:strong-markov-walk, ext:rw-oscillation
 ROUTES: -
 ROUTE_FOR: lem:3.9
-EDGE: ext:wald | source/paper.txt#lem-3.9-proof@L1771-L1779 | identities for E[H_1] from the exact ladder law
-EDGE: eq:1.9 | source/paper.txt#lem-3.9-proof@L1771-L1779 | variance and mean of nu
-EDGE: def:ladderH | source/paper.txt#lem-3.9-proof@L1771-L1775 | ladder heights
-EDGE: def:Weights.U | source/paper.txt#lem-3.9-proof@L1771-L1790 | renewal function
-EDGE: eq:3.2#U-basic | source/paper.txt#lem-3.9-proof@L1771-L1790 | upper bound U(x) <= floor(x)+1 only; the lower bound U(x) >= (x+1)/E[H_1] is derived inside the route from the exact ladder law
-EDGE: def:Weights.nu | source/paper.txt#lem-3.9-proof@L1771-L1779 | nu_1 = nu(1,-1)
+EDGE: ext:wald | review/plans/fluctuation-design.md#lemma-F5-d-e@L82-L90 | Wald for the stopping index eta_x gives mu U(x) = E H_{eta_x}
+EDGE: eq:1.9 | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | mean zero and variance of nu
+EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F3@L61-L63 | ladder heights
+EDGE: def:Weights.U | review/plans/fluctuation-design.md#lemma-F5@L75-L76 | renewal function
+EDGE: eq:3.2#U-basic | review/plans/fluctuation-design.md#lemma-F5-a@L76-L77 | upper bound U(x) <= floor(x)+1 only; the lower bound U(x) >= (x+1)/E[H_1] is derived from the exact ladder law and Wald
+EDGE: def:Weights.nu | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | nu_1 = nu(1,-1) and the L-marginal
+EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#lemma-F3@L61-L63 | ladder epochs a.s. finite
+EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#lemma-F3@L61-L63 | H_k - H_{k-1} are i.i.d. copies of H_1
+EDGE: ext:rw-oscillation | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | first passage above every level is a.s. finite (design F2)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -2750,7 +2753,7 @@ NODE: lem:3.12#route-direct
 KIND: route
 TITLE: Lemma 3.12 by the direct route (exact h-transform identities, persistence bound, Doob, truncated 4th moment) (adopted re-route, ERRATA AUTO-10)
 STATEMENT_SOURCE: source/paper.txt#lem-3.12@L1839-L1845
-PROOF_SOURCE: review/plans/fluctuation-design.md#part-III-lemma-3.12@L121-L152
+PROOF_SOURCE: review/plans/fluctuation-design.md#part-II-III@L94-L152
 CONTRACT_ID: C.lem.3.12.route-direct
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); (1.9)
@@ -2761,20 +2764,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:IsQuadrantLaw, eq:3.4, eq:3.9, lem:3.10, eq:3.2#U-basic, def:quadA, def:quadB, def:Weights.nu, eq:1.9, ext:doob-lp-maximal, lem:3.12#persistence-bound
+DEPS: def:IsQuadrantLaw, eq:3.4, eq:3.9, lem:3.10, eq:3.2#U-basic, def:quadA, def:quadB, def:Weights.nu, eq:1.9, ext:doob-lp-maximal, lem:3.12#persistence-bound, lem:3.12#U-subadditive
 ROUTES: -
 ROUTE_FOR: lem:3.12
-EDGE: def:IsQuadrantLaw | source/paper.txt#lem-3.12@L1839-L1845 | law of Z-hat
-EDGE: eq:3.4 | source/paper.txt#lem-3.12@L1839-L1845 | occupation/weighting identities
-EDGE: eq:3.9 | source/paper.txt#lem-3.12@L1839-L1845 | P[B_n restricted to past] = 1/U(L-hat(n))
-EDGE: lem:3.10 | source/paper.txt#lem-3.12@L1839-L1845 | general s
-EDGE: eq:3.2#U-basic | source/paper.txt#lem-3.12@L1839-L1845 | 1/U(x) >= 1/(x+1): no c_U needed (S3-P6)
-EDGE: def:quadA | source/paper.txt#lem-3.12@L1839-L1845 | A_n
-EDGE: def:quadB | source/paper.txt#lem-3.12@L1839-L1845 | B_n
-EDGE: def:Weights.nu | source/paper.txt#lem-3.12@L1839-L1845 | moments and non-degeneracy (1.3)-(1.5)
-EDGE: eq:1.9 | source/paper.txt#lem-3.12@L1839-L1845 | zero mean, (2+eta)-moments
-EDGE: ext:doob-lp-maximal | source/paper.txt#lem-3.12@L1839-L1845 | Doob inequality in the submartingale step
-EDGE: lem:3.12#persistence-bound | source/paper.txt#lem-3.12@L1839-L1845 | Steps 2 and 3(i) of the cited design record: the bound E L-hat_n <= C sqrt n (Step 2) and the lower bound on the quadratic variation (Step 3(i)) both use P[T > j] <= C0 j^{-1/2}
+EDGE: def:IsQuadrantLaw | review/plans/fluctuation-design.md#H1@L94-L96 | law of Z-hat
+EDGE: eq:3.4 | review/plans/fluctuation-design.md#H2-K5@L108-L109 | occupation identities E-hat[1/U(L-hat_j)] = P[T > j] from the prefix density
+EDGE: eq:3.9 | review/plans/fluctuation-design.md#H4@L114-L116 | P-hat[B_n given F_n] = 1/U(L-hat_n)
+EDGE: lem:3.10 | review/plans/fluctuation-design.md#H3@L110-L113 | general s
+EDGE: eq:3.2#U-basic | review/plans/fluctuation-design.md#Step1@L125-L128 | 1/U(x) >= 1/(x+1): no c_U needed (S3-P6)
+EDGE: def:quadA | review/plans/fluctuation-design.md#Step1@L125-L126 | A_n
+EDGE: def:quadB | review/plans/fluctuation-design.md#Step1@L125-L126 | B_n
+EDGE: def:Weights.nu | review/plans/fluctuation-design.md#H2-K1-K4@L98-L107 | a <= 1 with a = 1 iff b = -1, and non-degeneracy
+EDGE: eq:1.9 | review/plans/fluctuation-design.md#Step3-ii@L137-L138 | zero mean and (2+eta)-moments in the truncated fourth-moment step
+EDGE: ext:doob-lp-maximal | review/plans/fluctuation-design.md#Step2@L131-L132 | Doob maximal inequality for the non-negative submartingale L-hat
+EDGE: lem:3.12#persistence-bound | review/plans/fluctuation-design.md#Step2-3@L131-L136 | E-hat L-hat_n <= C sqrt(n) (Step 2) and the quadratic-variation lower bound (Step 3(i)) both use P[T > j] <= C0 j^{-1/2}
+EDGE: lem:3.12#U-subadditive | review/plans/fluctuation-design.md#H2-K1-K4@L98-L107 | abs(w_x(a) - 1) <= U(abs(a))/U(x) and w_x(1) <= 3 need the subadditivity of U
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -4432,8 +4436,8 @@ NOTE: Frozen theorem anchor, a root. Proof "Combining (3.12)-(3.14) yields the c
 NODE: lem:3.12#persistence-bound
 KIND: step
 TITLE: Persistence bound P[T > n] <= C0 n^{-1/2} for the first strict descent time of L (direct route of Lemma 3.12)
-STATEMENT_SOURCE: source/paper.txt#lem-3.12@L1839-L1845
-PROOF_SOURCE: review/plans/fluctuation-design.md#part-III-lemma-3.12@L121-L152
+STATEMENT_SOURCE: review/plans/fluctuation-design.md#lemma-F1@L40-L41
+PROOF_SOURCE: review/plans/fluctuation-design.md#lemma-F1@L40-L53
 CONTRACT_ID: C.lem.3.12.persistence-bound
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: L is the first coordinate of the encoding walk, with i.i.d. steps of zero mean and finite variance (1.9)
@@ -4444,19 +4448,52 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:1.9, def:ladderH, def:Weights.nu
+DEPS: eq:1.9, def:ladderH, def:Weights.nu, ext:wald
 ROUTES: -
 ROUTE_FOR: -
-EDGE: eq:1.9 | source/paper.txt#lem-3.12@L1839-L1845 | zero mean and finite variance of the steps of L
-EDGE: def:ladderH | source/paper.txt#lem-3.12@L1839-L1845 | T is the first strict descent epoch T_1 of (3.1)
-EDGE: def:Weights.nu | source/paper.txt#lem-3.12@L1839-L1845 | the step law (a <= 1, nu_1 = nu(1,-1) > 0)
+EDGE: eq:1.9 | review/plans/fluctuation-design.md#lemma-F1@L48-L52 | zero mean and finite variance of the steps of L in the stopped second-moment identity
+EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F1@L40-L41 | T is the first strict descent epoch T_1 of (3.1)
+EDGE: def:Weights.nu | review/plans/fluctuation-design.md#lemma-F1@L43-L47 | the step law (a <= 1, nu_1 = nu(1,-1) > 0): L_i > 0 iff L_i >= 1
+EDGE: ext:wald | review/plans/fluctuation-design.md#lemma-F1@L48-L52 | E L_{sigma_1 wedge n} = 0 and E L_{sigma_1 wedge n}^2 = sigma^2 E[sigma_1 wedge n] for the bounded stopping time
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-C/sonnet
 REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Ingredient (F1) of the pinned design record (Steps 1-3 of Part III), named 'elementary persistence bound' in ERRATA AUTO-10; part of the adopted re-route only (not a source claim). Consumers: lem:3.12#route-direct.
+NOTE: Ingredient (F1) of the pinned design record (proof at L40-L53; used at Steps 2 and 3(i) of Part III, L131-L136); part of the adopted re-route only (not a source claim). Consumers: lem:3.12#route-direct. Changed after the global review: locators moved to the proof of Lemma F1; ext:wald added.
+
+NODE: lem:3.12#U-subadditive
+KIND: step
+TITLE: The renewal function U is subadditive, U(x+y) <= U(x) + U(y); hence abs(U(x+a) - U(x)) <= U(abs(a)) <= abs(a) + 1 (direct route of Lemma 3.12)
+STATEMENT_SOURCE: review/plans/fluctuation-design.md#lemma-F5-c@L78-L80
+PROOF_SOURCE: review/plans/fluctuation-design.md#lemma-F5-c@L78-L80
+CONTRACT_ID: C.lem.3.12.U-subadditive
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: U(x) = sum_{k>=0} P_0[H_k <= x] as in (3.2); the ladder increments H_k - H_{k-1} are i.i.d. (strong Markov at the epochs T_k); integers x, y >= 0, a with x + a >= 0
+SOURCE_QUANTIFIERS: x, y in Z>=0; a in Z
+SOURCE_CONCLUSION: U(x+y) <= U(x) + U(y), proved by the stopping index eta_x = inf{k : H_k > x} and the fresh renewal sequence after it; consequently abs(U(x+a) - U(x)) <= U(abs(a)) <= abs(a) + 1
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: def:Weights.U, def:ladderH, eq:3.2#U-basic, eq:3.1#Tk-finite, ext:strong-markov-walk
+ROUTES: -
+ROUTE_FOR: -
+EDGE: def:Weights.U | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | U as the expected number of ladder heights at most x
+EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder heights H_k
+EDGE: eq:3.2#U-basic | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | U(abs(a)) <= abs(a) + 1
+EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder epochs are a.s. finite so that eta_x is a finite stopping index
+EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder increments after eta_x form a fresh renewal sequence
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-global/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Re-route-only step (AUTO-10), not in the paper. Ingredient of (K1), (K2), (K3), (K4) of the cited design record, hence of the direct route of Lemma 3.12.
+
 
 ## Coverage
 
@@ -5003,7 +5040,7 @@ REVIEWER: reviewer-C/sonnet
 ITEM: inv:lemma:3.12
 KIND: lemma
 SOURCE: source/paper.txt#lemma-3.12@L1839-L1839
-DISPOSITION: NODE lem:3.12, lem:3.12#route-paper, lem:3.12#route-direct, lem:3.12#persistence-bound
+DISPOSITION: NODE lem:3.12, lem:3.12#route-paper, lem:3.12#route-direct, lem:3.12#persistence-bound, lem:3.12#U-subadditive
 REASON: Lemma 3.12 with its two routes (spec §3)
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet

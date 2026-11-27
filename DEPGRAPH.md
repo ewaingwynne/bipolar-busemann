@@ -4090,7 +4090,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:2.11#shift-rooting, prop:2.11#walk-local-limit, prop:2.11#locality, prop:2.11#locally-planar-infinite, def:LocalMap, ext:ghs20-prop3.16
+DEPS: prop:2.11#shift-rooting, prop:2.11#walk-local-limit, prop:2.11#locality, prop:2.11#locally-planar-infinite, def:LocalMap
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:2.11#shift-rooting | source/paper.txt#prop-2.11-second@L3318-L3324 | reduces to the walks
@@ -4098,14 +4098,13 @@ EDGE: prop:2.11#walk-local-limit | source/paper.txt#prop-2.11-second@L3325-L3335
 EDGE: prop:2.11#locality | source/paper.txt#prop-2.11-second@L3336-L3345 | local limit of walks implies local limit of maps
 EDGE: prop:2.11#locally-planar-infinite | source/paper.txt#prop-2.11-second@L3336-L3345 | the limit is a point of LocalMap
 EDGE: def:LocalMap | source/paper.txt#prop-2.11-second@L3342-L3345 | the topology
-EDGE: ext:ghs20-prop3.16 | source/paper.txt#prop-2.11-second@L3311-L3312 | template: the second and third statements follow a similar argument as [GHS20, Proposition 3.16]
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Assembly step. The ext:ghs20-prop3.16 edge records the template relation (uniform case); the premises are discharged by the other DEPS, not by that external. Reviewers may remove the template edge.
+NOTE: Assembly step. [GHS20, Prop 3.16] is the template of the argument (uniform triangulation case), not an input; it is not a DEP (global review F12). If the template edge is kept instead, ext:ghs20-prop3.16 stays a conjunctive prerequisite for the general-weights local limit.
 
 NODE: prop:2.11#limit-law
 KIND: step
@@ -4200,32 +4199,6 @@ LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Frozen anchor. The anchor quantifies over every admissible triple (bound as hypothesis), so no edge to prop:2.11.exists. The ext:ghs20-prop3.16 edge duplicates the template edge of the assembly step and may be dropped by the orchestrator.
-
-NODE: ext:ghs20-prop3.16
-KIND: external
-TITLE: [GHS20, Proposition 3.16]: local limit of uniform bipolar-oriented maps
-STATEMENT_SOURCE: external:GHS20#prop3.16
-PROOF_SOURCE: -
-CONTRACT_ID: B.ext-ghs20-prop3.16
-CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: none
-SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: the uniform bipolar-oriented map of n edges, viewed from a uniformly chosen edge, converges in the Benjamini-Schramm topology to the uniform infinite bipolar-oriented map (via sub-exponential decay of E_n, Cramer large deviations and Lemma 3.13)
-CONSTANT_SCOPE: none
-FROZEN_FILE: -
-FROZEN_DECL: -
-FROZEN_ANCHOR_ID: -
-FROZEN_ABI_SHA256: -
-DEPS: -
-ROUTES: -
-ROUTE_FOR: -
-TOPOLOGY_STATUS: REVIEWED
-EXTRACTOR: extractor-B/sonnet
-REVIEWER: reviewer-B/sonnet
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: Template for the proof of Proposition 2.11 (source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex, prop:BS at L1803-1816 of the tex; its proof uses [DW] sub-exponential decay, Cramer, and Lemma 3.13 = lem:regular L1758-1771).
 
 NODE: ext:ghs20-lem3.13
 KIND: external
@@ -5600,14 +5573,14 @@ NOTE: New ext ID (AUTO-11 route for [DZ10]).
 
 NODE: ext:doob-lp-maximal
 KIND: external
-TITLE: Doob L^p maximal inequality
-STATEMENT_SOURCE: external:standard#doob-lp
+TITLE: Doob maximal inequality for non-negative submartingales
+STATEMENT_SOURCE: external:standard#doob-maximal
 PROOF_SOURCE: -
 CONTRACT_ID: B.ext-doob-lp-maximal
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: E max_{j<=i} abs(M_j)^p <= (p/(p-1))^p E abs(M_i)^p for martingales and p > 1
+SOURCE_CONCLUSION: for a non-negative submartingale (M_j) and lambda > 0, lambda P[max_{j<=n} M_j >= lambda] <= E[M_n]
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -5622,7 +5595,7 @@ REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: New ext ID (AUTO-11 route for [Ros70]); also used to pass from the Rosenthal sum inequality to its maximal version (S2-P13(d)).
+NOTE: Standard result invoked by the adopted direct route of Lemma 3.12 (Step 2: L-hat is a non-negative submartingale). Its only consumer is lem:3.12#route-direct (AUTO-17: no longer used in Appendix A). The id keeps the old name lp-maximal to avoid renaming the consumer and the coverage item cov:ext:doob-lp-maximal; the global review changed the statement to the weak-type form actually used.
 
 NODE: ext:rw-oscillation
 KIND: external
@@ -5966,31 +5939,32 @@ NOTE: SOURCE_GAP: S2-P13(c): the paper never mentions period or sublattice when 
 
 NODE: lem:A.1#pigeonhole-mass
 KIND: step
-TITLE: Some x with abs(x) <= K sqrt(i) has P[S(i) = x] >= c/i
-STATEMENT_SOURCE: source/paper.txt#lem-A.1-proof@L3251-L3254
-PROOF_SOURCE: source/paper.txt#lem-A.1-proof@L3251-L3254
+TITLE: Truncated pigeonhole (M3): some x* with abs(x*) <= (K1 + C) sqrt(n) has P_{nu_y}[S^y(i') = x*] >= 1/(18 K1^2 i')
+STATEMENT_SOURCE: review/plans/local-limit-design.md#middle-phase-M3@L60-L61
+PROOF_SOURCE: review/plans/local-limit-design.md#middle-phase-M3@L60-L61
 CONTRACT_ID: B.lem-A.1-pigeonhole-mass
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: second moments finite (1.9); i >= 1
-SOURCE_QUANTIFIERS: K large
-SOURCE_CONCLUSION: by Chebyshev P[abs(S(i)) <= K sqrt(i)] >= 1/2, so some lattice point x in that ball has P[S(i) = x] >= c/i
+SOURCE_HYPOTHESES: second moments finite (1.9); nu_y the truncated law of lem:A.1#truncation-drift with y = floor(n^gamma); i' >= 1; K1^2 = 4 E abs(X)^2
+SOURCE_QUANTIFIERS: n >= n0
+SOURCE_CONCLUSION: under nu_y, P[abs(S^y(i') - i' m_y)_2 <= K1 sqrt(i')] >= 1/2 by Chebyshev; the box has at most 9 K1^2 i' lattice points, so some x* in Z^2 has P_{nu_y}[S^y(i') = x*] >= 1/(18 K1^2 i') and abs(x*) <= K1 sqrt(i') + i' abs(m_y) <= (K1 + C) sqrt(n)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:1.9, def:Weights.nu
+DEPS: eq:1.9, def:Weights.nu, lem:A.1#truncation-drift
 ROUTES: -
 ROUTE_FOR: -
-EDGE: eq:1.9 | source/paper.txt#lem-A.1-proof@L3251-L3254 | second moment finite
-EDGE: def:Weights.nu | source/paper.txt#lem-A.1-proof@L3251-L3254 | covariance of nu
+EDGE: eq:1.9 | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | variance of the truncated step bounded by 2 E abs(X)^2 for n >= n0
+EDGE: def:Weights.nu | review/plans/local-limit-design.md#middle-phase-M1@L57-L58 | the law nu and its truncation nu_y
+EDGE: lem:A.1#truncation-drift | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | mean m_y of nu_y and the bound i' abs(m_y) <= C sqrt(n) used for abs(x*)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Not a source passage: AUTO-11 / S2-P13(e) (replaces the local limit theorem).
+NOTE: Re-route-only (AUTO-17). Changed after the global review: the former record proved the pigeonhole under nu, which cannot be combined with the o(1/n) no-excursion bound (that bound holds only under the truncated law).
 
 NODE: lem:A.1#connector-path
 KIND: step
@@ -6428,17 +6402,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:A.1#cheap-parts, lem:A.1#exit-only-in-3, lem:A.1#distance-to-boundary, lem:A.1#truncation-drift, lem:A.1#pigeonhole-mass, lem:A.1#no-excursion, lem:A.1#connector-path, lem:A.1#loop-padding
+DEPS: lem:A.1#cheap-parts, lem:A.1#exit-only-in-3, lem:A.1#distance-to-boundary, lem:A.1#truncation-drift, lem:A.1#pigeonhole-mass, lem:A.1#no-excursion, lem:A.1#truncated-transfer, lem:A.1#connector-path, lem:A.1#loop-padding
 ROUTES: -
 ROUTE_FOR: lem:A.1#A5-assembly
 EDGE: lem:A.1#cheap-parts | review/plans/local-limit-design.md#middle-phase@L52-L54 | phases 1, 2, 4, 5 are the paper's
 EDGE: lem:A.1#exit-only-in-3 | review/plans/local-limit-design.md#middle-phase@L52-L54 | the cone constraint can only fail in phase 3
 EDGE: lem:A.1#distance-to-boundary | review/plans/local-limit-design.md#middle-phase@L53-L54 | distance >= qm/4 from the boundary before phase 3
 EDGE: lem:A.1#truncation-drift | review/plans/local-limit-design.md#middle-phase-M1-M2@L57-L59 | truncated law nu_y and its drift
-EDGE: lem:A.1#pigeonhole-mass | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | a point x* with mass >= 1/(18 K1^2 i')
-EDGE: lem:A.1#no-excursion | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | subtract the no-excursion failure probability inside the free segment
+EDGE: lem:A.1#pigeonhole-mass | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | a point x* with mass >= 1/(18 K1^2 i') under nu_y
+EDGE: lem:A.1#no-excursion | review/plans/local-limit-design.md#middle-phase-M4@L62-L64 | no excursion of size q/2 under nu_y
 EDGE: lem:A.1#connector-path | review/plans/local-limit-design.md#middle-phase-M6@L66-L67 | exact-length connector back to z
 EDGE: lem:A.1#loop-padding | review/plans/local-limit-design.md#middle-phase-M6@L66-L67 | residue/length matching of the connector
+EDGE: lem:A.1#truncated-transfer | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | free segment of i' steps from z to z + x* inside the cone, probability >= 1/(40 K1^2 n)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator/merge
 REVIEWER: -
@@ -6621,6 +6596,35 @@ LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: "Similarly" paragraph of Remark 2.10, split from rem:2.10#half-plane (Fix F4); mirror of the forward claims, no SOURCE_GAP beyond those of its DEPS.
+
+NODE: lem:A.1#truncated-transfer
+KIND: step
+TITLE: Change of measure from nu_y to nu (M5): P_nu[S(i') = x*, max_{j<=i'} abs(S(j))_inf < q/2] >= 1/(40 K1^2 n)
+STATEMENT_SOURCE: review/plans/local-limit-design.md#middle-phase-M5@L65-L65
+PROOF_SOURCE: review/plans/local-limit-design.md#middle-phase-M5@L65-L65
+CONTRACT_ID: B.lem-A.1-truncated-transfer
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: x* as in lem:A.1#pigeonhole-mass; q = floor(n^alpha); i' = i - T; nu(B_y)^{i'} >= 1/2
+SOURCE_QUANTIFIERS: n >= n1
+SOURCE_CONCLUSION: P_nu[S(i') = x*, max_{j<=i'} abs(S(j))_inf < q/2] >= nu(B_y)^{i'} (1/(18 K1^2 i') - 4 n exp(-c n^{2 alpha - 1 - 2 gamma})) >= 1/(40 K1^2 n); the event on the left restricted to steps in B_y has the nu_y-law times nu(B_y)^{i'}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:A.1#pigeonhole-mass, lem:A.1#no-excursion, lem:A.1#truncation-drift
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:A.1#pigeonhole-mass | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | the point x* with mass at least 1/(18 K1^2 i') under nu_y
+EDGE: lem:A.1#no-excursion | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | subtract the no-excursion failure probability under nu_y
+EDGE: lem:A.1#truncation-drift | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | nu(B_y)^{i'} >= 1/2 converts the nu_y-probability to a nu-probability
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-global/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Re-route-only step (AUTO-17), not in the paper. Carries the measure change between the truncated and the true step law that the design performs in M5.
 
 NODE: ext:bd94-conditioned
 KIND: external
@@ -8278,7 +8282,7 @@ NODE: lem:3.9#route-ladder-law
 KIND: route
 TITLE: Lemma 3.9 via the exact ladder law and Wald (adopted re-route, ERRATA AUTO-10)
 STATEMENT_SOURCE: source/paper.txt#lem-3.9@L1768-L1770
-PROOF_SOURCE: review/plans/fluctuation-design.md#D3-lemma-3.9@L25-L27
+PROOF_SOURCE: review/plans/fluctuation-design.md#lemmas-F3-F5@L61-L90
 CONTRACT_ID: C.lem.3.9.route-ladder-law
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: (1.9); W: (1.3)-(1.5)
@@ -8289,15 +8293,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: ext:wald, eq:1.9, def:ladderH, def:Weights.U, eq:3.2#U-basic, def:Weights.nu
+DEPS: ext:wald, eq:1.9, def:ladderH, def:Weights.U, eq:3.2#U-basic, def:Weights.nu, eq:3.1#Tk-finite, ext:strong-markov-walk, ext:rw-oscillation
 ROUTES: -
 ROUTE_FOR: lem:3.9
-EDGE: ext:wald | source/paper.txt#lem-3.9-proof@L1771-L1779 | identities for E[H_1] from the exact ladder law
-EDGE: eq:1.9 | source/paper.txt#lem-3.9-proof@L1771-L1779 | variance and mean of nu
-EDGE: def:ladderH | source/paper.txt#lem-3.9-proof@L1771-L1775 | ladder heights
-EDGE: def:Weights.U | source/paper.txt#lem-3.9-proof@L1771-L1790 | renewal function
-EDGE: eq:3.2#U-basic | source/paper.txt#lem-3.9-proof@L1771-L1790 | upper bound U(x) <= floor(x)+1 only; the lower bound U(x) >= (x+1)/E[H_1] is derived inside the route from the exact ladder law
-EDGE: def:Weights.nu | source/paper.txt#lem-3.9-proof@L1771-L1779 | nu_1 = nu(1,-1)
+EDGE: ext:wald | review/plans/fluctuation-design.md#lemma-F5-d-e@L82-L90 | Wald for the stopping index eta_x gives mu U(x) = E H_{eta_x}
+EDGE: eq:1.9 | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | mean zero and variance of nu
+EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F3@L61-L63 | ladder heights
+EDGE: def:Weights.U | review/plans/fluctuation-design.md#lemma-F5@L75-L76 | renewal function
+EDGE: eq:3.2#U-basic | review/plans/fluctuation-design.md#lemma-F5-a@L76-L77 | upper bound U(x) <= floor(x)+1 only; the lower bound U(x) >= (x+1)/E[H_1] is derived from the exact ladder law and Wald
+EDGE: def:Weights.nu | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | nu_1 = nu(1,-1) and the L-marginal
+EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#lemma-F3@L61-L63 | ladder epochs a.s. finite
+EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#lemma-F3@L61-L63 | H_k - H_{k-1} are i.i.d. copies of H_1
+EDGE: ext:rw-oscillation | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | first passage above every level is a.s. finite (design F2)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -9368,7 +9375,7 @@ NODE: lem:3.12#route-direct
 KIND: route
 TITLE: Lemma 3.12 by the direct route (exact h-transform identities, persistence bound, Doob, truncated 4th moment) (adopted re-route, ERRATA AUTO-10)
 STATEMENT_SOURCE: source/paper.txt#lem-3.12@L1839-L1845
-PROOF_SOURCE: review/plans/fluctuation-design.md#part-III-lemma-3.12@L121-L152
+PROOF_SOURCE: review/plans/fluctuation-design.md#part-II-III@L94-L152
 CONTRACT_ID: C.lem.3.12.route-direct
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: Weights Omega satisfy (1.3)-(1.5) (standing assumption asm:weights, paper.txt:L208-229); (1.9)
@@ -9379,20 +9386,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:IsQuadrantLaw, eq:3.4, eq:3.9, lem:3.10, eq:3.2#U-basic, def:quadA, def:quadB, def:Weights.nu, eq:1.9, ext:doob-lp-maximal, lem:3.12#persistence-bound
+DEPS: def:IsQuadrantLaw, eq:3.4, eq:3.9, lem:3.10, eq:3.2#U-basic, def:quadA, def:quadB, def:Weights.nu, eq:1.9, ext:doob-lp-maximal, lem:3.12#persistence-bound, lem:3.12#U-subadditive
 ROUTES: -
 ROUTE_FOR: lem:3.12
-EDGE: def:IsQuadrantLaw | source/paper.txt#lem-3.12@L1839-L1845 | law of Z-hat
-EDGE: eq:3.4 | source/paper.txt#lem-3.12@L1839-L1845 | occupation/weighting identities
-EDGE: eq:3.9 | source/paper.txt#lem-3.12@L1839-L1845 | P[B_n restricted to past] = 1/U(L-hat(n))
-EDGE: lem:3.10 | source/paper.txt#lem-3.12@L1839-L1845 | general s
-EDGE: eq:3.2#U-basic | source/paper.txt#lem-3.12@L1839-L1845 | 1/U(x) >= 1/(x+1): no c_U needed (S3-P6)
-EDGE: def:quadA | source/paper.txt#lem-3.12@L1839-L1845 | A_n
-EDGE: def:quadB | source/paper.txt#lem-3.12@L1839-L1845 | B_n
-EDGE: def:Weights.nu | source/paper.txt#lem-3.12@L1839-L1845 | moments and non-degeneracy (1.3)-(1.5)
-EDGE: eq:1.9 | source/paper.txt#lem-3.12@L1839-L1845 | zero mean, (2+eta)-moments
-EDGE: ext:doob-lp-maximal | source/paper.txt#lem-3.12@L1839-L1845 | Doob inequality in the submartingale step
-EDGE: lem:3.12#persistence-bound | source/paper.txt#lem-3.12@L1839-L1845 | Steps 2 and 3(i) of the cited design record: the bound E L-hat_n <= C sqrt n (Step 2) and the lower bound on the quadratic variation (Step 3(i)) both use P[T > j] <= C0 j^{-1/2}
+EDGE: def:IsQuadrantLaw | review/plans/fluctuation-design.md#H1@L94-L96 | law of Z-hat
+EDGE: eq:3.4 | review/plans/fluctuation-design.md#H2-K5@L108-L109 | occupation identities E-hat[1/U(L-hat_j)] = P[T > j] from the prefix density
+EDGE: eq:3.9 | review/plans/fluctuation-design.md#H4@L114-L116 | P-hat[B_n given F_n] = 1/U(L-hat_n)
+EDGE: lem:3.10 | review/plans/fluctuation-design.md#H3@L110-L113 | general s
+EDGE: eq:3.2#U-basic | review/plans/fluctuation-design.md#Step1@L125-L128 | 1/U(x) >= 1/(x+1): no c_U needed (S3-P6)
+EDGE: def:quadA | review/plans/fluctuation-design.md#Step1@L125-L126 | A_n
+EDGE: def:quadB | review/plans/fluctuation-design.md#Step1@L125-L126 | B_n
+EDGE: def:Weights.nu | review/plans/fluctuation-design.md#H2-K1-K4@L98-L107 | a <= 1 with a = 1 iff b = -1, and non-degeneracy
+EDGE: eq:1.9 | review/plans/fluctuation-design.md#Step3-ii@L137-L138 | zero mean and (2+eta)-moments in the truncated fourth-moment step
+EDGE: ext:doob-lp-maximal | review/plans/fluctuation-design.md#Step2@L131-L132 | Doob maximal inequality for the non-negative submartingale L-hat
+EDGE: lem:3.12#persistence-bound | review/plans/fluctuation-design.md#Step2-3@L131-L136 | E-hat L-hat_n <= C sqrt(n) (Step 2) and the quadratic-variation lower bound (Step 3(i)) both use P[T > j] <= C0 j^{-1/2}
+EDGE: lem:3.12#U-subadditive | review/plans/fluctuation-design.md#H2-K1-K4@L98-L107 | abs(w_x(a) - 1) <= U(abs(a))/U(x) and w_x(1) <= 3 need the subadditivity of U
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet
 REVIEWER: reviewer-C/sonnet
@@ -11050,8 +11058,8 @@ NOTE: Frozen theorem anchor, a root. Proof "Combining (3.12)-(3.14) yields the c
 NODE: lem:3.12#persistence-bound
 KIND: step
 TITLE: Persistence bound P[T > n] <= C0 n^{-1/2} for the first strict descent time of L (direct route of Lemma 3.12)
-STATEMENT_SOURCE: source/paper.txt#lem-3.12@L1839-L1845
-PROOF_SOURCE: review/plans/fluctuation-design.md#part-III-lemma-3.12@L121-L152
+STATEMENT_SOURCE: review/plans/fluctuation-design.md#lemma-F1@L40-L41
+PROOF_SOURCE: review/plans/fluctuation-design.md#lemma-F1@L40-L53
 CONTRACT_ID: C.lem.3.12.persistence-bound
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: L is the first coordinate of the encoding walk, with i.i.d. steps of zero mean and finite variance (1.9)
@@ -11062,19 +11070,51 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:1.9, def:ladderH, def:Weights.nu
+DEPS: eq:1.9, def:ladderH, def:Weights.nu, ext:wald
 ROUTES: -
 ROUTE_FOR: -
-EDGE: eq:1.9 | source/paper.txt#lem-3.12@L1839-L1845 | zero mean and finite variance of the steps of L
-EDGE: def:ladderH | source/paper.txt#lem-3.12@L1839-L1845 | T is the first strict descent epoch T_1 of (3.1)
-EDGE: def:Weights.nu | source/paper.txt#lem-3.12@L1839-L1845 | the step law (a <= 1, nu_1 = nu(1,-1) > 0)
+EDGE: eq:1.9 | review/plans/fluctuation-design.md#lemma-F1@L48-L52 | zero mean and finite variance of the steps of L in the stopped second-moment identity
+EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F1@L40-L41 | T is the first strict descent epoch T_1 of (3.1)
+EDGE: def:Weights.nu | review/plans/fluctuation-design.md#lemma-F1@L43-L47 | the step law (a <= 1, nu_1 = nu(1,-1) > 0): L_i > 0 iff L_i >= 1
+EDGE: ext:wald | review/plans/fluctuation-design.md#lemma-F1@L48-L52 | E L_{sigma_1 wedge n} = 0 and E L_{sigma_1 wedge n}^2 = sigma^2 E[sigma_1 wedge n] for the bounded stopping time
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-C/sonnet
 REVIEWER: -
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Ingredient (F1) of the pinned design record (Steps 1-3 of Part III), named 'elementary persistence bound' in ERRATA AUTO-10; part of the adopted re-route only (not a source claim). Consumers: lem:3.12#route-direct.
+NOTE: Ingredient (F1) of the pinned design record (proof at L40-L53; used at Steps 2 and 3(i) of Part III, L131-L136); part of the adopted re-route only (not a source claim). Consumers: lem:3.12#route-direct. Changed after the global review: locators moved to the proof of Lemma F1; ext:wald added.
+
+NODE: lem:3.12#U-subadditive
+KIND: step
+TITLE: The renewal function U is subadditive, U(x+y) <= U(x) + U(y); hence abs(U(x+a) - U(x)) <= U(abs(a)) <= abs(a) + 1 (direct route of Lemma 3.12)
+STATEMENT_SOURCE: review/plans/fluctuation-design.md#lemma-F5-c@L78-L80
+PROOF_SOURCE: review/plans/fluctuation-design.md#lemma-F5-c@L78-L80
+CONTRACT_ID: C.lem.3.12.U-subadditive
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: U(x) = sum_{k>=0} P_0[H_k <= x] as in (3.2); the ladder increments H_k - H_{k-1} are i.i.d. (strong Markov at the epochs T_k); integers x, y >= 0, a with x + a >= 0
+SOURCE_QUANTIFIERS: x, y in Z>=0; a in Z
+SOURCE_CONCLUSION: U(x+y) <= U(x) + U(y), proved by the stopping index eta_x = inf{k : H_k > x} and the fresh renewal sequence after it; consequently abs(U(x+a) - U(x)) <= U(abs(a)) <= abs(a) + 1
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: def:Weights.U, def:ladderH, eq:3.2#U-basic, eq:3.1#Tk-finite, ext:strong-markov-walk
+ROUTES: -
+ROUTE_FOR: -
+EDGE: def:Weights.U | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | U as the expected number of ladder heights at most x
+EDGE: def:ladderH | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder heights H_k
+EDGE: eq:3.2#U-basic | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | U(abs(a)) <= abs(a) + 1
+EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder epochs are a.s. finite so that eta_x is a finite stopping index
+EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#lemma-F5-c@L78-L80 | the ladder increments after eta_x form a fresh renewal sequence
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-global/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Re-route-only step (AUTO-10), not in the paper. Ingredient of (K1), (K2), (K3), (K4) of the cited design record, hence of the direct route of Lemma 3.12.
 
 NODE: def:betaV
 KIND: definition
@@ -14351,20 +14391,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:3.7, prop:1.8.v#sides-of-P0, prop:1.8.v#X-determined, prop:1.8.v#Y-determined
+DEPS: prop:3.7, prop:4.1, prop:1.8.v#sides-of-P0, prop:1.8.v#X-determined, prop:1.8.v#Y-determined
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:3.7 | source/paper.txt#proof-prop-1.8-v@L2648-L2649 | 'Property (v) then follows from the q-most case of Proposition 3.7'
 EDGE: prop:1.8.v#sides-of-P0 | source/paper.txt#proof-prop-1.8-v@L2643-L2646 | the two families lie on the two sides of P^q_{x_0}
 EDGE: prop:1.8.v#X-determined | source/paper.txt#proof-prop-1.8-v@L2646-L2647 | X on [0,inf) determined by P^q_{x_k}
 EDGE: prop:1.8.v#Y-determined | source/paper.txt#proof-prop-1.8-v@L2647-L2648 | Y determined by P^q_{y_k}
+EDGE: prop:4.1 | source/paper.txt#proof-prop-1.8-v@L2640-L2649 | Proposition 3.7 is a statement about the quadrant map: that (M-hat_{0,inf}, lambda_0) has the law of the quadrant map is Prop 4.1 with n = 0, which discharges the premise of the application
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: reviewer-E/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S4-P8(ii),(iii): applying Prop 3.7 needs (ii) that distances and q-most geodesics computed inside the right (resp. left) side M^R (resp. M^L) of P^q_{x_0} equal those in M-hat (a detour through the other side cannot be shorter than the segment of P^q_{x_0} it replaces) and (iii) that y_k and beta_0 are functions of M^L (the left boundary is shared). All true; (ii) is the step needing a sentence.
+NOTE: SOURCE_GAP: S4-P8(ii),(iii): applying Prop 3.7 needs (ii) that distances and q-most geodesics computed inside the right (resp. left) side M^R (resp. M^L) of P^q_{x_0} equal those in M-hat (a detour through the other side cannot be shorter than the segment of P^q_{x_0} it replaces) and (iii) that y_k and beta_0 are functions of M^L (the left boundary is shared). All true; (ii) is the step needing a sentence. The paper does not say that the premise of Prop 3.7 (the law of M-hat_{0,inf} is the quadrant law) is Prop 4.1; the DEP on prop:4.1 records it (global review F1).
 
 NODE: prop:1.8.v#proof
 KIND: step
@@ -14778,18 +14819,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:3.7, lem:4.12#slices-on-sides
+DEPS: prop:3.7, prop:4.1, lem:4.12#slices-on-sides
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:3.7 | source/paper.txt#lem-4.12@L2691-L2692 | 'The final claim then follows from the q-most case of Proposition 3.7'
 EDGE: lem:4.12#slices-on-sides | source/paper.txt#lem-4.12@L2689-L2691 | G^q_k, H^q_k lie on opposite sides
+EDGE: prop:4.1 | source/paper.txt#lem-4.12@L2688-L2692 | Prop 3.7 is applied to M-hat_{0,inf}; its premise that this map has the law of the quadrant map is Prop 4.1 with n = 0
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: reviewer-E/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S4-P8(ii),(iii): distances and q-most geodesics in M^R (resp. M^L) agree with those in M-hat, and y_k, beta_0 are functions of M^L; needed to see that G_k (resp. H_k) is a function of M^R (resp. M^L).
+NOTE: SOURCE_GAP: S4-P8(ii),(iii): distances and q-most geodesics in M^R (resp. M^L) agree with those in M-hat, and y_k, beta_0 are functions of M^L; needed to see that G_k (resp. H_k) is a function of M^R (resp. M^L). The premise of Prop 3.7 (M-hat_{0,inf} has the quadrant law) is not stated at this place in the paper; the DEP on prop:4.1 records it (global review F2).
 
 NODE: lem:4.12
 KIND: theorem
@@ -16314,7 +16356,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:Weights.nu, def:Step, eq:1.9, def:ladderH, def:Weights.lawN, eq:3.1#Tk-finite, ext:strong-markov-walk
+DEPS: def:Weights.nu, def:Step, eq:1.9, def:ladderH, def:Weights.lawN, eq:3.1#Tk-finite, ext:strong-markov-walk, ext:rw-oscillation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Weights.nu | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | h(j) = P[a <= -j]/nu_1 from the L-marginal of nu and nu_1 = nu(1,-1)
@@ -16324,6 +16366,7 @@ EDGE: def:ladderH | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 
 EDGE: def:Weights.lawN | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | the walk L on [0,inf) started from 0
 EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | ladder epochs are a.s. finite, so H_k are defined
 EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | ladder epochs are stopping times: H_k - H_{k-1} are i.i.d.
+EDGE: ext:rw-oscillation | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | the Green-function computation uses that the upward skip-free mean-zero walk reaches every level above its start almost surely (limsup L = +infinity, design F2)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-E/sonnet
 REVIEWER: -
@@ -16339,18 +16382,18 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 
 ### Dashboard
 
-* Total nodes: **557**
+* Total nodes: **558**
 * Frozen anchors: **91**
-* Versioned statement contracts: **557**
-* Total edges: **1834**
-* Root-closure nodes: **557**
-* Dependency leaves in root closure: **33**
+* Versioned statement contracts: **558**
+* Total edges: **1851**
+* Root-closure nodes: **558**
+* Dependency leaves in root closure: **32**
 * Assumption boundary leaves: **1**
-* External boundary leaves: **25**
+* External boundary leaves: **24**
 * Alternative routes: **16**
-* Topology review queue: **9**
+* Topology review queue: **11**
 * Explicit source gaps: **111**
-* Coverage items: **597**; excluded: **165**
+* Coverage items: **597**; excluded: **167**
 
 ### Roots
 
@@ -16393,10 +16436,12 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 ### Topology review queue
 
 * `claim:1.3.xk-directed-path` [PROPOSED] — There is a directed path starting from each boundary vertex x_k
+* `lem:3.12#U-subadditive` [PROPOSED] — The renewal function U is subadditive, U(x+y) <= U(x) + U(y); hence abs(U(x+a) - U(x)) <= U(abs(a)) <= abs(a) + 1 (direct route of Lemma 3.12)
 * `lem:3.12#persistence-bound` [PROPOSED] — Persistence bound P[T > n] <= C0 n^{-1/2} for the first strict descent time of L (direct route of Lemma 3.12)
 * `lem:A.1#A5-route-paper` [PROPOSED] — (A.5) for large n by the paper's route: part 3 via the local limit theorem and the o(1/n) exit probability via (A.10)-(A.14)
 * `lem:A.1#A5-route-truncation` [PROPOSED] — (A.5) for large n by the adopted middle-phase re-route: truncation, Chebyshev pigeonhole, Hoeffding no-excursion, exact-length connector (AUTO-11)
 * `lem:A.1#no-excursion` [PROPOSED] — No excursion of size q/2 in the free segment under the truncated law: probability o(1/n) by Hoeffding at fixed times and a union bound (M4)
+* `lem:A.1#truncated-transfer` [PROPOSED] — Change of measure from nu_y to nu (M5): P_nu[S(i') = x*, max_{j<=i'} abs(S(j))_inf < q/2] >= 1/(40 K1^2 n)
 * `lem:A.1#truncation-drift` [PROPOSED] — Truncation of the step law at y = n^gamma: nu(B_y)^{i'} >= 1/2 and the drift of nu_y is negligible (M1, M2)
 * `prop:4.1#bcomb-ladder-law` [PROPOSED] — B-comb route: exact law of the strict descending ladder height of the upward skip-free walk L: P[H_1 = j] = P[a <= -j]/nu_1, a probability law h, and H_k is a sum of k i.i.d. copies
 * `rem:2.10#half-plane-backward` [PROPOSED] — m_{-infinity,n} is a half-plane infinite map with missing edges on its infinite upper-right boundary
@@ -16418,7 +16463,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:bessel3` [REVIEWED] — 3d Bessel process; BM conditioned to stay positive ([RY99, p. 252])
 * `ext:bg25-def3.8` [REVIEWED] — [BG25, Definition 3.8]: Benjamini-Schramm local topology for directed planar maps
 * `ext:cc08-lemma4.1` [REVIEWED] — [CC08, Lemma 4.1] (= Lemma 3.10): killed-at-negative h-transform lower-bound identity
-* `ext:doob-lp-maximal` [REVIEWED] — Doob L^p maximal inequality
+* `ext:doob-lp-maximal` [REVIEWED] — Doob maximal inequality for non-negative submartingales
 * `ext:dw15` [REVIEWED] — Cone exponent and harmonic function facts of [DW15] used in Appendix B
 * `ext:dw20-thm2` [REVIEWED] — Invariance principle for random walks conditioned to stay in a cone ([DW20, Theorem 2])
 * `ext:dz10-ldp` [REVIEWED] — [DZ10, Corollary 6.5.10 and Theorem 6.5.12]: LDP for empirical measures of Markov chains
@@ -16426,7 +16471,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:fel71-renewal` [REVIEWED] — Blackwell renewal theorem ([Fel71, p. 360, XI.1])
 * `ext:fel71-wiener-hopf` [REVIEWED] — E[H_1] < infinity for mean-zero finite-variance walks ([Fel71, p. 612, XVIII.5 Theorem 1])
 * `ext:ghs20-lem3.13` [REVIEWED] — [GHS20, Lemma 3.13]: the ball around the root edge is determined by a window of the walk
-* `ext:ghs20-prop3.16` [REVIEWED] — [GHS20, Proposition 3.16]: local limit of uniform bipolar-oriented maps
 * `ext:hewitt-savage` [REVIEWED] — Hewitt-Savage 0-1 law
 * `ext:hoeffding` [REVIEWED] — Hoeffding inequality (bounded independent summands)
 * `ext:kmsw19-bijection` [REVIEWED] — KMSW bijection [KMSW19, Theorem 2]
@@ -16450,7 +16494,7 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:bessel3` [REVIEWED] — 3d Bessel process; BM conditioned to stay positive ([RY99, p. 252])
 * `ext:bg25-def3.8` [REVIEWED] — [BG25, Definition 3.8]: Benjamini-Schramm local topology for directed planar maps
 * `ext:cc08-lemma4.1` [REVIEWED] — [CC08, Lemma 4.1] (= Lemma 3.10): killed-at-negative h-transform lower-bound identity
-* `ext:doob-lp-maximal` [REVIEWED] — Doob L^p maximal inequality
+* `ext:doob-lp-maximal` [REVIEWED] — Doob maximal inequality for non-negative submartingales
 * `ext:dw15` [REVIEWED] — Cone exponent and harmonic function facts of [DW15] used in Appendix B
 * `ext:dw20-thm2` [REVIEWED] — Invariance principle for random walks conditioned to stay in a cone ([DW20, Theorem 2])
 * `ext:dz10-ldp` [REVIEWED] — [DZ10, Corollary 6.5.10 and Theorem 6.5.12]: LDP for empirical measures of Markov chains
@@ -16458,7 +16502,6 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `ext:fel71-renewal` [REVIEWED] — Blackwell renewal theorem ([Fel71, p. 360, XI.1])
 * `ext:fel71-wiener-hopf` [REVIEWED] — E[H_1] < infinity for mean-zero finite-variance walks ([Fel71, p. 612, XVIII.5 Theorem 1])
 * `ext:ghs20-lem3.13` [REVIEWED] — [GHS20, Lemma 3.13]: the ball around the root edge is determined by a window of the walk
-* `ext:ghs20-prop3.16` [REVIEWED] — [GHS20, Proposition 3.16]: local limit of uniform bipolar-oriented maps
 * `ext:hewitt-savage` [REVIEWED] — Hewitt-Savage 0-1 law
 * `ext:hoeffding` [REVIEWED] — Hoeffding inequality (bounded independent summands)
 * `ext:kmsw19-bijection` [REVIEWED] — KMSW bijection [KMSW19, Theorem 2]

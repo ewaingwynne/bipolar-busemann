@@ -1787,7 +1787,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:2.11#shift-rooting, prop:2.11#walk-local-limit, prop:2.11#locality, prop:2.11#locally-planar-infinite, def:LocalMap, ext:ghs20-prop3.16
+DEPS: prop:2.11#shift-rooting, prop:2.11#walk-local-limit, prop:2.11#locality, prop:2.11#locally-planar-infinite, def:LocalMap
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:2.11#shift-rooting | source/paper.txt#prop-2.11-second@L3318-L3324 | reduces to the walks
@@ -1795,14 +1795,13 @@ EDGE: prop:2.11#walk-local-limit | source/paper.txt#prop-2.11-second@L3325-L3335
 EDGE: prop:2.11#locality | source/paper.txt#prop-2.11-second@L3336-L3345 | local limit of walks implies local limit of maps
 EDGE: prop:2.11#locally-planar-infinite | source/paper.txt#prop-2.11-second@L3336-L3345 | the limit is a point of LocalMap
 EDGE: def:LocalMap | source/paper.txt#prop-2.11-second@L3342-L3345 | the topology
-EDGE: ext:ghs20-prop3.16 | source/paper.txt#prop-2.11-second@L3311-L3312 | template: the second and third statements follow a similar argument as [GHS20, Proposition 3.16]
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Assembly step. The ext:ghs20-prop3.16 edge records the template relation (uniform case); the premises are discharged by the other DEPS, not by that external. Reviewers may remove the template edge.
+NOTE: Assembly step. [GHS20, Prop 3.16] is the template of the argument (uniform triangulation case), not an input; it is not a DEP (global review F12). If the template edge is kept instead, ext:ghs20-prop3.16 stays a conjunctive prerequisite for the general-weights local limit.
 
 NODE: prop:2.11#limit-law
 KIND: step
@@ -1897,32 +1896,6 @@ LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
 NOTE: Frozen anchor. The anchor quantifies over every admissible triple (bound as hypothesis), so no edge to prop:2.11.exists. The ext:ghs20-prop3.16 edge duplicates the template edge of the assembly step and may be dropped by the orchestrator.
-
-NODE: ext:ghs20-prop3.16
-KIND: external
-TITLE: [GHS20, Proposition 3.16]: local limit of uniform bipolar-oriented maps
-STATEMENT_SOURCE: external:GHS20#prop3.16
-PROOF_SOURCE: -
-CONTRACT_ID: B.ext-ghs20-prop3.16
-CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: none
-SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: the uniform bipolar-oriented map of n edges, viewed from a uniformly chosen edge, converges in the Benjamini-Schramm topology to the uniform infinite bipolar-oriented map (via sub-exponential decay of E_n, Cramer large deviations and Lemma 3.13)
-CONSTANT_SCOPE: none
-FROZEN_FILE: -
-FROZEN_DECL: -
-FROZEN_ANCHOR_ID: -
-FROZEN_ABI_SHA256: -
-DEPS: -
-ROUTES: -
-ROUTE_FOR: -
-TOPOLOGY_STATUS: REVIEWED
-EXTRACTOR: extractor-B/sonnet
-REVIEWER: reviewer-B/sonnet
-LEAN_STATUS: EXTERNAL
-LEAN_REF: -
-LEAN_NOTE: -
-NOTE: Template for the proof of Proposition 2.11 (source/secondary/ghs20-arxiv-1711.00723/planar-map-dist-final.tex, prop:BS at L1803-1816 of the tex; its proof uses [DW] sub-exponential decay, Cramer, and Lemma 3.13 = lem:regular L1758-1771).
 
 NODE: ext:ghs20-lem3.13
 KIND: external
@@ -3297,14 +3270,14 @@ NOTE: New ext ID (AUTO-11 route for [DZ10]).
 
 NODE: ext:doob-lp-maximal
 KIND: external
-TITLE: Doob L^p maximal inequality
-STATEMENT_SOURCE: external:standard#doob-lp
+TITLE: Doob maximal inequality for non-negative submartingales
+STATEMENT_SOURCE: external:standard#doob-maximal
 PROOF_SOURCE: -
 CONTRACT_ID: B.ext-doob-lp-maximal
 CONTRACT_VERSION: 1
 SOURCE_HYPOTHESES: none
 SOURCE_QUANTIFIERS: none
-SOURCE_CONCLUSION: E max_{j<=i} abs(M_j)^p <= (p/(p-1))^p E abs(M_i)^p for martingales and p > 1
+SOURCE_CONCLUSION: for a non-negative submartingale (M_j) and lambda > 0, lambda P[max_{j<=n} M_j >= lambda] <= E[M_n]
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
@@ -3319,7 +3292,7 @@ REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: EXTERNAL
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: New ext ID (AUTO-11 route for [Ros70]); also used to pass from the Rosenthal sum inequality to its maximal version (S2-P13(d)).
+NOTE: Standard result invoked by the adopted direct route of Lemma 3.12 (Step 2: L-hat is a non-negative submartingale). Its only consumer is lem:3.12#route-direct (AUTO-17: no longer used in Appendix A). The id keeps the old name lp-maximal to avoid renaming the consumer and the coverage item cov:ext:doob-lp-maximal; the global review changed the statement to the weak-type form actually used.
 
 NODE: ext:rw-oscillation
 KIND: external
@@ -3663,31 +3636,32 @@ NOTE: SOURCE_GAP: S2-P13(c): the paper never mentions period or sublattice when 
 
 NODE: lem:A.1#pigeonhole-mass
 KIND: step
-TITLE: Some x with abs(x) <= K sqrt(i) has P[S(i) = x] >= c/i
-STATEMENT_SOURCE: source/paper.txt#lem-A.1-proof@L3251-L3254
-PROOF_SOURCE: source/paper.txt#lem-A.1-proof@L3251-L3254
+TITLE: Truncated pigeonhole (M3): some x* with abs(x*) <= (K1 + C) sqrt(n) has P_{nu_y}[S^y(i') = x*] >= 1/(18 K1^2 i')
+STATEMENT_SOURCE: review/plans/local-limit-design.md#middle-phase-M3@L60-L61
+PROOF_SOURCE: review/plans/local-limit-design.md#middle-phase-M3@L60-L61
 CONTRACT_ID: B.lem-A.1-pigeonhole-mass
 CONTRACT_VERSION: 1
-SOURCE_HYPOTHESES: second moments finite (1.9); i >= 1
-SOURCE_QUANTIFIERS: K large
-SOURCE_CONCLUSION: by Chebyshev P[abs(S(i)) <= K sqrt(i)] >= 1/2, so some lattice point x in that ball has P[S(i) = x] >= c/i
+SOURCE_HYPOTHESES: second moments finite (1.9); nu_y the truncated law of lem:A.1#truncation-drift with y = floor(n^gamma); i' >= 1; K1^2 = 4 E abs(X)^2
+SOURCE_QUANTIFIERS: n >= n0
+SOURCE_CONCLUSION: under nu_y, P[abs(S^y(i') - i' m_y)_2 <= K1 sqrt(i')] >= 1/2 by Chebyshev; the box has at most 9 K1^2 i' lattice points, so some x* in Z^2 has P_{nu_y}[S^y(i') = x*] >= 1/(18 K1^2 i') and abs(x*) <= K1 sqrt(i') + i' abs(m_y) <= (K1 + C) sqrt(n)
 CONSTANT_SCOPE: none
 FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: eq:1.9, def:Weights.nu
+DEPS: eq:1.9, def:Weights.nu, lem:A.1#truncation-drift
 ROUTES: -
 ROUTE_FOR: -
-EDGE: eq:1.9 | source/paper.txt#lem-A.1-proof@L3251-L3254 | second moment finite
-EDGE: def:Weights.nu | source/paper.txt#lem-A.1-proof@L3251-L3254 | covariance of nu
+EDGE: eq:1.9 | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | variance of the truncated step bounded by 2 E abs(X)^2 for n >= n0
+EDGE: def:Weights.nu | review/plans/local-limit-design.md#middle-phase-M1@L57-L58 | the law nu and its truncation nu_y
+EDGE: lem:A.1#truncation-drift | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | mean m_y of nu_y and the bound i' abs(m_y) <= C sqrt(n) used for abs(x*)
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: Not a source passage: AUTO-11 / S2-P13(e) (replaces the local limit theorem).
+NOTE: Re-route-only (AUTO-17). Changed after the global review: the former record proved the pigeonhole under nu, which cannot be combined with the o(1/n) no-excursion bound (that bound holds only under the truncated law).
 
 NODE: lem:A.1#connector-path
 KIND: step
@@ -4125,17 +4099,18 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: lem:A.1#cheap-parts, lem:A.1#exit-only-in-3, lem:A.1#distance-to-boundary, lem:A.1#truncation-drift, lem:A.1#pigeonhole-mass, lem:A.1#no-excursion, lem:A.1#connector-path, lem:A.1#loop-padding
+DEPS: lem:A.1#cheap-parts, lem:A.1#exit-only-in-3, lem:A.1#distance-to-boundary, lem:A.1#truncation-drift, lem:A.1#pigeonhole-mass, lem:A.1#no-excursion, lem:A.1#truncated-transfer, lem:A.1#connector-path, lem:A.1#loop-padding
 ROUTES: -
 ROUTE_FOR: lem:A.1#A5-assembly
 EDGE: lem:A.1#cheap-parts | review/plans/local-limit-design.md#middle-phase@L52-L54 | phases 1, 2, 4, 5 are the paper's
 EDGE: lem:A.1#exit-only-in-3 | review/plans/local-limit-design.md#middle-phase@L52-L54 | the cone constraint can only fail in phase 3
 EDGE: lem:A.1#distance-to-boundary | review/plans/local-limit-design.md#middle-phase@L53-L54 | distance >= qm/4 from the boundary before phase 3
 EDGE: lem:A.1#truncation-drift | review/plans/local-limit-design.md#middle-phase-M1-M2@L57-L59 | truncated law nu_y and its drift
-EDGE: lem:A.1#pigeonhole-mass | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | a point x* with mass >= 1/(18 K1^2 i')
-EDGE: lem:A.1#no-excursion | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | subtract the no-excursion failure probability inside the free segment
+EDGE: lem:A.1#pigeonhole-mass | review/plans/local-limit-design.md#middle-phase-M3@L60-L61 | a point x* with mass >= 1/(18 K1^2 i') under nu_y
+EDGE: lem:A.1#no-excursion | review/plans/local-limit-design.md#middle-phase-M4@L62-L64 | no excursion of size q/2 under nu_y
 EDGE: lem:A.1#connector-path | review/plans/local-limit-design.md#middle-phase-M6@L66-L67 | exact-length connector back to z
 EDGE: lem:A.1#loop-padding | review/plans/local-limit-design.md#middle-phase-M6@L66-L67 | residue/length matching of the connector
+EDGE: lem:A.1#truncated-transfer | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | free segment of i' steps from z to z + x* inside the cone, probability >= 1/(40 K1^2 n)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: orchestrator/merge
 REVIEWER: -
@@ -4319,6 +4294,35 @@ LEAN_REF: -
 LEAN_NOTE: -
 NOTE: "Similarly" paragraph of Remark 2.10, split from rem:2.10#half-plane (Fix F4); mirror of the forward claims, no SOURCE_GAP beyond those of its DEPS.
 
+NODE: lem:A.1#truncated-transfer
+KIND: step
+TITLE: Change of measure from nu_y to nu (M5): P_nu[S(i') = x*, max_{j<=i'} abs(S(j))_inf < q/2] >= 1/(40 K1^2 n)
+STATEMENT_SOURCE: review/plans/local-limit-design.md#middle-phase-M5@L65-L65
+PROOF_SOURCE: review/plans/local-limit-design.md#middle-phase-M5@L65-L65
+CONTRACT_ID: B.lem-A.1-truncated-transfer
+CONTRACT_VERSION: 1
+SOURCE_HYPOTHESES: x* as in lem:A.1#pigeonhole-mass; q = floor(n^alpha); i' = i - T; nu(B_y)^{i'} >= 1/2
+SOURCE_QUANTIFIERS: n >= n1
+SOURCE_CONCLUSION: P_nu[S(i') = x*, max_{j<=i'} abs(S(j))_inf < q/2] >= nu(B_y)^{i'} (1/(18 K1^2 i') - 4 n exp(-c n^{2 alpha - 1 - 2 gamma})) >= 1/(40 K1^2 n); the event on the left restricted to steps in B_y has the nu_y-law times nu(B_y)^{i'}
+CONSTANT_SCOPE: none
+FROZEN_FILE: -
+FROZEN_DECL: -
+FROZEN_ANCHOR_ID: -
+FROZEN_ABI_SHA256: -
+DEPS: lem:A.1#pigeonhole-mass, lem:A.1#no-excursion, lem:A.1#truncation-drift
+ROUTES: -
+ROUTE_FOR: -
+EDGE: lem:A.1#pigeonhole-mass | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | the point x* with mass at least 1/(18 K1^2 i') under nu_y
+EDGE: lem:A.1#no-excursion | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | subtract the no-excursion failure probability under nu_y
+EDGE: lem:A.1#truncation-drift | review/plans/local-limit-design.md#middle-phase-M5@L65-L65 | nu(B_y)^{i'} >= 1/2 converts the nu_y-probability to a nu-probability
+TOPOLOGY_STATUS: PROPOSED
+EXTRACTOR: reviewer-global/sonnet
+REVIEWER: -
+LEAN_STATUS: NOT_STARTED
+LEAN_REF: -
+LEAN_NOTE: -
+NOTE: Re-route-only step (AUTO-17), not in the paper. Carries the measure change between the truncated and the true step law that the design performs in M5.
+
 
 ## Coverage
 
@@ -4379,8 +4383,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:cite:L934:GHS20
 KIND: citation
 SOURCE: source/paper.txt#cite-GHS20-prop3.16@L934-L934
-DISPOSITION: NODE ext:ghs20-prop3.16
-REASON: template result for the proof
+DISPOSITION: EXCLUDED
+REASON: template result for the proof; [GHS20, Prop 3.16] is the template of the argument (uniform triangulations), not a logical input (global review F12, AUTO-18)
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -4892,8 +4896,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:proposition:3.16
 KIND: citation
 SOURCE: source/paper.txt#cite-GHS20-prop3.16-b@L3312-L3312
-DISPOSITION: NODE ext:ghs20-prop3.16
-REASON: the transcript fragment "Proposition 3.16]" is the citation [GHS20, Proposition 3.16] (template)
+DISPOSITION: EXCLUDED
+REASON: the transcript fragment "Proposition 3.16]" is the citation [GHS20, Proposition 3.16] (template); [GHS20, Prop 3.16] is the template of the argument (uniform triangulations), not a logical input (global review F12, AUTO-18)
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -5252,7 +5256,7 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:L3251:A5-part3
 KIND: claim
 SOURCE: source/paper.txt#A5-part3@L3251-L3254
-DISPOSITION: NODE lem:A.1#part3-lower, lem:A.1#sublattice-period, lem:A.1#route-sto67, lem:A.1#A5-route-truncation, lem:A.1#truncation-drift, lem:A.1#no-excursion, lem:A.1#pigeonhole-mass, lem:A.1#connector-path, lem:A.1#loop-padding
+DISPOSITION: NODE lem:A.1#part3-lower, lem:A.1#sublattice-period, lem:A.1#route-sto67, lem:A.1#A5-route-truncation, lem:A.1#truncation-drift, lem:A.1#no-excursion, lem:A.1#pigeonhole-mass, lem:A.1#connector-path, lem:A.1#loop-padding, lem:A.1#truncated-transfer
 REASON: probability of part 3 via [Sto67] and its re-route
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet

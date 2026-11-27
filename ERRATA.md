@@ -98,6 +98,11 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   `ext:marcinkiewicz-zygmund` are removed (Rosenthal/MZ/Doob are not used in Appendix A). The design record is added to the
   graph CORPUS (sha256 3f552812…732e) for route PROOF_SOURCEs only. Statement of Lemma A.1 unchanged; the AUTO-11 text
   "Marcinkiewicz–Zygmund + Doob for Rosenthal" is superseded by this route.
+- **AUTO-18 (global graph review, 2026-11-26).** All 12 fixes of `graph/reviews/global.review.md` are applied. F12 is
+  accepted: [GHS20, Prop 3.16] is the template of the local-limit argument (uniform triangulations), not a logical input.
+  The external node `ext:ghs20-prop3.16` is removed, and its two citation items are EXCLUDED as template-only. The new
+  nodes `lem:A.1#truncated-transfer` (F4) and `lem:3.12#U-subadditive` (F6) are re-route-only steps; a fresh verifier
+  reviews them.
 
 ## Source errata (candidates; confirmed or withdrawn by the M1 source audit)
 

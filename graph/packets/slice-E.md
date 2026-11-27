@@ -821,20 +821,21 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:3.7, prop:1.8.v#sides-of-P0, prop:1.8.v#X-determined, prop:1.8.v#Y-determined
+DEPS: prop:3.7, prop:4.1, prop:1.8.v#sides-of-P0, prop:1.8.v#X-determined, prop:1.8.v#Y-determined
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:3.7 | source/paper.txt#proof-prop-1.8-v@L2648-L2649 | 'Property (v) then follows from the q-most case of Proposition 3.7'
 EDGE: prop:1.8.v#sides-of-P0 | source/paper.txt#proof-prop-1.8-v@L2643-L2646 | the two families lie on the two sides of P^q_{x_0}
 EDGE: prop:1.8.v#X-determined | source/paper.txt#proof-prop-1.8-v@L2646-L2647 | X on [0,inf) determined by P^q_{x_k}
 EDGE: prop:1.8.v#Y-determined | source/paper.txt#proof-prop-1.8-v@L2647-L2648 | Y determined by P^q_{y_k}
+EDGE: prop:4.1 | source/paper.txt#proof-prop-1.8-v@L2640-L2649 | Proposition 3.7 is a statement about the quadrant map: that (M-hat_{0,inf}, lambda_0) has the law of the quadrant map is Prop 4.1 with n = 0, which discharges the premise of the application
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: reviewer-E/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S4-P8(ii),(iii): applying Prop 3.7 needs (ii) that distances and q-most geodesics computed inside the right (resp. left) side M^R (resp. M^L) of P^q_{x_0} equal those in M-hat (a detour through the other side cannot be shorter than the segment of P^q_{x_0} it replaces) and (iii) that y_k and beta_0 are functions of M^L (the left boundary is shared). All true; (ii) is the step needing a sentence.
+NOTE: SOURCE_GAP: S4-P8(ii),(iii): applying Prop 3.7 needs (ii) that distances and q-most geodesics computed inside the right (resp. left) side M^R (resp. M^L) of P^q_{x_0} equal those in M-hat (a detour through the other side cannot be shorter than the segment of P^q_{x_0} it replaces) and (iii) that y_k and beta_0 are functions of M^L (the left boundary is shared). All true; (ii) is the step needing a sentence. The paper does not say that the premise of Prop 3.7 (the law of M-hat_{0,inf} is the quadrant law) is Prop 4.1; the DEP on prop:4.1 records it (global review F1).
 
 NODE: prop:1.8.v#proof
 KIND: step
@@ -1248,18 +1249,19 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: prop:3.7, lem:4.12#slices-on-sides
+DEPS: prop:3.7, prop:4.1, lem:4.12#slices-on-sides
 ROUTES: -
 ROUTE_FOR: -
 EDGE: prop:3.7 | source/paper.txt#lem-4.12@L2691-L2692 | 'The final claim then follows from the q-most case of Proposition 3.7'
 EDGE: lem:4.12#slices-on-sides | source/paper.txt#lem-4.12@L2689-L2691 | G^q_k, H^q_k lie on opposite sides
+EDGE: prop:4.1 | source/paper.txt#lem-4.12@L2688-L2692 | Prop 3.7 is applied to M-hat_{0,inf}; its premise that this map has the law of the quadrant map is Prop 4.1 with n = 0
 TOPOLOGY_STATUS: REVIEWED
 EXTRACTOR: extractor-E/sonnet
 REVIEWER: reviewer-E/sonnet
 LEAN_STATUS: NOT_STARTED
 LEAN_REF: -
 LEAN_NOTE: -
-NOTE: SOURCE_GAP: S4-P8(ii),(iii): distances and q-most geodesics in M^R (resp. M^L) agree with those in M-hat, and y_k, beta_0 are functions of M^L; needed to see that G_k (resp. H_k) is a function of M^R (resp. M^L).
+NOTE: SOURCE_GAP: S4-P8(ii),(iii): distances and q-most geodesics in M^R (resp. M^L) agree with those in M-hat, and y_k, beta_0 are functions of M^L; needed to see that G_k (resp. H_k) is a function of M^R (resp. M^L). The premise of Prop 3.7 (M-hat_{0,inf} has the quadrant law) is not stated at this place in the paper; the DEP on prop:4.1 records it (global review F2).
 
 NODE: lem:4.12
 KIND: theorem
@@ -2784,7 +2786,7 @@ FROZEN_FILE: -
 FROZEN_DECL: -
 FROZEN_ANCHOR_ID: -
 FROZEN_ABI_SHA256: -
-DEPS: def:Weights.nu, def:Step, eq:1.9, def:ladderH, def:Weights.lawN, eq:3.1#Tk-finite, ext:strong-markov-walk
+DEPS: def:Weights.nu, def:Step, eq:1.9, def:ladderH, def:Weights.lawN, eq:3.1#Tk-finite, ext:strong-markov-walk, ext:rw-oscillation
 ROUTES: -
 ROUTE_FOR: -
 EDGE: def:Weights.nu | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | h(j) = P[a <= -j]/nu_1 from the L-marginal of nu and nu_1 = nu(1,-1)
@@ -2794,6 +2796,7 @@ EDGE: def:ladderH | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 
 EDGE: def:Weights.lawN | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | the walk L on [0,inf) started from 0
 EDGE: eq:3.1#Tk-finite | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | ladder epochs are a.s. finite, so H_k are defined
 EDGE: ext:strong-markov-walk | review/plans/fluctuation-design.md#part-IV-b-comb@L159-L159 | ladder epochs are stopping times: H_k - H_{k-1} are i.i.d.
+EDGE: ext:rw-oscillation | review/plans/fluctuation-design.md#lemma-F4@L65-L72 | the Green-function computation uses that the upward skip-free mean-zero walk reaches every level above its start almost surely (limsup L = +infinity, design F2)
 TOPOLOGY_STATUS: PROPOSED
 EXTRACTOR: reviewer-E/sonnet
 REVIEWER: -

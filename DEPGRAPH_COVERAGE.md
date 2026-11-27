@@ -1332,8 +1332,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:cite:L934:GHS20
 KIND: citation
 SOURCE: source/paper.txt#cite-GHS20-prop3.16@L934-L934
-DISPOSITION: NODE ext:ghs20-prop3.16
-REASON: template result for the proof
+DISPOSITION: EXCLUDED
+REASON: template result for the proof; [GHS20, Prop 3.16] is the template of the argument (uniform triangulations), not a logical input (global review F12, AUTO-18)
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -1845,8 +1845,8 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:proposition:3.16
 KIND: citation
 SOURCE: source/paper.txt#cite-GHS20-prop3.16-b@L3312-L3312
-DISPOSITION: NODE ext:ghs20-prop3.16
-REASON: the transcript fragment "Proposition 3.16]" is the citation [GHS20, Proposition 3.16] (template)
+DISPOSITION: EXCLUDED
+REASON: the transcript fragment "Proposition 3.16]" is the citation [GHS20, Proposition 3.16] (template); [GHS20, Prop 3.16] is the template of the argument (uniform triangulations), not a logical input (global review F12, AUTO-18)
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
 REVIEWER: reviewer-B/sonnet
@@ -2205,7 +2205,7 @@ REVIEWER: reviewer-B/sonnet
 ITEM: inv:L3251:A5-part3
 KIND: claim
 SOURCE: source/paper.txt#A5-part3@L3251-L3254
-DISPOSITION: NODE lem:A.1#part3-lower, lem:A.1#sublattice-period, lem:A.1#route-sto67, lem:A.1#A5-route-truncation, lem:A.1#truncation-drift, lem:A.1#no-excursion, lem:A.1#pigeonhole-mass, lem:A.1#connector-path, lem:A.1#loop-padding
+DISPOSITION: NODE lem:A.1#part3-lower, lem:A.1#sublattice-period, lem:A.1#route-sto67, lem:A.1#A5-route-truncation, lem:A.1#truncation-drift, lem:A.1#no-excursion, lem:A.1#pigeonhole-mass, lem:A.1#connector-path, lem:A.1#loop-padding, lem:A.1#truncated-transfer
 REASON: probability of part 3 via [Sto67] and its re-route
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-B/sonnet
@@ -2835,7 +2835,7 @@ REVIEWER: reviewer-C/sonnet
 ITEM: inv:lemma:3.12
 KIND: lemma
 SOURCE: source/paper.txt#lemma-3.12@L1839-L1839
-DISPOSITION: NODE lem:3.12, lem:3.12#route-paper, lem:3.12#route-direct, lem:3.12#persistence-bound
+DISPOSITION: NODE lem:3.12, lem:3.12#route-paper, lem:3.12#route-direct, lem:3.12#persistence-bound, lem:3.12#U-subadditive
 REASON: Lemma 3.12 with its two routes (spec §3)
 COVERAGE_STATUS: REVIEWED
 EXTRACTOR: extractor-C/sonnet

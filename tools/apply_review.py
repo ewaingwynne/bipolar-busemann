@@ -125,13 +125,21 @@ def main() -> None:
                     texts[name] = texts[name][:m.start()] + rec + texts[name][m.end():]
                 else:
                     section = "## Nodes" if key == "NODE" else "## Coverage"
-                    t = texts[home]
+                    where = home
+                    if where not in texts:
+                        # global review: file the new record with the records sharing its id stem (`x#...` -> x)
+                        stem = rid.split("#", 1)[0]
+                        where = next((n for n, tx in texts.items()
+                                      if re.search(rf"(?m)^(?:NODE|ITEM): {re.escape(stem)}(?:#|$)", tx)), None)
+                        if where is None:
+                            skipped.append(f"{tag}: no packet holds records with stem {stem!r}; {rid} not added"); continue
+                    t = texts[where]
                     i = t.find(section)
                     if i < 0:
                         t = t.rstrip("\n") + f"\n\n{section}\n\n"; i = t.find(section)
                     j = t.find("\n## ", i + 1)
                     j = len(t) if j < 0 else j
-                    texts[home] = t[:j].rstrip("\n") + "\n\n" + rec + t[j:]
+                    texts[where] = t[:j].rstrip("\n") + "\n\n" + rec + t[j:]
                 applied.append(f"{tag}: {key} {rid} {'replaced' if m else 'added'}")
                 continue
             key = "ITEM" if tgt.startswith(("inv:", "cov:")) else "NODE"
