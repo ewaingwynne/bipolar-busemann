@@ -213,5 +213,8 @@ SEALED_THIS_TURN: 0
   P33 launched (`briefs/P33-lemma38-prop33.md`: Lemma 3.8 + provider of `prop_3_3`).
   Lesson: `check.sh`'s `lake build` globs untracked in-progress worker files; a transient build failure there is not a
   regression (rerun, or check the failing module's path).
+- 2026-11-27: LL-B1 DONE (e921a47): `Internal/Infinite/*` (15 modules, 2083 lines): `glue_mono`, stage embedding `Emb.run`,
+  local transport at interior vertices, (M1) `selTime_mono`, (M2) `selTime_embed`, `left/rightOutPlane_eq_of_interior`
+  (Sonnet, no Fable needed; ~1.3M numeric comparisons, 0 violations). LL-B23 launched (`briefs/LLB23-ball-comparison.md`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
