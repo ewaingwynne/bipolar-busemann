@@ -127,7 +127,11 @@ SEALED_THIS_TURN: 0
   --overwrite; check_frozen_anchors accepts `?`/`!` in names; manifest_add REVISION; tools/packet/make_manifest_spec.py);
   `tools/check.sh` ALL CHECKS PASSED (ABI OK 300). Tag `surface-v1`.
 - 2026-11-26: M3 started: spec `graph/EXTRACTION_SPEC.md` (FROZEN), inventory 392 items, anchor table 91 graph anchors
-  (35 roots + 56 definition anchors), 5 slices A–E. Extraction slice A running.
-- 2026-11-26: proof packet K0 (wf_step, Lemma 2.7 (1),(2),(4), Lemma 2.8 on frozen KState; brief `briefs/K0-kmsw-invariants.md`) — running.
+  (35 roots + 56 definition anchors), 5 slices A–E.
+- 2026-11-26: K0 DONE: `Internal/KMSW/*` (12 modules, 1911 lines): `wf_not_inductive` (wf alone is not step-invariant) → stronger
+  `KState.Inv` preserved by every step, `wf_runSteps`, `wf_stage` (I1 for reachable states), no-default lemmas; Lemma 2.7(1)
+  `lemma_2_7_lengths` (list and stage form), (2) `lemma_2_7_mono`, (4) `lemma_2_7_sources/sinks`; Lemma 2.8 `lemma_2_8` (per run).
+  Verified (build, grep, no anchor imports, axioms).
+- 2026-11-26: M3 slices A, B extracted (`graph/packets/slice-{A,B}.md`: 79 + 147 nodes); slice C running.
 - Queued: extraction B–E, slice reviews A–E, global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
