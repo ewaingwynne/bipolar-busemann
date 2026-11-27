@@ -37,7 +37,7 @@ the image of `μ` under the reflection (`LocalMap.mirror`: the rotation is inver
 theorem lemma_2_14 (W : Weights) (μ μ' : Measure LocalMap) (hμ : W.IsPlaneLaw μ) (hμ' : W.dual.IsPlaneLaw μ') :
     μ.map LocalMap.mirror = μ' :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_2_14 W μ μ' hμ hμ'
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
