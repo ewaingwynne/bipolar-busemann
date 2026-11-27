@@ -28196,7 +28196,7 @@
         "module": "BipolarBusemann.Internal.Anchors.lemma_2_13_submap",
         "export": "BipolarBusemann.Internal.lemma_2_13_submap"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "0898d9ba65e3d9de4824d08e49b824b7b5e0082bff1f1c0c82fd38b65ed2048d",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
