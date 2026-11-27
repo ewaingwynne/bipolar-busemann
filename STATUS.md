@@ -2,7 +2,7 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 35 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+DRAFT_ANCHORS: 34 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
   prop_1_8_law_z, thm_2_5, cor_2_6, prop_2_11_exists/limit/limit_properties, lemma_2_13_boundaries/submap, lemma_2_14,
   lemma_2_15_right/left, lemma_2_18, lemma_2_19_leftmost/rightmost, exists_unique_quadrantLaw, prop_3_3, lemma_3_6,
   prop_3_7, lemma_3_11, lemma_3_14, prop_4_1, lemma_4_7, lemma_4_12)
@@ -170,5 +170,9 @@ SEALED_THIS_TURN: 0
   --require-all-reachable --check` passes. Author items held in `review/approvals/next-packet-pending.md`.
 - 2026-11-26: W1 launched (`briefs/W1-walk-instantiation.md`: generic walk theory for frozen Step/Weights; provider of
   `exists_unique_quadrantLaw`, the first anchor to seal). K5b running.
+- 2026-11-27: W1 DONE (1fe06f3): `Internal/Walk/*` (5 modules): SkipFreeStepLaw/RStepData/moment for every `W`, `W.U = renewalU`,
+  `isQuadrantLaw_Phat`, Lemma 3.10 `Phat_forever_ge_frozen`, Lemma 3.12 `tsum_Phat_quadA_inter_quadB`. **SEALED**
+  `thm.exists_unique_quadrantLaw.v1` (b0f4ef4; check.sh ALL CHECKS PASSED, EXTERNALS OK). Audit AU-W1 running.
+  DRAFT_ANCHORS: 34.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
