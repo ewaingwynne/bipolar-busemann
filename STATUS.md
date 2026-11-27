@@ -183,5 +183,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: LL-A1 DONE (bba904c): `Infrastructure/Arith/*` + `Internal/LocalLimit/Connector*` (7 modules, 1223 lines):
   `stepPeriod_pos`, `stepResidue : G →+ ZMod p`, multi-generator Schur, exact-length connector (Lemma C), M6 corollary
   `stepConnector_back`; non-vacuity `exampleWeights` (period 5). Verified. LL-A2 launched (`briefs/LLA2-explicit-paths.md`).
+- 2026-11-27: LL-A2 DONE (d3adadb): `Internal/LocalLimit/Paths*` + `Infrastructure/Walk/FixedPath` (5 modules, 1222 lines):
+  constants (A.6), (A.4) `list4_prob` (≥ q₀ⁿ), closed loop `stepPeriod_dvd_d`, phases 1,2,4,5 of (A.5) with z (A.8),
+  `phases_gap_prob`, `ball_zpt_subset`. Verified. LL-A3 launched (`briefs/LLA3-middle-phase.md`, M1–M6).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
