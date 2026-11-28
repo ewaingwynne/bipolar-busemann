@@ -374,5 +374,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: G6b DONE (9df5f6d): side identification (intrinsic root, partial ball reading, measurable lamLim); provider of
   `prop_3_7` (Prop 3.7 complete: G5/G5b/G5c/RM/G6/G6b). **SEALED** `thm.prop_3_7.v3` (ff2cc12; gate ALL CHECKS PASSED, EXTERNALS OK 18).
   AU-G6 launched. B2 (Lemma 4.2) running.
+- 2026-11-28: B2 PARTIAL (db63ac4): S41.2 at plane level (`section412`), `ring_exists`, Lemma 4.2 second claim conditional on
+  the Jordan fact (`lemma42_second_of_jordan`); 9 modules, ~1300 lines; oracle 0 mismatches. B2b launched (`briefs/B2b-jordan-lemma42.md`).
+  AU-G6 (prop_3_7) running. LL-T4a queued.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
