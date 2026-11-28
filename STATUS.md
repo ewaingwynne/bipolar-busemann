@@ -395,5 +395,7 @@ SEALED_THIS_TURN: 0
   fallback if this Sonnet attempt fails).
 - 2026-11-28: B3 PARTIAL 2 (caa514b, corner persistence `Z_corner`). Two Sonnet rounds stalled on the planar core ⇒ **Fable** launched
   for the remainder (B3F, `briefs/B3F-lemma413-fable.md`; the project's only Fable worker; design-designated FC packet). T4e1 running.
+- 2026-11-28: LL-T4e1 DONE (a8cda9b, face correspondence + type swap), LL-T4e2 DONE (3d92502, `MirrorFaceMap`, Left/RightFacesPlane images)
+  — **LL-T4 complete**. B4 launched (`briefs/B4-law-zhat.md`: B-comb, iid pieces, BR1). Fable B3F (Lemma 4.13) running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
