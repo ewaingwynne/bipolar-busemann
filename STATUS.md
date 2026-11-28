@@ -459,5 +459,9 @@ SEALED_THIS_TURN: 0
   future functional G₂ (`ae_geo_future`), `ballPastSub`/`G1pre` measurable; `geo_functional_of_stage` conditional on `hreg`
   (stage-level past region at m_{a,0}; est. 1.5–2.5k lines). Both workers resumed (full budget). Fable reserved for hreg if the
   Sonnet round stalls.
+- 2026-11-28: GEOm round 2: no new Lean. Analysis: `EmbV` cannot serve the same-start stage extension (stepEast/stepFace break
+  the UL/UR/faces prefix shape); hreg = S1 (extension relation + first-return + ball engine, ~0.9–1.3k) + S2 (stage region,
+  identification incl. futureM containment, ~1.5–2.5k). Sonnet attempt counted as failed → Fable planned for hreg after the
+  worker writes `review/plans/geom-hreg-interface.md` (probed statements). C3a running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
