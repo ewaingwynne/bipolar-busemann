@@ -542,5 +542,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **T6bQ-pre DONE (1f5d847)**: `prop_1_8_i_of_thm17`, `prop_1_8_ii_of_thm17` (frozen conclusions; hypotheses = thm_1_7_i/ii
   at W.dual; coupling ξ ↦ (Ẑ(shiftSeq ξ τ₁), Ψ ξ), qm_bus_ae; QmEta + ae_qmEta). Providers are one-liners once thm_1_7_i/ii seal.
   RigidTk launched (toolkit + hdet_of_ballDet + lemma45_of_ballDet). Fable SS running.
+- 2026-11-28: Fable SS PARTIAL (cc30111): J1 (no face on both sides of a geodesic from x_k, all k, via stage Z/2 colourings),
+  V1, O1, S0, separation. Oracle: θ.1 = 0 never occurs (0/1196 slices with k ≤ 0, counted before filters). Fable resumed on region
+  finiteness, SliceRestrData, hout, assemblies, NC. RigidTk DONE (7a61e36): toolkit, sliceMap_congr_of_restrPartIso, hdet_of_ballDet,
+  lemma45_of_ballDet, splice_firstRet_old (sideNext_restrict in eventual-path form). BallDet (G2–G4) launched on Sonnet.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
