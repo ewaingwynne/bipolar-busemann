@@ -477,5 +477,8 @@ SEALED_THIS_TURN: 0
   sets. Gate ALL CHECKS PASSED (22 sealed). AU-T17 launched; HREG-S1 next. Fable HREG-S2 running.
 - 2026-11-28: AU-T17 PROVED (both: fidelity PASS, 5-bin 2/1/2/1/0; signs match frozen IsBusemann; `Measure.support` on discrete ℤ,
   non-degenerate given hX; (iv) uses only frozen Weights fields). HREG-S1 launched (Sonnet, GeoMeasSame*). Fable HREG-S2 running.
+- 2026-11-28: **HREG-S1 DONE (1fb6a78)**: `SameStart`, `FirstRet` (agreement outside ≤ 2 darts + arrange_firstRet; R5 holds),
+  `ballCls_ksub_eq_of_sameStart` (interface statement; `firstRet_trans` needs `Good S`; 4 modules, 760 lines). Fable told S1 landed.
+  B12a launched (Prop18Y*: prop_1_8_exists_y/z, law_z providers). Fable HREG-S2 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
