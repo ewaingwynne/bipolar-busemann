@@ -377,5 +377,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: B2 PARTIAL (db63ac4): S41.2 at plane level (`section412`), `ring_exists`, Lemma 4.2 second claim conditional on
   the Jordan fact (`lemma42_second_of_jordan`); 9 modules, ~1300 lines; oracle 0 mismatches. B2b launched (`briefs/B2b-jordan-lemma42.md`).
   AU-G6 (prop_3_7) running. LL-T4a queued.
+- 2026-11-28: AU-G6 (prop_3_7): all PASS, EXCESS 0, **STATUS PROVED** (finding 1, a stale provider docstring, fixed). All 18 sealed
+  theorems audited PROVED; §3 complete. LL-T4a launched (`briefs/LLT4a-partiso.md`). B2b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
