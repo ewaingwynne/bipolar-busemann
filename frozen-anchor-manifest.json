@@ -30639,7 +30639,7 @@
         "module": "BipolarBusemann.Internal.Anchors.prop_3_7",
         "export": "BipolarBusemann.Internal.prop_3_7"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "849e50eb018393448df92f9b4f404a37a1a74647ae903ca0eeef01b45e20fd9b",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {

@@ -42,7 +42,7 @@ theorem prop_3_7 (W : Weights) (μ : Measure (ℕ → Step)) (hμ : IsQuadrantLa
     (∀ᵐ ζ ∂μ, (qSideMap left xdp true ζ 0).isSome ∧ (qSideMap left xdp false ζ 0).isSome) ∧
     IndepFun (fun ζ : ℕ → Step => qSideMap left xdp true ζ 0) (fun ζ : ℕ → Step => qSideMap left xdp false ζ 0) μ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.prop_3_7 W μ hμ xdp left
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
