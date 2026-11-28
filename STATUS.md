@@ -363,5 +363,8 @@ SEALED_THIS_TURN: 0
   `thm.lemma_3_11.v1` (2b20155; gate ALL CHECKS PASSED, EXTERNALS OK 17, QUIVER SCAN OK). AU-IP launched.
 - 2026-11-28: AU-IP (lemma_3_11): DECLARATION_FIDELITY PASS, EXCESS 0, INHABITATION PASS (four independent BMs), SEAL/AXIOMS PASS,
   **STATUS PROVED**. All 17 sealed theorems audited PROVED. D-LLT4 (design spike: II-1/II-2 targets, Q-D4 probe) launched.
+- 2026-11-28: G6 PARTIAL (1ec470a): tail triviality (Hewitt–Savage on the iid segments), a.e.-measurable side events,
+  `indepFun_sideSeq`, `prop_3_7_of_identification` (conditional helper). G6b launched (`briefs/G6b-side-identification.md`:
+  G1–G5 identification qSideMap ↔ sideMapZ, provider). D-LLT4 design spike running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
