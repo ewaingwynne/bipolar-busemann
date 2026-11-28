@@ -343,5 +343,8 @@ SEALED_THIS_TURN: 0
   inhabitation by a concrete q-most geodesic, **STATUS PROVED**. Findings non-blocking. All 16 sealed theorems audited PROVED. RM launched.
 - 2026-11-27: RM DONE (9d06e13): downward L² convergence of conditional expectations + tail-trivial/product corollaries
   (3 modules, 496 lines; Kolmogorov 0-1 non-vacuity). G5 launched (`briefs/G5-prop37-cond.md`, Prop 3.7 conditional structure).
+- 2026-11-27: IP2 DONE (51082f3): vendored UST Brownian library (9 files @ 49cf5c9, PROVENANCE rows), four independent BMs
+  (`exists_four_independent_bm`), killed BM / BES(3) / Doob transform / Feller / orthogonal coordinate at fdd level (20 modules).
+  IP3 launched (`briefs/IP3-comparison.md`, V3).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
