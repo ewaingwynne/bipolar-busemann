@@ -329,5 +329,10 @@ SEALED_THIS_TURN: 0
   `review/evidence/R6-lemma_3_6_false.lean`). Quiver scan of all frozen constants: only occurrence. Dependants = the R5 twelve; no sealed
   theorem affected. Packet `review/approvals/M6-isinfgeodesic.md` (ruling R6 requested). G4 partial (71191e8: gluing for the corrected
   reading). G4b launched on the corrected internal `IsInfGeodesicHP` (no frozen dependency).
+- 2026-11-27: **R6 re-freeze DONE** (2ac4754, tag `surface-v3`): author approved R6. `IsInfGeodesic` now measures the distance in
+  `HalfPlane ζ` (import `instQuiverHalfPlane`, `XDPKind.dist (V := HalfPlane ζ)`); 13 entries superseded (`IsInfGeodesic.v2`, 12 dependants
+  `.v3`); byte audit 1 file / 2 lines; graph re-anchored (AUTO-25); new gate step `tools/quiver_scan.py`. Gate ALL CHECKS PASSED
+  (ABI OK 304, EXTERNALS OK 15, QUIVER SCAN OK). Landed: IP1 (ed5d802, free Donsker fdd + oscillation), G4b (2f1323a, sides_localise).
+  Running: G4c (rest of Lemma 3.6 on the corrected reading), IP1c (Donsker in C).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
