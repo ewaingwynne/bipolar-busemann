@@ -170,6 +170,14 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   - The true forms are proved instead: `betaV_rightPath`, `betaR_leftPath`, `betaL_rightInPath`.
   - The structure is named `MirrorSel`; T4d2 adds `glue_iff` as `MirrorPlaneIso extends MirrorSel`.
   - The incoming-selector constancy (`MirrorSelIn`, about 300 lines) was missing from the design's estimate.
+- **AUTO-29 (BD-G2, 2026-11-28; internal interface amendment, nothing frozen).** `bdict-interface.md` §2 states G2
+  (`noLeak_hat`) from `CmpCtx` and `hout` alone. The bead-frame route also needs `BeadGood (Zhat (shiftSeq ξ n))`, an a.s.
+  property of the quadrant law that `CmpCtx` does not contain.
+  - Proved instead: `noLeak_hat_of_barrier` with `hg : BeadGood ẑ`, plus `ae_beadGood_hat_zero` and `ae_beadGood_hat_tau`;
+    the a.s. assemblies discharge `hg`.
+  - Source-facing statements are unchanged.
+- **AUTO-30 (prop41-design D4, 2026-11-28; internal design correction).** The design's `μ.map f S ≤ μ (f⁻¹' S)` for an
+  arbitrary `S` is false (Mathlib's `le_map_apply` is the reverse). Consumers (III/B10b, T6a) use measurable sets instead.
 - **AUTO-27 (Q-D4, 2026-11-28; `review/plans/llt4-design.md` §2).** Route change, same statements. The proof of
   Lemma 4.2 (`paper.txt:L2191-2236`) cites only Lemma 2.13 and Definition 2.9. Its "uniqueness of the leftmost
   directed path" concerns `β^L`, the iterated leftmost in-selector, and not the merging of forward leftmost paths.

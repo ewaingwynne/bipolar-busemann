@@ -496,5 +496,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **B12b DONE (9277077); prop_1_8_iii, prop_1_8_iv SEALED** (gate ALL CHECKS PASSED, 26 sealed). bdict interface
   written (6388d28; oracle 0 failures in ~63k selector + 159k region comparisons): Fable BD-G2 (no-leak, BdLeak*) and Sonnet
   BD-CORE (N1, N2, Core, G1, Z, LB; exists_z + law_z providers, BdCore*/BdDict*) launched.
+- 2026-11-28: **Fable BD-G2 DONE (5b22914)**: `noLeak_hat_of_barrier` (FI by face-side counting, CL via bead frames), a.s.
+  `ae_beadGood_hat_*` (AUTO-29: G2 needs BeadGood ẑ, a.s.). Unconditional once BD-CORE's `barrier_hat_eq` lands. BD-CORE running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
