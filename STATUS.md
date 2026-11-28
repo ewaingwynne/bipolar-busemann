@@ -450,5 +450,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: D2 DONE (75fa02b): `measurable_hatMap`, `measurable_hatMap'` everywhere (measurable reachability/face closures; no
   BallSubStab), AEMeasurable at `tau1Z` (3 modules, 353 lines). C3a launched (Compare*: IsQMostGeodesic M_{0,∞} vs quadrant, Lemma
   4.4/4.10 via sealed lemma_3_6). T3b running.
+- 2026-11-28: T3b DONE (554cc29): `PartIso.restrict`, `planeSubBall_mirror` (design §3.5 as written), `ae_mirrorWindows`,
+  `ae_geo_class_plane` (plane-level class identity at τ₁; 5 modules, 685 lines). GEOm launched (GeoMeas*: hatMapL rooting,
+  geo_class, past functional G₁, geo_functional). C3a running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
