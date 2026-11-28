@@ -45,7 +45,7 @@ theorem prop_1_8_law_z (W : Weights) (xdp : XDPKind)
       (fun k => zVtx (shiftSeq ξ 0) k.toNat) (fun k => Y₁ ξ k.1.toNat)) :
     IdentDistrib Y₁ Y W.lawZ W.lawZ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.prop_1_8_law_z W xdp Y hY hBY Y₁ hY₁ hBY₁
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
