@@ -424,5 +424,7 @@ SEALED_THIS_TURN: 0
   thm_1_6 path does not need it). BR2+ running.
 - 2026-11-28: BR2+ DONE (c0b3617): `hatQEmb` (quadrant map of Ẑ ↪ S₁-restricted quiver of M̂, unconditional); plane form + transfers
   to M_{0,∞} take the inline `hlink` (side-edge dictionary), requested from BH3. GEO-D launched (oracle first). BH3 running.
+- 2026-11-28: GEO-D PARTIAL (oracle: 795 stable windows, 0 failures): `geo_root`, `geo_quad` proved; `geo_past` conditional on `GeoCmp`
+  (in-path comparison). Worker resumed on GeoCmp. BH3 running (hlink first).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
