@@ -5,7 +5,7 @@ Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 close
 DRAFT_ANCHORS: 13 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_7_i, thm_1_7_ii, prop_1_8_exists_y/z, prop_1_8_i..v,
   prop_1_8_law_z,
   prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 22 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 pending)
+SEALED_THEOREMS: 22 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 PROVED)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -475,5 +475,7 @@ SEALED_THIS_TURN: 0
   X(1) = -1; single-face bead with ω_{a,b} ≠ 0: X(1) = b-1-a), route via quadrantLaw_cyl_inter_quadB + BR1 (not lemma_3_14).
   Design note: prop41-design D4 `μ.map f S ≤ μ (f⁻¹' S)` for arbitrary S is false (le_map_apply is the reverse); use measurable
   sets. Gate ALL CHECKS PASSED (22 sealed). AU-T17 launched; HREG-S1 next. Fable HREG-S2 running.
+- 2026-11-28: AU-T17 PROVED (both: fidelity PASS, 5-bin 2/1/2/1/0; signs match frozen IsBusemann; `Measure.support` on discrete ℤ,
+  non-degenerate given hX; (iv) uses only frozen Weights fields). HREG-S1 launched (Sonnet, GeoMeasSame*). Fable HREG-S2 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
