@@ -463,5 +463,9 @@ SEALED_THIS_TURN: 0
   the UL/UR/faces prefix shape); hreg = S1 (extension relation + first-return + ball engine, ~0.9–1.3k) + S2 (stage region,
   identification incl. futureM containment, ~1.5–2.5k). Sonnet attempt counted as failed → Fable planned for hreg after the
   worker writes `review/plans/geom-hreg-interface.md` (probed statements). C3a running.
+- 2026-11-28: C3a round 2: no new Lean. G1 (barrier equality at boundary vertices of M̂: outer-corner clause + out-dart
+  contiguity in non-interior stages, >800 lines) and G2 (bead-frame region closure + ζ₀ between_iff, >1000 lines) split off as
+  separate packets (C3a-G1, C3a-G2), queued behind the hreg Fable run. III + B10b launched (thm_1_7_iii/iv providers, Thm17*).
+  GEOm worker writing the hreg interface.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
