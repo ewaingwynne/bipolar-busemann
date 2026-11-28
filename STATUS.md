@@ -546,5 +546,10 @@ SEALED_THIS_TURN: 0
   V1, O1, S0, separation. Oracle: θ.1 = 0 never occurs (0/1196 slices with k ≤ 0, counted before filters). Fable resumed on region
   finiteness, SliceRestrData, hout, assemblies, NC. RigidTk DONE (7a61e36): toolkit, sliceMap_congr_of_restrPartIso, hdet_of_ballDet,
   lemma45_of_ballDet, splice_firstRet_old (sideNext_restrict in eventual-path form). BallDet (G2–G4) launched on Sonnet.
+- 2026-11-28: BallDet Sonnet attempt: no BallDet; landed `lemma45_of_ballDet_only` (76a139f: lemma45 from BallDet alone) + oracles
+  tools/ref/oracles/balldet/ (corrections: some insertion darts old-only; activated UR stubs are part of the interface). Missing piece
+  isolated: stage structure theorem (one inserted block per vertex at an outer corner) → G-ST launched (Sonnet, RigidHdetStruct*).
+  Fable SS round 2 (ea71d93): **ae_slice_region_finite** (interface), SliceRestrData (a), (b) all k [θ.1 ≥ 1 for k ≤ 0], (d);
+  open (c) + hout (both need SFM ⊇), NC. Fable SS resumed (round 3).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
