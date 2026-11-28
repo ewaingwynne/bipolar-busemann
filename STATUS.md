@@ -409,5 +409,7 @@ SEALED_THIS_TURN: 0
   thm_1_6 path ≈ 5.3k (BH1 → B6a → B6b → B7). Generic brief `briefs/P41-packet.md`. BH1 launched. B5a running.
 - 2026-11-28: B5a DONE (780d5bc): Prop 4.1 conjuncts (b),(c),(d) for all n (`prop41_b/c/d`), `ae_all_shift`, BR2 for all n; (b) by a
   frozen-vertex argument (no bridge needed). QB1 launched (P41). BH1 running.
+- 2026-11-28: QB1 DONE (46129d7: additivity through cut vertices, admissible sequences, qb_isBusemann), QB2 DONE (8ca555c: measurable
+  busLim/busLimY/busLimZ, uniqueness). QI launched (generic quiver-embedding invariance). BH1 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
