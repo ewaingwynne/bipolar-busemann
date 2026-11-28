@@ -379,5 +379,7 @@ SEALED_THIS_TURN: 0
   AU-G6 (prop_3_7) running. LL-T4a queued.
 - 2026-11-28: AU-G6 (prop_3_7): all PASS, EXCESS 0, **STATUS PROVED** (finding 1, a stale provider docstring, fixed). All 18 sealed
   theorems audited PROVED; §3 complete. LL-T4a launched (`briefs/LLT4a-partiso.md`). B2b running.
+- 2026-11-28: LL-T4a DONE (5c15852): selectors, PartIso calculus + rigidity, mirror extraction (4 modules). T4c1 launched (generic
+  brief `briefs/LLT4-packet.md`; window isomorphisms). B2b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
