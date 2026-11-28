@@ -422,5 +422,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: BH2 PARTIAL (412d7a3): `planeSubBall` + a.s. existence; `bh_hatMap(')` blocked (root endpoints never interior; needs a
   rotation-level sub-map embedding at outer-cycle darts + side-edge dictionary). BH3 launched for that (reflection chain only; the
   thm_1_6 path does not need it). BR2+ running.
+- 2026-11-28: BR2+ DONE (c0b3617): `hatQEmb` (quadrant map of Ẑ ↪ S₁-restricted quiver of M̂, unconditional); plane form + transfers
+  to M_{0,∞} take the inline `hlink` (side-edge dictionary), requested from BH3. GEO-D launched (oracle first). BH3 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
