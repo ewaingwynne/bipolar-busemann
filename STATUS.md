@@ -366,5 +366,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: G6 PARTIAL (1ec470a): tail triviality (Hewitt–Savage on the iid segments), a.e.-measurable side events,
   `indepFun_sideSeq`, `prop_3_7_of_identification` (conditional helper). G6b launched (`briefs/G6b-side-identification.md`:
   G1–G5 identification qSideMap ↔ sideMapZ, provider). D-LLT4 design spike running.
+- 2026-11-28: D-LLT4 DONE (e0f9d42, `review/plans/llt4-design.md`): LL-T4 Lean targets and packet split (T4a–T4e2, IN8 path ~4.5k,
+  with faces ~6.5k); **Q-D4: Lemma 4.2 does not need Lemma 2.15 left** (AUTO-27) ⇒ the §4 chain B2→B7 (Thm 1.6) is ungated.
+  B2-pre launched (`briefs/B2pre-betaL.md`). G6b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).

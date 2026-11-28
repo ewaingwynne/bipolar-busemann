@@ -163,6 +163,14 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   - The sealed `lemma_2_18` and `prop_2_11_limit` changed only their docstring locators and kept their ABI, so AU-K8 and
     AU-LB remain valid.
   - The four DRAFT anchors whose closure changed had no audit yet.
+- **AUTO-27 (Q-D4, 2026-11-28; `review/plans/llt4-design.md` §2).** Route change, same statements. The proof of
+  Lemma 4.2 (`paper.txt:L2191-2236`) cites only Lemma 2.13 and Definition 2.9. Its "uniqueness of the leftmost
+  directed path" concerns `β^L`, the iterated leftmost in-selector, and not the merging of forward leftmost paths.
+  - B2 therefore uses deterministic `β^L` facts instead of `lemma_2_15_left`: finite difference and initial segment,
+    packet B2-pre.
+  - The DEPGRAPH edges `lem:4.2#left-boundary-segment → lem:2.15.left` and `def:betaV → lem:2.15.left` overstate the
+    dependency. They are left unchanged, since an over-approximate edge is harmless, and will be revisited at closure.
+  - `lemma_2_15_left` stays an anchor in its own right; it is proved via LL-T4 and IN8.
 - **AUTO-26 (Prop 3.7, 2026-11-27).** The internal finite sides `M^L_s` and `M^R_s` of Prop 3.7's proof follow [BG25]
   §4.3 literally (`bg25-v2.txt` near (4.13)): the vertices of `M̂^L` joined by a directed path in `M̂^L` to the `s`-th
   vertex **on the left boundary of `M̂^L`**, and the same with right for `M^R_s`.
