@@ -429,5 +429,10 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: BH3 PARTIAL (0922e02): rotation clause `EmbV.rot_firstRet` (incl. outer cycle), `ballCls_ksub_eq_of_embV`, `hatMap` reduced
   to `hlink` (`bh_hatMap_of_link`), β paths half = plane (`bh_beta_ae`). HL launched (`briefs/HL-hlink.md`: hlink by reachability, then
   bh_hatMap). GEO-D (GeoCmp) running.
+- 2026-11-28: HL DONE (8edd945): `hlink_ae` (S₁-created edges = plane `hatEdges`, by reachability via a stage invariant; no faces),
+  `bh_hatMap` a.s. for all n; BR2+ plane form and transfers now unconditional. B6b launched (common cut vertices, P41).
+- 2026-11-28: GEO-D DONE (adb2a0a): `GeoCmp` proved (closure induction, lemmas (S)/(D), `jordan_mirror`); `geo_root`, `geo_quad`,
+  `geo_past`, `ae_geo_past` unconditional (Geo set 10 modules, 1275 lines). BH4 launched (`briefs/BH4-hatmap-prime.md`: `bh_hatMap'`).
+  B6b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
