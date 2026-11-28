@@ -5,7 +5,7 @@ Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 close
 DRAFT_ANCHORS: 12 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_7_i, thm_1_7_ii, prop_1_8_exists_y/z, prop_1_8_i..v,
   prop_1_8_law_z,
   lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 23 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 PROVED; prop_4_1, 89670d1, AU-P41 pending)
+SEALED_THEOREMS: 23 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 PROVED; prop_4_1, 89670d1, AU-P41 PROVED)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -487,5 +487,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **T6a DONE (2e7f89e); prop_4_1 SEALED (89670d1)**: indepFun_iic_ici, indep_of_geo, indep_tau1 (geo_functional +
   coup_law), law_pair_tau1 (strong Markov), prop41_indep (all n); provider = ⟨prop41_indep, prop41_b, prop41_c, prop41_d⟩. Gate ALL
   CHECKS PASSED (23 sealed). AU-P41 launched. B12a running.
+- 2026-11-28: AU-P41 PROVED (prop_4_1: fidelity PASS, 5-bin 3/1/1/0/0; Option LocalMap σ-algebra Borel with isolated none;
+  ball cylinders generate Borel so (d) determines the law; all conditional helpers on the chain discharged). B12a PARTIAL
+  (b3abd54): prop_1_8_exists_y provider; exists_z conditional on z_k existence; law_z needs leftBdyVtx ↔ y/z dictionary.
+  exists_y sealing (gate running). Boundary-dictionary interface spec launched (`review/plans/bdict-interface.md`: G1, G2, Z, LB).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
