@@ -511,5 +511,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **C3a COMPLETE (e9831f2)**: right selector at roots (rightOutHalf_root via RootInv; root of M_{0,∞} by a ζ_n vs
   ζ₀ stage comparison using hmin), `barrier_hat_eq` (both left), unconditional `noLeak_hat`, **Lemma 4.4/4.10 in M_{0,∞}**:
   `ae_existsUnique_reach`, `ae_existsUnique_xk/yk/zk` (7 modules, 1241 lines; BD total ≈ 3.4k). B9a launched (Lemma45*). B8a-1 running.
+- 2026-11-28: **B8a DONE (8b0ec72)**: suffix property (qmost_suffix_quad via bead frames), merge, coalescence, thetaX/thetaY isSome
+  and spec (x and y; 7 modules, 1042 lines; interface statements verbatim). B8b launched (Lemma48*, SliceRegion*, SliceClass*).
+  B9a running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
