@@ -163,6 +163,13 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   - The sealed `lemma_2_18` and `prop_2_11_limit` changed only their docstring locators and kept their ABI, so AU-K8 and
     AU-LB remain valid.
   - The four DRAFT anchors whose closure changed had no audit yet.
+- **AUTO-28 (LL-T4d1, 2026-11-28; internal design correction, nothing frozen).** `llt4-design.md` §D's
+  `MirrorPlaneIso.betaR_betaV` and `betaV_betaR` are false as written. The mirror keeps `tail`, so it preserves `σ` on
+  labels, and the image of `β_n^V` is the rightmost path from `(tm n, false)`, not `β^R_{tm n}`. This agrees with the
+  paper, `paper.txt:L2751`: `ϕ(β_0^R)` is the leftmost path from `λ_0^+`.
+  - The true forms are proved instead: `betaV_rightPath`, `betaR_leftPath`, `betaL_rightInPath`.
+  - The structure is named `MirrorSel`; T4d2 adds `glue_iff` as `MirrorPlaneIso extends MirrorSel`.
+  - The incoming-selector constancy (`MirrorSelIn`, about 300 lines) was missing from the design's estimate.
 - **AUTO-27 (Q-D4, 2026-11-28; `review/plans/llt4-design.md` §2).** Route change, same statements. The proof of
   Lemma 4.2 (`paper.txt:L2191-2236`) cites only Lemma 2.13 and Definition 2.9. Its "uniqueness of the leftmost
   directed path" concerns `β^L`, the iterated leftmost in-selector, and not the merging of forward leftmost paths.
