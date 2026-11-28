@@ -2,10 +2,9 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 9 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_7_i, thm_1_7_ii, prop_1_8_exists_z, prop_1_8_i, prop_1_8_ii, prop_1_8_v,
-  prop_1_8_law_z,
+DRAFT_ANCHORS: 7 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_7_i, thm_1_7_ii, prop_1_8_i, prop_1_8_ii, prop_1_8_v,
   lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 26 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 PROVED; prop_4_1, 89670d1, AU-P41 PROVED; prop_1_8_exists_y, 07f0618; prop_1_8_iii + prop_1_8_iv, 6b34b4e; AU-P18a PROVED (all three))
+SEALED_THEOREMS: 28 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 PROVED; prop_4_1, 89670d1, AU-P41 PROVED; prop_1_8_exists_y, 07f0618; prop_1_8_iii + prop_1_8_iv, 6b34b4e; AU-P18a PROVED (all three); prop_1_8_exists_z + prop_1_8_law_z, see seal commit, AU-P18b pending)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -501,5 +500,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: AU-P18a PROVED (prop_1_8_exists_y, iii, iv: fidelity PASS, EXCESS 0, toNat exact on Ici 0, no Nat truncation in (iii)).
 - 2026-11-28: chain-4.7 interface spike launched (`review/plans/chain47-interface.md`: B8a, B8b, C3b, B9a, B9b + S17.1 oracle
   `tools/ref/oracles/s171_oracle.py`). BD-CORE running.
+- 2026-11-28: **BD-CORE (c63bef4)**: N1 (left/right), N2 + Core (left), G1 for left = false, Z, LB; **prop_1_8_exists_z, law_z
+  SEALED** (gate ALL CHECKS PASSED, 28 sealed). Worker resumed: right selector at the roots via EmbV (cross-start), full
+  barrier_hat_eq, unconditional noLeak_hat, C3a final (ae_qmost_half_*). Chain-4.7 interface spike running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
