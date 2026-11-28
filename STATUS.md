@@ -480,5 +480,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **HREG-S1 DONE (1fb6a78)**: `SameStart`, `FirstRet` (agreement outside ≤ 2 darts + arrange_firstRet; R5 holds),
   `ballCls_ksub_eq_of_sameStart` (interface statement; `firstRet_trans` needs `Good S`; 4 modules, 760 lines). Fable told S1 landed.
   B12a launched (Prop18Y*: prop_1_8_exists_y/z, law_z providers). Fable HREG-S2 running.
+- 2026-11-28: **Fable HREG-S2 DONE (433fa9b)**: oracle R1 84/84 windows, R2 2383 positions 0 failures (tools/ref/oracles/hreg/);
+  stage region stD/stX/stρ with selector stSel, soundness + completeness, `ae_hreg`, **`geo_functional` unconditional** (10 modules,
+  2535 lines; ~47 min). GEOm complete. T6a launched (Indep41*: indepFun_iic_ici, indep_of_geo, indep_tau1, law_pair_tau1,
+  prop41_indep, provider prop_4_1). B12a running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
