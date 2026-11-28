@@ -517,5 +517,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: B9a PARTIAL (124125a): `indep_past_future_tau`, `skeleton_indep` (interface statements), `ae_qGeod_hat`,
   `ballOfSub_eq_of_match_sub`; `lemma45_of_glue` conditional on (S) face seed, (B) future-active stage match, `qSide_functions`
   (gluing), `hsome`. **Fable B9A-REST launched** (4th Fable use; only Fable running). B8b running.
+- 2026-11-28: B8b PARTIAL (3674c23): **Lemma 4.8** `ae_lemma48_x/y` (any U with BusemannAlong), `exists_restriction_missing`,
+  `isPlanar_restrictCM`, slice class via KSubDM persistence; `ae_sliceG_isSome_of_restrData` conditional on SliceRestrData (slice
+  finiteness [Jordan-type], root, missing-outer, connectivity). C3b-factor launched (SliceFactor*, SliceMeas*: Borel factor,
+  standard Borel Option LocalMap, slices_determined_of_rigid). Fable B9A-REST running. Queued: slice region (B8b-rest), C3b-rigid.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
