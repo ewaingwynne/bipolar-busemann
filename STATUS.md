@@ -415,5 +415,7 @@ SEALED_THIS_TURN: 0
   MirrorPlaneIso). W1 launched (quadrant walk recovery Φ̂). BH1 running.
 - 2026-11-28: BH1 DONE (1678b08): half-plane/plane dictionary (`bh_endId`, `HalfToPlane`; vertex map injective on used ids; 8 modules,
   ~1790 lines; oracle 0 failures). B6a launched (containment, law at τ_k; bridges HalfToPlaneAt ↔ QEmb). W1 running.
+- 2026-11-28: W1 DONE (3ade38c): quadrant walk recovery (`measurable_PhiHT`, `ae_phiHalf_ballOfHalf`, `ae_phiHalf_hatMap`; forward-only
+  condition CondH; 10 modules, 1360 lines). BH2 launched (planeSubBall, bh_hatMap/hatMap'). B6a running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
