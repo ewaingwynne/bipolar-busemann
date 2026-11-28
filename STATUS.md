@@ -434,5 +434,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: GEO-D DONE (adb2a0a): `GeoCmp` proved (closure induction, lemmas (S)/(D), `jordan_mirror`); `geo_root`, `geo_quad`,
   `geo_past`, `ae_geo_past` unconditional (Geo set 10 modules, 1275 lines). BH4 launched (`briefs/BH4-hatmap-prime.md`: `bh_hatMap'`).
   B6b running.
+- 2026-11-28: B6b DONE (7ae9b50): `common_cuts` (S16.1-S16.2; cut-vertex conclusion as separation `FinSep` in H0, internal form B7/B8a
+  consume), `ae_common_descendant` (right-boundary merging via `lemma_2_15_right`), `eventually_visits_of_finite_avoid` (6 modules,
+  739 lines). B7 launched (`thm_1_6` assembly + provider, P41). BH4 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
