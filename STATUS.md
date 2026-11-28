@@ -397,5 +397,7 @@ SEALED_THIS_TURN: 0
   for the remainder (B3F, `briefs/B3F-lemma413-fable.md`; the project's only Fable worker; design-designated FC packet). T4e1 running.
 - 2026-11-28: LL-T4e1 DONE (a8cda9b, face correspondence + type swap), LL-T4e2 DONE (3d92502, `MirrorFaceMap`, Left/RightFacesPlane images)
   — **LL-T4 complete**. B4 launched (`briefs/B4-law-zhat.md`: B-comb, iid pieces, BR1). Fable B3F (Lemma 4.13) running.
+- 2026-11-28: B4 DONE (06096cd): B-comb identity, strong-Markov recursion, **BR1** `zl_br1_isQuadrantLaw` (8 modules, 1335 lines;
+  residuals ≤ 1.1e-16). LL-D1 launched (`briefs/LLD1-measurability.md`). Fable B3F (Lemma 4.13 / BR2) running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
