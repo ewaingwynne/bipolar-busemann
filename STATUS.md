@@ -393,5 +393,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: LL-T4d2 DONE (0357dee, MirrorPlaneIso, vertex/quiver bijections). T4e1 running. B3 PARTIAL (4e812d8, walk/stage bookkeeping
   of Lemma 4.13; oracle confirms (4.7) literal); worker resumed on β_0 membership, Properties 1/3 + hatMap bridge, BR2 (Fable is the
   fallback if this Sonnet attempt fails).
+- 2026-11-28: B3 PARTIAL 2 (caa514b, corner persistence `Z_corner`). Two Sonnet rounds stalled on the planar core ⇒ **Fable** launched
+  for the remainder (B3F, `briefs/B3F-lemma413-fable.md`; the project's only Fable worker; design-designated FC packet). T4e1 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
