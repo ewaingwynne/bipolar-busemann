@@ -403,5 +403,7 @@ SEALED_THIS_TURN: 0
   sorry-free `Lemma413*` files (~2000 lines), not yet verified or landed.
 - 2026-11-28: LL-D1 DONE (ebb8c1e): EC lemma, `measurable_ballOfSub`, `measurable_ballOfHalf` (everywhere), a.e. criterion
   `exists_measurable_ballOfSub` (4 modules, 745 lines). D-PROP41 design spike launched (`briefs/D-PROP41-design.md`). B3F (Fable) running.
+- 2026-11-28: **B3F (Fable) DONE** (1978f21): Lemma 4.13 complete — β_0 membership, E(M̂) = S₁ bridge, **BR2** `lemma413_BR2_ae`
+  (9 modules, ~3240 lines; oracle lemma413 0 mismatches). B5a launched (`briefs/B5a-prop41-law.md`: Prop 4.1 (b),(c),(d)). D-PROP41 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
