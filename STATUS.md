@@ -388,5 +388,7 @@ SEALED_THIS_TURN: 0
   **SEALED** `thm.lemma_2_15_left.v1` (556a063; gate ALL CHECKS PASSED, EXTERNALS OK 19). AU-IN8 launched. §2 complete.
 - 2026-11-28: AU-IN8 (lemma_2_15_left) **STATUS PROVED**; all 19 sealed theorems audited PROVED. B3 launched (`briefs/B3-lemma413.md`,
   Lemma 4.13 KMSW side, BR2; Fable candidate after a Sonnet attempt). B2b running.
+- 2026-11-28: B2b DONE (d5f1ffc): Jordan fact (`jordan_ae`), Lemma 4.2 claims 1–2 + edge level (`lemma42_ae`), 8 modules, 2084 lines.
+  Plane-level only; the bridge to the frozen `hatMap` is folded into B3 (BR2). B3 running; one slot free.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
