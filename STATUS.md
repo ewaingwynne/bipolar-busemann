@@ -499,5 +499,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **Fable BD-G2 DONE (5b22914)**: `noLeak_hat_of_barrier` (FI by face-side counting, CL via bead frames), a.s.
   `ae_beadGood_hat_*` (AUTO-29: G2 needs BeadGood ẑ, a.s.). Unconditional once BD-CORE's `barrier_hat_eq` lands. BD-CORE running.
 - 2026-11-28: AU-P18a PROVED (prop_1_8_exists_y, iii, iv: fidelity PASS, EXCESS 0, toNat exact on Ici 0, no Nat truncation in (iii)).
+- 2026-11-28: chain-4.7 interface spike launched (`review/plans/chain47-interface.md`: B8a, B8b, C3b, B9a, B9b + S17.1 oracle
+  `tools/ref/oracles/s171_oracle.py`). BD-CORE running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
