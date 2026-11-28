@@ -2,11 +2,11 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 19 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
+DRAFT_ANCHORS: 18 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_6, thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
   prop_1_8_law_z,
   lemma_2_15_left,
-  prop_3_7, lemma_3_11, prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 16 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED)
+  prop_3_7, prop_4_1, lemma_4_7, lemma_4_12)
+SEALED_THEOREMS: 17 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP pending)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -359,5 +359,7 @@ SEALED_THIS_TURN: 0
   (null-completed; RM applies, `qFiltN_tendsto`). 6 modules, 982 lines. G6 launched (`briefs/G6-prop37.md`, provider of prop_3_7).
 - 2026-11-27: IP45 DONE (ef3a4ae): V4 tightness, V5 identification, transfer; `lemma_3_11_core` (anchor + `hm` measurability). IP6
   launched (`briefs/IP6-lemma311.md`: measurable-modification reduction, provider of `lemma_3_11`). G6 (prop_3_7) running.
+- 2026-11-27: IP6 DONE (ccd5732): measurable modification; provider of `lemma_3_11` (Lemma 3.11 complete, IP1–IP6). **SEALED**
+  `thm.lemma_3_11.v1` (2b20155; gate ALL CHECKS PASSED, EXTERNALS OK 17, QUIVER SCAN OK). AU-IP launched.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
