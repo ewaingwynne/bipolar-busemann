@@ -417,5 +417,7 @@ SEALED_THIS_TURN: 0
   ~1790 lines; oracle 0 failures). B6a launched (containment, law at τ_k; bridges HalfToPlaneAt ↔ QEmb). W1 running.
 - 2026-11-28: W1 DONE (3ade38c): quadrant walk recovery (`measurable_PhiHT`, `ae_phiHalf_ballOfHalf`, `ae_phiHalf_hatMap`; forward-only
   condition CondH; 10 modules, 1360 lines). BH2 launched (planeSubBall, bh_hatMap/hatMap'). B6a running.
+- 2026-11-28: B6a DONE (55c20f8): law at τ_k, BR2 at τ_k, BG25 Lemma 5.2 containment (`contain_paths`; new planar argument
+  `hat_no_past_out`; fixed the design's `le_map_apply` direction), BH1↔QI bridge. BR2+ launched (quiver-level BR2). BH2 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
