@@ -525,5 +525,9 @@ SEALED_THIS_TURN: 0
   no future-active ι needed), hsome (`ae_qSide_isSome`), `ae_qSide_right_eq_hat` (interface), `identDistrib_qSide_right`;
   `lemma45_of_determined` (Doob–Dynkin) leaves one hypothesis `hdet` (gluing up to rooted iso). Rigidity-toolkit interface spike
   launched (`review/plans/rigid-interface.md`: hdet, slice rigidity, slice region finiteness). C3b-factor running.
+- 2026-11-28: C3b-factor DONE (fc49dde): `exists_measurable_factor_ae` (Lusin separation; + `[Nonempty β]`), Polish/standard Borel
+  `LocalMap` and `Option LocalMap`, everywhere-measurable sides/slices/coalescence, König for geodesics, Lusin–Souslin selector;
+  `slices_determined_of_rigid_locFin` conditional on a.s. LocFinOut, Good and rigidity (11 modules). LF packet launched
+  (LocFin*: a.s. finite out-degree via bvf_frozen). Rigidity interface spike running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
