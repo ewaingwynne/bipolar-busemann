@@ -351,5 +351,9 @@ SEALED_THIS_TURN: 0
   G5b launched (`briefs/G5b-prop37-geometry.md`: restriction of P̂, finite sides, F_k monotonicity incl. shift-bead lemma).
 - 2026-11-27: IP3 DONE (7bf565e): V3 comparison (`tendsto_condWalk_fdd`, `condWalk_fdd_locUnif`; 16 modules). IP45 launched
   (`briefs/IP45-tightness-identification.md`: V4 tightness of P̂, V5 identification; then IP6 = provider of `lemma_3_11`).
+- 2026-11-27: G5b PARTIAL (18fa68b): restriction of P̂ to the finite map (`qGeod_restrict_past`), finite sides `sideMapZ` (BG25/AUTO-26;
+  s = 0 is the source) with determinacy (`determined_left/right`, `product_formula_sides`), walk part of F_k monotonicity
+  (`qPsi1_eq`). 18 modules, ~3000 lines. G5c launched (`briefs/G5c-shift-bead.md`: shift-bead lemma, XDP monotonicity, `qFilt_antitone`).
+  After G5c: G6 (Hewitt–Savage tail triviality, RM limit, σ-algebra identification sideMapZ ↔ qSideMap, measurability, provider of prop_3_7).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
