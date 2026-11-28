@@ -43,6 +43,8 @@ if [[ -f frozen-anchor-manifest.json ]]; then
     python3 -I tools/leanprobe.py verify-abi frozen-anchor-manifest.json
     echo "== external-dependency closure (UNSOUND fails)"
     python3 -I tools/leanprobe.py externals-all frozen-anchor-manifest.json
+    echo "== quiver-instance scan of the frozen surface (R6/F7)"
+    python3 -I tools/quiver_scan.py
   fi
 else
   echo "== frozen anchors: no manifest yet; checking for stray placeholders"

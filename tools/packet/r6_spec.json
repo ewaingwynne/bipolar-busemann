@@ -1,0 +1,85 @@
+{
+ "approved_at": "2026-11-27",
+ "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+ "supersede": [
+  {
+   "old": "def.IsInfGeodesic.v1",
+   "new": "def.IsInfGeodesic.v2",
+   "closure_changed": true,
+   "approval_version": "2",
+   "contract_version": "2"
+  },
+  {
+   "old": "def.IsQMostGeodesic.v2",
+   "new": "def.IsQMostGeodesic.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "def.qGeodFrom.v2",
+   "new": "def.qGeodFrom.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "def.qGeod.v2",
+   "new": "def.qGeod.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "def.thetaX.v2",
+   "new": "def.thetaX.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "def.sliceG.v2",
+   "new": "def.sliceG.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "def.qGeodY.v2",
+   "new": "def.qGeodY.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "def.sliceH.v2",
+   "new": "def.sliceH.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "def.qSideMap.v2",
+   "new": "def.qSideMap.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "thm.lemma_3_6.v2",
+   "new": "thm.lemma_3_6.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "thm.prop_3_7.v2",
+   "new": "thm.prop_3_7.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "thm.lemma_4_7.v2",
+   "new": "thm.lemma_4_7.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  },
+  {
+   "old": "thm.lemma_4_12.v2",
+   "new": "thm.lemma_4_12.v3",
+   "approval_version": "3",
+   "contract_version": "3"
+  }
+ ]
+}

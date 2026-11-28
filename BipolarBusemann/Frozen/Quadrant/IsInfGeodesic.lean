@@ -14,6 +14,7 @@ public import BipolarBusemann.Frozen.Geodesic.XDPKind_dist
 public import BipolarBusemann.Frozen.Infinite.edgeEnd
 public import BipolarBusemann.Frozen.Infinite.IsActiveEdge
 public import BipolarBusemann.Frozen.Infinite.HalfPlane
+public import BipolarBusemann.Frozen.Infinite.instQuiverHalfPlane
 
 /-!
 # `IsInfGeodesic`: `p` is an infinite directed path in the half-plane map `M_{0,∞}` built from `ζ`, starting ...
@@ -38,7 +39,7 @@ def IsInfGeodesic (X : XDPKind) (ζ : ℕ → Step) (x : ℕ) (p : ℕ → ℕ) 
   edgeEnd ζ (p 0) false = some x ∧
   (∀ i, IsActiveEdge ζ (p i) ∧ edgeEnd ζ (p i) true = edgeEnd ζ (p (i + 1)) false) ∧
   ∀ a b : ℕ, a ≤ b → ∃ u v : ℕ, edgeEnd ζ (p a) false = some u ∧ edgeEnd ζ (p b) true = some v ∧
-    X.dist (u : HalfPlane ζ) (v : HalfPlane ζ) = (((b - a + 1 : ℕ) : ℕ∞) : WithBot ℕ∞)
+    XDPKind.dist (V := HalfPlane ζ) X u v = (((b - a + 1 : ℕ) : ℕ∞) : WithBot ℕ∞)
 
 end BipolarBusemann
 

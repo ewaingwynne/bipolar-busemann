@@ -2822,14 +2822,14 @@ TITLE: Leftmost/rightmost XDP geodesic in the quadrant map from x to infinity (D
 STATEMENT_SOURCE: source/paper.txt#def-3.5@L1586-L1593
 PROOF_SOURCE: -
 CONTRACT_ID: paper.IsQMostGeodesic
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: m an infinite planar map with acyclic orientation; x a vertex; XDP in {LDP,SDP}
 SOURCE_QUANTIFIERS: x, then p
 SOURCE_CONCLUSION: p : Z>=1 -> E(m) is a directed path from x with every p|[a,b] (1 <= a <= b < infinity) a longest (LDP) or shortest (SDP) directed path between its endpoints; p is the leftmost (rightmost) one if every other XDP geodesic from x to infinity lies weakly to the right (left) of p (inside the submap right (left) of p and left (right) of the rightmost (leftmost) directed path from x)
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean
 FROZEN_DECL: BipolarBusemann.IsQMostGeodesic
-FROZEN_ANCHOR_ID: def.IsQMostGeodesic.v2
+FROZEN_ANCHOR_ID: def.IsQMostGeodesic.v3
 FROZEN_ABI_SHA256: 1b259cb4c9f7ac8bde344a36fa3c688eb43196ddc95e461bbc8555cf799d9c48
 DEPS: def:XDPKind.dist, def:HalfPlane, def:3.1
 ROUTES: -
@@ -3051,14 +3051,14 @@ TITLE: Existence and uniqueness of leftmost/rightmost XDP geodesics from every v
 STATEMENT_SOURCE: source/paper.txt#lem-3.6@L1599-L1603
 PROOF_SOURCE: source/paper.txt#lem-3.6-proof@L1856-L1860
 CONTRACT_ID: paper.lemma_3_6
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: quadrant map under P-hat_(0,0)
 SOURCE_QUANTIFIERS: almost surely; for each vertex x of M-hat
 SOURCE_CONCLUSION: there is a unique leftmost XDP geodesic in M-hat from x to infinity; the same holds verbatim with rightmost
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_3_6.lean
 FROZEN_DECL: BipolarBusemann.lemma_3_6
-FROZEN_ANCHOR_ID: thm.lemma_3_6.v2
+FROZEN_ANCHOR_ID: thm.lemma_3_6.v3
 FROZEN_ABI_SHA256: 2cce03718e81578e87ef7bb47ad72220034514006fa10627de06dca0c3c489a2
 DEPS: def:IsQMostGeodesic, prop:3.3, bg25:lem4.6#glue, lem:3.6#rightmost-case
 ROUTES: -
@@ -3081,14 +3081,14 @@ TITLE: Submaps M-hat^L and M-hat^R of the quadrant map to the left/right of the 
 STATEMENT_SOURCE: source/paper.txt#prop-3.7@L1610-L1620
 PROOF_SOURCE: -
 CONTRACT_ID: paper.qSideMap
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: quadrant map; P-hat the leftmost (rightmost) XDP geodesic from lambda-hat_0^- to infinity
 SOURCE_QUANTIFIERS: side in {left,right}
 SOURCE_CONCLUSION: M-hat^L (resp. M-hat^R) is the submap of M-hat of vertices, edges and faces weakly to the left (right) of P-hat, including the vertices and edges of P-hat, as a rooted infinite map (LocalMap) rooted at the tail dart of the first edge of P-hat
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/qSideMap.lean
 FROZEN_DECL: BipolarBusemann.qSideMap
-FROZEN_ANCHOR_ID: def.qSideMap.v2
+FROZEN_ANCHOR_ID: def.qSideMap.v3
 FROZEN_ABI_SHA256: 1ddbfb6551cb7597b66588d9e5a4149e2dfc8af7222a6b10899644fd496e9de5
 DEPS: def:IsQMostGeodesic, def:LocalMap, def:HalfPlane
 ROUTES: -
@@ -4051,14 +4051,14 @@ TITLE: Independence of the two sides of the leftmost (rightmost) geodesic of the
 STATEMENT_SOURCE: source/paper.txt#prop-3.7@L1610-L1620
 PROOF_SOURCE: source/paper.txt#prop-3.7-proof@L1864-L1895
 CONTRACT_ID: paper.prop_3_7
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: quadrant map under P-hat_(0,0); P-hat the unique leftmost (rightmost) XDP geodesic from lambda-hat_0^- to infinity (Lemma 3.6)
 SOURCE_QUANTIFIERS: XDP in {LDP,SDP}; left in {leftmost, rightmost}
 SOURCE_CONCLUSION: M-hat^L and M-hat^R, the submaps weakly to the left and right of P-hat including P-hat, are independent
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/prop_3_7.lean
 FROZEN_DECL: BipolarBusemann.prop_3_7
-FROZEN_ANCHOR_ID: thm.prop_3_7.v2
+FROZEN_ANCHOR_ID: thm.prop_3_7.v3
 FROZEN_ABI_SHA256: 1816b62462bea31bfea1d22a7175225767b298fd2820d5190fedbb3627e257c4
 DEPS: def:qSideMap, prop:3.7#sides-defined, bg25:prop4.7, prop:3.7#rightmost-case
 ROUTES: -

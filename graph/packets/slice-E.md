@@ -1089,14 +1089,14 @@ TITLE: Definition 4.11: the q-most XDP geodesic slice H^q_k, k >= 1, between P^q
 STATEMENT_SOURCE: source/paper.txt#def-4.11@L2676-L2680
 PROOF_SOURCE: -
 CONTRACT_ID: paper.sliceH
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: q in {L,R} fixed (left : Bool); XDP in {LDP, SDP}; k in Z>=1; (4.6)
 SOURCE_QUANTIFIERS: k in Z>=1
 SOURCE_CONCLUSION: H^q_k is the (directed) submap of M_{0,inf} consisting of the vertices, edges and faces lying between P^q_{y_{k-1}}[1, theta-bar_k^-] and P^q_{y_k}[1, theta-bar_k], including the vertices and edges on these geodesic segments (unrooted class; external face on the right of the first edge of P^q_{y_{k-1}}); called a q-most XDP geodesic slice
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/sliceH.lean
 FROZEN_DECL: BipolarBusemann.sliceH
-FROZEN_ANCHOR_ID: def.sliceH.v2
+FROZEN_ANCHOR_ID: def.sliceH.v3
 FROZEN_ABI_SHA256: ed2cea3de4ad4e2472fbf7d2e2994b83de8338300490ed9a6217a7119b55eb9e
 DEPS: eq:4.6, lem:4.10, def:M0inf, def:yVtx, def:IsQMostGeodesic
 ROUTES: -
@@ -1269,14 +1269,14 @@ TITLE: Lemma 4.12: the slices G^q_k, k >= 1, are i.i.d.; the slices H^q_k, k >= 
 STATEMENT_SOURCE: source/paper.txt#lem-4.12@L2686-L2687
 PROOF_SOURCE: source/paper.txt#lem-4.12-proof@L2688-L2692
 CONTRACT_ID: paper.lemma_4_12
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: Weights W (asm:weights); XDP in {LDP, SDP}; q in {L,R} (left : Bool); all maps coupled through the walk Z (L2039-2071)
 SOURCE_QUANTIFIERS: XDP; q; k in Z>=1 (families)
 SOURCE_CONCLUSION: almost surely all slices G^q_k, H^q_k, k >= 1, are defined (anchor conjunct, AUTO-14); {G^q_k}_{k>=1} are independent and identically distributed; {H^q_k}_{k>=1} are independent and identically distributed; the two families {G^q_k}_{k>=1} and {H^q_k}_{k>=1} are independent
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_4_12.lean
 FROZEN_DECL: BipolarBusemann.lemma_4_12
-FROZEN_ANCHOR_ID: thm.lemma_4_12.v2
+FROZEN_ANCHOR_ID: thm.lemma_4_12.v3
 FROZEN_ABI_SHA256: e7482486d9743157c1699a124100bf171f334b7db8326595ee1632c0baa5d626
 DEPS: lem:4.12#slices-defined, lem:4.12#G-iid, lem:4.12#H-iid, lem:4.12#independence-sides, def:sliceG, def:sliceH, asm:weights
 ROUTES: -

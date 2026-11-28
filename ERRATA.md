@@ -42,6 +42,18 @@ ball classes; DLQG1 as a Lake dependency with narrow imports; small generic file
   - *M-1/M-2:* the stale docstring and manifest locators are corrected in the same re-freeze. For the sealed `lemma_2_18`
     and `prop_2_11_limit` this changes docstring bytes only, followed by a re-seal.
 
+- **R6 (author, 2026-11-27, packet `review/approvals/M6-isinfgeodesic.md`; answer "Approve R6").** Finding F7: the frozen
+  `IsInfGeodesic` took `X.dist` at `V := ℕ`. The ascription `(u : HalfPlane ζ)` is a no-op, since `HalfPlane ζ` is a
+  `def` equal to `ℕ`, and the file did not import `instQuiverHalfPlane`. Lean therefore used Mathlib's order category on
+  `ℕ`, and the definition was unsatisfiable: `lemma_3_6` was false as frozen (`review/evidence/R6-lemma_3_6_false.lean`).
+  The repair:
+  - adds `public import BipolarBusemann.Frozen.Infinite.instQuiverHalfPlane`;
+  - writes the distance as `XDPKind.dist (V := HalfPlane ζ) X u v`;
+  - re-freezes as versioned successors: `def.IsInfGeodesic.v2`, and `.v3` for `IsQMostGeodesic`, `qGeodFrom`, `qGeod`,
+    `qGeodY`, `thetaX`, `sliceG`, `sliceH`, `qSideMap`, `lemma_3_6`, `prop_3_7`, `lemma_4_7` and `lemma_4_12`, whose
+    bytes are unchanged and whose closures are re-hashed.
+  No theorem statement's text changes, and no sealed theorem is affected.
+
 ## AUTO approvals
 
 Each with two fresh ACCEPT reviews or following an earlier ruling/base convention (CLAUDE.md "Approvals"); the
@@ -151,6 +163,21 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   - The sealed `lemma_2_18` and `prop_2_11_limit` changed only their docstring locators and kept their ABI, so AU-K8 and
     AU-LB remain valid.
   - The four DRAFT anchors whose closure changed had no audit yet.
+- **AUTO-25 (R6 re-freeze, 2026-11-27, tag `surface-v3`).** Mechanical consequences of R6:
+  - **Manifest.** `tools/manifest_supersede.py tools/packet/r6_spec.json` replaced 13 entries and rehashed none. Only
+    `IsInfGeodesic`'s ABI changed. The byte audit (git diff of `BipolarBusemann/Frozen/`) shows one file changed, by the two
+    approved lines, and 303 files unchanged.
+  - **Tool fixes.** `manifest_supersede.py` gained per-item `approval_version`/`contract_version` overrides. It also no
+    longer copies a predecessor's own `supersedes` field: before the fix, a second-generation successor would have
+    recorded the wrong predecessor.
+  - **Graph.** Re-anchored as in AUTO-24: the identity fields (anchor id `.v3`, ABI, `CONTRACT_VERSION: 3`) of the 9 graph
+    nodes `def:IsQMostGeodesic`, `def:sliceH`, `def:sliceG`, `def:thetaX`, `def:qSideMap`, `lem:3.6`, `lem:4.7`,
+    `lem:4.12` and `prop:3.7`; the anchor table regenerated; the `FROZEN_MANIFEST` hash and dashboard refreshed. The full
+    graph gate passes.
+  - **New gate step.** `tools/quiver_scan.py` elaborates every frozen constant and fails if a distance or path predicate
+    resolves at `V = ℕ` or an order-category quiver. Before R6 it reported 7 suspicious occurrences, all in
+    `IsInfGeodesic`; after R6 it reports 0. Lesson: the M1 audits and two R5 reviews read text, and this defect is only
+    visible after elaboration; the freeze tool's textual import closure misses instance dependencies.
 - **AUTO-19 (M3 publication, 2026-11-26).** The global review is recorded as a panel of three fresh agents:
   - `reviewer-global/sonnet`, the root-closure review;
   - `reviewer-verifier/sonnet`, which checked the global fixes;

@@ -17843,13 +17843,14 @@
       "full_file_sha256": "c078c0d55920c03e66ea30715388269cba08246782e3a47125f3618eb63caa11"
     },
     {
-      "id": "def.IsInfGeodesic.v1",
+      "id": "def.IsInfGeodesic.v2",
       "kind": "definition",
+      "supersedes": "def.IsInfGeodesic.v1",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
-        "approved_at": "2026-11-26",
-        "approval_ref": "review/approvals/M1-M2.md (probe sha256 ca0e162d39f40dbbfa330f5fc5dff9722a4a181de9f0414f106d688626569a8f); review/audits/AU-M1-anchors.md; review/audits/AU-M1-defs.md; ERRATA.md R4",
-        "approval_version": "1"
+        "approved_at": "2026-11-27",
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "2"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -17857,7 +17858,7 @@
       },
       "contract": {
         "id": "paper.IsInfGeodesic",
-        "version": "1"
+        "version": "2"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
       "export": "BipolarBusemann.IsInfGeodesic",
@@ -17866,7 +17867,7 @@
         "mode": "NOT_SPLIT",
         "ruling_ref": "ERRATA.md R1–R4, AUTO-1…AUTO-14"
       },
-      "abi_sha256": "0aa2e674dc5eddb151a65bd87aef05cd3f84d9853dabb1cf7cb5f1916c378197",
+      "abi_sha256": "30eb9e2acca11482507e45374f7db332aa06f0de189019f9a9f31b7e995a0b5b",
       "definition_closure": [
         {
           "path": "BipolarBusemann/Frozen/Geodesic/XDPKind.lean",
@@ -17939,20 +17940,24 @@
         {
           "path": "BipolarBusemann/Frozen/Walk/Step_vec.lean",
           "sha256": "0eb78c26327656392f3ad16cb28eac48eadab5ca9dd1090f2d7e69472db85750"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
-      "full_file_sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+      "full_file_sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
     },
     {
-      "id": "def.IsQMostGeodesic.v2",
+      "id": "def.IsQMostGeodesic.v3",
       "kind": "definition",
-      "supersedes": "def.IsQMostGeodesic.v1",
+      "supersedes": "def.IsQMostGeodesic.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -17960,7 +17965,7 @@
       },
       "contract": {
         "id": "paper.IsQMostGeodesic",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
       "export": "BipolarBusemann.IsQMostGeodesic",
@@ -18077,7 +18082,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Walk/Step.lean",
@@ -18158,20 +18163,24 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "be2224570521d93f3ba022667d6ea8a88f2ee634d1e54b072120d82bedc10bbf"
     },
     {
-      "id": "def.qGeodFrom.v2",
+      "id": "def.qGeodFrom.v3",
       "kind": "definition",
-      "supersedes": "def.qGeodFrom.v1",
+      "supersedes": "def.qGeodFrom.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -18179,7 +18188,7 @@
       },
       "contract": {
         "id": "paper.qGeodFrom",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qGeodFrom.lean",
       "export": "BipolarBusemann.qGeodFrom",
@@ -18296,7 +18305,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -18381,20 +18390,24 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "8fa2dbba777951f598473d189488d0067f311a2725af0863ad5f095b9885b8d1"
     },
     {
-      "id": "def.qGeod.v2",
+      "id": "def.qGeod.v3",
       "kind": "definition",
-      "supersedes": "def.qGeod.v1",
+      "supersedes": "def.qGeod.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -18402,7 +18415,7 @@
       },
       "contract": {
         "id": "paper.qGeod",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qGeod.lean",
       "export": "BipolarBusemann.qGeod",
@@ -18563,7 +18576,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -18652,6 +18665,10 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
@@ -18687,14 +18704,14 @@
       "full_file_sha256": "3b13eeb28be9f0cb428ce6606bb4d7aed800a88a3b8c562abed4762d8a03e959"
     },
     {
-      "id": "def.thetaX.v2",
+      "id": "def.thetaX.v3",
       "kind": "definition",
-      "supersedes": "def.thetaX.v1",
+      "supersedes": "def.thetaX.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -18702,7 +18719,7 @@
       },
       "contract": {
         "id": "paper.thetaX",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/thetaX.lean",
       "export": "BipolarBusemann.thetaX",
@@ -18863,7 +18880,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -18960,6 +18977,10 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
@@ -19136,14 +19157,14 @@
       "full_file_sha256": "f444f8351bf5ebc1bd4e84a2da1f83b453a75f454f6195bd676973978aac3a28"
     },
     {
-      "id": "def.sliceG.v2",
+      "id": "def.sliceG.v3",
       "kind": "definition",
-      "supersedes": "def.sliceG.v1",
+      "supersedes": "def.sliceG.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -19151,7 +19172,7 @@
       },
       "contract": {
         "id": "paper.sliceG",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/sliceG.lean",
       "export": "BipolarBusemann.sliceG",
@@ -19376,7 +19397,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -19441,20 +19462,24 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "d20486020d9437ebbea4c92762a41f488ad01dbcce57d39d67f6324716f131e8"
     },
     {
-      "id": "def.qGeodY.v2",
+      "id": "def.qGeodY.v3",
       "kind": "definition",
-      "supersedes": "def.qGeodY.v1",
+      "supersedes": "def.qGeodY.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -19462,7 +19487,7 @@
       },
       "contract": {
         "id": "paper.qGeodY",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qGeodY.lean",
       "export": "BipolarBusemann.qGeodY",
@@ -19623,7 +19648,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -19680,20 +19705,24 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "61a2c5a5e2f93c9992078b0f6c5031880ee99858c5b3a1d273e1dbfb365ef255"
     },
     {
-      "id": "def.sliceH.v2",
+      "id": "def.sliceH.v3",
       "kind": "definition",
-      "supersedes": "def.sliceH.v1",
+      "supersedes": "def.sliceH.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -19701,7 +19730,7 @@
       },
       "contract": {
         "id": "paper.sliceH",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/sliceH.lean",
       "export": "BipolarBusemann.sliceH",
@@ -19894,7 +19923,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -19959,20 +19988,24 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
       "full_file_sha256": "537cdd9d3d01cacab4c6614b0a4fe302dd5ea28390aa41a34e3205d3135917f4"
     },
     {
-      "id": "def.qSideMap.v2",
+      "id": "def.qSideMap.v3",
       "kind": "definition",
-      "supersedes": "def.qSideMap.v1",
+      "supersedes": "def.qSideMap.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -19980,7 +20013,7 @@
       },
       "contract": {
         "id": "paper.qSideMap",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Quadrant/qSideMap.lean",
       "export": "BipolarBusemann.qSideMap",
@@ -20261,7 +20294,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -20318,6 +20351,10 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "state": "SEALED",
@@ -29879,14 +29916,14 @@
       }
     },
     {
-      "id": "thm.lemma_3_6.v2",
+      "id": "thm.lemma_3_6.v3",
       "kind": "theorem",
-      "supersedes": "thm.lemma_3_6.v1",
+      "supersedes": "thm.lemma_3_6.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -29894,7 +29931,7 @@
       },
       "contract": {
         "id": "paper.lemma_3_6",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_3_6.lean",
       "export": "BipolarBusemann.lemma_3_6",
@@ -30027,7 +30064,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -30148,6 +30185,10 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "implementation": {
@@ -30163,14 +30204,14 @@
       }
     },
     {
-      "id": "thm.prop_3_7.v2",
+      "id": "thm.prop_3_7.v3",
       "kind": "theorem",
-      "supersedes": "thm.prop_3_7.v1",
+      "supersedes": "thm.prop_3_7.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -30178,7 +30219,7 @@
       },
       "contract": {
         "id": "paper.prop_3_7",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Anchors/prop_3_7.lean",
       "export": "BipolarBusemann.prop_3_7",
@@ -30491,7 +30532,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -30588,6 +30629,10 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "implementation": {
@@ -31448,14 +31493,14 @@
       }
     },
     {
-      "id": "thm.lemma_4_7.v2",
+      "id": "thm.lemma_4_7.v3",
       "kind": "theorem",
-      "supersedes": "thm.lemma_4_7.v1",
+      "supersedes": "thm.lemma_4_7.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -31463,7 +31508,7 @@
       },
       "contract": {
         "id": "paper.lemma_4_7",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_4_7.lean",
       "export": "BipolarBusemann.lemma_4_7",
@@ -31696,7 +31741,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -31789,6 +31834,10 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "implementation": {
@@ -31804,14 +31853,14 @@
       }
     },
     {
-      "id": "thm.lemma_4_12.v2",
+      "id": "thm.lemma_4_12.v3",
       "kind": "theorem",
-      "supersedes": "thm.lemma_4_12.v1",
+      "supersedes": "thm.lemma_4_12.v2",
       "author_approval": {
         "approved_by": "Ewain Gwynne",
         "approved_at": "2026-11-27",
-        "approval_ref": "ERRATA.md R5, AUTO-23; review/approvals/M5-surface-amendment.md; review/audits/R5b-review-1.md; review/audits/R5b-review-2.md",
-        "approval_version": "2"
+        "approval_ref": "ERRATA.md R6; review/approvals/M6-isinfgeodesic.md; review/evidence/R6-lemma_3_6_false.lean; review/evidence/R6-candidate.lean",
+        "approval_version": "3"
       },
       "source": {
         "revision": "paper.txt sha256:fbd4099534a932fe2a9be66c1766799c4baa519cb550ca01bf2256fe7ea526e0",
@@ -31819,7 +31868,7 @@
       },
       "contract": {
         "id": "paper.lemma_4_12",
-        "version": "2"
+        "version": "3"
       },
       "path": "BipolarBusemann/Frozen/Anchors/lemma_4_12.lean",
       "export": "BipolarBusemann.lemma_4_12",
@@ -32060,7 +32109,7 @@
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsInfGeodesic.lean",
-          "sha256": "d0e5ba086603f64a273e35159bdded72a9bbc162a45e30be0d5caa8be39b89a2"
+          "sha256": "6125ba332213d1db07a084a4dbcc0a9406cb4b3f16cf78933d86708981692b0e"
         },
         {
           "path": "BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean",
@@ -32161,6 +32210,10 @@
         {
           "path": "BipolarBusemann/Frozen/KMSW/KState_rightOut.lean",
           "sha256": "7734535ee275ec7ec615e713d238f2da9aa7099ac1f2b59bf33e3a69c17343a2"
+        },
+        {
+          "path": "BipolarBusemann/Frozen/Infinite/instQuiverHalfPlane.lean",
+          "sha256": "6a124e9c64702978bbe3f4a6081ad2d3a8f1f58cee68a34e036e652163530d4d"
         }
       ],
       "implementation": {

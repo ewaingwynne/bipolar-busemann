@@ -7,7 +7,7 @@ CONVENTIONS: see graph/EXTRACTION_SPEC.md §3 (rulings R1-R4, AUTO-1-AUTO-14, so
 STANDING_ASSUMPTIONS: asm:weights
 EXTERNAL_POLICY: cited results and named standard theorems explicitly invoked by a proof are KIND external leaves (graph/EXTRACTION_SPEC.md §5); adopted re-routes are KIND route alternatives beside the source's route; routine facts below the step threshold are not nodes
 FROZEN_ANCHORS: thm:1.6, thm:1.7.i, thm:1.7.ii, thm:1.7.iii, thm:1.7.iv, prop:1.8.exists_y, prop:1.8.exists_z, prop:1.8.i, prop:1.8.ii, prop:1.8.iii, prop:1.8.iv, prop:1.8.v, prop:1.8.law_z, thm:2.5, cor:2.6, prop:2.11.exists, prop:2.11.limit, prop:2.11.limit_properties, lem:2.13.boundaries, lem:2.13.submap, lem:2.14, lem:2.15.right, lem:2.15.left, lem:2.18, lem:2.19.leftmost, lem:2.19.rightmost, eq:3.3-3.4.wd, prop:3.3, lem:3.6, prop:3.7, lem:3.11, lem:3.14, prop:4.1, lem:4.7, lem:4.12, def:Step, def:Weights, def:Weights.nu, def:Weights.lawZ, def:Weights.lawN, def:IsBipolar, def:XDPKind.dist, def:Mnlr, def:Weights.lawMn, def:KState.step, def:runSteps, def:KReps, def:ConeWalk, def:coneEvent, def:xk, def:yVtx, def:zVtx, def:IsBusemann, def:BusemannExists, def:BusemannAlong, def:stage, def:HalfPlane, def:Vtx, def:betaL, def:betaR, def:Weights.dual, def:LocalMap, def:LocalMap.mirror, def:Weights.IsPlaneLaw, def:Weights.lawMnRooted, def:IsLeftmostGeodesic, def:IsRightmostGeodesic, def:leftPart_opt, def:rightPart_opt, def:Weights.lawMLR, def:eventR, def:tauR, def:ladderH, def:Weights.U, def:IsQuadrantLaw, def:quadA, def:quadB, def:CutVertex, def:IsQMostGeodesic, def:qSideMap, def:IsBead, def:firstBead, def:conditionedLimitPath, def:diffusiveWalk, def:betaV, def:hatMap, def:hatMap_prime, def:tauK, def:thetaX, def:sliceG, def:sliceH
-FROZEN_MANIFEST: frozen-anchor-manifest.json | sha256:bca5d0da544b8c894c73be1e9113da03bda4f3bd831909244d0ec54d27b42b48
+FROZEN_MANIFEST: frozen-anchor-manifest.json | sha256:b276e6ad64e9149738620e20b9f9da81dfee9862b3fd31bf4d19d8b5287c366a
 WRITER: orchestrator/opus-5.5/session-1b1324ca
 GLOBAL_REVIEWER: panel(reviewer-global/sonnet, reviewer-verifier/sonnet, reviewer-verifier2/sonnet)
 GLOBAL_REVIEW_REF: graph/reviews/global.review.md; graph/reviews/verifier.review.md; graph/reviews/verifier2.review.md; graph/GLOBAL_REVIEW_NOTES.md
@@ -9417,14 +9417,14 @@ TITLE: Leftmost/rightmost XDP geodesic in the quadrant map from x to infinity (D
 STATEMENT_SOURCE: source/paper.txt#def-3.5@L1586-L1593
 PROOF_SOURCE: -
 CONTRACT_ID: paper.IsQMostGeodesic
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: m an infinite planar map with acyclic orientation; x a vertex; XDP in {LDP,SDP}
 SOURCE_QUANTIFIERS: x, then p
 SOURCE_CONCLUSION: p : Z>=1 -> E(m) is a directed path from x with every p|[a,b] (1 <= a <= b < infinity) a longest (LDP) or shortest (SDP) directed path between its endpoints; p is the leftmost (rightmost) one if every other XDP geodesic from x to infinity lies weakly to the right (left) of p (inside the submap right (left) of p and left (right) of the rightmost (leftmost) directed path from x)
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/IsQMostGeodesic.lean
 FROZEN_DECL: BipolarBusemann.IsQMostGeodesic
-FROZEN_ANCHOR_ID: def.IsQMostGeodesic.v2
+FROZEN_ANCHOR_ID: def.IsQMostGeodesic.v3
 FROZEN_ABI_SHA256: 1b259cb4c9f7ac8bde344a36fa3c688eb43196ddc95e461bbc8555cf799d9c48
 DEPS: def:XDPKind.dist, def:HalfPlane, def:3.1
 ROUTES: -
@@ -9646,14 +9646,14 @@ TITLE: Existence and uniqueness of leftmost/rightmost XDP geodesics from every v
 STATEMENT_SOURCE: source/paper.txt#lem-3.6@L1599-L1603
 PROOF_SOURCE: source/paper.txt#lem-3.6-proof@L1856-L1860
 CONTRACT_ID: paper.lemma_3_6
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: quadrant map under P-hat_(0,0)
 SOURCE_QUANTIFIERS: almost surely; for each vertex x of M-hat
 SOURCE_CONCLUSION: there is a unique leftmost XDP geodesic in M-hat from x to infinity; the same holds verbatim with rightmost
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_3_6.lean
 FROZEN_DECL: BipolarBusemann.lemma_3_6
-FROZEN_ANCHOR_ID: thm.lemma_3_6.v2
+FROZEN_ANCHOR_ID: thm.lemma_3_6.v3
 FROZEN_ABI_SHA256: 2cce03718e81578e87ef7bb47ad72220034514006fa10627de06dca0c3c489a2
 DEPS: def:IsQMostGeodesic, prop:3.3, bg25:lem4.6#glue, lem:3.6#rightmost-case
 ROUTES: -
@@ -9676,14 +9676,14 @@ TITLE: Submaps M-hat^L and M-hat^R of the quadrant map to the left/right of the 
 STATEMENT_SOURCE: source/paper.txt#prop-3.7@L1610-L1620
 PROOF_SOURCE: -
 CONTRACT_ID: paper.qSideMap
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: quadrant map; P-hat the leftmost (rightmost) XDP geodesic from lambda-hat_0^- to infinity
 SOURCE_QUANTIFIERS: side in {left,right}
 SOURCE_CONCLUSION: M-hat^L (resp. M-hat^R) is the submap of M-hat of vertices, edges and faces weakly to the left (right) of P-hat, including the vertices and edges of P-hat, as a rooted infinite map (LocalMap) rooted at the tail dart of the first edge of P-hat
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/qSideMap.lean
 FROZEN_DECL: BipolarBusemann.qSideMap
-FROZEN_ANCHOR_ID: def.qSideMap.v2
+FROZEN_ANCHOR_ID: def.qSideMap.v3
 FROZEN_ABI_SHA256: 1ddbfb6551cb7597b66588d9e5a4149e2dfc8af7222a6b10899644fd496e9de5
 DEPS: def:IsQMostGeodesic, def:LocalMap, def:HalfPlane
 ROUTES: -
@@ -10646,14 +10646,14 @@ TITLE: Independence of the two sides of the leftmost (rightmost) geodesic of the
 STATEMENT_SOURCE: source/paper.txt#prop-3.7@L1610-L1620
 PROOF_SOURCE: source/paper.txt#prop-3.7-proof@L1864-L1895
 CONTRACT_ID: paper.prop_3_7
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: quadrant map under P-hat_(0,0); P-hat the unique leftmost (rightmost) XDP geodesic from lambda-hat_0^- to infinity (Lemma 3.6)
 SOURCE_QUANTIFIERS: XDP in {LDP,SDP}; left in {leftmost, rightmost}
 SOURCE_CONCLUSION: M-hat^L and M-hat^R, the submaps weakly to the left and right of P-hat including P-hat, are independent
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/prop_3_7.lean
 FROZEN_DECL: BipolarBusemann.prop_3_7
-FROZEN_ANCHOR_ID: thm.prop_3_7.v2
+FROZEN_ANCHOR_ID: thm.prop_3_7.v3
 FROZEN_ABI_SHA256: 1816b62462bea31bfea1d22a7175225767b298fd2820d5190fedbb3627e257c4
 DEPS: def:qSideMap, prop:3.7#sides-defined, bg25:prop4.7, prop:3.7#rightmost-case
 ROUTES: -
@@ -12655,14 +12655,14 @@ TITLE: theta_k, theta_k^- (4.4): smallest numbers with P^q_{x_{k-1}}(t+theta_k^-
 STATEMENT_SOURCE: source/paper.txt#eq-4.4@L2457-L2468
 PROOF_SOURCE: -
 CONTRACT_ID: paper.thetaX
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: q in {L,R} (left : Bool); XDP in {LDP, SDP}; k in Z; P^q_{x_k}, k in Z, the q-most XDP geodesics of Lemma 4.4
 SOURCE_QUANTIFIERS: k in Z; t in Z>=1
 SOURCE_CONCLUSION: theta_k^-, theta_k in Z>=0 are the smallest numbers such that P^q_{x_{k-1}}(t + theta_k^-) = P^q_{x_k}(t + theta_k) for all t in Z>=1 (4.4)
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/thetaX.lean
 FROZEN_DECL: BipolarBusemann.thetaX
-FROZEN_ANCHOR_ID: def.thetaX.v2
+FROZEN_ANCHOR_ID: def.thetaX.v3
 FROZEN_ABI_SHA256: c1099907620275d3051d19d4292a19e022b6b407b9b2a0f0e36ce7e4ded09f5e
 DEPS: lem:4.4, eq:4.4#smallest-numbers, def:IsQMostGeodesic
 ROUTES: -
@@ -12926,14 +12926,14 @@ TITLE: Definition 4.6: q-most XDP geodesic slice G^q_k between P^q_{x_{k-1}}[1,t
 STATEMENT_SOURCE: source/paper.txt#def-4.6@L2484-L2490
 PROOF_SOURCE: -
 CONTRACT_ID: paper.sliceG
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: XDP in {LDP, SDP}; q in {L,R}; k in Z; P^q_{x_k}, theta_k^-, theta_k as in Lemma 4.4 and (4.4)
 SOURCE_QUANTIFIERS: k in Z
 SOURCE_CONCLUSION: G^q_k is the (directed) submap of M_{0,inf} consisting of the vertices, edges and faces of M_{0,inf} lying between P^q_{x_{k-1}}[1,theta_k^-] and P^q_{x_k}[1,theta_k], including the vertices and edges on these geodesic segments (unrooted class; external face on the left of the first edge of P^q_{x_{k-1}})
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/sliceG.lean
 FROZEN_DECL: BipolarBusemann.sliceG
-FROZEN_ANCHOR_ID: def.sliceG.v2
+FROZEN_ANCHOR_ID: def.sliceG.v3
 FROZEN_ABI_SHA256: 59ebc76a8921833a9a5dbaafa50da2ad5f1ed99122e38e7df0f513df67518361
 DEPS: def:thetaX, lem:4.4, def:M0inf
 ROUTES: -
@@ -13071,14 +13071,14 @@ TITLE: Lemma 4.7 ([BG25, Lemma 5.6]): the q-most XDP geodesic slices G^q_k are i
 STATEMENT_SOURCE: source/paper.txt#lem-4.7@L2495-L2497
 PROOF_SOURCE: source/paper.txt#lem-4.7-proof@L2498-L2499
 CONTRACT_ID: paper.lemma_4_7
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: Weights W (asm:weights); XDP in {LDP, SDP}; q in {L,R} (left : Bool); the slices G^q_k of M_{0,inf} (Def 4.6)
 SOURCE_QUANTIFIERS: XDP; q; all k in Z (family); k >= 1; k <= 0
 SOURCE_CONCLUSION: almost surely all slices G^q_k, k in Z, are defined (anchor conjunct); the maps G^q_k, k in Z, are independent; the maps G^q_k, k >= 1, all have the same law as G^q_1; the maps G^q_k, k <= 0, all have the same law as G^q_0
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_4_7.lean
 FROZEN_DECL: BipolarBusemann.lemma_4_7
-FROZEN_ANCHOR_ID: thm.lemma_4_7.v2
+FROZEN_ANCHOR_ID: thm.lemma_4_7.v3
 FROZEN_ABI_SHA256: c3322215b0358fa983b9b516be9168b33a732158236e5aa7444dd7dc4c36e968
 DEPS: lem:4.7#slices-defined, lem:4.7#independence, lem:4.7#stationarity, def:sliceG, asm:weights, lem:4.5
 ROUTES: -
@@ -14633,14 +14633,14 @@ TITLE: Definition 4.11: the q-most XDP geodesic slice H^q_k, k >= 1, between P^q
 STATEMENT_SOURCE: source/paper.txt#def-4.11@L2676-L2680
 PROOF_SOURCE: -
 CONTRACT_ID: paper.sliceH
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: q in {L,R} fixed (left : Bool); XDP in {LDP, SDP}; k in Z>=1; (4.6)
 SOURCE_QUANTIFIERS: k in Z>=1
 SOURCE_CONCLUSION: H^q_k is the (directed) submap of M_{0,inf} consisting of the vertices, edges and faces lying between P^q_{y_{k-1}}[1, theta-bar_k^-] and P^q_{y_k}[1, theta-bar_k], including the vertices and edges on these geodesic segments (unrooted class; external face on the right of the first edge of P^q_{y_{k-1}}); called a q-most XDP geodesic slice
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/sliceH.lean
 FROZEN_DECL: BipolarBusemann.sliceH
-FROZEN_ANCHOR_ID: def.sliceH.v2
+FROZEN_ANCHOR_ID: def.sliceH.v3
 FROZEN_ABI_SHA256: ed2cea3de4ad4e2472fbf7d2e2994b83de8338300490ed9a6217a7119b55eb9e
 DEPS: eq:4.6, lem:4.10, def:M0inf, def:yVtx, def:IsQMostGeodesic
 ROUTES: -
@@ -14813,14 +14813,14 @@ TITLE: Lemma 4.12: the slices G^q_k, k >= 1, are i.i.d.; the slices H^q_k, k >= 
 STATEMENT_SOURCE: source/paper.txt#lem-4.12@L2686-L2687
 PROOF_SOURCE: source/paper.txt#lem-4.12-proof@L2688-L2692
 CONTRACT_ID: paper.lemma_4_12
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: Weights W (asm:weights); XDP in {LDP, SDP}; q in {L,R} (left : Bool); all maps coupled through the walk Z (L2039-2071)
 SOURCE_QUANTIFIERS: XDP; q; k in Z>=1 (families)
 SOURCE_CONCLUSION: almost surely all slices G^q_k, H^q_k, k >= 1, are defined (anchor conjunct, AUTO-14); {G^q_k}_{k>=1} are independent and identically distributed; {H^q_k}_{k>=1} are independent and identically distributed; the two families {G^q_k}_{k>=1} and {H^q_k}_{k>=1} are independent
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_4_12.lean
 FROZEN_DECL: BipolarBusemann.lemma_4_12
-FROZEN_ANCHOR_ID: thm.lemma_4_12.v2
+FROZEN_ANCHOR_ID: thm.lemma_4_12.v3
 FROZEN_ABI_SHA256: e7482486d9743157c1699a124100bf171f334b7db8326595ee1632c0baa5d626
 DEPS: lem:4.12#slices-defined, lem:4.12#G-iid, lem:4.12#H-iid, lem:4.12#independence-sides, def:sliceG, def:sliceH, asm:weights
 ROUTES: -
@@ -16399,13 +16399,13 @@ Regenerated by `proof_depgraph.py`; do not hand-edit.
 * `lem:2.19.rightmost` [REVIEWED; frozen] — contract `paper.lemma_2_19_rightmost@2`
 * `eq:3.3-3.4.wd` [REVIEWED; frozen] — contract `paper.exists_unique_quadrantLaw@1`
 * `prop:3.3` [REVIEWED; frozen] — contract `paper.prop_3_3@1`
-* `lem:3.6` [REVIEWED; frozen] — contract `paper.lemma_3_6@2`
-* `prop:3.7` [REVIEWED; frozen] — contract `paper.prop_3_7@2`
+* `lem:3.6` [REVIEWED; frozen] — contract `paper.lemma_3_6@3`
+* `prop:3.7` [REVIEWED; frozen] — contract `paper.prop_3_7@3`
 * `lem:3.11` [REVIEWED; frozen] — contract `paper.lemma_3_11@1`
 * `lem:3.14` [REVIEWED; frozen] — contract `paper.lemma_3_14@1`
 * `prop:4.1` [REVIEWED; frozen] — contract `paper.prop_4_1@1`
-* `lem:4.7` [REVIEWED; frozen] — contract `paper.lemma_4_7@2`
-* `lem:4.12` [REVIEWED; frozen] — contract `paper.lemma_4_12@2`
+* `lem:4.7` [REVIEWED; frozen] — contract `paper.lemma_4_7@3`
+* `lem:4.12` [REVIEWED; frozen] — contract `paper.lemma_4_12@3`
 
 ### Topology review queue
 

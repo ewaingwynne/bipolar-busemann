@@ -5,7 +5,8 @@ Usage: python3 -I tools/manifest_supersede.py SPEC.json [--dry-run]
 
 SPEC.json is an object with
   approved_at, approval_ref, approval_version (default "2"), contract_version (default "2"),
-  supersede: [{old, new, source_range (optional), closure_changed (optional bool, definitions only)}],
+  supersede: [{old, new, source_range (optional), closure_changed (optional bool, definitions only),
+               approval_version / contract_version (optional per-item overrides, R6)}],
   add:       [{id, kind: "definition", export, path, source_range, contract_id, ruling_ref, split_group (opt)}].
 
 For each `supersede` item the entry with id `old` is REPLACED (the old entry disappears) by a successor with id `new`,
@@ -175,12 +176,13 @@ def main() -> None:
         e = json.loads(json.dumps(a))
         if a["id"] in sup:
             s = sup[a["id"]]
-            e = {"id": s["new"], "kind": a["kind"], "supersedes": a["id"], **{k: v for k, v in a.items() if k not in ("id", "kind")}}
+            e = {"id": s["new"], "kind": a["kind"], "supersedes": a["id"],
+                 **{k: v for k, v in a.items() if k not in ("id", "kind", "supersedes")}}
             e["author_approval"] = {"approved_by": a["author_approval"]["approved_by"], "approved_at": approved_at,
-                                    "approval_ref": ref, "approval_version": spec.get("approval_version", "2")}
+                                    "approval_ref": ref, "approval_version": s.get("approval_version", spec.get("approval_version", "2"))}
             if "source_range" in s:
                 e["source"] = {"revision": a["source"]["revision"], "range": s["source_range"]}
-            e["contract"] = {"id": a["contract"]["id"], "version": spec.get("contract_version", "2")}
+            e["contract"] = {"id": a["contract"]["id"], "version": s.get("contract_version", spec.get("contract_version", "2"))}
             e["abi_sha256"] = abis[a["export"]]
             (report["abi_unchanged"] if abis[a["export"]] == a["abi_sha256"] else report["abi_changed"]).append(
                 [a["id"], s["new"]])

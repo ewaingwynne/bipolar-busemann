@@ -1569,14 +1569,14 @@ TITLE: theta_k, theta_k^- (4.4): smallest numbers with P^q_{x_{k-1}}(t+theta_k^-
 STATEMENT_SOURCE: source/paper.txt#eq-4.4@L2457-L2468
 PROOF_SOURCE: -
 CONTRACT_ID: paper.thetaX
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: q in {L,R} (left : Bool); XDP in {LDP, SDP}; k in Z; P^q_{x_k}, k in Z, the q-most XDP geodesics of Lemma 4.4
 SOURCE_QUANTIFIERS: k in Z; t in Z>=1
 SOURCE_CONCLUSION: theta_k^-, theta_k in Z>=0 are the smallest numbers such that P^q_{x_{k-1}}(t + theta_k^-) = P^q_{x_k}(t + theta_k) for all t in Z>=1 (4.4)
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/thetaX.lean
 FROZEN_DECL: BipolarBusemann.thetaX
-FROZEN_ANCHOR_ID: def.thetaX.v2
+FROZEN_ANCHOR_ID: def.thetaX.v3
 FROZEN_ABI_SHA256: c1099907620275d3051d19d4292a19e022b6b407b9b2a0f0e36ce7e4ded09f5e
 DEPS: lem:4.4, eq:4.4#smallest-numbers, def:IsQMostGeodesic
 ROUTES: -
@@ -1840,14 +1840,14 @@ TITLE: Definition 4.6: q-most XDP geodesic slice G^q_k between P^q_{x_{k-1}}[1,t
 STATEMENT_SOURCE: source/paper.txt#def-4.6@L2484-L2490
 PROOF_SOURCE: -
 CONTRACT_ID: paper.sliceG
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: XDP in {LDP, SDP}; q in {L,R}; k in Z; P^q_{x_k}, theta_k^-, theta_k as in Lemma 4.4 and (4.4)
 SOURCE_QUANTIFIERS: k in Z
 SOURCE_CONCLUSION: G^q_k is the (directed) submap of M_{0,inf} consisting of the vertices, edges and faces of M_{0,inf} lying between P^q_{x_{k-1}}[1,theta_k^-] and P^q_{x_k}[1,theta_k], including the vertices and edges on these geodesic segments (unrooted class; external face on the left of the first edge of P^q_{x_{k-1}})
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Quadrant/sliceG.lean
 FROZEN_DECL: BipolarBusemann.sliceG
-FROZEN_ANCHOR_ID: def.sliceG.v2
+FROZEN_ANCHOR_ID: def.sliceG.v3
 FROZEN_ABI_SHA256: 59ebc76a8921833a9a5dbaafa50da2ad5f1ed99122e38e7df0f513df67518361
 DEPS: def:thetaX, lem:4.4, def:M0inf
 ROUTES: -
@@ -1985,14 +1985,14 @@ TITLE: Lemma 4.7 ([BG25, Lemma 5.6]): the q-most XDP geodesic slices G^q_k are i
 STATEMENT_SOURCE: source/paper.txt#lem-4.7@L2495-L2497
 PROOF_SOURCE: source/paper.txt#lem-4.7-proof@L2498-L2499
 CONTRACT_ID: paper.lemma_4_7
-CONTRACT_VERSION: 2
+CONTRACT_VERSION: 3
 SOURCE_HYPOTHESES: Weights W (asm:weights); XDP in {LDP, SDP}; q in {L,R} (left : Bool); the slices G^q_k of M_{0,inf} (Def 4.6)
 SOURCE_QUANTIFIERS: XDP; q; all k in Z (family); k >= 1; k <= 0
 SOURCE_CONCLUSION: almost surely all slices G^q_k, k in Z, are defined (anchor conjunct); the maps G^q_k, k in Z, are independent; the maps G^q_k, k >= 1, all have the same law as G^q_1; the maps G^q_k, k <= 0, all have the same law as G^q_0
 CONSTANT_SCOPE: none
 FROZEN_FILE: BipolarBusemann/Frozen/Anchors/lemma_4_7.lean
 FROZEN_DECL: BipolarBusemann.lemma_4_7
-FROZEN_ANCHOR_ID: thm.lemma_4_7.v2
+FROZEN_ANCHOR_ID: thm.lemma_4_7.v3
 FROZEN_ABI_SHA256: c3322215b0358fa983b9b516be9168b33a732158236e5aa7444dd7dc4c36e968
 DEPS: lem:4.7#slices-defined, lem:4.7#independence, lem:4.7#stationarity, def:sliceG, asm:weights, lem:4.5
 ROUTES: -

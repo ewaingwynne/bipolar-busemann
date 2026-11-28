@@ -1,0 +1,44 @@
+open Lean Meta Elab Command
+
+def targets : List Name := [``BipolarBusemann.XDPKind.dist, ``BipolarBusemann.XDPKind.fin?,
+  ``BipolarBusemann.IsBusemann, ``BipolarBusemann.Admissible, ``Quiver.Path, ``Quiver.Reachable,
+  ``DirectedDistances.ldp, ``DirectedDistances.sdp, ``Quiver.Hom]
+
+/-- Collect, for every application of a target constant, the instance arguments that are closed terms. -/
+partial def scan (e : Expr) : StateT (Array (Name × Expr)) MetaM Unit := do
+  let f := e.getAppFn
+  if let .const n _ := f then
+    if targets.contains n then
+      let args := e.getAppArgs
+      for a in args.toList.take 3 do
+        modify (·.push (n, a))
+  match e with
+  | .app a b => do scan a; scan b
+  | .lam _ t b _ => do scan t; scan b
+  | .forallE _ t b _ => do scan t; scan b
+  | .letE _ t v b _ => do scan t; scan v; scan b
+  | .mdata _ b => scan b
+  | .proj _ _ b => scan b
+  | _ => pure ()
+
+run_cmd do
+  let env ← getEnv
+  let mut bad : Array String := #[]
+  let mut total : Nat := 0
+  let mut heads : Std.HashMap String Nat := {}
+  for (n, ci) in env.constants.toList do
+    let some mod := env.getModuleIdxFor? n | continue
+    let modName := env.header.moduleNames[mod.toNat]!
+    unless (`BipolarBusemann.Frozen).isPrefixOf modName do continue
+    if n.isInternal then continue
+    let exprs := [ci.type] ++ (match ci.value? with | some v => if ci.isThm then [] else [v] | none => [])
+    for e in exprs do
+      let ((), hits) ← liftTermElabM <| (scan e).run #[]
+      for (t, inst) in hits do
+        total := total + 1
+        let s := (match inst.getAppFn with | .const c _ => toString c | .bvar _ => "bvar" | .fvar _ => "fvar" | _ => "other")
+        heads := heads.insert s (heads.getD s 0 + 1)
+        if s.contains "ReflQuiver" || s.contains "smallCategory" || s.contains "Preorder" || s == "Nat" then
+          bad := bad.push s!"{n}: {t} inst={s}"
+  logInfo m!"quiver scan: {total} carrier/instance occurrences; suspicious: {bad.size}"
+  for b in bad do logError m!"{b}"
