@@ -419,5 +419,8 @@ SEALED_THIS_TURN: 0
   condition CondH; 10 modules, 1360 lines). BH2 launched (planeSubBall, bh_hatMap/hatMap'). B6a running.
 - 2026-11-28: B6a DONE (55c20f8): law at τ_k, BR2 at τ_k, BG25 Lemma 5.2 containment (`contain_paths`; new planar argument
   `hat_no_past_out`; fixed the design's `le_map_apply` direction), BH1↔QI bridge. BR2+ launched (quiver-level BR2). BH2 running.
+- 2026-11-28: BH2 PARTIAL (412d7a3): `planeSubBall` + a.s. existence; `bh_hatMap(')` blocked (root endpoints never interior; needs a
+  rotation-level sub-map embedding at outer-cycle darts + side-edge dictionary). BH3 launched for that (reflection chain only; the
+  thm_1_6 path does not need it). BR2+ running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
