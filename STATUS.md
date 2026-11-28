@@ -407,5 +407,7 @@ SEALED_THIS_TURN: 0
   (9 modules, ~3240 lines; oracle lemma413 0 mismatches). B5a launched (`briefs/B5a-prop41-law.md`: Prop 4.1 (b),(c),(d)). D-PROP41 running.
 - 2026-11-28: D-PROP41 DONE (f11e13f, `review/plans/prop41-design.md`): 28 packets ≈ 35k lines; only 7 of 16 anchors need the reflection;
   thm_1_6 path ≈ 5.3k (BH1 → B6a → B6b → B7). Generic brief `briefs/P41-packet.md`. BH1 launched. B5a running.
+- 2026-11-28: B5a DONE (780d5bc): Prop 4.1 conjuncts (b),(c),(d) for all n (`prop41_b/c/d`), `ae_all_shift`, BR2 for all n; (b) by a
+  frozen-vertex argument (no bridge needed). QB1 launched (P41). BH1 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
