@@ -334,5 +334,8 @@ SEALED_THIS_TURN: 0
   `.v3`); byte audit 1 file / 2 lines; graph re-anchored (AUTO-25); new gate step `tools/quiver_scan.py`. Gate ALL CHECKS PASSED
   (ABI OK 304, EXTERNALS OK 15, QUIVER SCAN OK). Landed: IP1 (ed5d802, free Donsker fdd + oscillation), G4b (2f1323a, sides_localise).
   Running: G4c (rest of Lemma 3.6 on the corrected reading), IP1c (Donsker in C).
+- 2026-11-27: IP1c DONE (b451427): free Donsker in C(ℝ≥0,ℝ²) (`tendstoInDistribution_polyWalk`), tightness, cylinder σ-algebra,
+  step-path corollary in the anchor's carrier (13 modules, 1667 lines). IP2 launched (`briefs/IP2-bessel.md`: vendor UST Brownian
+  library @ 49cf5c9 — same Mathlib pin — and BES(3)/killed-BM Doob transform at fdd level).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
