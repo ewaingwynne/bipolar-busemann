@@ -447,5 +447,8 @@ SEALED_THIS_TURN: 0
   instQuiverHalfPlane). Note: `IsBusemann`/`BusemannAlong` alone are weaker than Def 1.5 (known, design §7.5; thm_1_7 consumers
   need S17.0 with one admissible w). **BH4 DONE (39cf4d2)**: `bh_hatMap'` unconditional (11 modules, 1565 lines). T3b launched
   (MirrorClass*: PartIso.restrict, planeSubBall_mirror, ae_mirrorWindows). D2 launched (HatMeas*).
+- 2026-11-28: D2 DONE (75fa02b): `measurable_hatMap`, `measurable_hatMap'` everywhere (measurable reachability/face closures; no
+  BallSubStab), AEMeasurable at `tau1Z` (3 modules, 353 lines). C3a launched (Compare*: IsQMostGeodesic M_{0,∞} vs quadrant, Lemma
+  4.4/4.10 via sealed lemma_3_6). T3b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
