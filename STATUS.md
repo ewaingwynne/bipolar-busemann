@@ -539,5 +539,8 @@ SEALED_THIS_TURN: 0
   (PartIso.unique, no compactness), hdet via BallDet, shared slice-structure core. **Fable SS launched** (5th Fable use; SliceRegion*,
   SliceOuter*: region finiteness, SliceRestrData, hout → ae_sliceG_isSome, ae_sliceG_lengths). T6bQ-pre running. Queued: toolkit +
   hdet_of_ballDet (Sonnet, RigidTk*), rigidity transport, hdet gluing.
+- 2026-11-28: **T6bQ-pre DONE (1f5d847)**: `prop_1_8_i_of_thm17`, `prop_1_8_ii_of_thm17` (frozen conclusions; hypotheses = thm_1_7_i/ii
+  at W.dual; coupling ξ ↦ (Ẑ(shiftSeq ξ τ₁), Ψ ξ), qm_bus_ae; QmEta + ae_qmEta). Providers are one-liners once thm_1_7_i/ii seal.
+  RigidTk launched (toolkit + hdet_of_ballDet + lemma45_of_ballDet). Fable SS running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
