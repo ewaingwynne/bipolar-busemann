@@ -369,5 +369,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: D-LLT4 DONE (e0f9d42, `review/plans/llt4-design.md`): LL-T4 Lean targets and packet split (T4a–T4e2, IN8 path ~4.5k,
   with faces ~6.5k); **Q-D4: Lemma 4.2 does not need Lemma 2.15 left** (AUTO-27) ⇒ the §4 chain B2→B7 (Thm 1.6) is ungated.
   B2-pre launched (`briefs/B2pre-betaL.md`). G6b running.
+- 2026-11-28: B2-pre DONE (52b31b0): deterministic β^L helpers (`betaL_symmDiff_finite`, `betaL_segment`, `leftPathPlane_isSome`;
+  8 modules, 644 lines). B2 launched (`briefs/B2-lemma42.md`: S41.2 + Lemma 4.2 via AUTO-27 route).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
