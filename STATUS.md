@@ -453,5 +453,11 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: T3b DONE (554cc29): `PartIso.restrict`, `planeSubBall_mirror` (design §3.5 as written), `ae_mirrorWindows`,
   `ae_geo_class_plane` (plane-level class identity at τ₁; 5 modules, 685 lines). GEOm launched (GeoMeas*: hatMapL rooting,
   geo_class, past functional G₁, geo_functional). C3a running.
+- 2026-11-28: C3a PARTIAL (41d9d5d): geodesic comparison both directions, faces of M̂ ⊂ faces of M_{0,∞}, ae_qmost_hat_* from sealed
+  lemma_3_6; ∃! transfer conditional on G1 (barrier = rightmost-path equality) and G2 (no-leak region lemma). Orchestrator renamed
+  C3a's `HatCtx` → `CmpCtx` (clash with CommonCutTransfer; joint import checked). GEOm PARTIAL (39647ea): `hatMapL`, `geo_class`,
+  future functional G₂ (`ae_geo_future`), `ballPastSub`/`G1pre` measurable; `geo_functional_of_stage` conditional on `hreg`
+  (stage-level past region at m_{a,0}; est. 1.5–2.5k lines). Both workers resumed (full budget). Fable reserved for hreg if the
+  Sonnet round stalls.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
