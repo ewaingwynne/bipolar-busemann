@@ -2,10 +2,10 @@
 
 Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 closed 2026-11-26 (surface frozen, R4).
 
-DRAFT_ANCHORS: 11 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_7_i, thm_1_7_ii, prop_1_8_exists_z, prop_1_8_i..v,
+DRAFT_ANCHORS: 9 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_7_i, thm_1_7_ii, prop_1_8_exists_z, prop_1_8_i, prop_1_8_ii, prop_1_8_v,
   prop_1_8_law_z,
   lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 24 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 PROVED; prop_4_1, 89670d1, AU-P41 PROVED; prop_1_8_exists_y, see seal commit, audit pending (batched with B12b))
+SEALED_THEOREMS: 26 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED; thm_1_7_iii + thm_1_7_iv, 1acb7ac, AU-T17 PROVED; prop_4_1, 89670d1, AU-P41 PROVED; prop_1_8_exists_y, 07f0618; prop_1_8_iii + prop_1_8_iv, see seal commit; audits pending (batched AU-P18))
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -493,5 +493,8 @@ SEALED_THIS_TURN: 0
   exists_y sealing (gate running). Boundary-dictionary interface spec launched (`review/plans/bdict-interface.md`: G1, G2, Z, LB).
 - 2026-11-28: prop_1_8_exists_y SEALED (gate ALL CHECKS PASSED, 24 sealed). B12b running (Prop18B*). bdict interface running.
 - 2026-11-28: 5-hour usage limit paused B12b and the bdict interface writer; both resumed via SendMessage after the reset.
+- 2026-11-28: **B12b DONE (9277077); prop_1_8_iii, prop_1_8_iv SEALED** (gate ALL CHECKS PASSED, 26 sealed). bdict interface
+  written (6388d28; oracle 0 failures in ~63k selector + 159k region comparisons): Fable BD-G2 (no-leak, BdLeak*) and Sonnet
+  BD-CORE (N1, N2, Core, G1, Z, LB; exists_z + law_z providers, BdCore*/BdDict*) launched.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
