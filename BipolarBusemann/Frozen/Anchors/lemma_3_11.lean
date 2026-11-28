@@ -53,7 +53,7 @@ theorem lemma_3_11 (W : Weights) (μ : Measure (ℕ → Step)) [IsProbabilityMea
         UniformOnFun ℝ≥0 (ℝ × ℝ) {K : Set ℝ≥0 | IsCompact K}))
       (fun _ => μ) P :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_3_11 W μ hμ P B hB hcont hind
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
