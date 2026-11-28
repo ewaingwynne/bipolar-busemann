@@ -529,5 +529,8 @@ SEALED_THIS_TURN: 0
   `LocalMap` and `Option LocalMap`, everywhere-measurable sides/slices/coalescence, König for geodesics, Lusin–Souslin selector;
   `slices_determined_of_rigid_locFin` conditional on a.s. LocFinOut, Good and rigidity (11 modules). LF packet launched
   (LocFin*: a.s. finite out-degree via bvf_frozen). Rigidity interface spike running.
+- 2026-11-28: LF DONE (7bb3707): `ae_locFinOut` (frozen vertices), `slices_determined_of_rigid'` (only Good + rigidity left).
+  B10a-pre launched (Thm17i*: mapLeftLen/RightLen, slice lengths [S17.1], ae_increment_eq_slice, thm_1_7_i/ii_of_lemma47).
+  Rigidity interface spike running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
