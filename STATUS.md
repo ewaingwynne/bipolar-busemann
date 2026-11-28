@@ -437,5 +437,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: B6b DONE (7ae9b50): `common_cuts` (S16.1-S16.2; cut-vertex conclusion as separation `FinSep` in H0, internal form B7/B8a
   consume), `ae_common_descendant` (right-boundary merging via `lemma_2_15_right`), `eventually_visits_of_finite_avoid` (6 modules,
   739 lines). B7 launched (`thm_1_6` assembly + provider, P41). BH4 running.
+- 2026-11-28: BH4 PARTIAL (f5f5f52): edge dictionary `lam_mem_side_true_iff` (face-index induction, no complement identity),
+  root `hatPrime_root` (no statement change), ball comparison; `bh_hatMap'_of_stub` conditional on the lower-left stub clauses
+  (S1 membership/flags, S2 completeness; 5 modules, 797 lines). Worker resumed on S1/S2. B7 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
