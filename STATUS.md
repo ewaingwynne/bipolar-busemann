@@ -5,7 +5,7 @@ Phase: M3 (dependency graph) + proof campaign. M0 closed 2026-11-26; M1+M2 close
 DRAFT_ANCHORS: 15 (BipolarBusemann/Frozen/Anchors/*.lean: thm_1_7_i..iv, prop_1_8_exists_y/z, prop_1_8_i..v,
   prop_1_8_law_z,
   prop_4_1, lemma_4_7, lemma_4_12)
-SEALED_THEOREMS: 20 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 pending)
+SEALED_THEOREMS: 20 (exists_unique_quadrantLaw, b0f4ef4, AU-W1 PROVED; prop_2_11_exists, 6d78a27, AU-LA PROVED; thm_2_5, 737854f, AU-K PROVED; cor_2_6 + lemma_2_18, a88016a, AU-K8 PROVED; prop_3_3, 17c8dea, AU-Q PROVED; prop_2_11_limit, 6bc8a8b, AU-LB PROVED; prop_2_11_limit_properties, 68a5fa9, AU-LC PROVED; lemma_2_14, 77af79d, AU-LR PROVED; lemma_2_19_leftmost + rightmost, 1412040, AU-CG PROVED; lemma_3_14, d88b3d2, AU-B PROVED; lemma_2_13_boundaries, 4074145, AU-IN PROVED; lemma_2_13_submap, d2b39b5, AU-IN2 PROVED; lemma_2_15_right, 7bdc875, AU-IN7 PROVED; lemma_3_6, 8f41ab4, AU-G4 PROVED; lemma_3_11, 2b20155, AU-IP PROVED; prop_3_7, ff2cc12, AU-G6 PROVED; lemma_2_15_left, 556a063, AU-IN8 PROVED; thm_1_6, 196a8ad, AU-T16 PROVED)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0
 SEALED_THIS_TURN: 0
@@ -443,5 +443,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **B7 DONE (03f54ae); thm_1_6 SEALED (196a8ad)**: S16.5 admissible sequence `ae_east_admissible` (right boundary,
   `lemma_2_15_right` merge), S16.3 `ae_busemann_const` at a common cut vertex, S16.4 existence/uniqueness, X = `busLim` (measurable);
   gate ALL CHECKS PASSED (20 sealed). AU-T16 audit launched. BH4 (stub clauses) running.
+- 2026-11-28: AU-T16 PROVED (thm_1_6: fidelity PASS, 5-bin 1/1/0/0/0, F2 non-vacuous via BusemannExists' ∃ admissible + ∃!; R6 carrier
+  instQuiverHalfPlane). Note: `IsBusemann`/`BusemannAlong` alone are weaker than Def 1.5 (known, design §7.5; thm_1_7 consumers
+  need S17.0 with one admissible w). **BH4 DONE (39cf4d2)**: `bh_hatMap'` unconditional (11 modules, 1565 lines). T3b launched
+  (MirrorClass*: PartIso.restrict, planeSubBall_mirror, ae_mirrorWindows). D2 launched (HatMeas*).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
