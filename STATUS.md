@@ -341,5 +341,7 @@ SEALED_THIS_TURN: 0
   **SEALED** `thm.lemma_3_6.v3` (8f41ab4; gate ALL CHECKS PASSED, EXTERNALS OK 16, QUIVER SCAN OK). AU-G4 launched.
 - 2026-11-27: AU-G4 (lemma_3_6 + repaired IsInfGeodesic v2 / IsQMostGeodesic v3, elaboration-level): all PASS, EXCESS 0,
   inhabitation by a concrete q-most geodesic, **STATUS PROVED**. Findings non-blocking. All 16 sealed theorems audited PROVED. RM launched.
+- 2026-11-27: RM DONE (9d06e13): downward L² convergence of conditional expectations + tail-trivial/product corollaries
+  (3 modules, 496 lines; Kolmogorov 0-1 non-vacuity). G5 launched (`briefs/G5-prop37-cond.md`, Prop 3.7 conditional structure).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
