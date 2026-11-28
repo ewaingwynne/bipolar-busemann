@@ -31484,7 +31484,7 @@
         "module": "BipolarBusemann.Internal.Anchors.prop_4_1",
         "export": "BipolarBusemann.Internal.prop_4_1"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "bff0e7d9a15e224a96c04d3c77367650574f601fcd5289d2e3c3105cf94a57c8",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {

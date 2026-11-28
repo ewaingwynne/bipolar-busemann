@@ -50,7 +50,7 @@ theorem prop_4_1 (W : Weights) (n : ℤ) :
       W.lawZ {ξ : ℤ → Step | ∃ x : LocalMap, hatMap (shiftSeq ξ n) = some x ∧ x.ball r = c} =
         μ {ζ : ℕ → Step | ∃ x : LocalMap, ballOfHalf ζ = some x ∧ x.ball r = c} :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.prop_4_1 W n
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
