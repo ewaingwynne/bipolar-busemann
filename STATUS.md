@@ -503,5 +503,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **BD-CORE (c63bef4)**: N1 (left/right), N2 + Core (left), G1 for left = false, Z, LB; **prop_1_8_exists_z, law_z
   SEALED** (gate ALL CHECKS PASSED, 28 sealed). Worker resumed: right selector at the roots via EmbV (cross-start), full
   barrier_hat_eq, unconditional noLeak_hat, C3a final (ae_qmost_half_*). Chain-4.7 interface spike running.
+- 2026-11-28: chain-4.7 interface DONE (821b916): ~9.5–12.7k lines; S17.1 oracle 5772/5772 (tools/ref/oracles/s171_oracle.py);
+  uniform slices_determined; C3a reach-form exports requested from BD-CORE. Generic brief `briefs/C47-packet.md`. AU-P18b running.
+  Next: B8a-1 (Coal*, independent of C3a), then B9a when C3a final lands.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
