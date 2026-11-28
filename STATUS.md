@@ -381,5 +381,7 @@ SEALED_THIS_TURN: 0
   theorems audited PROVED; §3 complete. LL-T4a launched (`briefs/LLT4a-partiso.md`). B2b running.
 - 2026-11-28: LL-T4a DONE (5c15852): selectors, PartIso calculus + rigidity, mirror extraction (4 modules). T4c1 launched (generic
   brief `briefs/LLT4-packet.md`; window isomorphisms). B2b running.
+- 2026-11-28: LL-T4c1 DONE (7fcfc56, window isomorphisms, labels), LL-T4c2 DONE (15c818c, `exists_tm` time bijection). T4b launched
+  (stage selector bridges). Then T4d1 (MirrorPlaneIso) → IN8 (lemma_2_15_left). B2b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
