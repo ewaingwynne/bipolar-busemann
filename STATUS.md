@@ -355,5 +355,7 @@ SEALED_THIS_TURN: 0
   s = 0 is the source) with determinacy (`determined_left/right`, `product_formula_sides`), walk part of F_k monotonicity
   (`qPsi1_eq`). 18 modules, ~3000 lines. G5c launched (`briefs/G5c-shift-bead.md`: shift-bead lemma, XDP monotonicity, `qFilt_antitone`).
   After G5c: G6 (Hewitt–Savage tail triviality, RM limit, σ-algebra identification sideMapZ ↔ qSideMap, measurability, provider of prop_3_7).
+- 2026-11-27: G5c DONE (fd01688): shift-bead lemma (`shiftRel_stageN`, `dist_endId_shift`), XDP monotonicity, `qFiltN` exactly antitone
+  (null-completed; RM applies, `qFiltN_tendsto`). 6 modules, 982 lines. G6 launched (`briefs/G6-prop37.md`, provider of prop_3_7).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
