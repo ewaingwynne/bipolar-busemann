@@ -467,5 +467,8 @@ SEALED_THIS_TURN: 0
   contiguity in non-interior stages, >800 lines) and G2 (bead-frame region closure + ζ₀ between_iff, >1000 lines) split off as
   separate packets (C3a-G1, C3a-G2), queued behind the hreg Fable run. III + B10b launched (thm_1_7_iii/iv providers, Thm17*).
   GEOm worker writing the hreg interface.
+- 2026-11-28: hreg interface written and probed (68dcf5f, `review/plans/geom-hreg-interface.md`: S1 same-start engine ~1.0–1.3k,
+  S2 region ~2.5–3.7k; risks R1–R6). **Fable HREG-S2 launched** (oracle R1/R2 first; `GeoMeasRegion*`, `GeoMeasHreg`).
+  HREG-S1 (Sonnet, `briefs/HREG-S1.md`) queued for the next free slot. III + B10b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
