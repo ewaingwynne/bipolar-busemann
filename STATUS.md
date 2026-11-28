@@ -521,5 +521,9 @@ SEALED_THIS_TURN: 0
   `isPlanar_restrictCM`, slice class via KSubDM persistence; `ae_sliceG_isSome_of_restrData` conditional on SliceRestrData (slice
   finiteness [Jordan-type], root, missing-outer, connectivity). C3b-factor launched (SliceFactor*, SliceMeas*: Borel factor,
   standard Borel Option LocalMap, slices_determined_of_rigid). Fable B9A-REST running. Queued: slice region (B8b-rest), C3b-rigid.
+- 2026-11-28: **Fable B9A-REST (8925e5f)**: (S) side-edge seed [k ≥ 0], (B) ball comparison from arbitrary roots (cut-time stages,
+  no future-active ι needed), hsome (`ae_qSide_isSome`), `ae_qSide_right_eq_hat` (interface), `identDistrib_qSide_right`;
+  `lemma45_of_determined` (Doob–Dynkin) leaves one hypothesis `hdet` (gluing up to rooted iso). Rigidity-toolkit interface spike
+  launched (`review/plans/rigid-interface.md`: hdet, slice rigidity, slice region finiteness). C3b-factor running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
