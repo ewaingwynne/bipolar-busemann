@@ -44,7 +44,7 @@ theorem thm_1_6 (W : Weights) (xdp : XDPKind) :
     ∃ X : (ℤ → Step) → ℤ → ℤ, Measurable X ∧
       ∀ᵐ ξ ∂W.lawZ, BusemannAlong xdp Set.univ (Set.mem_univ 0) (shiftSeq ξ 0) (xk (shiftSeq ξ 0)) (fun k => X ξ k.1) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.thm_1_6 W xdp
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
