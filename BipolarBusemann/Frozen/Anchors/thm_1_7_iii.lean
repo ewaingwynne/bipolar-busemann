@@ -41,7 +41,7 @@ theorem thm_1_7_iii (W : Weights) (xdp : XDPKind) (X : (ℤ → Step) → ℤ �
     ∀ᵐ ξ ∂W.lawZ, ∀ k : ℤ, 1 ≤ k →
       (xdp = XDPKind.ldp → X ξ k - X ξ (k - 1) ≤ -1) ∧ (xdp = XDPKind.sdp → -1 ≤ X ξ k - X ξ (k - 1)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.thm_1_7_iii W xdp X hX hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

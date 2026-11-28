@@ -39,7 +39,7 @@ theorem thm_1_7_iv (W : Weights) (xdp : XDPKind) (X : (ℤ → Step) → ℤ →
       (fun k => X ξ k.1)) :
     ¬ ∃ c : ℤ, (W.lawZ.map fun ξ => X ξ 1).support = {c} :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.thm_1_7_iv W xdp X hX hB
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
