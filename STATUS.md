@@ -514,5 +514,8 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: **B8a DONE (8b0ec72)**: suffix property (qmost_suffix_quad via bead frames), merge, coalescence, thetaX/thetaY isSome
   and spec (x and y; 7 modules, 1042 lines; interface statements verbatim). B8b launched (Lemma48*, SliceRegion*, SliceClass*).
   B9a running.
+- 2026-11-28: B9a PARTIAL (124125a): `indep_past_future_tau`, `skeleton_indep` (interface statements), `ae_qGeod_hat`,
+  `ballOfSub_eq_of_match_sub`; `lemma45_of_glue` conditional on (S) face seed, (B) future-active stage match, `qSide_functions`
+  (gluing), `hsome`. **Fable B9A-REST launched** (4th Fable use; only Fable running). B8b running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
