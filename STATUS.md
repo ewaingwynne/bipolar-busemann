@@ -413,5 +413,7 @@ SEALED_THIS_TURN: 0
   busLim/busLimY/busLimZ, uniqueness). QI launched (generic quiver-embedding invariance). BH1 running.
 - 2026-11-28: QI DONE (779ba70, generic quiver embeddings: dist/Admissible/IsBusemann invariance), T3a DONE (5923ea3, II-3 plane sets under
   MirrorPlaneIso). W1 launched (quadrant walk recovery Φ̂). BH1 running.
+- 2026-11-28: BH1 DONE (1678b08): half-plane/plane dictionary (`bh_endId`, `HalfToPlane`; vertex map injective on used ids; 8 modules,
+  ~1790 lines; oracle 0 failures). B6a launched (containment, law at τ_k; bridges HalfToPlaneAt ↔ QEmb). W1 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
