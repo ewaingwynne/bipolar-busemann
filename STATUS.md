@@ -492,5 +492,6 @@ SEALED_THIS_TURN: 0
   (b3abd54): prop_1_8_exists_y provider; exists_z conditional on z_k existence; law_z needs leftBdyVtx ↔ y/z dictionary.
   exists_y sealing (gate running). Boundary-dictionary interface spec launched (`review/plans/bdict-interface.md`: G1, G2, Z, LB).
 - 2026-11-28: prop_1_8_exists_y SEALED (gate ALL CHECKS PASSED, 24 sealed). B12b running (Prop18B*). bdict interface running.
+- 2026-11-28: 5-hour usage limit paused B12b and the bdict interface writer; both resumed via SendMessage after the reset.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
