@@ -535,5 +535,9 @@ SEALED_THIS_TURN: 0
 - 2026-11-28: B10a-pre (27ee159): mapLeftLen/RightLen, sliceIncr, `thm_1_7_i/ii_of_lemma47` (frozen conclusions; hypotheses h47 +
   hout = slice outer face). hout added to the rigidity spike (slice structure: Jordan for q-most geodesics, region finiteness,
   SliceRestrData, hout; plus hdet, rigidity). T6bQ-pre launched (Prop18Q*: qm_quiver, prop_1_8_i/ii_of_thm17 at W.dual).
+- 2026-11-28: rigidity/slice-structure interface DONE (de276c5; oracle 57,650 guarded slices 0 failures): stage-level toolkit
+  (PartIso.unique, no compactness), hdet via BallDet, shared slice-structure core. **Fable SS launched** (5th Fable use; SliceRegion*,
+  SliceOuter*: region finiteness, SliceRestrData, hout → ae_sliceG_isSome, ae_sliceG_lengths). T6bQ-pre running. Queued: toolkit +
+  hdet_of_ballDet (Sonnet, RigidTk*), rigidity transport, hdet gluing.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
