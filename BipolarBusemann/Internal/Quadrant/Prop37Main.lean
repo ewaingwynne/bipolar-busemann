@@ -19,7 +19,7 @@ public import BipolarBusemann.Frozen.Local.instMeasurableSpaceOptionLocalMap
   (`indepFun_sideSeq`) once the two geometric facts of S37.8 are available:
   (a) almost surely both `qSideMap` are `some`, and
   (b) `σ(qSideMap side) ⊂ σ(M^{side}_s : s)` modulo null sets.
-  Facts (a), (b) are the open geometric input; they are hypotheses of this helper only.
+  Facts (a), (b) are hypotheses of this helper only; they are proved in `Prop37Lambda2.lean` (`ae_qSideMap_isSome`, `ae_hid`).
 -/
 
 @[expose] public section
