@@ -163,6 +163,13 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   - The sealed `lemma_2_18` and `prop_2_11_limit` changed only their docstring locators and kept their ABI, so AU-K8 and
     AU-LB remain valid.
   - The four DRAFT anchors whose closure changed had no audit yet.
+- **AUTO-26 (Prop 3.7, 2026-11-27).** The internal finite sides `M^L_s` and `M^R_s` of Prop 3.7's proof follow [BG25]
+  §4.3 literally (`bg25-v2.txt` near (4.13)): the vertices of `M̂^L` joined by a directed path in `M̂^L` to the `s`-th
+  vertex **on the left boundary of `M̂^L`**, and the same with right for `M^R_s`.
+  - The design note `section34-design.md` S37.6 said "the `s`-th vertex of `P̂`". That was imprecise; G5 found the
+    discrepancy.
+  - The event `E_k(s)` is (4.13) as printed.
+  - This is not a frozen object and no statement changes, so it is a choice that follows the literal source.
 - **AUTO-25 (R6 re-freeze, 2026-11-27, tag `surface-v3`).** Mechanical consequences of R6:
   - **Manifest.** `tools/manifest_supersede.py tools/packet/r6_spec.json` replaced 13 entries and rehashed none. Only
     `IsInfGeodesic`'s ABI changed. The byte audit (git diff of `BipolarBusemann/Frozen/`) shows one file changed, by the two
