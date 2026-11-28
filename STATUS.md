@@ -349,5 +349,7 @@ SEALED_THIS_TURN: 0
 - 2026-11-27: G5 PARTIAL (a0e8d15): Prop 3.7 probabilistic core (`qFilt` = F_k, `condExp_past`, `condIndep_sides`, `tendsto_measure_Ek`,
   `product_formula_of_determined`; 10 modules, ~1950 lines). AUTO-26: M^L_s/M^R_s follow BG25 (boundary-vertex definition).
   G5b launched (`briefs/G5b-prop37-geometry.md`: restriction of P̂, finite sides, F_k monotonicity incl. shift-bead lemma).
+- 2026-11-27: IP3 DONE (7bf565e): V3 comparison (`tendsto_condWalk_fdd`, `condWalk_fdd_locUnif`; 16 modules). IP45 launched
+  (`briefs/IP45-tightness-identification.md`: V4 tightness of P̂, V5 identification; then IP6 = provider of `lemma_3_11`).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
