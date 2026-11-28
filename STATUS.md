@@ -426,5 +426,8 @@ SEALED_THIS_TURN: 0
   to M_{0,∞} take the inline `hlink` (side-edge dictionary), requested from BH3. GEO-D launched (oracle first). BH3 running.
 - 2026-11-28: GEO-D PARTIAL (oracle: 795 stable windows, 0 failures): `geo_root`, `geo_quad` proved; `geo_past` conditional on `GeoCmp`
   (in-path comparison). Worker resumed on GeoCmp. BH3 running (hlink first).
+- 2026-11-28: BH3 PARTIAL (0922e02): rotation clause `EmbV.rot_firstRet` (incl. outer cycle), `ballCls_ksub_eq_of_embV`, `hatMap` reduced
+  to `hlink` (`bh_hatMap_of_link`), β paths half = plane (`bh_beta_ae`). HL launched (`briefs/HL-hlink.md`: hlink by reachability, then
+  bh_hatMap). GEO-D (GeoCmp) running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
