@@ -357,5 +357,7 @@ SEALED_THIS_TURN: 0
   After G5c: G6 (Hewitt–Savage tail triviality, RM limit, σ-algebra identification sideMapZ ↔ qSideMap, measurability, provider of prop_3_7).
 - 2026-11-27: G5c DONE (fd01688): shift-bead lemma (`shiftRel_stageN`, `dist_endId_shift`), XDP monotonicity, `qFiltN` exactly antitone
   (null-completed; RM applies, `qFiltN_tendsto`). 6 modules, 982 lines. G6 launched (`briefs/G6-prop37.md`, provider of prop_3_7).
+- 2026-11-27: IP45 DONE (ef3a4ae): V4 tightness, V5 identification, transfer; `lemma_3_11_core` (anchor + `hm` measurability). IP6
+  launched (`briefs/IP6-lemma311.md`: measurable-modification reduction, provider of `lemma_3_11`). G6 (prop_3_7) running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
