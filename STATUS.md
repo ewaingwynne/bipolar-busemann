@@ -594,5 +594,9 @@ SEALED_THIS_TURN: 0
   and region comparison proved). **Fable RIGID-CORE launched** (fresh agent: SegGeodCore, SegArcCore → slices_determined).
   H2-rest (Sonnet) running. Queued: GBaseHat, h1 east-time β-gluing, HQuadMirror, side determination (prop_1_8_v, G ⟂ H).
 - 2026-12-04: usage limit paused H2-rest and RIGID-CORE before any files landed; both resumed via SendMessage. Disk 8.9 GB free.
+- 2026-12-04: RIGID-CORE partial (c7ecb5e): SegArcCore/SegGeodCore over SliceGood3 alone are not provable (J1, outer-corner
+  uniqueness, q 0 presence, common cuts are missing from the package) → restated over a stronger a.s. good set (internal, approved);
+  arc core two-walk half proved given ArcFacts. **ArcFacts non-vacuity pending** (hard rule 3; not consumed by any anchor).
+  Fable resumed: ae_arcFacts, SegGeodCoreOn, Good-parametric re-chain. H2-rest running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
