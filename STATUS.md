@@ -581,5 +581,8 @@ SEALED_THIS_TURN: 0
   T6bF-2 launched (HQuadCompare via committed C3a exports; HTransportQuad mirror slice transport). Fable BALLDET-F running.
 - 2026-12-04: **BALLDET-F round 2 (3d7b0fd): h3 proved** (glue3_det, no assumptions) + reusable gluing machinery (GlueSys/FRet,
   RestrSpec, restrPartIso_glue, star_next). Fable resumed on h2 (β-gluing in M_{n,∞}) → h1 → BallDet → lemma45. T6bF-2 running.
+- 2026-12-04: T6bF-2 (e353e00): **HQuadCompare proved**; mirror slice toolkit (ksubDM_transport_mirror, root ^^^ 1;
+  exists_mirrorRestrPartIso_of_ballOfSub_eq; sliceMap_mirror_of_mirrorRestrPartIso); `lemma_4_12_of_slice_parts`. HTransportQuad
+  reduced to HQuadMirror (R-slice, hardest) + HGReindex. HGReindex launched (Sonnet, Lemma412R*). Fable BALLDET-F round 3 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
