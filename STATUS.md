@@ -604,5 +604,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: **h2 PROVED (a94e4c4)**: `h2_of_good` (Lemma 4.5 clause 2, pointwise; H2Good a.s.), `lemma45_of_glue_h1` (Lemma 4.5
   from h1 only; h2, h3 discharged). Same Sonnet worker now on h1 (east-time β-gluing + old part) → unconditional lemma45.
   Fable RIGID-CORE round 2 running (told of 2 name clashes).
+- 2026-12-04: RIGID-CORE round 2 (e0ea135): **ae_arcFacts** (non-vacuity done), **segArcCoreOn_good4**, Good-parametric re-chain
+  `slices_determined_of_coresOn`, P_m transport. Only SegGeodCoreOn remains for slices_determined (P_j transport, θ' = θ; colouring
+  route; reusable for HQuadMirror and prop_1_8_v / G ⟂ H). Fable round 3 running. Sonnet on h1.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
