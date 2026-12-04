@@ -579,5 +579,7 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: T6bF-pre (c1580db): MapWM.mirror, aemeasurable_sliceH_lawN, law transfer, `lemma_4_12_of_parts` (frozen conclusion;
   hypotheses lemma_4_7 at W and W.dual, HTransport, G ⟂ H). Design correction: y_k ↦ x_{k+1} (qm_y_x_index); transport at τ₁.
   T6bF-2 launched (HQuadCompare via committed C3a exports; HTransportQuad mirror slice transport). Fable BALLDET-F running.
+- 2026-12-04: **BALLDET-F round 2 (3d7b0fd): h3 proved** (glue3_det, no assumptions) + reusable gluing machinery (GlueSys/FRet,
+  RestrSpec, restrPartIso_glue, star_next). Fable resumed on h2 (β-gluing in M_{n,∞}) → h1 → BallDet → lemma45. T6bF-2 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
