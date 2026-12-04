@@ -559,5 +559,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: **Fable SS round 3 DONE (b9ba0c2)**: `ae_sliceG_isSome` (lemma_4_7 conjunct 1), `ae_hout`, `ae_sliceG_lengths`,
   `ae_increment_eq_slice` UNCONDITIONAL (11 modules, 2823 lines; SS total ≈ 5.7k). thm_1_7_i/ii now need only lemma_4_7.
   Fable resumed on rigidity (NC, sliceDSet_subset_side, transport, slices_determined). BD-S (BallDet sets) running.
+- 2026-12-04: Fable rigidity round (b56c78b): **NC** for the Lean SideEdgesHalf (pinch risk settled), full SFM (colour form),
+  ae_exists_sideRadius, SliceGood/SliceGood2 (+ a.s.), `slices_determined_of_sideTransport` — one open hypothesis hT (geodesic
+  transport under RestrPartIso). TR launched (Sonnet first, per interface; SliceTransport*). BD-S running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
