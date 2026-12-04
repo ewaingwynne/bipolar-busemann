@@ -572,5 +572,9 @@ SEALED_THIS_TURN: 0
   outer-face walk of the side restriction and a side-greedy bridge (planar; next Fable after BallDet; possible shortcut via the
   M_{0,∞} greedy characterization + distance exchange + NC). T6bF-pre launched (Lemma412*: MapWM.mirror, sliceH ↔ mirror sliceG,
   ae_sliceH_isSome, lemma_4_12_of_parts). Fable BALLDET-F running.
+- 2026-12-04: Fable BALLDET-F partial (0ed08d0): clause 1 a.s. (hOldL, hOldNew); `ballDet_of_glue` reduces BallDet to three gluing
+  statements h1–h3; restrPartIso_of_dartMap, IsBlock.next_*. Common missing tool with rigidity's SegArcCore: outer-face walk of a
+  restriction (φ-orbit, preserved by any PartIso) identified with the stage outer cycle. Fable resumed (full budget): h3 → h2 → h1.
+  T6bF-pre running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
