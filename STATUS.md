@@ -616,5 +616,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: h1 analysis: two-stage plan partly holds — β_n has old darts at the root x and possibly at h = head(T.active) (if
   β(1) = λ'_0); Stage A needs a flagged glue constructor. Fresh Sonnet H1-pre launched (BallDetH1A*: flagged glue, β(1) case, east
   anchor + T.UL chain, Stage A). Root/h wrap redo queued for Fable after RIGID-CORE.
+- 2026-12-04: H1-pre (190c0df): flagged glue constructor, T.UL chain + east anchor, `ballEq_glueA_of_root` (Stage A conditional
+  on hall, hroot); β(1) = λ'_0 can occur at east times (face x y, x ≥ 1) → Stage B needs the wrap redo at x and at h. Resumed on
+  hall, hroot, unconditional Stage A. Fable RIGID-CORE round 3 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
