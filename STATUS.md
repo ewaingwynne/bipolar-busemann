@@ -568,5 +568,9 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: TR (58d6c87): transport hT reduced to hSegU — (a) geodesic segments [core, ~40%], (b) root, (c) outer arc; region
   via colour transport done; SliceGood3 a.s. TR2 launched (Sonnet: arc, avoid-set transport, side-greedy lemma, then (a)(b)).
   Fable BALLDET-F running.
+- 2026-12-04: TR2 (56374ec): hSegU reduced to SegGeodCore (prefix transport + θ' = θ) and SegArcCore (outer arc); both need the
+  outer-face walk of the side restriction and a side-greedy bridge (planar; next Fable after BallDet; possible shortcut via the
+  M_{0,∞} greedy characterization + distance exchange + NC). T6bF-pre launched (Lemma412*: MapWM.mirror, sliceH ↔ mirror sliceG,
+  ae_sliceH_isSome, lemma_4_12_of_parts). Fable BALLDET-F running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
