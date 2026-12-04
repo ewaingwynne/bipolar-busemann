@@ -576,5 +576,8 @@ SEALED_THIS_TURN: 0
   statements h1–h3; restrPartIso_of_dartMap, IsBlock.next_*. Common missing tool with rigidity's SegArcCore: outer-face walk of a
   restriction (φ-orbit, preserved by any PartIso) identified with the stage outer cycle. Fable resumed (full budget): h3 → h2 → h1.
   T6bF-pre running.
+- 2026-12-04: T6bF-pre (c1580db): MapWM.mirror, aemeasurable_sliceH_lawN, law transfer, `lemma_4_12_of_parts` (frozen conclusion;
+  hypotheses lemma_4_7 at W and W.dual, HTransport, G ⟂ H). Design correction: y_k ↦ x_{k+1} (qm_y_x_index); transport at τ₁.
+  T6bF-2 launched (HQuadCompare via committed C3a exports; HTransportQuad mirror slice transport). Fable BALLDET-F running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
