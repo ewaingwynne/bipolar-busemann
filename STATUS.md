@@ -619,5 +619,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: H1-pre (190c0df): flagged glue constructor, T.UL chain + east anchor, `ballEq_glueA_of_root` (Stage A conditional
   on hall, hroot); β(1) = λ'_0 can occur at east times (face x y, x ≥ 1) → Stage B needs the wrap redo at x and at h. Resumed on
   hall, hroot, unconditional Stage A. Fable RIGID-CORE round 3 running.
+- 2026-12-04: **slices_determined UNCONDITIONAL (4bf0e9c)** — Fable RIGID-CORE round 3: local antisymmetry at first divergence;
+  reusable `geod_transport` / `prefix_core`. lemma_4_7 now needs only lemma45 (h1). **Fable H1B-F launched** (fresh: h1 Stage B →
+  lemma45 → lemma_4_7 provider). Sonnet H1-pre on hall/hroot (Stage A).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
