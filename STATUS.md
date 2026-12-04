@@ -553,5 +553,8 @@ SEALED_THIS_TURN: 0
   open (c) + hout (both need SFM ⊇), NC. Fable SS resumed (round 3).
 - 2026-12-04: 5-hour usage limit had paused Fable SS round 3 and G-ST; both resumed via SendMessage (work on disk intact).
   Shared disk 9.5 GB free (our .lake/build 6.3 GB; probes 4.7 MB).
+- 2026-12-04: **G-ST DONE (c0de0e9)**: stage structure theorem for the BallDet gluing (IsTop corners on the outer cycle, one block
+  per vertex, block first return = s.leftNb, FInv interface + stub flags; 10 modules, 1613 lines; oracles 82,147 corners / 45,448 stage
+  pairs, 0 failures). BD-S launched (RigidHdetSet*: the three BallDet edge-set identifications). Fable SS round 3 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
