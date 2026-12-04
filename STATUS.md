@@ -590,5 +590,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: BALLDET-F round 4 (f2240c3): h2 rotation law complete (LinC incl. lower-left stubs), β chain rules, stabilisation.
   Remaining h2 gaps are mechanical → H2-rest launched (Sonnet, BallDetH2R*). Fable freed for the planar items (h1 east-time β-gluing,
   rigidity cores, HQuadMirror). HGReindex running.
+- 2026-12-04: HGReindex (277746f): conditional on GBaseHat (quadrant planar fact; index-shift dictionary, class transfer at τ₁
+  and region comparison proved). **Fable RIGID-CORE launched** (fresh agent: SegGeodCore, SegArcCore → slices_determined).
+  H2-rest (Sonnet) running. Queued: GBaseHat, h1 east-time β-gluing, HQuadMirror, side determination (prop_1_8_v, G ⟂ H).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
