@@ -551,5 +551,7 @@ SEALED_THIS_TURN: 0
   isolated: stage structure theorem (one inserted block per vertex at an outer corner) → G-ST launched (Sonnet, RigidHdetStruct*).
   Fable SS round 2 (ea71d93): **ae_slice_region_finite** (interface), SliceRestrData (a), (b) all k [θ.1 ≥ 1 for k ≤ 0], (d);
   open (c) + hout (both need SFM ⊇), NC. Fable SS resumed (round 3).
+- 2026-12-04: 5-hour usage limit had paused Fable SS round 3 and G-ST; both resumed via SendMessage (work on disk intact).
+  Shared disk 9.5 GB free (our .lake/build 6.3 GB; probes 4.7 MB).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
