@@ -593,5 +593,6 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: HGReindex (277746f): conditional on GBaseHat (quadrant planar fact; index-shift dictionary, class transfer at τ₁
   and region comparison proved). **Fable RIGID-CORE launched** (fresh agent: SegGeodCore, SegArcCore → slices_determined).
   H2-rest (Sonnet) running. Queued: GBaseHat, h1 east-time β-gluing, HQuadMirror, side determination (prop_1_8_v, G ⟂ H).
+- 2026-12-04: usage limit paused H2-rest and RIGID-CORE before any files landed; both resumed via SendMessage. Disk 8.9 GB free.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
