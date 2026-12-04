@@ -587,5 +587,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: BALLDET-F round 3 (7a3e940): **AUTO-31** — uniform BallDet clauses 1–2 false (unbounded face degree); Lemma 4.5
   re-routed to pointwise gluing (`lemma45_of_glue_loc` from pointwise h1, h2; h3 done). restrPartIso_glue2 + β rotation laws
   proved; h2 gaps: LinC at stubs, hatMap' as flagged restriction, β chain, reach, a.s. Fable resumed. HGReindex running.
+- 2026-12-04: BALLDET-F round 4 (f2240c3): h2 rotation law complete (LinC incl. lower-left stubs), β chain rules, stabilisation.
+  Remaining h2 gaps are mechanical → H2-rest launched (Sonnet, BallDetH2R*). Fable freed for the planar items (h1 east-time β-gluing,
+  rigidity cores, HQuadMirror). HGReindex running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
