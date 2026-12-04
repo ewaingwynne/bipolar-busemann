@@ -622,5 +622,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: **slices_determined UNCONDITIONAL (4bf0e9c)** — Fable RIGID-CORE round 3: local antisymmetry at first divergence;
   reusable `geod_transport` / `prefix_core`. lemma_4_7 now needs only lemma45 (h1). **Fable H1B-F launched** (fresh: h1 Stage B →
   lemma45 → lemma_4_7 provider). Sonnet H1-pre on hall/hroot (Stage A).
+- 2026-12-04: H1-pre round 2 (7bd94d7): h1 Stage A unconditional when β_n(1) = λ'_0 (stageA_det); `hall` holds only for
+  T.UL ∖ {λ_n}; case β_n(1) ≠ λ'_0 open and the k ≥ 0 hdet clause flagged for re-examination (sent to Fable H1B-F to settle
+  first). GBaseHat launched (Sonnet, Lemma412S*: quadrant face fact → unconditional HGReindex).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
