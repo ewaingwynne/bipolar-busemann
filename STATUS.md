@@ -565,5 +565,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: BD-S (e490a33): BallDet edge sets — clause 3 (k ≤ 0 right) and clause 2 (k ≤ 0 left) a.s.; clause 1 (k ≥ 0 left)
   conditional on hOldL, hOldNew (face exhaustion; oracle-true). **Fable BALLDET-F launched** (fresh agent; BallDet* → lemma45).
   TR (hT transport, Sonnet) running.
+- 2026-12-04: TR (58d6c87): transport hT reduced to hSegU — (a) geodesic segments [core, ~40%], (b) root, (c) outer arc; region
+  via colour transport done; SliceGood3 a.s. TR2 launched (Sonnet: arc, avoid-set transport, side-greedy lemma, then (a)(b)).
+  Fable BALLDET-F running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
