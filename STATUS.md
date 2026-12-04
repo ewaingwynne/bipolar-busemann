@@ -584,5 +584,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: T6bF-2 (e353e00): **HQuadCompare proved**; mirror slice toolkit (ksubDM_transport_mirror, root ^^^ 1;
   exists_mirrorRestrPartIso_of_ballOfSub_eq; sliceMap_mirror_of_mirrorRestrPartIso); `lemma_4_12_of_slice_parts`. HTransportQuad
   reduced to HQuadMirror (R-slice, hardest) + HGReindex. HGReindex launched (Sonnet, Lemma412R*). Fable BALLDET-F round 3 running.
+- 2026-12-04: BALLDET-F round 3 (7a3e940): **AUTO-31** — uniform BallDet clauses 1–2 false (unbounded face degree); Lemma 4.5
+  re-routed to pointwise gluing (`lemma45_of_glue_loc` from pointwise h1, h2; h3 done). restrPartIso_glue2 + β rotation laws
+  proved; h2 gaps: LinC at stubs, hatMap' as flagged restriction, β chain, reach, a.s. Fable resumed. HGReindex running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).

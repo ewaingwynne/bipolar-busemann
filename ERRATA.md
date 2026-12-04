@@ -178,6 +178,14 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   - Source-facing statements are unchanged.
 - **AUTO-30 (prop41-design D4, 2026-11-28; internal design correction).** The design's `μ.map f S ≤ μ (f⁻¹' S)` for an
   arbitrary `S` is false (Mathlib's `le_map_apply` is the reverse). Consumers (III/B10b, T6a) use measurable sets instead.
+- **AUTO-31 (BALLDET-F, 2026-12-04; internal design correction, nothing frozen).** `rigid-interface.md` §4 and
+  `RigidHdet.BallDet` ask for a ball-level determination with radius `R = R(r, l)` uniform over walks. Clauses 1 and 2 (the
+  left side, glued along the infinite interface β_{τ_k}) are false in that uniform form. Weights allow faces of unbounded
+  left degree. A face `face(j, 0)` puts a β-vertex at distance 2 from the root in M̂′ but at distance `j` in M̂, so radius-R
+  agreement of the pieces does not fix the glued radius-3 ball. This is a paper argument and is not machine-checked.
+  - Lemma 4.5 needs only the pointwise determination `hdet`, which is true. The route is now `lemma45_of_glue_loc`, from
+    pointwise `h1`, `h2`, with clause 3 by `glue3_det`.
+  - Source-facing statements are unchanged.
 - **AUTO-27 (Q-D4, 2026-11-28; `review/plans/llt4-design.md` §2).** Route change, same statements. The proof of
   Lemma 4.2 (`paper.txt:L2191-2236`) cites only Lemma 2.13 and Definition 2.9. Its "uniqueness of the leftmost
   directed path" concerns `β^L`, the iterated leftmost in-selector, and not the merging of forward leftmost paths.
