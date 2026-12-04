@@ -610,5 +610,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: h1 partial (0ecf699): east-time stub correspondence. h1 needs east-time β-gluing laws at the root vertex, flags
   incl. consumed UL edges, T.UL-chain identification + restrPartIso_glue for the old part. Sonnet resumed on its 5-step plan.
   Fable RIGID-CORE round 3 (SegGeodCoreOn) running.
+- 2026-12-04: h1 step 1 (970555f): `hatMap'_eq_ballOfSub_primeE` (east-time flagged restriction). Old darts lie along β^L, so the
+  orchestrator proposed a two-stage h1: (A) Old + M̂' along the finite consumed-UL interface (h3 machinery), then (B) that piece +
+  M̂-left along β_n (h2 machinery; old darts only at the root). Sonnet resumed. Fable RIGID-CORE round 3 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
