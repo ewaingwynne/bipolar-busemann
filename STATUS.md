@@ -601,5 +601,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: H2-rest partial (4633d78): `hatMap'_eq_ballOfSub_prime` (M̂' as flagged restriction), root data, abstract
   chain identification/reach; `restrPartIso_glue2w` (agreement only on the glued reach; internal). Resumed: real chain data, laws,
   a.s. assembly. Fable RIGID-CORE round 2 running.
+- 2026-12-04: **h2 PROVED (a94e4c4)**: `h2_of_good` (Lemma 4.5 clause 2, pointwise; H2Good a.s.), `lemma45_of_glue_h1` (Lemma 4.5
+  from h1 only; h2, h3 discharged). Same Sonnet worker now on h1 (east-time β-gluing + old part) → unconditional lemma45.
+  Fable RIGID-CORE round 2 running (told of 2 name clashes).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
