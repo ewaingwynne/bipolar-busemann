@@ -598,5 +598,8 @@ SEALED_THIS_TURN: 0
   uniqueness, q 0 presence, common cuts are missing from the package) → restated over a stronger a.s. good set (internal, approved);
   arc core two-walk half proved given ArcFacts. **ArcFacts non-vacuity pending** (hard rule 3; not consumed by any anchor).
   Fable resumed: ae_arcFacts, SegGeodCoreOn, Good-parametric re-chain. H2-rest running.
+- 2026-12-04: H2-rest partial (4633d78): `hatMap'_eq_ballOfSub_prime` (M̂' as flagged restriction), root data, abstract
+  chain identification/reach; `restrPartIso_glue2w` (agreement only on the glued reach; internal). Resumed: real chain data, laws,
+  a.s. assembly. Fable RIGID-CORE round 2 running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
