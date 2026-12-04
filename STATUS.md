@@ -607,5 +607,8 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: RIGID-CORE round 2 (e0ea135): **ae_arcFacts** (non-vacuity done), **segArcCoreOn_good4**, Good-parametric re-chain
   `slices_determined_of_coresOn`, P_m transport. Only SegGeodCoreOn remains for slices_determined (P_j transport, θ' = θ; colouring
   route; reusable for HQuadMirror and prop_1_8_v / G ⟂ H). Fable round 3 running. Sonnet on h1.
+- 2026-12-04: h1 partial (0ecf699): east-time stub correspondence. h1 needs east-time β-gluing laws at the root vertex, flags
+  incl. consumed UL edges, T.UL-chain identification + restrPartIso_glue for the old part. Sonnet resumed on its 5-step plan.
+  Fable RIGID-CORE round 3 (SegGeodCoreOn) running.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
