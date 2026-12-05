@@ -45,7 +45,7 @@ theorem lemma_4_7 (W : Weights) (xdp : XDPKind) (left : Bool) :
     (∀ k : ℤ, k ≤ 0 → IdentDistrib (fun ξ => sliceG left xdp (shiftSeq ξ 0) k) (fun ξ => sliceG left xdp (shiftSeq ξ 0) 0)
       W.lawZ W.lawZ) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_4_7 W xdp left
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
