@@ -48,7 +48,7 @@ theorem lemma_4_12 (W : Weights) (xdp : XDPKind) (left : Bool) :
     IndepFun (fun (ξ : ℤ → Step) (k : ℕ+) => sliceG left xdp (shiftSeq ξ 0) (k : ℕ))
       (fun (ξ : ℤ → Step) (k : ℕ+) => sliceH left xdp (shiftSeq ξ 0) (k : ℕ)) W.lawZ :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact BipolarBusemann.Internal.lemma_4_12 W xdp left
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

@@ -26308,7 +26308,7 @@
         "module": "BipolarBusemann.Internal.Anchors.prop_1_8_v",
         "export": "BipolarBusemann.Internal.prop_1_8_v"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "44fbd10c18da45637f9c8913729024ee54478a6567d22ef478ce1a7c5090d328",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
@@ -32220,7 +32220,7 @@
         "module": "BipolarBusemann.Internal.Anchors.lemma_4_12",
         "export": "BipolarBusemann.Internal.lemma_4_12"
       },
-      "state": "DRAFT_SORRY",
+      "state": "SEALED",
       "prefix_sha256": "240f3c060cc2c2aca9cfc5cf4c96798991c4d298970872e216bd4cb8c9136fd9",
       "suffix_sha256": "daaf1afc8c3b9e8e3779be39348fe805eea43794506c60cef3c1d0276b3ff448",
       "draft_allowlist": {
