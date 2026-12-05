@@ -625,5 +625,10 @@ SEALED_THIS_TURN: 0
 - 2026-12-04: H1-pre round 2 (7bd94d7): h1 Stage A unconditional when β_n(1) = λ'_0 (stageA_det); `hall` holds only for
   T.UL ∖ {λ_n}; case β_n(1) ≠ λ'_0 open and the k ≥ 0 hdet clause flagged for re-examination (sent to Fable H1B-F to settle
   first). GBaseHat launched (Sonnet, Lemma412S*: quadrant face fact → unconditional HGReindex).
+- 2026-12-04: GBaseHat worker: GBaseHat / **HGReindex FALSE** (quadrant cut vertices lie on both rays; frozen dual-connectivity
+  LeftFacesHalf cannot cross the external corner at a pinch, so sliceG on quadrant walks loses faces). Orchestrator check: the
+  frozen sliceH is the repaired barrier-difference region (contains pinch faces) — NO frozen defect; only the internal route via
+  sliceG(Zhat …) is dead. New route: HTransport directly via colour/closed-curve region characterisations + mirror; G ⟂ H and
+  prop_1_8_v via side determination (slices_determined, mirror at W.dual, prop_3_7). Rest-interface spike launched.
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
