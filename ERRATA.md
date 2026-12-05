@@ -151,6 +151,10 @@ author may veto retroactively (they are listed in the M1-M2 packet).
   CutFacesHalf (range q) (leftPathEdgesHalf y_k) false`, which gives 1079/1079 and is empty in every degenerate case.
   This is the more literal reading of Def 4.11 and follows R5. It is subject to the same two fresh reviews before the
   re-freeze. `sliceG` and `qSideMap` keep their face sets: they start on the boundary.
+  - **Correction (2026-12-04, AU-LAST F-2):** the form actually frozen follows R5b review 1. The second region is
+    subtracted, not intersected as `CutFacesHalf`: `BetweenFacesHalf (range p) (leftPathEdgesHalf y_{k−1}) true ∖
+    BetweenFacesHalf (range q) (leftPathEdgesHalf y_k) true`, as in the frozen `sliceH` body and docstring. The Lean
+    definition is authoritative; AU-LAST checked it against Def 4.11, including the pinch indices.
 - **AUTO-24 (R5 re-freeze, 2026-11-27, tag `surface-v2`).** The dependency graph was re-anchored to the versioned
   successors. Only the frozen identity fields of 16 nodes changed:
   - definitions: `def:IsQMostGeodesic`, `def:sliceH`, `def:sliceG`, `def:thetaX`, `def:qSideMap`, `def:stage`;
