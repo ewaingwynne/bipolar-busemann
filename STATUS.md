@@ -633,5 +633,9 @@ SEALED_THIS_TURN: 0
   order reversed via h2 on the shifted walk). **SEALED: lemma_4_7 (edc3cad), thm_1_7_i/ii (49fa98f), prop_1_8_i/ii** — 33 sealed,
   2 drafts (prop_1_8_v, lemma_4_12). AU-L47 batch audit next. Rest-interface spike (lemma_4_12, prop_1_8_v) running.
 - 2026-12-04: AU-L47 PROVED (lemma_4_7, thm_1_7_i/ii, prop_1_8_i/ii: fidelity PASS, EXCESS 0; all Prop packages on the chains have a.s. lemmas). All 33 sealed theorems audited PROVED.
+- 2026-12-04: rest interface (b915cf2; HTransport oracle 2385/2385, controls fail as expected). Shared item SideMirror (quadrant
+  side classes mirror) closes prop_1_8_v and G ⟂ H; HTransport via colour characterisations (new SFM_H for the repaired sliceH).
+  Launched: Sonnet S-1 (RestS1*: side-function lemmas, conditional lemma_4_12_final / prop_1_8_v_final) and Fable F-1
+  (SideMirror*, HTransport*).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
