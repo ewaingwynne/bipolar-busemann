@@ -7,11 +7,9 @@ locators `paper.txt:Lx-Ly`). Lean 4 `v4.36.0-rc2`, Mathlib `9d581dff` (`lake-man
 read-only by import over a narrow import set). Secondary sources used for proofs: [BG25] v2 (arXiv 2510.26123), [KMSW19] v2
 (arXiv 1511.04068, proof of Thm 2.5), [GHS20] (arXiv 1711.00723).
 
-**Status: 33 of 35 theorem anchors are sealed and audited PROVED; 2 are pending (`prop_1_8_v`, `lemma_4_12`: still
-`DRAFT_SORRY`, under proof).** Each sealed anchor has no `sorry`, no external, and the standard axioms only (`propext`,
+**Status: all 35 theorem anchors are sealed and audited PROVED.** Each anchor has no `sorry`, no external, and the standard axioms only (`propext`,
 `Classical.choice`, `Quot.sound`), and was checked by a fresh statement audit (`lean-statement-audit`: pinned ABI and closure
-hashes, independent reconstruction from the source, inhabitation, seal diff, axioms, EXCESS 0). This file is a draft written
-while the two pending anchors are open: the table, the status line and §6 must be updated when they seal.
+hashes, independent reconstruction from the source, inhabitation, seal diff, axioms, EXCESS 0).
 
 ## 1. The results
 
@@ -34,7 +32,7 @@ commit or an audit file, the cells repeat. "Seal" is the commit that sealed the 
 | Prop 1.8 (ii) stationarity of the increments of `Y` | `BipolarBusemann.prop_1_8_ii` | L452 | PROVED (seal a74c00d) | `review/audits/AU-L47.md` |
 | Prop 1.8 (iii) `Y(k) − Y(k−1) ≤ −1` (LDP), `≥ −1` (SDP) | `BipolarBusemann.prop_1_8_iii` (`.v2`) | L456-457 | PROVED (seal 6b34b4e) | `review/audits/AU-P18a-prop18-y.md` |
 | Prop 1.8 (iv) the support of the law of `Y(1)` is not a singleton | `BipolarBusemann.prop_1_8_iv` (`.v2`) | L480 | PROVED (seal 6b34b4e) | `review/audits/AU-P18a-prop18-y.md` |
-| Prop 1.8 (v) `Y` is independent of `X|[0,∞)` | `prop_1_8_v` (`.v2`; short name, not yet a proved declaration) | L482 | **PENDING** (`DRAFT_SORRY`) | — |
+| Prop 1.8 (v) `Y` is independent of `X|[0,∞)` | `BipolarBusemann.prop_1_8_v` (`.v2`) | L482 | PROVED (seal 62d6ce5) | `review/audits/AU-LAST.md` |
 | Prop 1.8, existence for `{z_k}` (`β_{-1}^V`; Busemann function `Y_{-1}` exists) | `BipolarBusemann.prop_1_8_exists_z` | L484-486 | PROVED (seal d295207) | `review/audits/AU-P18b-prop18-z.md` |
 | Prop 1.8, last claim `Y_{-1} =ᵈ Y` | `BipolarBusemann.prop_1_8_law_z` | L484-486 | PROVED (seal d295207) | `review/audits/AU-P18b-prop18-z.md` |
 | Thm 2.5 (KMSW bijection: cone walks ↔ maps `M_{n,ℓ,r}`) | `BipolarBusemann.thm_2_5` | L702-708 | PROVED (seal 737854f) | `review/audits/AU-K-thm25.md` |
@@ -58,14 +56,10 @@ commit or an audit file, the cells repeat. "Seal" is the commit that sealed the 
 | Lemma 3.14 (law of the first bead of the quadrant map) | `BipolarBusemann.lemma_3_14` | L1932-1938 | PROVED (seal d88b3d2) | `review/audits/AU-B-lemma314.md` |
 | Prop 4.1 (`M̂_{n,∞}` and `M̂'_{n,∞}` independent; `M̂_{n,∞}` has the quadrant law) | `BipolarBusemann.prop_4_1` | L2172-2176 | PROVED (seal 89670d1) | `review/audits/AU-P41-prop41.md` |
 | Lemma 4.7 (slices `G^q_k` independent; i.i.d. for `k ≥ 1` and for `k ≤ 0`) | `BipolarBusemann.lemma_4_7` (`.v3`) | L2495-2497 | PROVED (seal edc3cad) | `review/audits/AU-L47.md` |
-| Lemma 4.12 (slices `G^q_k`, `H^q_k`, `k ≥ 1`, are i.i.d., and the two families are independent) | `lemma_4_12` (`.v3`; short name, not yet a proved declaration) | L2686-2688 | **PENDING** (`DRAFT_SORRY`) | — |
+| Lemma 4.12 (slices `G^q_k`, `H^q_k`, `k ≥ 1`, are i.i.d., and the two families are independent) | `BipolarBusemann.lemma_4_12` (`.v3`) | L2686-2688 | PROVED (seal 62d6ce5) | `review/audits/AU-LAST.md` |
 
-Count: 35 theorem anchors (manifest `kind = theorem`): 33 SEALED, 2 DRAFT_SORRY. Several paper results are split into
+Count: 35 theorem anchors (manifest `kind = theorem`), all SEALED; 269 frozen definitions, all SEALED. Several paper results are split into
 several anchors (Thm 1.7 into 4, Prop 1.8 into 8, Prop 2.11 into 3, Lemma 2.13 into 2, Lemma 2.15 into 2, Lemma 2.19 into 2).
-The two pending anchors are quarantined: no sealed module imports them or their providers (gate counters
-`DRAFT_IMPORT_VIOLATIONS: 0`, `UNREGISTERED_SORRIES: 0`). The names `prop_1_8_v` and `lemma_4_12` appear without the
-`BipolarBusemann.` prefix on purpose, so that `tools/check_results.py` (which `#print axioms` every fully qualified name
-in this file) is not asked to certify a `sorry`-carrying declaration.
 
 The 269 sealed frozen definitions of the statement surface (`BipolarBusemann/Frozen/**` outside `Anchors/`, one declaration per
 file) were audited at M1 (`review/audits/AU-M1-defs.md`, `review/audits/AU-M1-anchors.md`, carriers
@@ -154,13 +148,13 @@ The frozen definitions live in `BipolarBusemann/Frozen/<Group>/`; counts are sea
   internal route is dead. The new route proves the transport directly through colour / closed-curve region characterisations
   plus the mirror, and gets `G ⟂ H` and `prop_1_8_v` from the side-determination package (SideMirror, `slices_determined`).
 
-## 6. Pending anchors
+## 6. The last two anchors
 
-`prop_1_8_v` (Prop 1.8 (v), L482, manifest `thm.prop_1_8_v.v2`) and `lemma_4_12` (Lemma 4.12, L2686-2688, manifest
-`thm.lemma_4_12.v3`) are `DRAFT_SORRY`. As of 2026-12-04 the conditional forms `lemma_4_12_final` (hypotheses `hT`, `hS`) and
-`prop_1_8_v_final` (hypothesis `hS`) are landed, with `hS` = `SideMirror` (quadrant side-class mirror, shared item) and `hT` =
-`HTransport` in progress. Neither is claimed as proved. They will be sealed and audited like the others, and then the status
-line, the two rows of §1 and this section are updated.
+`prop_1_8_v` and `lemma_4_12` were sealed last (62d6ce5). Their providers assemble `prop_1_8_v_final` and `lemma_4_12_final`
+(`Internal/Section4/RestS1Assembly.lean`) from two planar identities proved by `sideMirror` (`SideMirrorGeod.lean`: a closed
+side of the quadrant geodesic is the mirror of the opposite side of the coupled walk) and `hTransport` (`HTransportMain.lean`:
+`H^q_k` at `τ₁` is the mirror of `G^{q̄}_{k+1}` of the coupled walk), together with the sealed `lemma_4_7`, `prop_3_7`
+and `thm_1_6`.
 
 ## 7. Reuse and provenance
 
@@ -185,6 +179,5 @@ python3 -I tools/check_results.py       # every fully qualified `BipolarBusemann
 python3 -I tools/leanprobe.py axioms MODULE DECL   # axioms of one anchor
 ```
 
-`lake build` builds every module under `BipolarBusemann/` by glob (there is no root aggregator, because it would import draft
-anchors), so with the two drafts present use the `CHECK_TRACKED=1` form. Tags: `surface-v1`, `surface-v2`, `surface-v3`
+`lake build` builds every module under `BipolarBusemann/` by glob (there is no root aggregator). Tags: `surface-v1`, `surface-v2`, `surface-v3`
 (frozen surface), `depgraph-v1` (dependency graph, `DEPGRAPH.md`).
