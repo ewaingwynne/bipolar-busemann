@@ -637,5 +637,7 @@ SEALED_THIS_TURN: 0
   side classes mirror) closes prop_1_8_v and G ⟂ H; HTransport via colour characterisations (new SFM_H for the repaired sliceH).
   Launched: Sonnet S-1 (RestS1*: side-function lemmas, conditional lemma_4_12_final / prop_1_8_v_final) and Fable F-1
   (SideMirror*, HTransport*).
+- 2026-12-04: **S-1 DONE (d1b2825)**: def SideMirror, side-function lemmas N1–N4, `lemma_4_12_final` [hT, hS], `prop_1_8_v_final` [hS],
+  S4 `ae_qSide_quad_eq_planeSub`. Fable F-1 (SideMirror, HTransport) running. RESULTS.md draft launched (Sonnet).
 - Queued: global review + verifier, linter gate; packets K1–K8 (Thm 2.5), instantiation of
   the generic walk results for `Step`/`Weights` (exists_unique_quadrantLaw, Lemmas 3.9–3.12), spike D (§4 BG25-pattern design).
